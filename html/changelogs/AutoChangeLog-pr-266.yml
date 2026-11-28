@@ -1,9 +1,0 @@
-author: "SanecMan"
-delete-after: True
-changes:
-  - rscadd: "Возвращена поддержка других кораблей"
-  - rscdel: "Удалена поддержка yt-dlp"
-  - bugfix: "Особые цвета в ООС теперь отображаются"
-  - bugfix: "Тесты на стороне гитхаба"
-  - refactor: "Часть кода переписана для улучшенной работы чата"
-  - config: "Заменяем yt-dlp на Cobalt"
