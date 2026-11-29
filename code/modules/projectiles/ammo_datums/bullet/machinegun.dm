@@ -75,6 +75,7 @@
 
 /datum/ammo/bullet/smart_minigun
 	name = "smartminigun bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun_minigun"
 	hud_state_empty = "smartgun_empty"

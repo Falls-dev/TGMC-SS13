@@ -136,6 +136,7 @@
 
 /datum/ammo/bullet/cupola
 	name = "cupola bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun"
 	hud_state_empty = "smartgun_empty"

@@ -18,6 +18,7 @@
 
 /datum/ammo/bullet/rifle/t25
 	name = "smartmachinegun bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun"
 	hud_state_empty = "smartgun_empty"
@@ -135,6 +136,7 @@
 
 /datum/ammo/bullet/rifle/tx8
 	name = "A19 high velocity bullet"
+	icon_state = "bullet_red"
 	hud_state = "hivelo"
 	hud_state_empty = "hivelo_empty"
 	damage_falloff = 0
@@ -226,6 +228,7 @@
 
 /datum/ammo/bullet/sg62
 	name = "smart marksman bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun"
 	hud_state_empty = "smartgun_empty"
@@ -242,6 +245,7 @@
 
 /datum/ammo/bullet/sg153
 	name = "smart spotting bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "spotrifle"
 	hud_state_empty = "smartgun_empty"
