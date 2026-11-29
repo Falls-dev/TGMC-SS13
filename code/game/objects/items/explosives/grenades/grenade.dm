@@ -125,8 +125,9 @@
 			idiot.visible_message(span_danger("[idiot]'s hand is blown into tiny pieces by [src]!"),
 			span_userdanger("You feel incredible pain and stupidity as [src] blows your hand up."))
 			idiot.emote("scream")
-			var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[idiot.ckey]
-			personal_statistics.grenade_hand_delimbs ++
+			if(idiot.ckey)
+				var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[idiot.ckey]
+				personal_statistics.grenade_hand_delimbs ++
 	cell_explosion(loc, power = src.power, falloff = src.falloff)
 	qdel(src)
 
