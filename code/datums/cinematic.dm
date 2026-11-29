@@ -23,7 +23,7 @@ GLOBAL_LIST_EMPTY(cinematics)
 	icon = 'icons/effects/station_explosion.dmi'
 	plane = SPLASHSCREEN_PLANE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	screen_loc = "1,1" //its positioned based on the bottom left corner of the image
+	screen_loc = "CENTER-7,CENTER-7"
 
 /datum/cinematic
 	var/id = CINEMATIC_DEFAULT
