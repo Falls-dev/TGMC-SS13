@@ -309,7 +309,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///This proc is called when you want to place an attacking_item into the storage
 /datum/storage/proc/on_attackby(datum/source, obj/item/attacking_item, mob/user, params)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(length(refill_types))
 		for(var/typepath in refill_types)
 			if(istype(attacking_item, typepath))
@@ -317,14 +317,14 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 				return
 	if(!can_be_inserted(attacking_item, user))
 		if(user.active_storage != src) //this would close the open storage otherwise
-			INVOKE_ASYNC(src, PROC_REF(handle_item_insertion), user)
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 		return FALSE
 	INVOKE_ASYNC(src, PROC_REF(handle_item_insertion), attacking_item, FALSE, user)
 	return COMPONENT_NO_AFTERATTACK
 
 ///Called when you click on parent with an empty hand
 /datum/storage/proc/on_attack_hand(datum/source, mob/living/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(parent.loc == user || parent.loc.loc == user)
 		var/obj/item/item_to_attack = source
 		if(item_to_attack.item_flags & IN_STORAGE)
@@ -337,7 +337,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			item_to_attack = parent.contents[length(parent.contents)]
 			INVOKE_ASYNC(item_to_attack, TYPE_PROC_REF(/atom/movable, attack_hand), user)
 			return COMPONENT_NO_ATTACK_HAND
-		else if(open(user))
+		else if(can_open(user))
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 			return COMPONENT_NO_ATTACK_HAND
 	for(var/mob/M AS in content_watchers)
 		close(M)
@@ -369,12 +370,12 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
  */
 
 /datum/storage/proc/on_alt_right_click(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	//todo: Else where in this datum it just checks ishuman, but it should really just check for dextrous
 	if(isliving(user) && !user.dextrous) //bad xeno.
 		return
-	if(parent.Adjacent(user))
-		open(user)
+	if(parent.Adjacent(user) && can_open(user))
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 
 /**
  * Called when you ctrl + left click on parent
@@ -386,20 +387,22 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		INVOKE_ASYNC(src, PROC_REF(attempt_draw_object), user, TRUE)
 
 /datum/storage/proc/on_attack_ghost(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
-	open(user)
+	SIGNAL_HANDLER
+	if(!can_open(user))
+		return
+	INVOKE_ASYNC(src, PROC_REF(open), user)
 
 ///Signal handler for when you click drag parent to something (usually ourselves or an inventory slot)
 /datum/storage/proc/on_mousedrop_onto(datum/source, obj/over_object as obj, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(!ishuman(user))
 		return COMPONENT_NO_MOUSEDROP
 
 	if(user.lying_angle)
 		return COMPONENT_NO_MOUSEDROP
 
-	if(over_object == user && parent.Adjacent(user)) // this must come before the screen objects only block
-		open(user)
+	if(over_object == user && parent.Adjacent(user) && can_open(user)) // this must come before the screen objects only block
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 		return COMPONENT_NO_MOUSEDROP
 
 	if(HAS_TRAIT(src, TRAIT_NODROP))
@@ -412,7 +415,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user.restrained() || user.stat)
 		return COMPONENT_NO_MOUSEDROP
 
-	put_storage_in_hand(source, over_object, user)
+	INVOKE_ASYNC(src, PROC_REF(put_storage_in_hand), source, over_object, user)
 	return COMPONENT_NO_MOUSEDROP
 
 ///Wrapper that puts the storage into our chosen hand
@@ -595,6 +598,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			continue
 		lookers |= content_watcher_mob
 	return lookers
+
+///Any special behavior checks to see if we can open
+/datum/storage/proc/can_open(mob/user)
+	return TRUE
 
 ///Opens our storage, closes the storage if we are active_storage
 /datum/storage/proc/open(mob/user)
