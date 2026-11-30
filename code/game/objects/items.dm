@@ -1543,7 +1543,8 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	if(user.a_intent == INTENT_HELP)
 		throw_at(user, 4 + psi_power, psi_power, user, TRUE)
 	else
-		var/target = get_turf_in_angle(Get_Angle(user, src), src, 7)
+		var/user_turf = get_turf(user)
+		var/target = get_turf_at_angle_ranged(user_turf, Get_Angle(user_turf, src), 7)
 		throw_at(target, 4 + psi_power, psi_power, user, TRUE)
 	return list(3 SECONDS, 10)
 
