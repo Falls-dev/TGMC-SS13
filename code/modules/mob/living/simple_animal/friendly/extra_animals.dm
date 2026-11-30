@@ -5,7 +5,7 @@
 	icon_state = "pig"
 	icon_living = "pig"
 	icon_dead = "pig_dead"
-	buckle_flags = CAN_BUCKLE|BUCKLE_PREVENTS_PULL
+	buckle_flags = CAN_BUCKLE
 	max_buckled_mobs = 1
 	buckle_lying = -1
 	speak = list("Oink.", "Oink?", "Oink!")

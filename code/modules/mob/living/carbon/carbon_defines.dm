@@ -1,6 +1,6 @@
 /mob/living/carbon
 	gender = MALE
-	buckle_flags = CAN_BE_BUCKLED|BUCKLE_PREVENTS_PULL
+	buckle_flags = CAN_BE_BUCKLED
 	blood_volume = BLOOD_VOLUME_NORMAL
 
 	///Contains icon generation and language information, set during New().
@@ -12,7 +12,7 @@
 
 	///Tracks whether our most recent breath has failed, for messages and HUD feedback.
 	var/breath_failing = FALSE
-	
+
 	var/butchery_progress = 0
 
 	var/list/internal_organs = list()
