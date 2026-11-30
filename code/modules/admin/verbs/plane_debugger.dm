@@ -89,13 +89,7 @@
 	set_target(get_target(), explicit_mirror)
 
 /datum/plane_master_debug/ui_state(mob/user)
-	return GLOB.debug_state
-
-/datum/plane_master_debug/ui_status(mob/user, datum/ui_state/state)
-	var/client/viewer = user?.client
-	if(!viewer || viewer != owner?.owner || !check_rights_for(viewer, R_DEBUG))
-		return UI_CLOSE
-	return UI_INTERACTIVE
+	return GLOB.always_state//return ADMIN_STATE(R_DEBUG)
 
 /datum/plane_master_debug/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -130,6 +124,7 @@
 	data["present_groups"] = groups
 
 	var/list/plane_info = list()
+
 	var/alist/our_planes = our_hud?.get_planes_from(current_group)
 	for (var/plane_key, _plane in our_planes)
 		var/atom/movable/screen/plane_master/plane = _plane
@@ -167,7 +162,7 @@
 			filter_info["our_ref"] = "[plane.plane]-[filter_info["name"]]"
 			filters += list(filter_info)
 
-			this_plane["relays"] = relays
+		this_plane["relays"] = relays
 		this_plane["filters"] = filters
 
 		plane_info += list(this_plane)
@@ -219,6 +214,7 @@
 			var/atom/movable/screen/plane_master/source = our_planes[source_plane]
 			source.remove_relay_from(text2num(target_plane))
 			return TRUE
+
 		if("disconnect_filter")
 			var/target_plane = params["target"]
 			var/atom/movable/screen/plane_master/filtered_plane = our_planes[target_plane]
