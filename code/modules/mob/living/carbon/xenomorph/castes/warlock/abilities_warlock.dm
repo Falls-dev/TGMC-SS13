@@ -116,7 +116,7 @@
 	action_icon_state = "psy_shield_reflect"
 	update_button_icon()
 	xeno_owner.update_glow(3, 3, "#5999b3")
-	xeno_owner.move_resist = MOVE_FORCE_EXTREMELY_STRONG
+	xeno_owner.set_move_resist(MOVE_FORCE_EXTREMELY_STRONG) // This aims to prevent bumping (or shuffling) from a fair amount of xenomorph castes which may lead to the shield cancelling (and unloading the now-unfrozen projectiles into the bumper or bumpee).
 
 	GLOB.round_statistics.psy_shields++
 	SSblackbox.record_feedback(FEEDBACK_TALLY, "round_statistics", 1, "psy_shields")
@@ -134,7 +134,7 @@
 /datum/action/ability/activable/xeno/psychic_shield/proc/cancel_shield()
 	action_icon_state = "psy_shield"
 	xeno_owner.update_glow()
-	xeno_owner.move_resist = initial(xeno_owner.move_resist)
+	xeno_owner.set_move_resist(initial(xeno_owner.move_resist))
 	update_button_icon()
 	add_cooldown()
 	if(active_shield)
