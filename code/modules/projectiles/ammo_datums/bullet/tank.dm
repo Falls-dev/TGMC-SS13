@@ -125,6 +125,7 @@
 
 /datum/ammo/bullet/minigun/ltaap
 	name = "chaingun bullet"
+	icon_state = "bullet_large"
 	damage = 30
 	penetration = 35
 	sundering = 1
@@ -277,6 +278,7 @@
 
 /datum/ammo/bullet/sarden
 	name = "heavy autocannon armor piercing"
+	icon_state = "bullet_large_green"
 	hud_state = "alloy_spike"
 	hud_state_empty = "smartgun_empty"
 	ammo_behavior_flags = AMMO_BALLISTIC
@@ -287,6 +289,7 @@
 
 /datum/ammo/bullet/sarden/high_explosive
 	name = "heavy autocannon high explosive"
+	icon_state = "bullet_large_red"
 	hud_state = "alloy_spike"
 	hud_state_empty = "smartgun_empty"
 	ammo_behavior_flags = AMMO_BALLISTIC
