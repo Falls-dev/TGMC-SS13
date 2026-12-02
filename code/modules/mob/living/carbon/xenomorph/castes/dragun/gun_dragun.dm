@@ -152,7 +152,7 @@
 			bolt_charge = 0
 		if(firing_live)
 			live_rounds--
-			owner.balloon_alert(owner, "Live [live_rounds]/3")
+			owner.balloon_alert(owner, "Live [live_rounds]/6")
 		owner.use_plasma(shot_cost)
 		reset_charge()
 

@@ -70,7 +70,7 @@
 
 /datum/action/ability/xeno_action/dragun_create_live
 	name = "Create Live"
-	desc = "Consume one held bone to fill an empty rifle with three Live rounds. Fire any acid charge first."
+	desc = "Consume one held bone to fill an empty rifle with six Live rounds. Fire any acid charge first."
 	action_icon = 'icons/Xeno/actions/dragun.dmi'
 	action_icon_state = "creat_live"
 
@@ -88,9 +88,9 @@
 	if(!istype(bones) || !bones.use(1))
 		dragun.balloon_alert(dragun, "hold a bone")
 		return
-	rifle.live_rounds = 3
+	rifle.live_rounds = 6
 	rifle.live_mode = TRUE
-	dragun.balloon_alert(dragun, "Live 3/3")
+	dragun.balloon_alert(dragun, "Live 6/6")
 
 /datum/action/ability/xeno_action/dragun_aim
 	name = "Aim"
@@ -112,7 +112,7 @@
 		return
 	rifle.live_mode = !rifle.live_mode
 	set_toggle(rifle.live_mode)
-	dragun.balloon_alert(dragun, rifle.live_mode ? "Live [rifle.live_rounds]/3" : "acid mode")
+	dragun.balloon_alert(dragun, rifle.live_mode ? "Live [rifle.live_rounds]/6" : "acid mode")
 
 /datum/action/ability/xeno_action/dragun_create_bolt
 	name = "Create bolt"
@@ -362,8 +362,8 @@
 	desc = "Hold the ability mouse button to pounce at a fixed location and bite a human on impact. Releasing early cancels preparation."
 	action_icon = 'icons/Xeno/actions/dragun.dmi'
 	action_icon_state = "bite"
-	ability_cost = 250
-	cooldown_duration = 60 SECONDS
+	ability_cost = 100
+	cooldown_duration = 30 SECONDS
 	target_flags = ABILITY_TURF_TARGET
 	var/charging = FALSE
 	var/leaping = FALSE
