@@ -2024,6 +2024,7 @@
 #include "code\modules\mob\living\carbon\xenomorph\castes\dragun\castedatum_dragun.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\dragun\dragun.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\dragun\gun_dragun.dm"
+#include "code\modules\mob\living\carbon\xenomorph\castes\dragun\mutations_dragun.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\drone\abilities_drone.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\drone\castedatum_drone.dm"
 #include "code\modules\mob\living\carbon\xenomorph\castes\drone\drone.dm"

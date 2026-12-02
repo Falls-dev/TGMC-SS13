@@ -22,11 +22,36 @@
 	var/stored_bones = 0
 	/// Healing budgets already scaled by heal_xeno_damage must not be scaled twice.
 	var/healing_budget_scaled = FALSE
+	/// Personal mutation modifiers; never modify the shared caste datum.
+	var/charge_limit_penalty = 0
+	var/bone_health_penalty = 0
+	var/live_magazine = FALSE
 
 /mob/living/carbon/xenomorph/dragun/adjust_brute_loss(amount, updating_health = FALSE, passive = FALSE)
 	if(amount < 0 && !healing_budget_scaled)
 		amount *= 0.5
 	return ..(amount, updating_health, passive)
+
+/mob/living/carbon/xenomorph/dragun/set_datum(restore_health_and_plasma = TRUE)
+	. = ..()
+	if(bone_health_penalty)
+		maxHealth -= bone_health_penalty
+		update_health()
+	refresh_charge_limit()
+
+/mob/living/carbon/xenomorph/dragun/apply_health_stat_buff()
+	// The parent computes the new caste maximum; apply our flat penalty afterwards.
+	. = ..()
+	maxHealth -= bone_health_penalty
+	update_health()
+
+/mob/living/carbon/xenomorph/dragun/proc/refresh_charge_limit()
+	var/datum/action/ability/xeno_action/dragun_charge/charge = actions_by_path[/datum/action/ability/xeno_action/dragun_charge]
+	if(!charge || !hand_dragun)
+		return
+	hand_dragun.charge_level = min(hand_dragun.charge_level, charge.max_charge())
+	hand_dragun.bolt_charge = min(hand_dragun.bolt_charge, charge.max_charge())
+	charge.update_button_icon()
 
 /mob/living/carbon/xenomorph/dragun/adjust_fire_loss(amount, updating_health = FALSE, passive = FALSE)
 	if(amount < 0 && !healing_budget_scaled)
@@ -46,7 +71,7 @@
 /mob/living/carbon/xenomorph/dragun/proc/heal_from_bones()
 	var/previous_scaled = healing_budget_scaled
 	healing_budget_scaled = TRUE
-	heal_xeno_damage(maxHealth * 0.5, FALSE)
+	heal_xeno_damage(225, FALSE)
 	healing_budget_scaled = previous_scaled
 
 /mob/living/carbon/xenomorph/dragun/on_death()

@@ -37,17 +37,13 @@
 		/datum/action/ability/xeno_action/xeno_resting,
 		/datum/action/ability/xeno_action/watch_xeno,
 		/datum/action/ability/activable/xeno/psydrain,
-		/datum/action/ability/activable/xeno/dragun_slash,
 		/datum/action/ability/activable/xeno/dragun_taran,
-		/datum/action/ability/activable/xeno/dragun_bite,
 		/datum/action/ability/xeno_action/dragun_charge,
 		/datum/action/ability/activable/xeno/psydrain/dragun_bones,
-		/datum/action/ability/xeno_action/dragun_create_live,
-		/datum/action/ability/xeno_action/dragun_aim,
 		/datum/action/ability/xeno_action/dragun_create_bolt,
+		/datum/action/ability/xeno_action/dragun_create_bolt/shrapnel,
 		/datum/action/ability/xeno_action/dragun_load_bone,
 		/datum/action/ability/xeno_action/dragun_hide_bone,
-		/datum/action/ability/xeno_action/dragun_heal_bone,
 	)
 
 /datum/xeno_caste/dragun/normal

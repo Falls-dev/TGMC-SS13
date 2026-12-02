@@ -109,9 +109,7 @@
 
 // The weapon is already part of the body sprite in both poses; retain only the HUD icon.
 /obj/item/weapon/gun/dragun/make_worn_icon(species_type, slot_name, inhands, default_icon, default_layer)
-	if(!inhands)
-		return null
-	return ..()
+	return null
 
 /obj/item/weapon/gun/dragun/update_icon_state()
 	icon_state = "hand_dragun"
@@ -131,9 +129,6 @@
 	var/ammo_type = charge_level >= 3 ? /datum/ammo/xeno/acid/heavy/passthrough : /datum/ammo/xeno/acid
 	var/firing_live = live_mode && !bolt_loaded
 	var/firing_bolt = bolt_loaded
-	if(firing_bolt && !bone_shrapnel_loaded && prob(owner.xeno_caste.upgrade == XENO_UPGRADE_PRIMO ? 25 : 35))
-		bone_shrapnel_loaded = TRUE
-		owner.balloon_alert(owner, "the bone bolt shattered")
 	if(firing_live)
 		ammo_type = /datum/ammo/xeno/acid/heavy/passthrough/dragun_live
 	else if(firing_bolt)

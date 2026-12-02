@@ -8,7 +8,8 @@
 	action_icon_state = "0_3"
 
 /datum/action/ability/xeno_action/dragun_charge/proc/max_charge()
-	return xeno_owner?.upgrade == XENO_UPGRADE_PRIMO ? 5 : 3
+	var/mob/living/carbon/xenomorph/dragun/dragun = xeno_owner
+	return max(1, (dragun?.upgrade == XENO_UPGRADE_PRIMO ? 5 : 3) - (dragun ? dragun.charge_limit_penalty : 0))
 
 /datum/action/ability/xeno_action/dragun_charge/update_button_icon()
 	var/mob/living/carbon/xenomorph/dragun/dragun = xeno_owner
@@ -115,9 +116,15 @@
 
 /datum/action/ability/xeno_action/dragun_create_bolt
 	name = "Create bolt"
-	desc = "Use one bone to create a bone bolt. The bolt may break into shrapnel."
+	desc = "Use one bone to create a solid bone bolt. It will not randomly turn into shrapnel."
 	action_icon = 'icons/Xeno/actions/dragun.dmi'
 	action_icon_state = "creat_bolt"
+	var/bolt_type = /obj/item/stack/dragun_bone_bolt
+
+/datum/action/ability/xeno_action/dragun_create_bolt/shrapnel
+	name = "Create shrapnel"
+	desc = "Use one bone to create a shrapnel round instead of a solid bolt."
+	bolt_type = /obj/item/stack/dragun_bone_bolt/shrapnel
 
 /datum/action/ability/xeno_action/dragun_create_bolt/action_activate()
 	if(!can_use_action())
@@ -129,12 +136,7 @@
 	if(!istype(bones) || !bones.use(1))
 		dragun.balloon_alert(dragun, "hold a bone")
 		return
-	if(prob(dragun.xeno_caste.upgrade == XENO_UPGRADE_PRIMO ? 35 : 15))
-		var/obj/item/stack/dragun_bone_bolt/shrapnel/fragments = new(get_turf(dragun), 1)
-		dragun.put_in_hands(fragments)
-		dragun.balloon_alert(dragun, "the bone broke")
-		return
-	var/obj/item/stack/dragun_bone_bolt/bolt = new(get_turf(dragun), 1)
+	var/obj/item/stack/dragun_bone_bolt/bolt = new bolt_type(get_turf(dragun), 1)
 	dragun.put_in_hands(bolt)
 
 /datum/action/ability/xeno_action/dragun_load_bone
@@ -152,7 +154,7 @@
 	if(!istype(bolt))
 		bolt = dragun.get_inactive_held_item()
 	var/datum/action/ability/xeno_action/dragun_charge/charge = dragun.actions_by_path[/datum/action/ability/xeno_action/dragun_charge]
-	if(!istype(bolt) || rifle.bolt_loaded || rifle.live_rounds || rifle.charge_level >= charge.max_charge())
+	if(dragun.live_magazine || !istype(bolt) || rifle.bolt_loaded || rifle.live_rounds || rifle.charge_level >= charge.max_charge())
 		return
 	rifle.bone_shrapnel_loaded = istype(bolt, /obj/item/stack/dragun_bone_bolt/shrapnel)
 	bolt.use(1)
@@ -212,7 +214,7 @@
 
 /datum/action/ability/xeno_action/dragun_heal_bone
 	name = "Heal bone"
-	desc = "Consume five held bones to restore up to half of our maximum health."
+	desc = "Stand still for three seconds, then consume five held bones to restore up to 225 health."
 	action_icon = 'icons/Xeno/actions/dragun.dmi'
 	action_icon_state = "heal_bone"
 
@@ -225,7 +227,10 @@
 		bones = dragun.get_inactive_held_item()
 	if(!istype(bones) || bones.amount < 5)
 		return
-	bones.use(5)
+	if(!do_after(dragun, 3 SECONDS, NONE, dragun, BUSY_ICON_FRIENDLY))
+		return
+	if(QDELETED(src) || owner != dragun || !can_use_action() || QDELETED(bones) || (bones != dragun.get_active_held_item() && bones != dragun.get_inactive_held_item()) || !bones.use(5))
+		return
 	dragun.heal_from_bones()
 
 #define DRAGUN_SLASH_DAMAGE 75
@@ -239,7 +244,7 @@
 	desc = "Swing the integrated blade twice across six tiles in front of us, damaging and knocking down enemies."
 	action_icon_state = "slahs"
 	action_icon = 'icons/Xeno/actions/dragun.dmi'
-	cooldown_duration = 4 SECONDS
+	cooldown_duration = 10 SECONDS
 	target_flags = ABILITY_TURF_TARGET
 
 /datum/action/ability/activable/xeno/dragun_slash/can_use_ability(atom/target, silent = FALSE, override_flags)
@@ -335,7 +340,8 @@
 		if(xeno_owner.issamexenohive(xeno_target))
 			return TRUE
 		living_target.attack_alien(xeno_owner, damage)
-		living_target.Knockdown(DRAGUN_SLASH_KNOCKDOWN)
+		if(damage == DRAGUN_SLASH_SECOND_DAMAGE)
+			living_target.Knockdown(DRAGUN_SLASH_KNOCKDOWN)
 		return TRUE
 	if(!ishuman(living_target))
 		return TRUE
@@ -345,7 +351,8 @@
 	// Use TGMC's normal alien harm path so intent, shields, armor, damage
 	// signals, logging, and target zones behave like Ravager's Ravage.
 	human_target.attack_alien_harm(xeno_owner, damage_bonus, FALSE, TRUE, FALSE, TRUE, INTENT_HARM)
-	human_target.Knockdown(DRAGUN_SLASH_KNOCKDOWN)
+	if(damage == DRAGUN_SLASH_SECOND_DAMAGE)
+		human_target.Knockdown(DRAGUN_SLASH_KNOCKDOWN)
 	return TRUE
 
 // Bite uses the same mouse signals as xeno spit, but commits only after a hold.
