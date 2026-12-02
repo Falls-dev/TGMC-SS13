@@ -108,6 +108,11 @@
 	contains = list(/obj/item/clothing/suit/storage/marine/boomvest)
 	cost = 200
 
+/datum/supply_packs/explosives/japan_mine
+	name = "Japanese anti-tank pole mine"
+	contains = list(/obj/item/weapon/twohanded/spear/japan_mine)
+	cost = 250
+
 /datum/supply_packs/explosives/plastique
 	name = "C4 plastic explosive"
 	contains = list(/obj/item/explosive/plastique)

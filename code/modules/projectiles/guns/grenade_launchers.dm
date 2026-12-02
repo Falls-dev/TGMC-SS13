@@ -68,6 +68,8 @@
 	var/max_range = 15
 	///if the grenade launcher over mode is active
 	var/overhead_launch_mode = FALSE
+	/// Maximum landing offset in tiles for overhead fire.
+	var/overhead_scatter = 1
 
 /obj/item/weapon/gun/grenade_launcher/able_to_fire(mob/user)
 	. = ..()
@@ -94,8 +96,8 @@
 		grenade_to_launch.throwforce += grenade_to_launch.launchforce
 		grenade_to_launch.throw_at(target, max_range, 3, (gun_user ? gun_user : loc))
 	else
-		var/offset_x = overhead_launch_mode ? rand(-1, 1) : 0
-		var/offset_y = overhead_launch_mode ? rand(-1, 1) : 0
+		var/offset_x = rand(-overhead_scatter, overhead_scatter)
+		var/offset_y = rand(-overhead_scatter, overhead_scatter)
 		var/turf/target_turf = get_turf(target)
 		var/turf/randomized_target = locate(target_turf.x + offset_x, target_turf.y + offset_y, target_turf.z)
 		grenade_to_launch.throw_at(randomized_target, max_range, 3, (gun_user ? gun_user : loc), flying = TRUE)
@@ -229,6 +231,46 @@
 	)
 
 	wield_delay_mod = 0.2 SECONDS
+
+/obj/item/weapon/gun/grenade_launcher/underslung/mosin
+	name = "OG-107 rifle grenade launcher"
+	// A single-shot muzzle attachment does not need a separate ammunition HUD.
+	gun_features_flags = GUN_IS_ATTACHMENT|GUN_ATTACHMENT_FIRE_ONLY|GUN_WIELDED_STABLE_FIRING_ONLY|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
+	desc = "A muzzle-mounted launcher designed to fire grenades from a Mosin rifle. Holds exactly one grenade and consumes one chambered rifle round per launch. Always fires overhead. Right-click the rifle with a grenade to load it."
+	icon = 'icons/obj/items/mosin_prikol/attachments.dmi'
+	icon_state = "mosin_granada"
+	slot = ATTACHMENT_SLOT_MUZZLE
+	max_shells = 1
+	max_chamber_items = 0
+	default_ammo_type = null
+	actions_types = list()
+	overhead_launch_mode = TRUE
+	overhead_scatter = 0
+	attachable_offset = list("muzzle_x" = 37, "muzzle_y" = 18)
+	max_range = 10
+
+/obj/item/weapon/gun/grenade_launcher/underslung/mosin/activate(mob/user)
+	return FALSE
+
+/obj/item/weapon/gun/grenade_launcher/underslung/mosin/update_icon_state()
+	icon_state = initial(icon_state)
+
+/obj/item/weapon/gun/grenade_launcher/underslung/mosin/on_attach(obj/item/attached_to, mob/user)
+	. = ..()
+	if(!master_gun)
+		return
+	for(var/datum/action/item_action/toggle/toggle_action in master_gun.actions)
+		if(toggle_action.target == src)
+			qdel(toggle_action)
+
+/obj/item/weapon/gun/grenade_launcher/underslung/mosin/toggle_overhead_launcher(mob/user)
+	return
+
+/// Only the host rifle can launch a grenade, after checking its own chamber and safety.
+/obj/item/weapon/gun/grenade_launcher/underslung/mosin/Fire(from_rifle = FALSE)
+	if(!from_rifle || !master_gun)
+		return NONE
+	return ..()
 
 /obj/item/weapon/gun/grenade_launcher/underslung/elite
 	default_ammo_type = /obj/item/explosive/grenade/impact

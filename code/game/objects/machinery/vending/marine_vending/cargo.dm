@@ -6,6 +6,11 @@
 	icon_deny = "requisitionop-deny"
 	wrenchable = FALSE
 	isshared = TRUE
+	contraband = list(
+		"Surplus Special Equipment" = list(
+			/obj/item/weapon/twohanded/spear/japan_mine = 20,
+		),
+	)
 	products = list(
 		"Surplus Special Equipment" = list(
 			/obj/item/pinpointer = 1,

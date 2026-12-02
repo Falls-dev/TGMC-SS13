@@ -74,6 +74,8 @@
 #include "keybinding_init.dm"
 #include "map_templates.dm"
 #include "mapping.dm"
+#include "mosin_conversion.dm"
+#include "bows_and_pole_mine.dm"
 #include "ooc_nickname.dm"
 #include "paperwork.dm"
 #include "plane_double_transform.dm"
