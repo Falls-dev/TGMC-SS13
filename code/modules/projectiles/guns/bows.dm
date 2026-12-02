@@ -90,12 +90,11 @@
 		RegisterSignals(gun_user, list(SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), SIGNAL_ADDTRAIT(TRAIT_FLOORED)), PROC_REF(stop_fire))
 
 /obj/item/weapon/gun/bow/start_fire(datum/source, atom/object, turf/location, control, params, bypass_checks = FALSE)
-	SIGNAL_HANDLER
 	var/list/modifiers = params2list(params)
 	if(modifiers["right"])
 		stop_fire()
 		return
-	if(modifiers["shift"] || modifiers["middle"] || modifiers["ctrl"] || drawing)
+	if(modifiers["shift"] || modifiers["middle"] || modifiers["ctrl"] || drawing || releasing)
 		return
 	if(!gun_user || gun_user.get_active_held_item() != src || gun_user.in_throw_mode || !able_to_fire(gun_user) || gun_on_cooldown(gun_user) || QDELETED(object))
 		return
@@ -122,9 +121,13 @@
 		if(held_time > overdraw_time)
 			gun_scatter += 20
 		releasing = TRUE
-		Fire()
-		releasing = FALSE
-		gun_scatter = old_scatter
+		// Keep shot state and cleanup together if the firing pipeline sleeps.
+		ASYNC
+			Fire()
+			releasing = FALSE
+			gun_scatter = old_scatter
+			stop_fire()
+		return
 	stop_fire()
 
 /obj/item/weapon/gun/bow/stop_fire()
