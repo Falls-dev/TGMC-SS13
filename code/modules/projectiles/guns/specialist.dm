@@ -1043,6 +1043,7 @@ Note that this means that snipers will have a slowdown of 3, due to the scope
 	)
 	max_shells = 3 //codex
 	caliber = CALIBER_RAILGUN
+	fire_animation = "railgun_fire"
 	fire_sound = 'sound/weapons/guns/fire/railgun.ogg'
 	fire_rattle = 'sound/weapons/guns/fire/railgun.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/sniper_empty.ogg'
