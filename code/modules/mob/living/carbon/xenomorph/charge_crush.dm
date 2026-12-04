@@ -352,5 +352,5 @@
 /datum/action/ability/xeno_action/ready_charge/queen_charge
 	action_icon_state = "queen_ready_charge"
 	action_icon = 'icons/Xeno/actions/queen.dmi'
-	speed_per_step = 0.1
+	speed_per_step = 0.12
 	flat_plasma_cost = 25
