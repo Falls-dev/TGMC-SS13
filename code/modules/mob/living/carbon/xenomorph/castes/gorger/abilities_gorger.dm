@@ -248,7 +248,7 @@
 		GLOB.round_statistics.transfusion_overheal += xeno_owner.adjust_overheal(stolen_heal)
 		new /obj/effect/temp_visual/healing(get_turf(xeno_owner))
 		if(xeno_owner.overheal)
-			xeno_owner.balloon_alert(xeno_owner, "Overheal: [xeno_owner.overheal]/[xeno_owner.xeno_caste.overheal_max]")
+			xeno_owner.balloon_alert(xeno_owner, "Overheal: [xeno_owner.overheal]/[xeno_owner.get_overheal_max()]")
 	else
 		target_xeno.heal_xeno_damage(heal_amount, FALSE)
 		if(owner.client)
@@ -257,7 +257,7 @@
 		GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(heal_amount)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 		if(target_xeno.overheal)
-			target_xeno.balloon_alert(xeno_owner, "Overheal: [target_xeno.overheal]/[target_xeno.xeno_caste.overheal_max]")
+			target_xeno.balloon_alert(xeno_owner, "Overheal: [target_xeno.overheal]/[target_xeno.get_overheal_max()]")
 
 	add_cooldown()
 	succeed_activate()

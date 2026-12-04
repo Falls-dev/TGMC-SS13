@@ -384,6 +384,9 @@ GLOBAL_LIST_INIT(strain_list, init_glob_strain_list())
 	///Multiplicative melee damage modifier; referenced by attack_alien.dm, most notably attack_alien_harm
 	var/xeno_melee_damage_modifier = 1
 
+	///Если мы хотим дать бонус к максимальному оверхиллу. 150 у обычных ксено, 275 у жоры
+	var/xeno_overheal_max_bonus = 0
+
 	/// Visual effect that appears when doing a normal attack.
 	var/attack_effect = ATTACK_EFFECT_REDSLASH
 

@@ -34,9 +34,8 @@
 	remove_psychic_link()
 	RegisterSignal(xeno_owner, COMSIG_XENOMORPH_ABILITY_ON_UPGRADE, PROC_REF(on_ability_upgrade))
 
-	if(xeno_owner.xeno_caste)
-		xeno_owner.xeno_caste.melee_damage += damage_bonus
-		xeno_owner.xeno_caste.overheal_max += overheal_bonus
+	xeno_owner.xeno_melee_damage_modifier += damage_bonus / xeno_owner.xeno_caste.melee_damage
+	xeno_owner.xeno_overheal_max_bonus += overheal_bonus
 
 	xeno_owner.add_movespeed_modifier(MOVESPEED_ID_GORGER_NARCISSISM, TRUE, 0, NONE, TRUE, speed_bonus)
 
@@ -48,10 +47,8 @@
 
 	UnregisterSignal(xeno_owner, COMSIG_XENOMORPH_ABILITY_ON_UPGRADE)
 
-	if(xeno_owner.xeno_caste)
-		xeno_owner.xeno_caste.melee_damage -= damage_bonus
-		xeno_owner.xeno_caste.overheal_max -= overheal_bonus
-		xeno_owner.overheal = min(xeno_owner.overheal, xeno_owner.xeno_caste.overheal_max)
+	xeno_owner.xeno_melee_damage_modifier -= damage_bonus / xeno_owner.xeno_caste.melee_damage
+	xeno_owner.xeno_overheal_max_bonus -= overheal_bonus
 
 	xeno_owner.remove_movespeed_modifier(MOVESPEED_ID_GORGER_NARCISSISM)
 
@@ -65,9 +62,6 @@
 /datum/status_effect/gorger/narcissism/proc/on_ability_upgrade(datum/source)
 	SIGNAL_HANDLER
 	remove_psychic_link()
-	if(xeno_owner?.xeno_caste)
-		xeno_owner.xeno_caste.melee_damage += damage_bonus
-		xeno_owner.xeno_caste.overheal_max += overheal_bonus
 
 /datum/status_effect/gorger/narcissism/proc/remove_psychic_link()
 	if(!xeno_owner)

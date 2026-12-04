@@ -198,7 +198,7 @@
 /// Adjusts overheal and returns the amount by which it was adjusted
 /mob/living/carbon/xenomorph/proc/adjust_overheal(amount)
 	var/old_overheal = overheal
-	overheal = clamp(overheal + amount, 0, xeno_caste.overheal_max)
+	overheal = clamp(overheal + amount, 0, get_overheal_max())
 	if(overheal > 0)
 		add_filter("overheal_vis", 1, outline_filter(4 * (overheal / xeno_caste.overheal_max), "#60ce6f60"));
 	else

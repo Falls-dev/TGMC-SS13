@@ -731,3 +731,6 @@
 		scanner_functionality.analyze_vitals(A, src)
 		return
 	return ..()
+
+/mob/living/carbon/xenomorph/proc/get_overheal_max()
+    return xeno_caste.overheal_max + xeno_overheal_max_bonus
