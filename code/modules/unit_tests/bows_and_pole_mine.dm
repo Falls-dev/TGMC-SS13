@@ -1,3 +1,31 @@
+/datum/unit_test/arrow_effects_and_crafting/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/atom/movable/projectile/shot = allocate(/atom/movable/projectile)
+	for(var/ammo_type in list(/datum/ammo/arrow, /datum/ammo/arrow/wood, /datum/ammo/arrow/metal))
+		var/mob/living/carbon/human/target = allocate(/mob/living/carbon/human)
+		var/datum/ammo/arrow/ammo = GLOB.ammo_list[ammo_type]
+		var/armor_before = target.soft_armor
+		ammo.on_hit_mob(target, shot)
+		TEST_ASSERT(target.IsStun(), "Every arrow type must stun a living target.")
+		TEST_ASSERT(target.has_status_effect(STATUS_EFFECT_SHATTER), "Every arrow type must apply Shatter.")
+		target.remove_status_effect(STATUS_EFFECT_SHATTER)
+		TEST_ASSERT_EQUAL(target.soft_armor, armor_before, "Removing arrow Shatter must restore armor.")
+	for(var/recipe_type in list(/datum/crafting_recipe/wooden_arrows, /datum/crafting_recipe/wooden_arrows/metal))
+		var/datum/crafting_recipe/wooden_arrows/recipe = new recipe_type
+		var/turf/location = get_turf(user)
+		var/list/existing_items = location.contents.Copy()
+		var/obj/item/arrow/first_arrow = new recipe.result(location)
+		recipe.on_craft_completion(user, first_arrow)
+		var/produced = 0
+		for(var/obj/item/arrow/arrow in location)
+			if(arrow in existing_items)
+				continue
+			TEST_ASSERT_EQUAL(arrow.type, recipe.result, "Crafted batches must use the selected arrow type.")
+			produced++
+			qdel(arrow)
+		TEST_ASSERT_EQUAL(produced, recipe.arrow_count, "Craft completion must produce the exact batch size.")
+		qdel(recipe)
+
 /obj/item/weapon/gun/bow/test_bow
 	var/fired_scatter
 

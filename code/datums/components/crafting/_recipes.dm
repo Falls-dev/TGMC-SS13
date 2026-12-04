@@ -98,6 +98,32 @@
 	time = 10 SECONDS
 	category = CAT_WEAPON_RANGED
 
+/datum/crafting_recipe/improvised_bow
+	reqs = list(/obj/item/stack/sheet/wood = 25, /obj/item/stack/cable_coil = 30)
+	result = /obj/item/weapon/gun/bow
+	time = 10 SECONDS
+	category = CAT_WEAPON_RANGED
+
+/datum/crafting_recipe/wooden_arrows
+	name = "Wooden arrows (7)"
+	reqs = list(/obj/item/stack/sheet/wood = 10)
+	result = /obj/item/arrow/wood
+	time = 10 SECONDS
+	category = CAT_WEAPON_AMMO
+	/// Includes the first arrow produced by the crafting system.
+	var/arrow_count = 7
+
+/datum/crafting_recipe/wooden_arrows/on_craft_completion(mob/user, atom/result)
+	for(var/i in 1 to arrow_count - 1)
+		new result.type(get_turf(result))
+
+/datum/crafting_recipe/wooden_arrows/metal
+	name = "Metal arrows (5)"
+	reqs = list(/obj/item/stack/sheet/metal = 5)
+	tool_behaviors = list(TOOL_WELDER)
+	result = /obj/item/arrow/metal
+	arrow_count = 5
+
 /datum/crafting_recipe/mosin_obrez/New()
 	. = ..()
 	for(var/gun_type in subtypesof(/obj/item/weapon/gun/shotgun/pump/bolt))

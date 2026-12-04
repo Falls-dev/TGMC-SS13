@@ -1,4 +1,3 @@
-// Arrow balance is deliberately shared until the individual arrow types are designed.
 /datum/ammo/arrow
 	name = "arrow"
 	icon = 'icons/obj/items/improvised_bows/arrows.dmi'
@@ -7,11 +6,23 @@
 	damage_falloff = 0
 	shell_speed = 2
 
+/datum/ammo/arrow/on_hit_mob(mob/target_mob, atom/movable/projectile/proj)
+	. = ..()
+	if(!isliving(target_mob))
+		return
+	var/mob/living/target = target_mob
+	if(target.stat == DEAD || target.status_flags & GODMODE)
+		return
+	target.Stun(0.5 SECONDS)
+	target.apply_status_effect(STATUS_EFFECT_SHATTER, 3 SECONDS)
+
 /datum/ammo/arrow/wood
 	icon_state = "arrow_wood"
+	damage = 25
 
 /datum/ammo/arrow/metal
 	icon_state = "arrow_metal"
+	damage = 35
 
 /obj/item/arrow
 	name = "modern arrow"
