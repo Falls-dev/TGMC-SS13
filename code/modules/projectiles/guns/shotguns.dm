@@ -452,12 +452,14 @@
 /obj/item/weapon/gun/shotgun/pump/bolt
 	name = "\improper Mosin Nagant rifle"
 	desc = "A mosin nagant rifle, even just looking at it you can feel the cosmoline already. Commonly known by its slang, \"Moist Nugget\", by downbrained colonists and outlaws."
-	icon = 'icons/obj/items/gun/marksman64.dmi'
+	icon = 'icons/obj/items/mosin_prikol/rifle64.dmi'
 	icon_state = "mosin"
 	worn_icon_state = "mosin"
 	worn_icon_list = list(
-		slot_l_hand_str = 'icons/mob/inhands/gun/marksman_lefthand_1.dmi',
-		slot_r_hand_str = 'icons/mob/inhands/gun/marksman_righthand_1.dmi',
+		slot_l_hand_str = 'icons/obj/items/mosin_prikol/rifle_lefthand_1.dmi',
+		slot_r_hand_str = 'icons/obj/items/mosin_prikol/rifle_righthand_1.dmi',
+		slot_back_str = 'icons/obj/items/mosin_prikol/back.dmi',
+		slot_s_store_str = 'icons/obj/items/mosin_prikol/suit_slot.dmi',
 	)
 	fire_sound = 'sound/weapons/guns/fire/tgmc/kinetic/gun_mosin.ogg'
 	fire_rattle = 'sound/weapons/guns/fire/tgmc/kinetic/gun_mosin_low.ogg'
@@ -468,6 +470,7 @@
 	max_chamber_items = 4 //codex
 	default_ammo_type = /datum/ammo/bullet/sniper/svd
 	allowed_ammo_types = list(/obj/item/ammo_magazine/rifle/boltclip)
+	reciever_flags = AMMO_RECIEVER_HANDFULS|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS|AMMO_RECIEVER_CLIP_TOP_UP
 	gun_skill_category = SKILL_RIFLES
 	cocked_sound = 'sound/weapons/guns/interact/working_the_bolt.ogg'
 	cocked_message = "You work the bolt."
@@ -486,15 +489,15 @@
 		/obj/item/attachable/buildasentry,
 		/obj/item/attachable/stock/mosin,
 		/obj/item/attachable/shoulder_mount,
+		/obj/item/weapon/gun/grenade_launcher/underslung/mosin,
 	)
 	item_map_variant_flags = NONE
 	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_SMOKE_PARTICLES
 	attachable_offset = list("muzzle_x" = 37, "muzzle_y" = 18,"rail_x" = 14, "rail_y" = 19, "under_x" = 19, "under_y" = 14, "stock_x" = 15, "stock_y" = 12)
 	starting_attachment_types = list(
-		/obj/item/attachable/scope/mosin,
 		/obj/item/attachable/stock/mosin,
 	)
-	actions_types = list(/datum/action/item_action/aim_mode)
+	actions_types = list()
 	force = 20
 	aim_fire_delay = 0.75 SECONDS
 	aim_speed_modifier = 0.8
@@ -507,14 +510,358 @@
 	recoil = -3
 	recoil_unwielded = 4
 	cock_delay = 1.2 SECONDS
-	aim_slowdown = 1
+	aim_slowdown = 0.35
 	wield_delay = 1.3 SECONDS
 	movement_acc_penalty_mult = 4.5
 
 	placed_overlay_iconstate = "wood"
+	/// A physical, removable barrel; loose or missing barrels prevent firing and loading.
+	var/obj/item/mosin_barrel/mosin_barrel
+	var/barrel_loose = FALSE
+	var/buckshot_barrel = FALSE
+	var/barrel_work_in_progress = FALSE
+	/// Retained until the bolt ejects the casing; independent of the next round's type.
+	var/mosin_spent_ammo = "none"
+
+/obj/item/weapon/gun/shotgun/pump/bolt/Initialize(mapload, spawn_empty)
+	mosin_barrel = buckshot_barrel ? new /obj/item/mosin_barrel/buckshot(src) : new /obj/item/mosin_barrel(src)
+	configure_mosin_barrel()
+	return ..()
+
+/obj/item/weapon/gun/shotgun/pump/bolt/Destroy()
+	QDEL_NULL(mosin_barrel)
+	return ..()
+
+/// Changes the receiver only while empty. Never fills a magazine as part of a conversion.
+/obj/item/weapon/gun/shotgun/pump/bolt/proc/configure_mosin_barrel()
+	var/is_obrez = istype(src, /obj/item/weapon/gun/shotgun/pump/bolt/obrez)
+	buckshot_barrel = istype(mosin_barrel, /obj/item/mosin_barrel/buckshot)
+	if(buckshot_barrel)
+		caliber = CALIBER_12G
+		reciever_flags = AMMO_RECIEVER_HANDFULS|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS|AMMO_RECIEVER_CLIP_TOP_UP
+		load_method = SINGLE_CASING
+		max_chamber_items = 3
+		max_shells = 3
+		default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
+		allowed_ammo_types = list(/obj/item/ammo_magazine/shotgun, /obj/item/ammo_magazine/shotgun/buckshot, /obj/item/ammo_magazine/shotgun/flechette, /obj/item/ammo_magazine/shotgun/incendiary)
+	else
+		reciever_flags = AMMO_RECIEVER_HANDFULS|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS|AMMO_RECIEVER_CLIP_TOP_UP
+		load_method = SINGLE_CASING
+		max_chamber_items = initial(max_chamber_items)
+		default_ammo_type = /datum/ammo/bullet/sniper/svd
+		allowed_ammo_types = list(/obj/item/ammo_magazine/rifle/boltclip)
+		caliber = CALIBER_762X54
+		max_shells = is_obrez ? 4 : initial(max_shells)
+	name = buckshot_barrel ? (is_obrez ? "Mosin Obrez buckshot conversion" : "Mosin buckshot conversion") : initial(name)
+	fire_sound = buckshot_barrel ? 'sound/weapons/guns/fire/shotgun.ogg' : initial(fire_sound)
+	base_gun_icon = buckshot_barrel ? (is_obrez ? "obrez_s" : "mosin_s") : initial(icon_state)
+	icon_state = base_gun_icon
+
+/obj/item/weapon/gun/shotgun/pump/bolt/able_to_fire(mob/user)
+	if(barrel_loose || !mosin_barrel)
+		to_chat(user, span_warning("The barrel is missing or unsecured!"))
+		return FALSE
+	return ..()
+
+/obj/item/weapon/gun/shotgun/pump/bolt/reload(obj/item/new_mag, mob/living/user, force = FALSE)
+	if(barrel_loose || !mosin_barrel)
+		to_chat(user, span_warning("Secure the barrel before loading [src]."))
+		return FALSE
+	if(!buckshot_barrel && !istype(src, /obj/item/weapon/gun/shotgun/pump/bolt/obrez))
+		return ..()
+	var/internal_capacity = buckshot_barrel ? 3 : 4
+	var/extender_capacity = buckshot_barrel ? 10 : 15
+	var/extender_type = buckshot_barrel ? /obj/item/ammo_magazine/rifle/obrez_mag_s : /obj/item/ammo_magazine/rifle/obrez_mag
+	if(istype(new_mag, extender_type))
+		if(in_chamber || length(chamber_items))
+			to_chat(user, span_warning("Unload [src] before installing the magazine extender."))
+			return FALSE
+		var/list/previous_allowed = allowed_ammo_types
+		var/previous_flags = reciever_flags
+		reciever_flags = AMMO_RECIEVER_HYBRID|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS
+		max_chamber_items = 1
+		allowed_ammo_types = list(new_mag.type)
+		. = ..(new_mag, user, force)
+		allowed_ammo_types = previous_allowed
+		if(!.)
+			reciever_flags = previous_flags
+			max_chamber_items = internal_capacity
+		else
+			max_shells = extender_capacity
+			load_method = MAGAZINE
+		return
+	if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES))
+		if(!isammomagazine(new_mag))
+			return FALSE
+		var/obj/item/ammo_magazine/source_ammo = new_mag
+		if(source_ammo.caliber != caliber)
+			return FALSE
+		if(current_chamber_position < 1 || current_chamber_position > length(chamber_items))
+			return FALSE
+		var/obj/item/ammo_magazine/installed = chamber_items[current_chamber_position]
+		if(!istype(installed))
+			return FALSE
+		var/previous_ammo = installed.default_ammo
+		if(!installed.current_rounds && !in_chamber)
+			installed.default_ammo = source_ammo.default_ammo
+		// Count the chambered round toward the extender's capacity.
+		var/previous_capacity = installed.max_rounds
+		installed.max_rounds = extender_capacity - (in_chamber ? 1 : 0)
+		. = reload_installed_magazine(source_ammo, user, force)
+		installed.max_rounds = previous_capacity
+		if(!.)
+			installed.default_ammo = previous_ammo
+		return
+	// The chamber is part of the internal capacity, not an extra round.
+	max_chamber_items = internal_capacity - (in_chamber ? 1 : 0)
+	. = ..()
+	max_chamber_items = internal_capacity
+	return
+
+/obj/item/weapon/gun/shotgun/pump/bolt/unload(mob/living/user, drop = TRUE, after_fire = FALSE)
+	var/was_closed = CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_CLOSED)
+	. = ..()
+	if(!. || !CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES) || length(chamber_items))
+		return
+	// Convert any remaining chambered projectile back into the internal receiver's shell representation.
+	if(in_chamber)
+		var/atom/movable/projectile/projectile = in_chamber
+		var/obj/item/ammo_magazine/handful/shell = new(src)
+		shell.generate_handful(projectile.ammo.type, caliber, 1, projectile.ammo.handful_amount)
+		QDEL_NULL(in_chamber)
+		in_chamber = shell
+	configure_mosin_barrel()
+	if(was_closed)
+		ENABLE_BITFIELD(reciever_flags, AMMO_RECIEVER_CLOSED)
+	update_ammo_count()
+	update_icon()
+
+/obj/item/weapon/gun/shotgun/pump/bolt/examine(mob/user)
+	. = ..()
+	. += span_notice("A screwdriver releases or secures the barrel. With the barrel released, use an empty hand to remove it, then insert a replacement.")
+	if(!mosin_barrel)
+		. += span_warning("Its barrel is missing.")
+	else if(barrel_loose)
+		. += span_warning("Its barrel is unsecured.")
+	else
+		. += span_notice("It has a [buckshot_barrel ? "12-gauge buckshot" : "7.62x54mmR rifle"] barrel installed.")
+
+/obj/item/weapon/gun/shotgun/pump/bolt/screwdriver_act(mob/living/user, obj/item/tool)
+	if(barrel_work_in_progress)
+		return TRUE
+	if(in_chamber || length(chamber_items))
+		to_chat(user, span_warning("Remove all ammunition and the magazine first."))
+		return TRUE
+	if(!mosin_barrel)
+		to_chat(user, span_warning("Insert a barrel first."))
+		return TRUE
+	barrel_work_in_progress = TRUE
+	var/success = tool.use_tool(src, user, 3 SECONDS, volume = 25)
+	barrel_work_in_progress = FALSE
+	if(!success || in_chamber || length(chamber_items) || !mosin_barrel)
+		return TRUE
+	barrel_loose = !barrel_loose
+	if(!barrel_loose)
+		configure_mosin_barrel()
+		update_ammo_count()
+	update_icon()
+	to_chat(user, span_notice("You [barrel_loose ? "release" : "secure"] the barrel of [src]."))
+	return TRUE
+
+/obj/item/weapon/gun/shotgun/pump/bolt/attack_hand(mob/living/user)
+	if(!barrel_loose || user.get_inactive_held_item() != src)
+		return ..()
+	if(barrel_work_in_progress || !mosin_barrel)
+		return
+	var/obj/item/mosin_barrel/removed_barrel = mosin_barrel
+	mosin_barrel = null
+	removed_barrel.forceMove(get_turf(src))
+	user.put_in_hands(removed_barrel)
+	update_icon()
+	to_chat(user, span_notice("You remove the barrel from [src]."))
+
+/obj/item/weapon/gun/shotgun/pump/bolt/attackby(obj/item/I, mob/user, params)
+	if(!istype(I, /obj/item/mosin_barrel))
+		return ..()
+	if(barrel_work_in_progress || !barrel_loose || mosin_barrel)
+		to_chat(user, span_warning("Release and remove the old barrel first."))
+		return TRUE
+	if(!user.temporarilyRemoveItemFromInventory(I))
+		return TRUE
+	I.forceMove(src)
+	mosin_barrel = I
+	update_icon()
+	to_chat(user, span_notice("You insert [I]. Secure it with a screwdriver."))
+	return TRUE
+
+/obj/item/weapon/gun/shotgun/pump/bolt/update_icon_state()
+	if(!mosin_barrel)
+		icon_state = istype(src, /obj/item/weapon/gun/shotgun/pump/bolt/obrez) ? "obrez_dead" : "mosin_dead"
+		return
+	. = ..()
+	if(buckshot_barrel && icon_state == "[base_gun_icon]_u")
+		var/ammo_sprite = mosin_ammo_sprite(get_ammo())
+		icon_state = ammo_sprite == "empty" ? "[base_gun_icon]_e" : "[base_gun_icon]_u_[ammo_sprite]"
+
+/// Artwork uses ammunition-specific states rather than changing the item's direction.
+/obj/item/weapon/gun/shotgun/pump/bolt/proc/mosin_ammo_sprite(datum/ammo/round_ammo)
+	if(!round_ammo)
+		return "empty"
+	if(!buckshot_barrel)
+		return "rifle"
+	switch(round_ammo.type)
+		if(/datum/ammo/bullet/shotgun/slug)
+			return "slug"
+		if(/datum/ammo/bullet/shotgun/flechette)
+			return "flechette"
+		if(/datum/ammo/bullet/shotgun/incendiary)
+			return "incendiary"
+		if(/datum/ammo/bullet/shotgun/beanbag)
+			return "beanbag"
+	return "buckshot"
+
+/obj/item/weapon/gun/shotgun/pump/bolt/unique_action(mob/user, special_treatment = FALSE)
+	if(!mosin_barrel || barrel_loose)
+		return
+	var/next_round = "empty"
+	if(length(chamber_items) && get_current_rounds(chamber_items[current_chamber_position]))
+		next_round = mosin_ammo_sprite(get_ammo())
+	var/ejected_round = casings_to_eject ? mosin_spent_ammo : "none"
+	cock_animation = "[base_gun_icon]_cycle_[next_round]_[ejected_round]"
+	. = ..()
+	if(!casings_to_eject)
+		mosin_spent_ammo = "none"
+
+/obj/item/weapon/gun/shotgun/pump/bolt/get_magazine_overlay(obj/item/mag)
+	if(!istype(mag, /obj/item/ammo_magazine/rifle/obrez_mag) && !istype(mag, /obj/item/ammo_magazine/rifle/obrez_mag_s))
+		return ..()
+	var/image/magazine_overlay = image(icon, icon_state = buckshot_barrel ? "obrez_s_mag" : "obrez_mag")
+	if(!istype(src, /obj/item/weapon/gun/shotgun/pump/bolt/obrez))
+		magazine_overlay.pixel_x = -2
+		magazine_overlay.pixel_y = -1
+	return magazine_overlay
+
+/// Buckshot world sprites share the existing rifle in-hand and worn artwork.
+/obj/item/weapon/gun/shotgun/pump/bolt/update_worn_icon_state()
+	if(!buckshot_barrel)
+		return ..()
+	var/world_icon = base_gun_icon
+	base_gun_icon = initial(worn_icon_state)
+	. = ..()
+	base_gun_icon = world_icon
+
+/// Cutting is restricted to an empty, stripped, ordinary Mosin.
+/obj/item/weapon/gun/shotgun/pump/bolt/proc/can_cut_to_obrez()
+	if(type != /obj/item/weapon/gun/shotgun/pump/bolt && type != /obj/item/weapon/gun/shotgun/pump/bolt/unscoped)
+		return FALSE
+	if(in_chamber || length(chamber_items) || !mosin_barrel || barrel_loose || buckshot_barrel || barrel_work_in_progress)
+		return FALSE
+	for(var/slot in attachments_by_slot)
+		if(attachments_by_slot[slot] && !istype(attachments_by_slot[slot], /obj/item/attachable/stock/mosin))
+			return FALSE
+	return TRUE
+
+/obj/item/weapon/gun/shotgun/pump/bolt/welder_act(mob/living/user, obj/item/tool)
+	if(!can_cut_to_obrez())
+		to_chat(user, span_warning("Use an ordinary rifle-caliber Mosin with its barrel secured. Unload it and remove its removable attachments first; the factory stock can stay."))
+		return TRUE
+	barrel_work_in_progress = TRUE
+	var/success = tool.use_tool(src, user, 10 SECONDS, amount = 1, volume = 50)
+	barrel_work_in_progress = FALSE
+	if(!success || !can_cut_to_obrez())
+		return TRUE
+	var/obj/item/weapon/gun/shotgun/pump/bolt/obrez/crafted/result = new(get_turf(src))
+	user.temporarilyRemoveItemFromInventory(src)
+	user.put_in_hands(result)
+	to_chat(user, span_notice("You finish converting the Mosin into an Obrez."))
+	qdel(src)
+	return TRUE
+
+/obj/item/mosin_barrel
+	name = "Mosin rifle barrel"
+	desc = "A removable 7.62x54mmR barrel assembly for a Mosin rifle or Obrez. Secure with a screwdriver after installation."
+	icon = 'icons/obj/items/mosin_prikol/attachments.dmi'
+	icon_state = "mosin"
+	w_class = WEIGHT_CLASS_NORMAL
+
+/obj/item/mosin_barrel/buckshot
+	name = "Mosin buckshot barrel"
+	desc = "A handmade 12-gauge barrel assembly for a Mosin rifle or Obrez. Holds three shells internally, or accepts a ten-shell magazine extender."
+	icon_state = "mosin_s"
 
 /obj/item/weapon/gun/shotgun/pump/bolt/unscoped
 	starting_attachment_types = list(/obj/item/attachable/stock/mosin)
+
+/// Fire a loaded Mosin muzzle grenade directly when the rifle is fired.
+/obj/item/weapon/gun/shotgun/pump/bolt/do_fire(obj/object_to_fire)
+	var/fired_ammo = mosin_ammo_sprite(get_ammo())
+	var/obj/item/weapon/gun/grenade_launcher/underslung/mosin/mosin_launcher = attachments_by_slot[ATTACHMENT_SLOT_MUZZLE]
+	if(!istype(mosin_launcher) || !mosin_launcher.in_chamber)
+		. = ..()
+		if(.)
+			mosin_spent_ammo = fired_ammo
+		return
+	mosin_launcher.set_target(target)
+	mosin_launcher.gun_user = gun_user
+	var/launcher_result = mosin_launcher.Fire(TRUE)
+	mosin_launcher.gun_user = null
+	mosin_launcher.clean_target()
+	// The normal rifle Fire() consumes its round and updates cooldown, casings and HUD on success.
+	if(launcher_result && CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES))
+		qdel(object_to_fire)
+	if(launcher_result)
+		mosin_spent_ammo = fired_ammo
+	return launcher_result
+
+/obj/item/weapon/gun/shotgun/pump/bolt/attackby_alternate(obj/item/I, mob/user, params)
+	var/obj/item/weapon/gun/grenade_launcher/underslung/mosin/mosin_launcher = attachments_by_slot[ATTACHMENT_SLOT_MUZZLE]
+	if(!istype(mosin_launcher) || !istype(I, /obj/item/explosive/grenade))
+		return ..()
+	if(user.get_inactive_held_item() != src)
+		return
+	return mosin_launcher.reload(I, user)
+
+/obj/item/weapon/gun/shotgun/pump/bolt/modern
+	name = "\improper Mosin M246 Xeno Hunter"
+	desc = "A modernized Mosin Nagant rifle with an extended internal magazine and a dedicated sniper scope."
+	icon_state = "mosin_m"
+	worn_icon_state = "mosin_m"
+	max_chamber_items = 10
+	aim_fire_delay = 1 SECONDS
+	actions_types = list(/datum/action/item_action/aim_mode)
+	starting_attachment_types = list(
+		/obj/item/attachable/scope/mosin,
+		/obj/item/attachable/stock/mosin,
+	)
+
+/obj/item/weapon/gun/shotgun/pump/bolt/obrez
+	name = "\improper Mosin Obrez"
+	desc = "A cut-down Mosin Nagant rifle. Its compact size makes it easy to carry, but its shortened barrel is much less accurate."
+	icon_state = "obrez"
+	worn_icon_state = "obrez"
+	equip_slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_POCKET
+	w_class = WEIGHT_CLASS_NORMAL
+	starting_attachment_types = list()
+	actions_types = list()
+	attachable_allowed = list(
+		/obj/item/attachable/reddot,
+		/obj/item/attachable/flashlight,
+		/obj/item/attachable/flashlight/under,
+		/obj/item/attachable/bayonetknife,
+		/obj/item/attachable/stock/mosin,
+	)
+	scatter = 5
+	aim_fire_delay = 0.75 SECONDS
+
+/obj/item/weapon/gun/shotgun/pump/bolt/buckshot
+	buckshot_barrel = TRUE
+
+/obj/item/weapon/gun/shotgun/pump/bolt/obrez/buckshot
+	buckshot_barrel = TRUE
+
+/// Crafting never creates a free loaded magazine.
+/obj/item/weapon/gun/shotgun/pump/bolt/obrez/crafted/Initialize(mapload, spawn_empty)
+	return ..(mapload, TRUE)
 
 //***********************************************************
 // Martini Henry

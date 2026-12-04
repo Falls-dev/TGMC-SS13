@@ -88,3 +88,76 @@
 /// Additional UI data to be passed to the crafting UI for this recipe
 /datum/crafting_recipe/proc/crafting_ui_data()
 	return list()
+
+/datum/crafting_recipe/mosin_obrez
+	name = "Cut down a Mosin into an Obrez"
+	desc = "Unload an ordinary Mosin and remove its removable attachments before cutting it down with a welder. The factory stock can stay."
+	reqs = list(/obj/item/weapon/gun/shotgun/pump/bolt = 1)
+	tool_behaviors = list(TOOL_WELDER)
+	result = /obj/item/weapon/gun/shotgun/pump/bolt/obrez/crafted
+	time = 10 SECONDS
+	category = CAT_WEAPON_RANGED
+
+/datum/crafting_recipe/improvised_bow
+	reqs = list(/obj/item/stack/sheet/wood = 25, /obj/item/stack/cable_coil = 30)
+	result = /obj/item/weapon/gun/bow
+	time = 10 SECONDS
+	category = CAT_WEAPON_RANGED
+
+/datum/crafting_recipe/wooden_arrows
+	name = "Wooden arrows (7)"
+	reqs = list(/obj/item/stack/sheet/wood = 10)
+	result = /obj/item/arrow/wood
+	time = 10 SECONDS
+	category = CAT_WEAPON_AMMO
+	/// Includes the first arrow produced by the crafting system.
+	var/arrow_count = 7
+
+/datum/crafting_recipe/wooden_arrows/on_craft_completion(mob/user, atom/result)
+	for(var/i in 1 to arrow_count - 1)
+		new result.type(get_turf(result))
+
+/datum/crafting_recipe/wooden_arrows/metal
+	name = "Metal arrows (5)"
+	reqs = list(/obj/item/stack/sheet/metal = 5)
+	tool_behaviors = list(TOOL_WELDER)
+	result = /obj/item/arrow/metal
+	arrow_count = 5
+
+/datum/crafting_recipe/mosin_obrez/New()
+	. = ..()
+	for(var/gun_type in subtypesof(/obj/item/weapon/gun/shotgun/pump/bolt))
+		if(gun_type != /obj/item/weapon/gun/shotgun/pump/bolt/unscoped)
+			blacklist |= gun_type
+
+/datum/crafting_recipe/mosin_obrez/check_requirements(mob/user, list/collected_requirements)
+	for(var/obj/item/weapon/gun/shotgun/pump/bolt/rifle in collected_requirements[/obj/item/weapon/gun/shotgun/pump/bolt])
+		if(!rifle.can_cut_to_obrez())
+			return FALSE
+	return TRUE
+
+/datum/crafting_recipe/obrez_mag
+	name = "Obrez 15-round magazine (empty)"
+	desc = "Rework a magazine with ten metal sheets and a welder. The finished magazine is empty."
+	reqs = list(/obj/item/stack/sheet/metal = 10, /obj/item/ammo_magazine = 1)
+	tool_behaviors = list(TOOL_WELDER)
+	result = /obj/item/ammo_magazine/rifle/obrez_mag
+	time = 10 SECONDS
+	category = CAT_WEAPON_AMMO
+
+/datum/crafting_recipe/obrez_mag/on_craft_completion(mob/user, atom/result)
+	var/obj/item/ammo_magazine/magazine = result
+	magazine.current_rounds = 0
+	magazine.update_icon()
+
+/datum/crafting_recipe/obrez_mag/buckshot
+	name = "Mosin 10-shell buckshot magazine (empty)"
+	result = /obj/item/ammo_magazine/rifle/obrez_mag_s
+
+/datum/crafting_recipe/mosin_buckshot_barrel
+	name = "Mosin buckshot barrel"
+	reqs = list(/obj/item/stack/sheet/metal = 15, /obj/item/mosin_barrel = 1)
+	tool_behaviors = list(TOOL_WELDER)
+	result = /obj/item/mosin_barrel/buckshot
+	time = 10 SECONDS
+	category = CAT_WEAPON_RANGED
