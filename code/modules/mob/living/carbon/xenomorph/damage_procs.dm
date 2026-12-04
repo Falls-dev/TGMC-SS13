@@ -97,21 +97,6 @@
 	if(isobj(pulling))
 		stop_pulling()
 
-/// Handles overheal for xeno receiving damage
-/mob/living/carbon/xenomorph/proc/handle_overheal(amount)
-	if(overheal && amount > 0)
-		var/reduction = min(amount, overheal)
-		amount -= reduction
-		adjust_overheal(-reduction)
-
-/// Adjusts overheal and returns the amount by which it was adjusted
-/mob/living/carbon/xenomorph/proc/adjust_overheal(amount)
-	overheal = max(min(overheal + amount, xeno_caste.overheal_max), 0)
-	if(overheal > 0)
-		add_filter("overheal_vis", 1, outline_filter(4 * (overheal / xeno_caste.overheal_max), "#60ce6f60"))
-	else
-		remove_filter("overheal_vis")
-
 /// Heals a xeno, respecting different types of damage
 /mob/living/carbon/xenomorph/proc/heal_xeno_damage(amount, passive)
 	var/fire_loss = get_fire_loss()
@@ -130,8 +115,8 @@
 	SEND_SIGNAL(src, COMSIG_XENOMORPH_BRUTE_DAMAGE, amount, amount_mod, passive)
 	for(var/i in amount_mod)
 		amount -= i
-
-	handle_overheal(amount)
+	if(overheal && amount > 0)
+		amount += adjust_overheal(-min(amount, overheal))
 
 	bruteloss = max(bruteloss + amount, 0)
 
@@ -143,8 +128,8 @@
 	SEND_SIGNAL(src, COMSIG_XENOMORPH_BURN_DAMAGE, amount, amount_mod, passive)
 	for(var/i in amount_mod)
 		amount -= i
-
-	handle_overheal(amount)
+	if(overheal && amount > 0)
+		amount += adjust_overheal(-min(amount, overheal))
 
 	fireloss = max(fireloss + amount, 0)
 
@@ -209,3 +194,13 @@
 		if(victim.has_status_effect(STATUS_EFFECT_LIFEDRAIN))
 			var/heal_amount = maxHealth * 0.06
 			heal_xeno_damage(heal_amount, FALSE)
+
+/// Adjusts overheal and returns the amount by which it was adjusted
+/mob/living/carbon/xenomorph/proc/adjust_overheal(amount)
+	var/old_overheal = overheal
+	overheal = clamp(overheal + amount, 0, get_overheal_max())
+	if(overheal > 0)
+		add_filter("overheal_vis", 1, outline_filter(4 * (overheal / xeno_caste.overheal_max), "#60ce6f60"));
+	else
+		remove_filter("overheal_vis");
+	return (overheal - old_overheal)

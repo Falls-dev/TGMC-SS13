@@ -104,9 +104,8 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 
 
 /mob/dead/observer/Destroy()
-	var/list/removed_images = list(ghostimage_default, ghostimage_simple)
 	for(var/mob/dead/observer/ghost in GLOB.player_list)
-		ghost.client?.images -= removed_images
+		ghost.client?.images -= list(ghostimage_default, ghostimage_simple)
 
 	GLOB.ghost_images_default -= ghostimage_default
 	QDEL_NULL(ghostimage_default)

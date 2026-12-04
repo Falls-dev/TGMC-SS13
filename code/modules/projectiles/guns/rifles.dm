@@ -226,7 +226,6 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 32
 
-	muzzleflash_iconstate = "muzzle_flash_medium"
 	fire_sound = 'sound/weapons/guns/fire/tgmc/kinetic/gun_dmr37.ogg'
 	fire_rattle = 'sound/weapons/guns/fire/tgmc/kinetic/gun_dmr37_low.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/m41a_empty.ogg'
@@ -345,7 +344,6 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 32
 
-	muzzleflash_iconstate = "muzzle_flash_medium"
 	fire_sound = 'sound/weapons/guns/fire/tgmc/kinetic/gun_br64.ogg'
 	fire_rattle = 'sound/weapons/guns/fire/tgmc/kinetic/gun_br64_low.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/m41a_empty.ogg'
@@ -423,7 +421,7 @@
 	icon = 'icons/obj/items/gun/rifle64.dmi'
 	icon_state = "m412"
 	worn_icon_state = "m412"
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	fire_sound = 'sound/weapons/guns/fire/M412.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/m41a_empty.ogg'
 	unload_sound = 'sound/weapons/guns/interact/m41a_unload.ogg'
@@ -606,7 +604,7 @@
 	icon_state = "ak47"
 	worn_icon_state = "ak47"
 	caliber = CALIBER_762X39 //codex
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	max_shells = 40 //codex
 	fire_sound = 'sound/weapons/guns/fire/ak47.ogg'
 	unload_sound = 'sound/weapons/guns/interact/ak47_unload.ogg'
@@ -730,7 +728,7 @@
 	icon_state = "ak47"
 	worn_icon_state = "ak47"
 	caliber = CALIBER_602X41
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	max_shells = 40
 	fire_sound = 'sound/weapons/guns/fire/ak47.ogg'
 	unload_sound = 'sound/weapons/guns/interact/ak47_unload.ogg'
@@ -882,7 +880,7 @@
 	)
 	fire_animation = "rpd_fire"
 	caliber = CALIBER_762X39 //codex
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	max_shells = 100  //codex
 	wield_delay = 1.4 SECONDS
 	aim_slowdown = 0.95
@@ -991,7 +989,7 @@
 	icon = 'icons/obj/items/gun/rifle64.dmi'
 	icon_state = "m16a4"
 	worn_icon_state = "m16a4"
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	caliber = CALIBER_556X45 //codex
 	max_shells = 30 //codex
 	fire_sound = 'sound/weapons/guns/fire/m16.ogg'
@@ -1065,7 +1063,7 @@
 	icon = 'icons/obj/items/gun/rifle64.dmi'
 	icon_state = "famas"
 	worn_icon_state = "famas"
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	caliber = CALIBER_556X45 //codex
 	max_shells = 24 //codex
 	fire_sound = 'sound/weapons/guns/fire/famas.ogg'
@@ -1367,7 +1365,7 @@
 	unique_reskin = list(
 		"Wood" = "type71_wood",
 	)
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	caliber = CALIBER_762X39 //codex
 	max_shells = 42 //codex
 	fire_sound = 'sound/weapons/guns/fire/type71.ogg'
@@ -2136,7 +2134,7 @@
 	icon_state = "mkh98"
 	worn_icon_state = "mkh98"
 	caliber = CALIBER_762X39 //codex
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	max_shells = 30 //codex
 	fire_sound = 'sound/weapons/guns/fire/ak47.ogg'
 	unload_sound = 'sound/weapons/guns/interact/ak47_unload.ogg'
@@ -2584,7 +2582,7 @@
 	worn_icon_state = "v35"
 	ammo_level_icon = "v35"
 
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	fire_sound = 'sound/weapons/guns/fire/ks23.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/deagle_empty.ogg'
 	unload_sound = 'sound/weapons/guns/interact/m4ra_unload.ogg'
@@ -2730,7 +2728,7 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 32
 
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	fire_sound = SFX_FAL_FIRE
 	dry_fire_sound = 'sound/weapons/guns/fire/m41a_empty.ogg'
 	unload_sound = 'sound/weapons/guns/interact/fal_unload.ogg'
@@ -2998,7 +2996,7 @@
 	icon = 'icons/obj/items/gun/rifle64.dmi'
 	icon_state = "l88"
 	worn_icon_state = "l88"
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	caliber = CALIBER_556X45 //codex
 	max_shells = 30 //codex
 	fire_sound = 'sound/weapons/guns/fire/famas.ogg'
@@ -3192,7 +3190,7 @@
 		slot_r_hand_str = 'icons/mob/inhands/gun/machinegun_righthand_64.dmi',
 	)
 	caliber = CALIBER_556X45 //codex
-	muzzleflash_iconstate = "muzzle_flash_medium"
+
 	max_shells = 200  //codex
 	wield_delay = 1.4 SECONDS
 	aim_slowdown = 0.95

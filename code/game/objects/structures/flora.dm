@@ -205,7 +205,7 @@
 	AddComponent(/datum/component/submerge_modifier, 10)
 
 /obj/structure/flora/grass/tallgrass/footstep_override(atom/movable/source, list/footstep_overrides)
-	footstep_overrides[FOOTSTEP_GRASS] = layer
+	footstep_overrides[FOOTSTEP_GRASS] = get_footstep_layer(layer, plane)
 
 /obj/structure/flora/grass/tallgrass/tallgrasscorner
 	name = "tall grass"

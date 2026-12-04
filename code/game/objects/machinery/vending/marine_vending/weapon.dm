@@ -90,7 +90,6 @@
 			/obj/item/ammo_magazine/mg60 = -1,
 			/obj/item/weapon/gun/mg27 = 5,
 			/obj/item/ammo_magazine/mg27 = -1,
-			/obj/item/storage/box/hsg102 = 1,
 			/obj/item/weapon/gun/hmg08 = 1,
 			/obj/item/ammo_magazine/hmg08 = 5,
 			/obj/item/ammo_magazine/hmg08/small = 10,

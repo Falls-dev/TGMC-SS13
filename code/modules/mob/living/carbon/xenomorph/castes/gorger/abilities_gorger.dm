@@ -17,6 +17,8 @@
 	. = ..()
 	if(!.)
 		return
+	if(xeno_owner.eaten_mob)
+		return TRUE
 	if(!ishuman(target) || issynth(target))
 		if(!silent)
 			to_chat(owner, span_warning("That wouldn't taste very good."))
@@ -42,25 +44,18 @@
 		if(!silent)
 			to_chat(xeno_owner, span_warning("We're too busy being on fire to do this!"))
 		return FALSE
-	for(var/obj/effect/forcefield/fog in range(1, xeno_owner))
-		if(!silent)
-			to_chat(xeno_owner, span_warning("We are too close to the fog."))
-		return FALSE
-
-/datum/action/ability/activable/xeno/devour/action_activate()
-	. = ..()
-	if(!xeno_owner.eaten_mob)
-		return
-
-	var/channel = SSsounds.random_available_channel()
-	playsound(xeno_owner, 'sound/vore/escape.ogg', 40, channel = channel)
-	if(!do_after(xeno_owner, GORGER_REGURGITATE_DELAY, IGNORE_HELD_ITEM, null, BUSY_ICON_DANGER))
-		to_chat(owner, span_warning("We moved too soon!"))
-		xeno_owner.stop_sound_channel(channel)
-		return
-	xeno_owner.eject_victim()
 
 /datum/action/ability/activable/xeno/devour/use_ability(atom/target)
+	if(xeno_owner.eaten_mob)
+		var/channel = SSsounds.random_available_channel()
+		playsound(xeno_owner, 'sound/vore/escape.ogg', 40, channel = channel)
+		if(!do_after(xeno_owner, GORGER_REGURGITATE_DELAY, IGNORE_HELD_ITEM, null, BUSY_ICON_DANGER))
+			to_chat(owner, span_warning("We moved too soon!"))
+			xeno_owner.stop_sound_channel(channel)
+			return
+		xeno_owner.eject_victim()
+		return
+
 	var/mob/living/carbon/human/victim = target
 	xeno_owner.face_atom(victim)
 	xeno_owner.visible_message(span_danger("[xeno_owner] starts to devour [victim]!"), span_danger("We start to devour [victim]!"), null, 5)
@@ -121,10 +116,13 @@
 		return FALSE
 
 /datum/action/ability/activable/xeno/drain/use_ability(mob/living/carbon/human/target_human)
+	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/heal_mult = narcissism ? narcissism.self_heal_mult : 1
+
 	if(target_human.stat == DEAD)
 		var/overheal_gain = 0
 		while((xeno_owner.health < xeno_owner.maxHealth || xeno_owner.overheal < xeno_owner.xeno_caste.overheal_max) && do_after(xeno_owner, 2 SECONDS, NONE, target_human, BUSY_ICON_HOSTILE))
-			overheal_gain = xeno_owner.heal_wounds(2.2)
+			overheal_gain = xeno_owner.heal_wounds(2.2 * heal_mult)
 			xeno_owner.adjust_overheal(overheal_gain)
 			xeno_owner.adjust_sunder(-2.5)
 		to_chat(xeno_owner, span_notice("We feel fully restored."))
@@ -145,7 +143,7 @@
 		target_human.emote("scream")
 		target_human.apply_damage(damage = 4, damagetype = BRUTE, def_zone = BODY_ZONE_HEAD, blocked = 0, sharp = TRUE, edge = FALSE, updating_health = TRUE)
 
-		var/drain_heal = GORGER_DRAIN_HEAL
+		var/drain_heal = GORGER_DRAIN_HEAL * heal_mult
 		xeno_owner.heal_xeno_damage(drain_heal, TRUE) // this define shitcoded proc errors if we have a define inside of a define
 		xeno_owner.adjust_overheal(drain_heal)
 		SEND_SIGNAL(target_human, COMSIG_XENO_DRAIN_HIT, xeno_owner.xeno_caste.drain_plasma_gain, xeno_owner);
@@ -193,6 +191,11 @@
 
 	var/mob/living/carbon/xenomorph/target_xeno = target
 
+	if(xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM) && target_xeno.health <= target_xeno.maxHealth * 0.5)
+		if(!silent)
+			to_chat(owner, span_warning("[target_xeno] is too weak to drain vitality from."))
+		return FALSE
+
 	if(owner.do_actions)
 		return FALSE
 	if(!line_of_sight(owner, target_xeno, 3) || get_dist(owner, target_xeno) > 3)
@@ -203,39 +206,67 @@
 		if(!silent)
 			to_chat(owner, span_notice("We can only help living sisters."))
 		return FALSE
-	target_health = target_xeno.health
-	var/datum/beam/transfuse_beam = owner.beam(target_xeno, icon_state= "lichbeam", beam_type = /obj/effect/ebeam/essence_link)
-	transfuse_beam.visuals.alpha = 127
-	if(!do_after(owner, 1 SECONDS, IGNORE_LOC_CHANGE, target_xeno, BUSY_ICON_FRIENDLY, BUSY_ICON_MEDICAL, extra_checks = CALLBACK(src, PROC_REF(extra_health_check), target_xeno)))
-		QDEL_NULL(transfuse_beam)
-		return FALSE
-	QDEL_NULL(transfuse_beam)
-	return TRUE
 
 ///An extra check for the do_mob in can_use_ability. If the target isn't immobile and has lost health, the ability is cancelled. The ability is also cancelled if the target is knocked into crit DURING the do_mob.
 /datum/action/ability/activable/xeno/transfusion/proc/extra_health_check(mob/living/target)
 	if((target.health < target_health && !HAS_TRAIT(target, TRAIT_IMMOBILE)) || (target.InCritical() && target_health > target.get_crit_threshold()))
+		return FALSE
+	if(xeno_owner?.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM) && target.health <= target.maxHealth * 0.5)
 		return FALSE
 	target_health = target.health
 	return TRUE
 
 /datum/action/ability/activable/xeno/transfusion/use_ability(atom/target)
 	var/mob/living/carbon/xenomorph/target_xeno = target
+	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/is_draining = !!narcissism
+	target_health = target_xeno.health
+
+	var/datum/beam/transfuse_beam
+	if(is_draining)
+		transfuse_beam = target_xeno.beam(xeno_owner, icon_state = "lichbeam", beam_type = /obj/effect/ebeam/essence_link)
+		transfuse_beam.visuals.alpha = 127
+	else
+		transfuse_beam = owner.beam(target_xeno, icon_state = "lichbeam", beam_type = /obj/effect/ebeam/essence_link)
+		transfuse_beam.visuals.alpha = 127
+
+	if(!do_after(owner, 1 SECONDS, IGNORE_TARGET_LOC_CHANGE, target_xeno, BUSY_ICON_FRIENDLY, BUSY_ICON_MEDICAL, extra_checks = CALLBACK(src, PROC_REF(extra_health_check), target_xeno)))
+		QDEL_NULL(transfuse_beam)
+		return
+	QDEL_NULL(transfuse_beam)
+
 	var/heal_amount = target_xeno.maxHealth * GORGER_TRANSFUSION_HEAL
-	target_xeno.heal_xeno_damage(heal_amount, FALSE)
-	if(owner.client)
-		var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
-		personal_statistics.heals++
-	target_xeno.adjust_overheal(heal_amount)
-	new /obj/effect/temp_visual/healing(get_turf(target_xeno))
-	if(target_xeno.overheal)
-		target_xeno.balloon_alert(xeno_owner, "Overheal: [target_xeno.overheal]/[target_xeno.xeno_caste.overheal_max]")
+
+	if(is_draining)
+		if(target_xeno.health <= target_xeno.maxHealth * 0.5)
+			to_chat(xeno_owner, span_warning("[target_xeno] has too little health left to drain."))
+			return
+		target_xeno.apply_damage(damage = heal_amount, damagetype = BRUTE, def_zone = BODY_ZONE_CHEST, updating_health = TRUE)
+		to_chat(target_xeno, span_warning("[xeno_owner] forcibly drains vitality from us!"))
+		var/stolen_heal = heal_amount * narcissism.self_heal_mult
+		xeno_owner.heal_xeno_damage(stolen_heal, FALSE)
+		GLOB.round_statistics.transfusion_overheal += xeno_owner.adjust_overheal(stolen_heal)
+		new /obj/effect/temp_visual/healing(get_turf(xeno_owner))
+		if(xeno_owner.overheal)
+			xeno_owner.balloon_alert(xeno_owner, "Overheal: [xeno_owner.overheal]/[xeno_owner.get_overheal_max()]")
+	else
+		target_xeno.heal_xeno_damage(heal_amount, FALSE)
+		if(owner.client)
+			var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
+			personal_statistics.heals++
+		GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(heal_amount)
+		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
+		if(target_xeno.overheal)
+			target_xeno.balloon_alert(xeno_owner, "Overheal: [target_xeno.overheal]/[target_xeno.get_overheal_max()]")
+
 	add_cooldown()
 	succeed_activate()
 
 /datum/action/ability/activable/xeno/transfusion/ai_should_use(atom/target)
 	// no healing non-xeno
 	if(!isxeno(target))
+		return FALSE
+	if(xeno_owner?.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM))
 		return FALSE
 	var/mob/living/carbon/xenomorph/target_xeno = target
 	if(target_xeno.get_xeno_hivenumber() != owner.get_xeno_hivenumber())
@@ -447,6 +478,10 @@
 	aoe_particles.particles.position = generator(GEN_SQUARE, 0, 16 + 3*32, LINEAR_RAND)
 	addtimer(CALLBACK(src, PROC_REF(stop_particles), aoe_particles), 0.5 SECONDS)
 
+	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/has_narcissism = !!narcissism
+	var/stolen_total = 0
+
 	var/list/oppose_range = range(3)
 	for(var/mob/living/M in oppose_range)
 		if(M.stat == DEAD)
@@ -455,13 +490,23 @@
 		if(xeno_owner.issamexenohive(M))  //Xenos in range will be healed and overhealed, including you.
 			var/mob/living/carbon/xenomorph/target_xeno = M
 			var/heal_amount = M.maxHealth * GORGER_OPPOSE_HEAL
-			target_xeno.heal_xeno_damage(heal_amount, FALSE)
-			target_xeno.adjust_overheal(heal_amount)
-			new /obj/effect/temp_visual/healing(get_turf(target_xeno))
-			if(owner.client)
-				var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
-				personal_statistics.heals++
-		else if(distance == 0) //if we're right on top of them, they take actual damage
+
+			if(has_narcissism)
+				if(target_xeno == xeno_owner)
+					continue
+				if(target_xeno.health <= target_xeno.maxHealth * 0.5)
+					continue
+				target_xeno.apply_damage(damage = heal_amount, damagetype = BRUTE, def_zone = BODY_ZONE_CHEST, updating_health = TRUE)
+				to_chat(target_xeno, span_warning("[xeno_owner] drains vitality from us!"))
+				stolen_total += heal_amount
+			else
+				target_xeno.heal_xeno_damage(heal_amount, FALSE)
+				target_xeno.adjust_overheal(heal_amount)
+				new /obj/effect/temp_visual/healing(get_turf(target_xeno))
+				if(owner.client)
+					var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
+					personal_statistics.heals++
+		else if(distance == 0)  //if we're right on top of them, they take actual damage
 			M.take_overall_damage(20, BRUTE, MELEE, updating_health = TRUE, max_limbs = 3)
 			to_chat(M, span_userdanger("[xeno_owner] slams her fists into you, crushing you to the ground!"))
 			M.adjust_stagger(2 SECONDS)
@@ -472,6 +517,12 @@
 			to_chat(M, span_userdanger("Blood shatters the ground around you!"))
 			M.adjust_stagger(2 SECONDS)
 			M.adjust_slowdown(3)
+
+	if(has_narcissism && stolen_total > 0)
+		var/self_heal = stolen_total * narcissism.self_heal_mult
+		xeno_owner.heal_xeno_damage(self_heal, FALSE)
+		xeno_owner.adjust_overheal(self_heal)
+		new /obj/effect/temp_visual/healing(get_turf(xeno_owner))
 
 ///Stops particle spawning, then gives existing particles time to fade out before deleting them.
 /datum/action/ability/activable/xeno/oppose/proc/stop_particles(obj/effect/abstract/particle_holder/aoe_particles)

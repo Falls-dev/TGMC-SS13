@@ -10,6 +10,7 @@
 
 /datum/ammo/bullet/rifle/ap
 	name = "armor-piercing rifle bullet"
+	icon_state = "bullet_green"
 	hud_state = "rifle_ap"
 	damage = 20
 	penetration = 25
@@ -18,6 +19,7 @@
 
 /datum/ammo/bullet/rifle/t25
 	name = "smartmachinegun bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun"
 	hud_state_empty = "smartgun_empty"
@@ -38,6 +40,7 @@
 
 /datum/ammo/bullet/rifle/heavy
 	name = "heavy rifle bullet"
+	icon_state = "bullet_large"
 	hud_state = "rifle_heavy"
 	damage = 30
 	penetration = 10
@@ -46,6 +49,7 @@
 
 /datum/ammo/bullet/rifle/repeater
 	name = "heavy impact rifle bullet"
+	icon_state = "bullet_large"
 	hud_state = "sniper"
 	damage = 70
 	penetration = 20
@@ -57,6 +61,7 @@
 
 /datum/ammo/bullet/rifle/incendiary
 	name = "incendiary rifle bullet"
+	icon_state = "bullet_red"
 	hud_state = "rifle_fire"
 	damage_type = BURN
 	shrapnel_chance = 0
@@ -85,6 +90,7 @@
 
 /datum/ammo/bullet/rifle/som_big
 	name = "heavy rifle bullet"
+	icon_state = "bullet_large"
 	hud_state = "hivelo"
 	hud_state_empty = "hivelo_empty"
 	damage_falloff = 0.5
@@ -100,6 +106,7 @@
 
 /datum/ammo/bullet/rifle/som_big/incendiary
 	name = "heavy incendiary bullet"
+	icon_state = "bullet_large_red"
 	hud_state = "hivelo_fire"
 	damage = 40
 	penetration = 10
@@ -113,6 +120,7 @@
 
 /datum/ammo/bullet/rifle/som_big/anti_armour
 	name = "heavy AT bullet"
+	icon_state = "bullet_large_green"
 	hud_state = "hivelo_impact"
 	damage = 40
 	penetration = 45
@@ -135,6 +143,7 @@
 
 /datum/ammo/bullet/rifle/tx8
 	name = "A19 high velocity bullet"
+	icon_state = "bullet_red"
 	hud_state = "hivelo"
 	hud_state_empty = "hivelo_empty"
 	damage_falloff = 0
@@ -148,6 +157,7 @@
 
 /datum/ammo/bullet/rifle/tx8/incendiary
 	name = "high velocity incendiary bullet"
+	icon_state = "bullet_red"
 	hud_state = "hivelo_fire"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_INCENDIARY|AMMO_PASS_THROUGH_MOB|AMMO_IFF
 	damage = 25
@@ -158,6 +168,7 @@
 
 /datum/ammo/bullet/rifle/tx8/impact
 	name = "high velocity impact bullet"
+	icon_state = "bullet_green"
 	hud_state = "hivelo_impact"
 	damage = 30
 	penetration = 10
@@ -186,6 +197,7 @@
 
 /datum/ammo/bullet/rifle/dmr37
 	name = "marksman bullet"
+	icon_state = "bullet_large"
 	hud_state = "hivelo"
 	hud_state_empty = "hivelo_empty"
 	damage_falloff = 0.5
@@ -200,6 +212,7 @@
 
 /datum/ammo/bullet/rifle/garand
 	name = "heavy marksman bullet"
+	icon_state = "bullet_large"
 	hud_state = "sniper"
 	damage = 70
 	penetration = 25
@@ -226,6 +239,7 @@
 
 /datum/ammo/bullet/sg62
 	name = "smart marksman bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun"
 	hud_state_empty = "smartgun_empty"
@@ -242,6 +256,7 @@
 
 /datum/ammo/bullet/sg153
 	name = "smart spotting bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "spotrifle"
 	hud_state_empty = "smartgun_empty"
@@ -340,7 +355,8 @@
 /datum/ammo/bullet/railgun
 	name = "armor piercing railgun slug"
 	hud_state = "railgun_ap"
-	icon_state = "blue_bullet"
+	icon_state = "railgun"
+	ping = "ping_s"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_TURF|AMMO_PASS_THROUGH_MOVABLE
 	shell_speed = 4
 	max_range = 14

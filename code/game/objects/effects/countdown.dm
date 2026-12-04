@@ -58,8 +58,8 @@
 		maptext = null
 
 /obj/effect/countdown/Destroy()
-	stop()
 	attached_to = null
+	STOP_PROCESSING(SSprocessing, src)
 	return ..()
 
 /obj/effect/countdown/nuclearbomb
@@ -88,6 +88,7 @@
 
 /obj/effect/countdown/action_cooldown/Destroy()
 	attached_action = null
+	STOP_PROCESSING(SSfastprocess, src)
 	return ..()
 
 /obj/effect/countdown/action_cooldown/attach(atom/A)

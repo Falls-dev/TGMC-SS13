@@ -681,10 +681,16 @@
 		return
 
 	var/heal_amount = xeno_owner.maxHealth * 0.08
-	var/self_heal_amount = heal_amount * 1.5
+	var/self_heal_amount = heal_amount * 1.4
+	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	if(narcissism)
+		self_heal_amount *= narcissism.self_heal_mult
 	xeno_owner.heal_xeno_damage(self_heal_amount, FALSE)
 	xeno_owner.adjust_overheal(self_heal_amount * 0.5)
 	xeno_owner.use_plasma(plasma_drain)
+
+	if(xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM))
+		return
 
 	for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(xeno_owner, 4))
 		if(target_xeno == xeno_owner)
