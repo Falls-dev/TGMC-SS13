@@ -7,9 +7,6 @@
 	desc = "Вы теряете Psychic Link и возможность лечения других с помощью Feast, а Transfusion начинает вытягивать здоровье из других ксеноморфов в вашу пользу. Взамен получаете +3 к урону, повышенную скорость, +250 к максимальному оверхилу и +40% к самохилу от способностей."
 	cost = 10
 	icon_state = "xenobuff_attack"
-	tier = 1
-	parent_name = null
-	child_name = null
 	status_effect_type = STATUS_EFFECT_GORGER_NARCISSISM
 
 /atom/movable/screen/alert/status_effect/gorger/narcissism
