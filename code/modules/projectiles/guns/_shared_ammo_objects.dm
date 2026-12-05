@@ -20,12 +20,16 @@
 	var/burn_ticks = 10
 	///The color the flames and associated particles appear
 	var/flame_color = FLAME_COLOR_RED
+	///Exact hex colour of chemical fires (CM burncolor); flame_color then holds the nearest sprite set
+	var/flame_hex
 	///Tracks how HOT the fire is. This is basically the heat level of the fire and determines the temperature
 	var/burn_level = 20
 	/// How many burn ticks we lose per process
 	var/burn_decay = 1
 
 /obj/fire/Initialize(mapload, new_burn_ticks = burn_ticks, new_burn_level = burn_level, f_color, fire_stacks = 0, fire_damage = 0)
+	if(istext(f_color) && f_color[1] == "#")
+		light_color = f_color
 	switch(f_color) // need to set it before we update_light() in atom/Initialize()
 		if(FLAME_COLOR_RED)
 			light_color = LIGHT_COLOR_FLAME
@@ -109,6 +113,25 @@
 		return
 	update_appearance(UPDATE_ICON)
 
+///Nearest of the existing fire sprite sets to a hex colour, chosen by hue
+/proc/hex_to_flame_sprite(hex)
+	var/list/hsl = rgb2num(hex, COLORSPACE_HSL)
+	var/hue = hsl[1]
+	if(hsl[2] < 15)
+		return "red"
+	switch(hue)
+		if(70 to 100)
+			return "lime"
+		if(100 to 170)
+			return "green"
+		if(170 to 260)
+			return "blue"
+		if(260 to 290)
+			return "violet"
+		if(290 to 340)
+			return "purple"
+	return "red"
+
 ///Sets the fire_base object to the correct colour and fire_base values, and applies the initial effects to anything on the turf
 /obj/fire/proc/set_fire(new_burn_ticks, new_burn_level, new_flame_color, fire_stacks = 0, fire_damage = 0)
 	if(new_burn_ticks <= 0)
@@ -116,15 +139,22 @@
 		return
 
 	if(new_flame_color)
-		flame_color = new_flame_color
+		if(istext(new_flame_color) && new_flame_color[1] == "#")
+			flame_hex = new_flame_color
+			flame_color = hex_to_flame_sprite(new_flame_color)
+			light_color = new_flame_color
+		else
+			flame_hex = null
+			flame_color = new_flame_color
 	if(new_burn_ticks)
 		burn_ticks = new_burn_ticks
 	if(new_burn_level)
 		burn_level = new_burn_level
-	if(!GLOB.flamer_particles[flame_color])
-		GLOB.flamer_particles[flame_color] = new /particles/flamer_fire(flame_color)
+	var/particle_color = flame_hex || flame_color
+	if(!GLOB.flamer_particles[particle_color])
+		GLOB.flamer_particles[particle_color] = new /particles/flamer_fire(particle_color)
 
-	particles = GLOB.flamer_particles[flame_color]
+	particles = GLOB.flamer_particles[particle_color]
 
 	update_appearance(UPDATE_ICON)
 

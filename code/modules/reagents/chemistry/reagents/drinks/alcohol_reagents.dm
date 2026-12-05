@@ -3,6 +3,10 @@
 #define ALCOHOL_EXPONENT 1.6 //The exponent applied to boozepwr to make higher volume alcohol atleast a little bit damaging.
 
 /datum/reagent/consumable/ethanol
+	burncolor = "#6897f7"
+	burncolormod = 2
+	chemfiresupp = TRUE
+	properties = list(PROPERTY_FUELING = 3, PROPERTY_OXIDIZING = 3, PROPERTY_FLOWING = 2)
 	name = "Ethanol" //Parent class for all alcoholic reagents.
 	description = "A well-known alcohol with a variety of applications."
 	reagent_state = LIQUID

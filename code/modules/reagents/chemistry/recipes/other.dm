@@ -233,14 +233,6 @@
 
 
 //Explosives and pyrotechnics
-/datum/chemical_reaction/napalm
-	name = "Napalm"
-	required_reagents = list(/datum/reagent/aluminum = 1, /datum/reagent/toxin/phoron = 2, /datum/reagent/toxin/acid = 1 )
-
-/datum/chemical_reaction/napalm/on_reaction(datum/reagents/holder, created_volume, radius)
-	radius = round(sqrt(created_volume * 0.15)) //allows a nice, healthy 3-tile fire if using 2 120u beakers fully filled up.
-	flame_radius(radius, get_turf(holder.get_holder()))
-
 /datum/chemical_reaction/wpsmoke
 	name = "White Phosphorous smoke"
 	required_reagents = list(/datum/reagent/phosphorus = 2, /datum/reagent/silicon = 1, /datum/reagent/chlorine = 1)
@@ -273,13 +265,3 @@
 	smoke.set_up((radius - 1), get_turf(holder.get_holder()), 2)
 	smoke.start()
 	cell_explosion(get_turf(holder.get_holder()), radius * 5, radius * 3)
-
-/datum/chemical_reaction/explosive/anfo
-	name = "ANFO"
-	required_reagents = list(/datum/reagent/ammonia = 1, /datum/reagent/fuel = 3)
-
-/datum/chemical_reaction/explosive/anfo/on_reaction(datum/reagents/holder, created_volume)
-	var/radius = round(sqrt(created_volume* 0.25), 1) // should be a max of 2 tiles
-	if(radius > 2)
-		radius = 2 //enforced by a hardcap. Sorry!
-	cell_explosion(get_turf(holder.get_holder()), radius * 15, radius * 5)

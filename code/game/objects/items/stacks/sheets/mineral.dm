@@ -181,6 +181,7 @@ GLOBAL_LIST_INIT(gold_recipes, list ( \
 
 GLOBAL_LIST_INIT(silver_recipes, list ( \
 	new/datum/stack_recipe("silver door", /obj/structure/mineral_door/silver, 10, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
+	new/datum/stack_recipe("silver beaker", /obj/item/reagent_containers/glass/beaker/silver, 3, time = 3 SECONDS), \
 	))
 
 /obj/item/stack/sheet/mineral/silver/get_main_recipes()

@@ -69,3 +69,10 @@
 #define REAGENT_UI_MEDICINE 6  // Generic positive effect chems
 #define REAGENT_UI_BASE 7      // Base /datum/reagent order level
 #define REAGENT_UI_MUNDANE 10  // Who cares about these chems?
+
+//Chemical properties used by custom ordnance (see ordnance_properties.dm)
+#define PROPERTY_FUELING "fueling"
+#define PROPERTY_OXIDIZING "oxidizing"
+#define PROPERTY_FLOWING "flowing"
+#define PROPERTY_VISCOUS "viscous"
+#define PROPERTY_EXPLOSIVE "explosive"

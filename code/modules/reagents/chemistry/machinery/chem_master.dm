@@ -23,6 +23,8 @@
 	var/bottlesprite = "1"
 	var/pillsprite = "1"
 	var/base_state = "mixer"
+	/// Industrial variant (OT): only makes vials, can only be used by those who may operate it (see can_operate)
+	var/industrial = FALSE
 	var/autoinjectorsprite = "11"
 	var/client/has_sprites = list()
 	var/max_pill_count = 20
@@ -74,7 +76,7 @@
 		beaker = I
 		balloon_alert(user, "Adds beaker")
 		updateUsrDialog()
-		icon_state = "mixer1"
+		icon_state = "[base_state]1"
 
 	else if(istype(I,/obj/item/reagent_containers/glass))
 		balloon_alert(user, "Take off the lid first.")
@@ -88,6 +90,10 @@
 		user.transferItemToLoc(I, src)
 		balloon_alert(user, "Adds pill bottle into dispenser")
 		updateUsrDialog()
+
+/// Who may use the machine; the industrial variant (OT) overrides this
+/obj/machinery/chem_master/proc/can_operate(mob/living/user)
+	return TRUE
 
 /obj/machinery/chem_master/proc/transfer_chemicals(obj/dest, obj/source, amount, reagent_id)
 	if(!istype(source))
@@ -106,7 +112,7 @@
 
 	beaker = null
 	reagents.clear_reagents()
-	icon_state = "mixer0"
+	icon_state = "[base_state]0"
 	return TRUE
 
 /obj/machinery/chem_master/Topic(href, href_list)
@@ -118,7 +124,10 @@
 
 	var/mob/living/user = usr
 
-	if(user.skills.getRating("medical") < SKILL_MEDICAL_NOVICE)
+	if(!can_operate(user))
+		return
+
+	if(!industrial && user.skills.getRating("medical") < SKILL_MEDICAL_NOVICE)
 		to_chat(user, span_notice("You start fiddling with \the [src]..."))
 		if(!do_after(user, SKILL_TASK_EASY, IGNORE_HELD_ITEM, src, BUSY_ICON_UNSKILLED))
 			return
@@ -129,6 +138,19 @@
 			loaded_pill_bottle = null
 
 	if(beaker)
+		//the industrial mixer has no pill / bottle / autoinjector makers, only vials
+		if(industrial && (href_list["createpill"] || href_list["createpill_multiple"] || href_list["createpillbottle"] || href_list["createbottle"] || href_list["createautoinjector"]))
+			return
+		if(href_list["createvial"] && industrial)
+			var/vial_name = reject_bad_text(tgui_input_text(user, "Name:", "Name your vial!", reagents.get_master_reagent_name(), encode = FALSE))
+			if(!vial_name)
+				return
+			var/obj/item/reagent_containers/glass/beaker/vial/new_vial = new(loc)
+			new_vial.name = "[vial_name] Vial"
+			new_vial.pixel_x = rand(-7, 7)
+			new_vial.pixel_y = rand(-7, 7)
+			reagents.trans_to(new_vial, 30)
+			new_vial.update_icon()
 		if (href_list["analyze"])
 			var/dat = ""
 			if(!condi)
@@ -385,7 +407,9 @@
 				dat += "<A href='byond://?src=[text_ref(src)];removecustom=[N.type]'>(Custom)</A><BR>"
 		else
 			dat += "Empty<BR>"
-		if(!condi)
+		if(industrial)
+			dat += "<HR><BR><A href='byond://?src=[text_ref(src)];createvial=1'>Create vial (30 units max)</A>"
+		else if(!condi)
 			dat += "<HR><BR><A href='byond://?src=[text_ref(src)];createpillbottle=1'>Load pill bottle</A><a href=\"byond://?src=[text_ref(src)]&change_pill_bottle=1\">Change</a><img src=\"[pill_bottle_names[text2num(pillbottlesprite)]].png\" /><BR>"
 			dat += "<A href='byond://?src=[text_ref(src)];createpill=1'>Create pill (15 units max)</A><a href=\"byond://?src=[text_ref(src)]&change_pill=1\">Change</a><img src=\"pill[pillsprite].png\" /><BR>"
 			dat += "<A href='byond://?src=[text_ref(src)];createpill_multiple=1'>Create multiple pills</A><BR>"

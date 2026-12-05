@@ -21,6 +21,8 @@
 	description = "A white blood-like liquid used by all Synthetics."
 
 /datum/reagent/water
+	chemfiresupp = TRUE
+	intensitymod = -3
 	name = "Water"
 	description = "A ubiquitous chemical substance that is composed of hydrogen and oxygen."
 	reagent_state = LIQUID
@@ -173,6 +175,12 @@
 	L.set_drowsyness(max(L.drowsyness, 30))
 
 /datum/reagent/oxygen
+	burncolor = "#58daff"
+	burncolormod = 2
+	chemfiresupp = TRUE
+	intensitymod = 0.75
+	radiusmod = -0.08
+	properties = list(PROPERTY_OXIDIZING = 2)
 	name = "Oxygen"
 	description = "A colorless, odorless gas."
 	reagent_state = GAS
@@ -182,6 +190,9 @@
 	custom_metabolism = REAGENTS_METABOLISM * 0.05
 
 /datum/reagent/copper
+	burncolor = "#78be5a"
+	burncolormod = 4
+	chemfiresupp = TRUE
 	name = "Copper"
 	description = "A highly ductile metal."
 	color = "#6E3B08" // rgb: 110, 59, 8
@@ -199,6 +210,15 @@
 	custom_metabolism = REAGENTS_METABOLISM * 0.05
 
 /datum/reagent/hydrogen
+	burncolor = "#b6f8ff"
+	burncolormod = 2
+	chemfiresupp = TRUE
+	durationmod = -0.5
+	radiusmod = 0.2
+	intensitymod = -0.5
+	explosive = TRUE
+	power = 0.15
+	properties = list(PROPERTY_FUELING = 1)
 	name = "Hydrogen"
 	description = "A colorless, odorless, nonmetallic, tasteless, highly combustible diatomic gas."
 	reagent_state = GAS
@@ -239,6 +259,10 @@
 	taste_description = "rotten eggs"
 
 /datum/reagent/carbon
+	burncolor = "#ffd700"
+	burncolormod = 3
+	chemfiresupp = TRUE
+	durationmod = 1
 	name = "Carbon"
 	description = "A chemical element, the builing block of life."
 	color = "#1C1300" // rgb: 30, 20, 0
@@ -304,6 +328,12 @@
 	custom_metabolism = REAGENTS_METABOLISM * 0.05
 
 /datum/reagent/phosphorus
+	burncolor = "#ffdba4"
+	burncolormod = 5
+	chemfiresupp = TRUE
+	intensitymod = 1
+	durationmod = 0.1
+	radiusmod = -0.12
 	name = "Phosphorus"
 	description = "A chemical element, the backbone of biological energy carriers."
 	color = "#832828" // rgb: 131, 40, 40
@@ -311,6 +341,11 @@
 	taste_description = "vinegar"
 
 /datum/reagent/lithium
+	burncolor = "#ff356f"
+	burncolormod = 5
+	chemfiresupp = TRUE
+	intensitymod = 0.15
+	properties = list(PROPERTY_OXIDIZING = 1)
 	name = "Lithium"
 	description = "A chemical element, used as antidepressant."
 	reagent_state = SOLID
@@ -341,6 +376,9 @@
 	custom_metabolism = REAGENTS_METABOLISM * 0.05
 
 /datum/reagent/nitroglycerin
+	explosive = TRUE
+	power = 1
+	falloff_modifier = -0.5
 	name = "Nitroglycerin"
 	description = "Nitroglycerin is a heavy, colorless, oily, explosive liquid obtained by nitrating glycerol."
 	reagent_state = LIQUID
@@ -428,6 +466,15 @@
 	taste_multi = 0
 
 /datum/reagent/fuel
+	burncolor = "#660000"
+	chemfiresupp = TRUE
+	intensityfire = 10 //CM BURN_LEVEL_TIER_1, the define does not exist here
+	durationfire = 10 //CM BURN_TIME_TIER_1
+	rangefire = 4
+	explosive = TRUE
+	power = 0.12
+	falloff_modifier = -0.1
+	properties = list(PROPERTY_FUELING = 5, PROPERTY_OXIDIZING = 3, PROPERTY_VISCOUS = 4)
 	name = "Welding fuel"
 	description = "Required for blowtorches. Highly flamable."
 	color = "#660000" // rgb: 102, 0, 0

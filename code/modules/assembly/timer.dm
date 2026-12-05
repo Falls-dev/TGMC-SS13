@@ -54,10 +54,11 @@
 		timing = TRUE
 	update_icon()
 
-/obj/item/assembly/timer/process()
+/obj/item/assembly/timer/process(delta_time)
 	if(!timing)
 		return
-	time--
+	//the objects subsystem fires every 2 seconds, so count real seconds like CM does instead of one per fire
+	time -= delta_time
 	if(time <= 0)
 		timing = FALSE
 		timer_end()

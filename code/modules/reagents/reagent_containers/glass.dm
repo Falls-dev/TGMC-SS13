@@ -5,7 +5,7 @@
 	icon_state = "null"
 	worn_icon_state = "null"
 	amount_per_transfer_from_this = 10
-	possible_transfer_amounts = list(5,10,15,20,30,60)
+	possible_transfer_amounts = list(1,2,3,5,10,15,20,30,60)
 	volume = 60
 	reagent_flags = OPENCONTAINER
 	var/base_name = " "
@@ -155,7 +155,40 @@
 	icon_state = "beakerlarge"
 	volume = 120
 	amount_per_transfer_from_this = 10
-	possible_transfer_amounts = list(5,10,15,20,30,40,60,120)
+	possible_transfer_amounts = list(1,2,3,5,10,15,20,30,40,60,120)
+
+/// Ported from CM: the beaker itself works as a silver catalyst (see handle_reactions)
+/obj/item/reagent_containers/glass/beaker/silver
+	name = "large silver beaker"
+	desc = "A large silver beaker. Can hold up to 240 units. The beaker itself acts as a silver catalyst."
+	icon = 'icons/obj/items/ot_beaker.dmi'
+	icon_state = "beakersilver"
+	worn_icon_state = "beakersilver"
+	volume = 240
+	amount_per_transfer_from_this = 10
+	possible_transfer_amounts = list(1,2,3,5,10,15,20,30,40,60,80,120,240)
+	pixel_y = 5
+
+/obj/item/reagent_containers/glass/beaker/silver/update_overlays()
+	. = ..() //called for the must_call_parent rule
+	. = list() //CM catalyst beakers draw only their own filling (CM-sized fill icons, no lid), the parent overlays do not fit this sprite
+	if(!reagents?.total_volume)
+		return
+	var/image/filling = image('icons/obj/items/ot_beaker_fillings.dmi', src, "beakerlarge-20") //CM: any large catalyst beaker always uses the beakerlarge fill icons
+	var/percent = FLOOR((reagents.total_volume / volume) * 100, 1)
+	switch(percent)
+		if(1 to 20)
+			filling.icon_state = "beakerlarge-20"
+		if(21 to 40)
+			filling.icon_state = "beakerlarge-40"
+		if(41 to 60)
+			filling.icon_state = "beakerlarge-60"
+		if(61 to 80)
+			filling.icon_state = "beakerlarge-80"
+		if(81 to INFINITY)
+			filling.icon_state = "beakerlarge-100"
+	filling.color = mix_color_from_reagents(reagents.reagent_list)
+	. += filling
 
 /obj/item/reagent_containers/glass/beaker/noreact
 	name = "cryostasis beaker"
@@ -171,7 +204,7 @@
 	icon_state = "beakerbluespace"
 	volume = 300
 	amount_per_transfer_from_this = 10
-	possible_transfer_amounts = list(5, 10, 15, 20, 30, 50, 60, 100, 120, 150, 300)
+	possible_transfer_amounts = list(1, 2, 3, 5, 10, 15, 20, 30, 50, 60, 100, 120, 150, 300)
 
 /obj/item/reagent_containers/glass/beaker/vial
 	name = "vial"
@@ -179,7 +212,7 @@
 	icon_state = "vial"
 	volume = 30
 	amount_per_transfer_from_this = 10
-	possible_transfer_amounts = list(5, 10, 15, 30)
+	possible_transfer_amounts = list(1, 2, 3, 5, 10, 15, 30)
 
 /obj/item/reagent_containers/glass/beaker/cryoxadone
 	list_reagents = list(
@@ -235,7 +268,7 @@
 	worn_icon_state = "bucket"
 	w_class = WEIGHT_CLASS_NORMAL
 	amount_per_transfer_from_this = 20
-	possible_transfer_amounts = list(10,20,30,60,120)
+	possible_transfer_amounts = list(5,10,15,20,25,30,40,60,80,120)
 	volume = 120
 
 /obj/item/reagent_containers/glass/bucket/attackby(obj/item/I, mob/user, params)

@@ -10,6 +10,9 @@
 	///Required chemicals that must be present in the container but are not USED.
 	var/list/required_catalysts = list()
 
+	///CM CHEM_REACTION_SMOKING: reaction gives off chemical fumes from an open container
+	var/smoking = FALSE
+
 	///Determines if a chemical reaction can occur inside a mob
 	var/mob_react = TRUE
 

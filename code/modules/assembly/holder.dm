@@ -95,10 +95,11 @@
 	. = ..()
 	if(.)
 		return
+	//No user passed on purpose (as in tg): with a user the parts, which sit inside the holder, got picked up out of it into the hands or onto the floor
 	if(a_left)
-		a_left.attack_hand(user)
+		a_left.attack_hand()
 	if(a_right)
-		a_right.attack_hand(user)
+		a_right.attack_hand()
 
 
 /obj/item/assembly_holder/screwdriver_act(mob/user, obj/item/tool)

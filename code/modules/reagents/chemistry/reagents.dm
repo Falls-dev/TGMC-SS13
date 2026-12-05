@@ -73,6 +73,7 @@ GLOBAL_LIST_INIT(name2reagent, build_name2reagent())
 
 /datum/reagent/New()
 	. = ..()
+	apply_ordnance_properties()
 	if(LAZYLEN(purge_list))
 		purge_list = typecacheof(purge_list)
 

@@ -407,6 +407,9 @@
 						break
 					total_matching_reagents++
 				for(var/B in cached_required_catalysts)
+					if(B == /datum/reagent/silver && istype(cached_my_atom, /obj/item/reagent_containers/glass/beaker/silver)) //CM: silver beaker is the catalyst
+						total_matching_catalysts++
+						continue
 					if(!has_reagent(B, cached_required_catalysts[B]))
 						break
 					total_matching_catalysts++
@@ -470,12 +473,38 @@
 					for(var/mob/M in seen)
 						to_chat(M, span_notice("[iconhtml] [selected_reaction.mix_message]"))
 
+			if(selected_reaction.smoking && cached_my_atom && (istype(cached_my_atom, /obj/item/reagent_containers/glass) || istype(cached_my_atom, /obj/structure/reagent_dispensers)))
+				var/list/smoke_seen = viewers(3, get_turf(cached_my_atom))
+				for(var/mob/M in smoke_seen)
+					to_chat(M, span_warning("[icon2html(cached_my_atom, M)] [cached_my_atom] starts to give heavy fumes from its contents!"))
+				addtimer(CALLBACK(src, PROC_REF(create_smoke_reaction)), 4 SECONDS, TIMER_UNIQUE)
+				playsound(get_turf(cached_my_atom), 'sound/effects/tankhiss3.ogg', 10, TRUE, 4)
+
 			selected_reaction.on_reaction(src, multiplier)
 			reaction_occured = 1
 
 	update_total()
 	return 0
 
+
+/// Ported from CM: fumes of a "smoking" reaction spread from an open container, carrying its contents
+/datum/reagents/proc/create_smoke_reaction()
+	var/atom/holder_atom = get_holder()
+	if(!holder_atom)
+		return
+	var/list/seen = viewers(2, get_turf(holder_atom))
+	if(!CHECK_BITFIELD(reagent_flags, OPENCONTAINER))
+		for(var/mob/M in seen)
+			to_chat(M, span_notice("[icon2html(holder_atom, M)] Lid on [holder_atom] prevents fumes from spreading around itself."))
+		return
+	if(!total_volume)
+		return
+	var/turf/location = get_turf(holder_atom)
+	playsound(location, 'sound/effects/bubbles.ogg', 15, TRUE)
+	var/datum/effect_system/smoke_spread/chem/smoke_reaction = new
+	smoke_reaction.set_up(src, max(1, round(rand(3, 8) * 0.3)), location) //CM: range = n * 0.3, TGMC's chem smoke takes the range directly
+	playsound(location, 'sound/effects/smoke.ogg', 25, TRUE)
+	INVOKE_ASYNC(smoke_reaction, TYPE_PROC_REF(/datum/effect_system/smoke_spread/chem, start))
 
 /datum/reagents/proc/isolate_reagent(reagent)
 	var/list/cached_reagents = reagent_list
