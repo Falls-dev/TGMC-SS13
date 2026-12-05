@@ -706,8 +706,8 @@
 			continue
 		target_xeno.heal_xeno_damage(ally_heal_amount, FALSE)
 		target_xeno.adjust_overheal(ally_heal_amount * 0.5)
-		if(plasmogenesis)
-			target_xeno.gain_plasma(target_xeno.maxHealth * plasmogenesis.plasma_heal_pct)
+		if(plasmogenesis && target_xeno.xeno_caste)
+			target_xeno.gain_plasma(target_xeno.xeno_caste.plasma_max * plasmogenesis.plasma_heal_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 
 // ***************************************

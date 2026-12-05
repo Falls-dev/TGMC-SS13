@@ -97,7 +97,8 @@
 	var/mob/living/carbon/xenomorph/xeno_owner
 
 	var/other_heal_mult = 0.7
-	var/plasma_heal_pct = 0.08
+	var/plasma_heal_pct = 0.06
+	var/plasma_transfusion_pct = 0.2
 
 /datum/status_effect/gorger/plasmogenesis/on_apply()
 	if(!isxeno(owner))

@@ -260,8 +260,8 @@
 			var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
 			personal_statistics.heals++
 		GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(final_heal)
-		if(plasmogenesis)
-			target_xeno.gain_plasma(target_xeno.maxHealth * plasmogenesis.plasma_heal_pct)
+		if(plasmogenesis && target_xeno.xeno_caste)
+			target_xeno.gain_plasma(target_xeno.xeno_caste.plasma_max * plasmogenesis.plasma_transfusion_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 		if(target_xeno.overheal)
 			target_xeno.balloon_alert(xeno_owner, "Overheal: [target_xeno.overheal]/[target_xeno.get_overheal_max()]")
@@ -509,8 +509,8 @@
 				stolen_total += heal_amount
 			else
 				var/mult = 1
-				if(plasmogenesis)
-					mult = (target_xeno == xeno_owner) ? plasmogenesis.self_heal_mult : plasmogenesis.other_heal_mult
+				if(plasmogenesis && target_xeno != xeno_owner)
+					mult = plasmogenesis.other_heal_mult
 				var/final_heal = heal_amount * mult
 				target_xeno.heal_xeno_damage(final_heal, FALSE)
 				target_xeno.adjust_overheal(final_heal)
