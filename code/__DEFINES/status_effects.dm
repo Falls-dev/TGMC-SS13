@@ -47,6 +47,7 @@
 #define STATUS_EFFECT_XENO_CARNAGE /datum/status_effect/xeno_carnage
 #define STATUS_EFFECT_XENO_FEAST /datum/status_effect/xeno_feast
 #define STATUS_EFFECT_GORGER_NARCISSISM /datum/status_effect/gorger/narcissism
+#define STATUS_EFFECT_GORGER_PLASMOGENESIS /datum/status_effect/gorger/plasmogenesis
 #define STATUS_EFFECT_XENO_BATONPASS /datum/status_effect/baton_pass
 #define STATUS_EFFECT_RESIN_JELLY_COATING /datum/status_effect/resin_jelly_coating
 #define STATUS_EFFECT_XENOMORPH_CLOAKING /datum/status_effect/xenomorph_cloaking

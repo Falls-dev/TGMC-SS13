@@ -681,24 +681,33 @@
 		return
 
 	var/heal_amount = xeno_owner.maxHealth * 0.08
-	var/self_heal_amount = heal_amount * 1.4
 	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/datum/status_effect/gorger/plasmogenesis/plasmogenesis = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_PLASMOGENESIS)
+
+	var/self_mult = 1.4
 	if(narcissism)
-		self_heal_amount *= narcissism.self_heal_mult
+		self_mult = narcissism.feast_heal_mult
+
+	var/self_heal_amount = heal_amount * self_mult
 	xeno_owner.heal_xeno_damage(self_heal_amount, FALSE)
 	xeno_owner.adjust_overheal(self_heal_amount * 0.5)
 	xeno_owner.use_plasma(plasma_drain)
 
-	if(xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM))
+	if(narcissism)
 		return
+
+	var/ally_heal_mult = plasmogenesis ? plasmogenesis.other_heal_mult : 1
+	var/ally_heal_amount = heal_amount * ally_heal_mult
 
 	for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(xeno_owner, 4))
 		if(target_xeno == xeno_owner)
 			continue
 		if(target_xeno.faction != xeno_owner.faction)
 			continue
-		target_xeno.heal_xeno_damage(heal_amount, FALSE)
-		target_xeno.adjust_overheal(heal_amount * 0.5)
+		target_xeno.heal_xeno_damage(ally_heal_amount, FALSE)
+		target_xeno.adjust_overheal(ally_heal_amount * 0.5)
+		if(plasmogenesis)
+			target_xeno.gain_plasma(target_xeno.maxHealth * plasmogenesis.plasma_heal_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 
 // ***************************************

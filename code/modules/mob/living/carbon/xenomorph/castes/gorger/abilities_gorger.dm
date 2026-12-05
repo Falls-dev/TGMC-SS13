@@ -117,7 +117,10 @@
 
 /datum/action/ability/activable/xeno/drain/use_ability(mob/living/carbon/human/target_human)
 	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
-	var/heal_mult = narcissism ? narcissism.self_heal_mult : 1
+
+	var/heal_mult = 1
+	if(narcissism)
+		heal_mult = narcissism.self_heal_mult
 
 	if(target_human.stat == DEAD)
 		var/overheal_gain = 0
@@ -219,6 +222,7 @@
 /datum/action/ability/activable/xeno/transfusion/use_ability(atom/target)
 	var/mob/living/carbon/xenomorph/target_xeno = target
 	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/datum/status_effect/gorger/plasmogenesis/plasmogenesis = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_PLASMOGENESIS)
 	var/is_draining = !!narcissism
 	target_health = target_xeno.health
 
@@ -250,11 +254,14 @@
 		if(xeno_owner.overheal)
 			xeno_owner.balloon_alert(xeno_owner, "Overheal: [xeno_owner.overheal]/[xeno_owner.get_overheal_max()]")
 	else
-		target_xeno.heal_xeno_damage(heal_amount, FALSE)
+		var/final_heal = plasmogenesis ? (heal_amount * plasmogenesis.other_heal_mult) : heal_amount
+		target_xeno.heal_xeno_damage(final_heal, FALSE)
 		if(owner.client)
 			var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
 			personal_statistics.heals++
-		GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(heal_amount)
+		GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(final_heal)
+		if(plasmogenesis)
+			target_xeno.gain_plasma(target_xeno.maxHealth * plasmogenesis.plasma_heal_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 		if(target_xeno.overheal)
 			target_xeno.balloon_alert(xeno_owner, "Overheal: [target_xeno.overheal]/[target_xeno.get_overheal_max()]")
@@ -479,6 +486,7 @@
 	addtimer(CALLBACK(src, PROC_REF(stop_particles), aoe_particles), 0.5 SECONDS)
 
 	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/datum/status_effect/gorger/plasmogenesis/plasmogenesis = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_PLASMOGENESIS)
 	var/has_narcissism = !!narcissism
 	var/stolen_total = 0
 
@@ -500,8 +508,12 @@
 				to_chat(target_xeno, span_warning("[xeno_owner] drains vitality from us!"))
 				stolen_total += heal_amount
 			else
-				target_xeno.heal_xeno_damage(heal_amount, FALSE)
-				target_xeno.adjust_overheal(heal_amount)
+				var/mult = 1
+				if(plasmogenesis)
+					mult = (target_xeno == xeno_owner) ? plasmogenesis.self_heal_mult : plasmogenesis.other_heal_mult
+				var/final_heal = heal_amount * mult
+				target_xeno.heal_xeno_damage(final_heal, FALSE)
+				target_xeno.adjust_overheal(final_heal)
 				new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 				if(owner.client)
 					var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]

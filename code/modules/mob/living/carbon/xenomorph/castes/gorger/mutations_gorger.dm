@@ -8,6 +8,8 @@
 	cost = 10
 	icon_state = "xenobuff_attack"
 	status_effect_type = STATUS_EFFECT_GORGER_NARCISSISM
+	conflicting_base_names = list("Плазмогенез")
+	buff_desc = "Несовместимо с плазмогенезом"
 
 /atom/movable/screen/alert/status_effect/gorger/narcissism
 	name = "Самолюбие"
@@ -25,6 +27,7 @@
 	var/overheal_bonus = 250
 	var/speed_bonus = -0.15
 	var/self_heal_mult = 1.4
+	var/feast_heal_mult = 1.8
 
 /datum/status_effect/gorger/narcissism/on_apply()
 	if(!isxeno(owner))
@@ -71,3 +74,37 @@
 	if(link_action)
 		link_action.remove_action(xeno_owner)
 		qdel(link_action)
+
+/datum/xeno_mutation/gorger/plasmogenesis
+	name = "Плазмогенез"
+	desc = "Вы теряете 30% эффективности лечения других от способностей, но Transfusion и Feast дополнительно восстанавливают союзникам плазму."
+	cost = 10
+	icon_state = "xenobuff_generic"
+	status_effect_type = STATUS_EFFECT_GORGER_PLASMOGENESIS
+	conflicting_base_names = list("Самолюбие")
+	buff_desc = "Несовместимо с самолюбимем"
+
+/atom/movable/screen/alert/status_effect/gorger/plasmogenesis
+	name = "Плазмогенез"
+	desc = ""
+	icon_state = "xenobuff_generic"
+
+/datum/status_effect/gorger/plasmogenesis
+	id = "upgrade_gorger_plasmogenesis"
+	duration = -1
+	status_type = STATUS_EFFECT_UNIQUE
+	alert_type = /atom/movable/screen/alert/status_effect/gorger/plasmogenesis
+	var/mob/living/carbon/xenomorph/xeno_owner
+
+	var/other_heal_mult = 0.7
+	var/plasma_heal_pct = 0.08
+
+/datum/status_effect/gorger/plasmogenesis/on_apply()
+	if(!isxeno(owner))
+		return FALSE
+	xeno_owner = owner
+	return TRUE
+
+/datum/status_effect/gorger/plasmogenesis/on_remove()
+	xeno_owner = null
+	return ..()
