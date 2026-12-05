@@ -618,24 +618,24 @@
 	if(leftover_heal > 0)
 		owner_xeno.adjust_overheal(leftover_heal * 0.5)
 
-	if(plasma_mod >= HIGN_THRESHOLD)
-		owner_xeno.AdjustImmobilized(KNOCKDOWN_DURATION)
-		ADD_TRAIT(owner_xeno, TRAIT_HANDS_BLOCKED, src)
-		target.AdjustKnockdown(KNOCKDOWN_DURATION)
+		if(plasma_mod >= HIGN_THRESHOLD)
+			owner_xeno.AdjustImmobilized(KNOCKDOWN_DURATION)
+			ADD_TRAIT(owner_xeno, TRAIT_HANDS_BLOCKED, src)
+			target.AdjustKnockdown(KNOCKDOWN_DURATION)
 
-		if(do_after(owner_xeno, KNOCKDOWN_DURATION, IGNORE_HELD_ITEM, target))
-			owner_xeno.gain_plasma(plasma_gain_on_hit)
-			target.adjust_blood_volume(-30)
-			SEND_SIGNAL(target, COMSIG_XENO_CARNAGE_HIT, owner_xeno.xeno_caste.drain_plasma_gain, owner_xeno)
+			if(do_after(owner_xeno, KNOCKDOWN_DURATION, IGNORE_HELD_ITEM, target))
+				owner_xeno.gain_plasma(plasma_gain_on_hit)
+				target.adjust_blood_volume(-30)
+				SEND_SIGNAL(target, COMSIG_XENO_CARNAGE_HIT, owner_xeno.xeno_caste.drain_plasma_gain, owner_xeno)
 
-	if(owner_xeno.has_status_effect(STATUS_EFFECT_XENO_FEAST))
-		for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(owner_xeno, 4))
-			if(target_xeno == owner_xeno)
-				continue
-			var/heal_amount = healing_on_hit
-			target_xeno.heal_xeno_damage(heal_amount, FALSE)
-			new /obj/effect/temp_visual/telekinesis(get_turf(target_xeno))
-			to_chat(target_xeno, span_notice("You feel your wounds being restored by [owner_xeno]'s pheromones."))
+		if(owner_xeno.has_status_effect(STATUS_EFFECT_XENO_FEAST))
+			for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(owner_xeno, 4))
+				if(target_xeno == owner_xeno)
+					continue
+				var/heal_amount = healing_on_hit
+				target_xeno.heal_xeno_damage(heal_amount, FALSE)
+				new /obj/effect/temp_visual/telekinesis(get_turf(target_xeno))
+				to_chat(target_xeno, span_notice("You feel your wounds being restored by [owner_xeno]'s pheromones."))
 
 	owner_xeno.remove_status_effect(STATUS_EFFECT_XENO_CARNAGE)
 
