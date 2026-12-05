@@ -147,8 +147,9 @@
 		target_human.apply_damage(damage = 4, damagetype = BRUTE, def_zone = BODY_ZONE_HEAD, blocked = 0, sharp = TRUE, edge = FALSE, updating_health = TRUE)
 
 		var/drain_heal = GORGER_DRAIN_HEAL * heal_mult
-		xeno_owner.heal_xeno_damage(drain_heal, TRUE) // this define shitcoded proc errors if we have a define inside of a define
-		xeno_owner.adjust_overheal(drain_heal)
+		var/leftover_heal = xeno_owner.heal_xeno_damage(drain_heal, TRUE) // this define shitcoded proc errors if we have a define inside of a define
+		if(leftover_heal > 0)
+			xeno_owner.adjust_overheal(leftover_heal)
 		SEND_SIGNAL(target_human, COMSIG_XENO_DRAIN_HIT, xeno_owner.xeno_caste.drain_plasma_gain, xeno_owner);
 		xeno_owner.gain_plasma(xeno_owner.xeno_caste.drain_plasma_gain)
 
@@ -248,19 +249,21 @@
 		target_xeno.apply_damage(damage = heal_amount, damagetype = BRUTE, def_zone = BODY_ZONE_CHEST, updating_health = TRUE)
 		to_chat(target_xeno, span_warning("[xeno_owner] forcibly drains vitality from us!"))
 		var/stolen_heal = heal_amount * narcissism.self_heal_mult
-		xeno_owner.heal_xeno_damage(stolen_heal, FALSE)
-		GLOB.round_statistics.transfusion_overheal += xeno_owner.adjust_overheal(stolen_heal)
+		var/leftover_stolen = xeno_owner.heal_xeno_damage(stolen_heal, FALSE)
+		if(leftover_stolen > 0)
+			GLOB.round_statistics.transfusion_overheal += xeno_owner.adjust_overheal(leftover_stolen)
 		new /obj/effect/temp_visual/healing(get_turf(xeno_owner))
 		if(xeno_owner.overheal)
 			xeno_owner.balloon_alert(xeno_owner, "Overheal: [xeno_owner.overheal]/[xeno_owner.get_overheal_max()]")
 	else
 		var/final_heal = plasmogenesis ? (heal_amount * plasmogenesis.other_heal_mult) : heal_amount
-		target_xeno.heal_xeno_damage(final_heal, FALSE)
+		var/leftover_heal = target_xeno.heal_xeno_damage(final_heal, FALSE)
 		if(owner.client)
 			var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
 			personal_statistics.heals++
-		GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(final_heal)
-		if(plasmogenesis && target_xeno.xeno_caste)
+		if(leftover_heal > 0)
+			GLOB.round_statistics.transfusion_overheal += target_xeno.adjust_overheal(leftover_heal)
+		if(plasmogenesis && target_xeno.xeno_caste && !(target_xeno.xeno_caste.caste_flags & CASTE_PLASMADRAIN_IMMUNE))
 			target_xeno.gain_plasma(target_xeno.xeno_caste.plasma_max * plasmogenesis.plasma_transfusion_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 		if(target_xeno.overheal)
@@ -512,8 +515,9 @@
 				if(plasmogenesis && target_xeno != xeno_owner)
 					mult = plasmogenesis.other_heal_mult
 				var/final_heal = heal_amount * mult
-				target_xeno.heal_xeno_damage(final_heal, FALSE)
-				target_xeno.adjust_overheal(final_heal)
+				var/leftover_heal = target_xeno.heal_xeno_damage(final_heal, FALSE)
+				if(leftover_heal > 0)
+					target_xeno.adjust_overheal(leftover_heal)
 				new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 				if(owner.client)
 					var/datum/personal_statistics/personal_statistics = GLOB.personal_statistics_list[owner.ckey]
@@ -532,8 +536,9 @@
 
 	if(has_narcissism && stolen_total > 0)
 		var/self_heal = stolen_total * narcissism.self_heal_mult
-		xeno_owner.heal_xeno_damage(self_heal, FALSE)
-		xeno_owner.adjust_overheal(self_heal)
+		var/self_leftover = xeno_owner.heal_xeno_damage(self_heal, FALSE)
+		if(self_leftover > 0)
+			xeno_owner.adjust_overheal(self_leftover)
 		new /obj/effect/temp_visual/healing(get_turf(xeno_owner))
 
 ///Stops particle spawning, then gives existing particles time to fade out before deleting them.

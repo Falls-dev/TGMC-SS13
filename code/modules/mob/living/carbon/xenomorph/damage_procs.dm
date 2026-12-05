@@ -109,6 +109,7 @@
 		var/brute_heal = min(brute_loss, amount)
 		amount -= brute_heal
 		adjust_brute_loss(-brute_heal, TRUE, passive)
+	return amount
 
 /mob/living/carbon/xenomorph/adjust_brute_loss(amount, updating_health = FALSE, passive = FALSE)
 	var/list/amount_mod = list()

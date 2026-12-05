@@ -614,8 +614,9 @@
 /datum/status_effect/xeno_carnage/proc/do_carnage_slash(datum/source, mob/living/target, damage)
 	var/mob/living/carbon/xenomorph/owner_xeno = owner
 	var/owner_heal = healing_on_hit
-	owner_xeno.heal_xeno_damage(owner_heal, FALSE)
-	owner_xeno.adjust_overheal(owner_heal * 0.5)
+	var/leftover_heal = owner_xeno.heal_xeno_damage(owner_heal, FALSE)
+	if(leftover_heal > 0)
+		owner_xeno.adjust_overheal(leftover_heal * 0.5)
 
 	if(plasma_mod >= HIGN_THRESHOLD)
 		owner_xeno.AdjustImmobilized(KNOCKDOWN_DURATION)
@@ -689,8 +690,9 @@
 		self_mult = narcissism.feast_heal_mult
 
 	var/self_heal_amount = heal_amount * self_mult
-	xeno_owner.heal_xeno_damage(self_heal_amount, FALSE)
-	xeno_owner.adjust_overheal(self_heal_amount * 0.5)
+	var/self_leftover = xeno_owner.heal_xeno_damage(self_heal_amount, FALSE)
+	if(self_leftover > 0)
+		xeno_owner.adjust_overheal(self_leftover * 0.5)
 	xeno_owner.use_plasma(plasma_drain)
 
 	if(narcissism)
@@ -704,9 +706,10 @@
 			continue
 		if(target_xeno.faction != xeno_owner.faction)
 			continue
-		target_xeno.heal_xeno_damage(ally_heal_amount, FALSE)
-		target_xeno.adjust_overheal(ally_heal_amount * 0.5)
-		if(plasmogenesis && target_xeno.xeno_caste)
+		var/ally_leftover = target_xeno.heal_xeno_damage(ally_heal_amount, FALSE)
+		if(ally_leftover > 0)
+			target_xeno.adjust_overheal(ally_leftover * 0.5)
+		if(plasmogenesis && target_xeno.xeno_caste && !(target_xeno.xeno_caste.caste_flags & CASTE_PLASMADRAIN_IMMUNE))
 			target_xeno.gain_plasma(target_xeno.xeno_caste.plasma_max * plasmogenesis.plasma_heal_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 
