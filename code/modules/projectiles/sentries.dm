@@ -38,6 +38,10 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	var/firing
 	///Scan effect sound loop, when the turret is on
 	var/datum/looping_sound/sentry_scan/soundloop
+	///The idle scanning loop to create for this turret, if any.
+	var/scan_sound_type = /datum/looping_sound/sentry_scan
+	///The alert played before opening fire after a lull.
+	var/target_alert_sound = 'sound/items/turrets/turret_fire.ogg'
 
 //------------------------------------------------------------------
 //Setup and Deletion
@@ -45,7 +49,8 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 /obj/machinery/deployable/mounted/sentry/Initialize(mapload, obj/item/_internal_item, mob/deployer)
 	. = ..()
 	var/obj/item/weapon/gun/gun = get_internal_item()
-	soundloop = new(list(src))
+	if(scan_sound_type)
+		soundloop = new scan_sound_type(list(src))
 
 	iff_signal = gun?.sentry_iff_signal ? gun.sentry_iff_signal : initial(iff_signal)
 	if(deployer)
@@ -284,7 +289,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		visible_message(span_notice("[name] выключается и затихает."))
 		DISABLE_BITFIELD(gun.turret_flags, TURRET_ON)
 		gun?.set_target(null)
-		soundloop.stop()
+		soundloop?.stop()
 		set_light(0)
 		update_icon()
 		STOP_PROCESSING(SSobj, src)
@@ -293,7 +298,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		return
 
 	ENABLE_BITFIELD(gun?.turret_flags, TURRET_ON)
-	soundloop.start()
+	soundloop?.start()
 	visible_message(span_notice("[name] включается и начинает жужжать."))
 	set_light_range(initial(light_power))
 	set_light_color(initial(light_color))
@@ -476,7 +481,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 		return
 
 	if(world.time >= (last_fire + 20 SECONDS))
-		playsound(loc, 'sound/items/turrets/turret_fire.ogg', 50, TRUE, 20)
+		playsound(loc, target_alert_sound, 50, TRUE, 20)
 		sleep(5) //yes, its sleeping a bit before fire
 		if(QDELETED(src) || QDELETED(gun))
 			return
@@ -493,7 +498,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	if(HAS_TRAIT(gun, TRAIT_GUN_BURST_FIRING))
 		gun.set_target(target)
 		return
-	soundloop.stop()
+	soundloop?.stop()
 	gun.start_fire(src, target, bypass_checks = TRUE)
 	firing = TRUE
 	last_fire = world.time

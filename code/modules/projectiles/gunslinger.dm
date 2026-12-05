@@ -1,5 +1,5 @@
 #define GUNSLINGER_DEPLOY_COST 25
-#define GUNSLINGER_SALVAGE_COST 5
+#define GUNSLINGER_BIND_TIME (5 SECONDS)
 #define GUNSLINGER_REPAIR_AMOUNT 20
 #define GUNSLINGER_RELOAD_AMOUNT 20
 
@@ -14,25 +14,42 @@
 		slot_r_hand_str = 'icons/mob/inhands/equipment/gunslinger_right.dmi',
 	)
 	w_class = WEIGHT_CLASS_NORMAL
-	force = 12
+	force = 45
 	hitsound = 'sound/weapons/genhit2.ogg'
 	///The only wearer authorized to command this unit.
 	var/mob/living/carbon/human/wearer
 	///The deployed unit, if any.
 	var/obj/machinery/deployable/mounted/sentry/gunslinger/mini_sentry
+	///The folded turret, with its original magazine and remaining integrity.
+	var/obj/item/weapon/gun/sentry/mini/gunslinger/packed_sentry
+	///The living target whose damaging hits count toward the next critical hit.
+	var/datum/weakref/combo_target
+	var/combo_hits = 0
 
 /obj/item/gunslinger/examine(mob/user)
 	. = ..()
-	. += span_notice("Активируйте предмет в руке, чтобы закрепить его. ПКМ по соседней клетке устанавливает мини-турель за одну секунду и [GUNSLINGER_DEPLOY_COST] листов металла. ПКМ по самой турели разбирает её и возвращает металл с учётом оставшихся прочности и боезапаса и вычетом [GUNSLINGER_SALVAGE_COST] листов. ПКМ в другом месте отзывает турель без возврата металла. Удар по своей или дружественной мини-турели тратит один лист на ремонт и пополнение боезапаса. Удар по живой цели вызывает краткое замедление и стаггер на одну секунду.")
+	. += span_notice("Активируйте предмет в руке, чтобы закрепить или снять его. Каждое действие занимает пять секунд. Снятие руки уничтожает развёрнутую турель.")
+	. += span_notice("ПКМ по соседней клетке устанавливает мини-турель за одну секунду. Новая турель стоит [GUNSLINGER_DEPLOY_COST] листов металла. ПКМ по своей турели впритык складывает её в руку с оставшимися прочностью и патронами. Повторная установка сложенной турели бесплатна. ПКМ с расстояния или мимо турели уничтожает её со вспышкой.")
+	. += span_notice("Удар по своей или дружественной мини-турели тратит один лист на ремонт и пополнение боезапаса. Удар по живой цели вызывает краткое замедление и стаггер на одну секунду.")
+	. += span_notice("Третий удар, нанёсший урон одной и той же цели, наносит [initial(force) * 3] базового урона вместо [initial(force)]. После критического удара или при смене цели комбо начинается заново.")
 
 /obj/item/gunslinger/attack_self(mob/user)
 	. = ..()
-	if(. || wearer || !ishuman(user) || user.get_active_held_item() != src || user.incapacitated(TRUE) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
+	if(. || user.do_actions || !can_toggle_binding(user))
 		return
-	var/obj/item/gunslinger/other = user.get_inactive_held_item()
-	if(istype(other) && other.wearer)
-		user.balloon_alert(user, "Механическая рука уже установлена")
+	user.balloon_alert(user, wearer ? "Снимаете механическую руку..." : "Закрепляете механическую руку...")
+	if(!do_after(user, GUNSLINGER_BIND_TIME, NONE, src, BUSY_ICON_BUILD) || QDELETED(src) || !can_toggle_binding(user))
 		return
+	if(wearer)
+		UnregisterSignal(wearer, COMSIG_MOB_CLICK_RIGHT)
+		wearer = null
+		combo_hits = 0
+		REMOVE_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+		item_flags &= ~DELONDROP
+		if(mini_sentry)
+			destroy_deployed_sentry(user)
+		user.balloon_alert(user, "Механическая рука отвязана")
+		return TRUE
 	wearer = user
 	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
 	item_flags |= DELONDROP
@@ -40,11 +57,27 @@
 	user.balloon_alert(user, "Механическая рука закреплена")
 	return TRUE
 
+/obj/item/gunslinger/dropped(mob/user)
+	combo_hits = 0
+	return ..()
+
+/obj/item/gunslinger/proc/can_toggle_binding(mob/user)
+	if(!ishuman(user) || user.get_active_held_item() != src || user.incapacitated(TRUE) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
+		return FALSE
+	if(wearer)
+		return wearer == user
+	var/obj/item/gunslinger/other = user.get_inactive_held_item()
+	if(istype(other) && other.wearer)
+		user.balloon_alert(user, "Механическая рука уже установлена")
+		return FALSE
+	return TRUE
+
 /obj/item/gunslinger/Destroy()
 	if(wearer)
 		UnregisterSignal(wearer, COMSIG_MOB_CLICK_RIGHT)
 	wearer = null
 	QDEL_NULL(mini_sentry)
+	QDEL_NULL(packed_sentry)
 	return ..()
 
 /obj/item/gunslinger/proc/can_operate(mob/user)
@@ -54,8 +87,13 @@
 	SIGNAL_HANDLER
 	if(!can_operate(user) || !isturf(user.loc) || user.in_throw_mode)
 		return
+	if(LAZYACCESS(user.do_actions, src))
+		return COMSIG_MOB_CLICK_HANDLED
 	if(mini_sentry)
-		recall_sentry(user, target == mini_sentry)
+		if(target == mini_sentry && user.Adjacent(mini_sentry))
+			pack_sentry(user)
+		else
+			destroy_deployed_sentry(user)
 	else
 		INVOKE_ASYNC(src, PROC_REF(deploy_sentry), user, get_turf(target))
 	return COMSIG_MOB_CLICK_HANDLED
@@ -63,18 +101,20 @@
 /obj/item/gunslinger/proc/deploy_sentry(mob/user, turf/open/site)
 	if(user.do_actions || !can_deploy_at(user, site))
 		return
-	if(!spend_metal(user, GUNSLINGER_DEPLOY_COST, check_only = TRUE))
+	if(QDELETED(packed_sentry) && !spend_metal(user, GUNSLINGER_DEPLOY_COST, check_only = TRUE))
 		user.balloon_alert(user, "Нужно [GUNSLINGER_DEPLOY_COST] листов металла")
 		return
 	user.setDir(get_cardinal_dir(user, site))
 	if(!do_after(user, 1 SECONDS, NONE, src, BUSY_ICON_BUILD) || QDELETED(src) || !can_deploy_at(user, site))
 		return
-	if(!spend_metal(user, GUNSLINGER_DEPLOY_COST))
-		user.balloon_alert(user, "Нужно [GUNSLINGER_DEPLOY_COST] листов металла")
-		return
-
-	var/obj/item/weapon/gun/sentry/mini/gunslinger/gun = new(null, TRUE)
-	gun.fill_gun()
+	var/obj/item/weapon/gun/sentry/mini/gunslinger/gun = packed_sentry
+	if(QDELETED(gun))
+		if(!spend_metal(user, GUNSLINGER_DEPLOY_COST))
+			user.balloon_alert(user, "Нужно [GUNSLINGER_DEPLOY_COST] листов металла")
+			return
+		gun = new(null, TRUE)
+		gun.fill_gun()
+	packed_sentry = null
 	mini_sentry = new(site, gun, user, src)
 	mini_sentry.setDir(get_cardinal_dir(user, site))
 	mini_sentry.update_appearance()
@@ -95,31 +135,29 @@
 		return FALSE
 	return TRUE
 
-/obj/item/gunslinger/proc/recall_sentry(mob/user, salvage)
+/obj/item/gunslinger/proc/pack_sentry(mob/user)
+	var/obj/item/weapon/gun/sentry/mini/gunslinger/gun = mini_sentry.get_internal_item()
+	if(QDELETED(gun))
+		return
+	mini_sentry.set_on(FALSE)
+	gun.stop_fire()
+	gun.obj_integrity = mini_sentry.obj_integrity
+	gun.toggle_deployment_flag(FALSE)
+	gun.forceMove(src)
+	packed_sentry = gun
+	log_combat(user, mini_sentry, "packed up")
+	QDEL_NULL(mini_sentry)
+	user.balloon_alert(user, "Мини-турель сложена")
+
+/obj/item/gunslinger/proc/destroy_deployed_sentry(mob/user)
 	var/turf/recall_site = get_turf(mini_sentry)
-	var/refund_amount = 0
-	if(salvage)
-		var/obj/item/weapon/gun/gun = mini_sentry.get_internal_item()
-		var/integrity_fraction = clamp(mini_sentry.obj_integrity / mini_sentry.max_integrity, 0, 1)
-		var/ammo_fraction = gun?.max_rounds ? clamp(gun.rounds / gun.max_rounds, 0, 1) : 0
-		refund_amount = max(0, FLOOR(GUNSLINGER_DEPLOY_COST * (integrity_fraction + ammo_fraction) / 2, 1) - GUNSLINGER_SALVAGE_COST)
-	log_combat(user, mini_sentry, "recalled", addition = "(refunded [refund_amount] metal sheets)")
+	log_combat(user, mini_sentry, "destroyed")
 	QDEL_NULL(mini_sentry)
 	if(recall_site)
 		new /obj/effect/temp_visual/explosion(recall_site, 1, LIGHT_COLOR_LAVA, 15)
 		playsound(recall_site, 'sound/effects/explosion/micro1.ogg', 40, TRUE, SHORT_SOUND_RANGE)
 
-	if(!refund_amount)
-		user.balloon_alert(user, "Турель отозвана без возврата металла")
-		return
-	var/obj/item/stack/sheet/metal/refund = new(null, refund_amount)
-	for(var/obj/item/stack/sheet/metal/stack as anything in user.get_all_contents_type(/obj/item/stack/sheet/metal))
-		refund.merge(stack)
-		if(QDELETED(refund))
-			break
-	if(!QDELETED(refund))
-		user.put_in_hands(refund)
-	user.balloon_alert(user, "Турель отозвана. Возвращено металла: [refund_amount]")
+	user.balloon_alert(user, "Мини-турель уничтожена")
 
 /obj/item/gunslinger/proc/spend_metal(mob/user, cost, check_only = FALSE)
 	var/list/stacks = user.get_all_contents_type(/obj/item/stack/sheet/metal)
@@ -149,11 +187,15 @@
 	var/obj/item/ammo_magazine/magazine = gun.chamber_items[1]
 	var/repair = min(GUNSLINGER_REPAIR_AMOUNT, sentry.max_integrity - sentry.obj_integrity)
 	var/refill = min(GUNSLINGER_RELOAD_AMOUNT, gun.max_rounds - gun.rounds)
+	user.changeNext_move(CLICK_CD_MELEE)
+	user.do_attack_animation(sentry, used_item = src)
 	if(repair <= 0 && refill <= 0)
 		user.balloon_alert(user, "Турель исправна и заряжена")
+		playsound(sentry, 'sound/items/turrets/gunslinger/service_fail.ogg', 35, FALSE, SHORT_SOUND_RANGE)
 		return TRUE
 	if(!spend_metal(user, 1))
 		user.balloon_alert(user, "Нужен лист металла")
+		playsound(sentry, 'sound/items/turrets/gunslinger/service_fail.ogg', 35, FALSE, SHORT_SOUND_RANGE)
 		return TRUE
 	if(repair > 0)
 		sentry.repair_damage(repair, user)
@@ -163,16 +205,33 @@
 			gun.cycle(after_fire = FALSE)
 		gun.update_ammo_count()
 	sentry.update_appearance()
-	user.changeNext_move(CLICK_CD_MELEE)
-	user.do_attack_animation(sentry, used_item = src)
-	playsound(sentry, 'sound/weapons/tap.ogg', 35, TRUE)
+	playsound(sentry, pick('sound/items/turrets/gunslinger/service_success1.ogg', 'sound/items/turrets/gunslinger/service_success2.ogg'), 35, FALSE, SHORT_SOUND_RANGE)
 	return TRUE
 
 /obj/item/gunslinger/attack(mob/living/target, mob/living/user)
+	if(QDELETED(target))
+		return FALSE
+	if(combo_target?.resolve() != target)
+		combo_target = WEAKREF(target)
+		combo_hits = 0
+	var/critical_hit = combo_hits == 2
+	var/normal_force = force
+	var/normal_hitsound = hitsound
+	if(critical_hit)
+		force = normal_force * 3
+		hitsound = null
 	// A fully blocked hit can still return TRUE, so require an increase in brute damage before applying effects.
 	var/previous_brute_loss = target.get_brute_loss()
 	. = ..()
-	if(!. || QDELETED(target) || target.stat == DEAD || target.get_brute_loss() <= previous_brute_loss)
+	force = normal_force
+	hitsound = normal_hitsound
+	if(!. || QDELETED(target) || target.get_brute_loss() <= previous_brute_loss)
+		return
+	combo_hits = critical_hit ? 0 : combo_hits + 1
+	if(critical_hit)
+		user.balloon_alert(user, "Критический удар!")
+		playsound(user, 'sound/items/turrets/gunslinger/critical_hit.ogg', 40, FALSE, SHORT_SOUND_RANGE)
+	if(target.stat == DEAD)
 		return
 	target.Stagger(1 SECONDS)
 	target.add_slowdown(1)
@@ -201,6 +260,8 @@
 /obj/machinery/deployable/mounted/sentry/gunslinger
 	density = FALSE
 	obj_flags = CAN_BE_HIT|BLOCKS_CONSTRUCTION
+	scan_sound_type = null
+	target_alert_sound = 'sound/items/turrets/gunslinger/spot.ogg'
 	///The prosthesis that built this unit.
 	var/obj/item/gunslinger/controller
 
@@ -212,7 +273,7 @@
 	gun.forceMove(src)
 	gun.toggle_deployment_flag(TRUE)
 	max_integrity = gun.max_integrity
-	obj_integrity = max_integrity
+	obj_integrity = gun.obj_integrity
 
 /obj/machinery/deployable/mounted/sentry/gunslinger/Destroy()
 	if(controller?.mini_sentry == src)
@@ -247,6 +308,6 @@
 	return TRUE
 
 #undef GUNSLINGER_DEPLOY_COST
-#undef GUNSLINGER_SALVAGE_COST
+#undef GUNSLINGER_BIND_TIME
 #undef GUNSLINGER_REPAIR_AMOUNT
 #undef GUNSLINGER_RELOAD_AMOUNT

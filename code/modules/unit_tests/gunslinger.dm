@@ -10,7 +10,10 @@
 	var/obj/item/gunslinger/glove = allocate(/obj/item/gunslinger)
 	TEST_ASSERT(engineer.put_in_active_hand(glove), "Could not equip the Gunslinger.")
 	engineer.next_click = world.time - 1
-	engineer.ClickOn(glove, start, "left=1")
+	ASYNC
+		engineer.ClickOn(glove, start, "left=1")
+	TEST_ASSERT(!HAS_TRAIT(glove, TRAIT_NODROP), "Binding should wait for the timed action.")
+	sleep(5.2 SECONDS)
 	TEST_ASSERT(HAS_TRAIT(glove, TRAIT_NODROP), "Activating the Gunslinger should bind it to the hand.")
 	TEST_ASSERT(!engineer.dropItemToGround(glove), "A bound Gunslinger could be dropped.")
 
@@ -59,7 +62,9 @@
 	var/obj/item/gunslinger/ally_glove = allocate(/obj/item/gunslinger, ally_site)
 	TEST_ASSERT(ally.put_in_active_hand(ally_glove), "Could not equip the ally's Gunslinger.")
 	ally.next_click = world.time - 1
-	ally.ClickOn(ally_glove, ally_site, "left=1")
+	ASYNC
+		ally.ClickOn(ally_glove, ally_site, "left=1")
+	sleep(5.2 SECONDS)
 	var/obj/item/stack/sheet/metal/ally_metal = allocate(/obj/item/stack/sheet/metal, ally, 2)
 	ally.next_click = world.time - 1
 	ally.ClickOn(sentry, site, "left=1")
@@ -71,31 +76,20 @@
 
 	engineer.next_click = world.time - 1
 	engineer.ClickOn(sentry, site, "right=1")
-	TEST_ASSERT(QDELETED(sentry) && QDELETED(gun), "Recall should remove the sentry and its gun.")
-	TEST_ASSERT_NULL(glove.mini_sentry, "Recall should free the deployment slot.")
-	TEST_ASSERT_EQUAL(first.get_amount(), 12, "90% integrity and 20% ammunition should refund 8 sheets.")
-	TEST_ASSERT(locate(/obj/effect/temp_visual/explosion) in site, "Recall should show an explosion at the sentry's tile.")
+	TEST_ASSERT(QDELETED(sentry) && !QDELETED(gun), "An adjacent pickup should keep the turret's gun.")
+	TEST_ASSERT_NULL(glove.mini_sentry, "Packing should free the deployment slot.")
+	TEST_ASSERT_EQUAL(gun.loc, glove, "The packed turret should be stored in the Gunslinger.")
+	TEST_ASSERT_EQUAL(first.get_amount(), 4, "Packing should not refund any metal.")
 
-	allocate(/obj/item/stack/sheet/metal, engineer, 14)
 	engineer.next_click = world.time - 1
 	engineer.ClickOn(site, site, "right=1")
 	sleep(1.2 SECONDS)
 	sentry = glove.mini_sentry
-	TEST_ASSERT_NOTNULL(sentry, "The sentry should redeploy after recall.")
-	gun = sentry.get_internal_item()
-	TEST_ASSERT_EQUAL(sentry.obj_integrity, 100, "The newly built sentry should have full integrity.")
-	TEST_ASSERT_EQUAL(gun.rounds, 100, "The newly built sentry should have a full magazine.")
-	engineer.next_click = world.time - 1
-	engineer.ClickOn(sentry, site, "right=1")
-	TEST_ASSERT_EQUAL(first.get_amount(), 21, "Direct recall at full integrity and ammo should refund 20 sheets.")
-
-	TEST_ASSERT(first.add(5), "Could not restock the test engineer.")
-	engineer.next_click = world.time - 1
-	engineer.ClickOn(site, site, "right=1")
-	sleep(1.2 SECONDS)
-	sentry = glove.mini_sentry
-	TEST_ASSERT_NOTNULL(sentry, "The sentry should deploy again after restocking.")
-	gun = sentry.get_internal_item()
+	TEST_ASSERT_NOTNULL(sentry, "A packed sentry should redeploy without enough metal to build a new one.")
+	TEST_ASSERT_EQUAL(sentry.get_internal_item(), gun, "Redeployment should reuse the original gun.")
+	TEST_ASSERT_EQUAL(sentry.obj_integrity, 90, "Redeployment should preserve remaining integrity.")
+	TEST_ASSERT_EQUAL(gun.rounds, 20, "Redeployment should preserve remaining ammunition.")
+	TEST_ASSERT_EQUAL(first.get_amount(), 4, "Redeploying a packed turret should be free.")
 	TEST_ASSERT(!sentry.scan(), "The sentry should ignore the nearby engineer.")
 	var/turf/hostile_site = get_step(site, EAST)
 	var/mob/living/carbon/xenomorph/drone/hostile = allocate(/mob/living/carbon/xenomorph/drone, hostile_site)
@@ -110,9 +104,51 @@
 	TEST_ASSERT(!hostile.IsSlowed(), "Standard slowdown recovery should clear the penalty.")
 	sentry.sentry_start_fire()
 	sleep(1 SECONDS)
-	TEST_ASSERT(gun.rounds < 100, "The sentry should fire using the built-in magazine.")
+	TEST_ASSERT(gun.rounds < 20, "The sentry should fire using the remaining ammunition.")
+	engineer.forceMove(get_step(ally_site, NORTH))
 	engineer.next_click = world.time - 1
-	engineer.ClickOn(start, start, "right=1")
-	TEST_ASSERT(QDELETED(sentry) && QDELETED(gun), "Clicking elsewhere should still recall the sentry.")
-	TEST_ASSERT_NULL(glove.mini_sentry, "Remote recall should free the deployment slot.")
-	TEST_ASSERT_EQUAL(first.get_amount(), 1, "Remote recall should not refund metal.")
+	engineer.ClickOn(sentry, site, "right=1")
+	TEST_ASSERT(QDELETED(sentry) && QDELETED(gun), "A distant click should destroy the deployed sentry and its gun.")
+	TEST_ASSERT_NULL(glove.packed_sentry, "A distant click should not pack the turret.")
+	TEST_ASSERT(locate(/obj/effect/temp_visual/explosion) in site, "Remote destruction should show an explosion at the sentry's tile.")
+	TEST_ASSERT_EQUAL(first.get_amount(), 4, "Remote destruction should not refund metal.")
+
+	engineer.forceMove(start)
+	engineer.next_click = world.time - 1
+	engineer.ClickOn(site, site, "right=1")
+	TEST_ASSERT(!engineer.do_actions, "A replacement should require enough metal to build.")
+	TEST_ASSERT(first.add(25), "Could not restock the test engineer.")
+	engineer.next_click = world.time - 1
+	engineer.ClickOn(site, site, "right=1")
+	sleep(1.2 SECONDS)
+	sentry = glove.mini_sentry
+	TEST_ASSERT_NOTNULL(sentry, "The Gunslinger should build a replacement after destruction.")
+	TEST_ASSERT_EQUAL(first.get_amount(), 4, "A replacement should cost 25 sheets.")
+	qdel(hostile)
+	engineer.next_click = world.time - 1
+	ASYNC
+		engineer.ClickOn(glove, start, "left=1")
+	TEST_ASSERT(HAS_TRAIT(glove, TRAIT_NODROP), "Unbinding should wait for the timed action.")
+	TEST_ASSERT(!QDELETED(sentry), "The deployed turret should survive until unbinding finishes.")
+	sleep(5.2 SECONDS)
+	TEST_ASSERT(QDELETED(sentry), "Unbinding should destroy a deployed turret.")
+	TEST_ASSERT_NULL(glove.packed_sentry, "Unbinding should not pack a deployed turret.")
+	TEST_ASSERT(!HAS_TRAIT(glove, TRAIT_NODROP), "Unbinding should remove the Gunslinger's drop restriction.")
+	TEST_ASSERT(engineer.dropItemToGround(glove) && !QDELETED(glove), "An unbound Gunslinger should drop intact.")
+
+	TEST_ASSERT(engineer.put_in_active_hand(glove), "Could not equip the Gunslinger for the combo test.")
+	engineer.skills = engineer.skills.setRating(melee_weapons = 0)
+	var/mob/living/carbon/xenomorph/drone/first_target = allocate(/mob/living/carbon/xenomorph/drone, site)
+	var/mob/living/carbon/xenomorph/drone/second_target = allocate(/mob/living/carbon/xenomorph/drone, get_step(start, NORTH))
+	first_target.soft_armor = first_target.soft_armor.setRating(melee = 0)
+	second_target.soft_armor = second_target.soft_armor.setRating(melee = 0)
+	var/list/targets = list(first_target, first_target, second_target, second_target, second_target, second_target, first_target)
+	var/list/expected_damage = list(45, 45, 45, 45, 135, 45, 45)
+	for(var/index in 1 to length(targets))
+		var/mob/living/target = targets[index]
+		var/previous_damage = target.get_brute_loss()
+		engineer.next_click = world.time - 1
+		engineer.next_move = world.time - 1
+		engineer.ClickOn(target, target.loc, "left=1")
+		TEST_ASSERT_EQUAL(target.get_brute_loss() - previous_damage, expected_damage[index], "Unexpected damage on combo hit [index].")
+		TEST_ASSERT_EQUAL(glove.force, 45, "Critical bonus should not persist after an attack.")
