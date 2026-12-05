@@ -54,6 +54,7 @@
 		/obj/item/mortal_shell/smoke,
 		/obj/item/mortal_shell/flare,
 		/obj/item/mortal_shell/plasmaloss,
+		/obj/item/mortal_shell/custom,
 	)
 
 	///Used for remote targeting by AI
@@ -266,6 +267,9 @@
 	var/atom/movable/projectile/shell = new /atom/movable/projectile(loc)
 	var/datum/ammo/ammo = GLOB.ammo_list[arty_shell.ammo_type]
 	shell.generate_bullet(ammo)
+	if(istype(arty_shell, /obj/item/mortal_shell/custom))
+		var/obj/item/mortal_shell/custom/custom_shell = arty_shell
+		custom_shell.load_projectile(shell)
 	var/shell_range = min(get_dist_euclidean(src, target), ammo.max_range)
 	shell.fire_at(target, null, src, shell_range, ammo.shell_speed)
 

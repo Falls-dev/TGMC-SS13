@@ -646,6 +646,10 @@ Note that this means that snipers will have a slowdown of 3, due to the scope
 //Adding in the rocket backblast. The tile behind the specialist gets blasted hard enough to down and slightly wound anyone
 /obj/item/weapon/gun/launcher/rocket/apply_gun_modifiers(atom/movable/projectile/projectile_to_fire, atom/target)
 	. = ..()
+	//the launcher ejects the tube after the shot, the projectile keeps a custom rocket (its warhead goes off on impact)
+	var/obj/item/loaded_rocket = length(chamber_items) ? chamber_items[current_chamber_position] : null
+	if(istype(loaded_rocket, /obj/item/ammo_magazine/rocket/custom))
+		projectile_to_fire.custom_rocket = loaded_rocket
 	var/turf/blast_source = get_turf(src)
 	var/thrown_dir = REVERSE_DIR(get_dir(blast_source, target))
 	var/turf/backblast_loc = get_step(blast_source, thrown_dir)
