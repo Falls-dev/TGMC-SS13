@@ -72,6 +72,12 @@
 	icon_state = "workshop"
 
 
+/// Ordnance Technician workshop (replaced the experimental firing range). Its own area so it keeps its own APC; engineering minimap colour comes from the parent
+/area/mainship/engineering/ordnance_workshop
+	name = "Ordnance Workshop"
+	icon_state = "workshop"
+
+
 /area/mainship/engineering/engine_core
 	name = "Engine Reactor Core Room"
 	icon_state = "coreroom"

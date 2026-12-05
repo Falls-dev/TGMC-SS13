@@ -133,6 +133,7 @@ GLOBAL_LIST_INIT(playable_icons, list(
 	"spiderling",
 	"spitter",
 	"st",
+	"ot",
 	"staffofficer",
 	"synth",
 	"warlock",

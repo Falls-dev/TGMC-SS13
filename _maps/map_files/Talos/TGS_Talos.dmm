@@ -1,4 +1,136 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/effect/decal/cleanable/liquid_fuel,
+/obj/effect/turf_decal/warning_stripes/cargo,
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/hangar)
+"aab" = (
+/obj/machinery/camera/autoname{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/cargo,
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/hangar)
+"aac" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/machinery/camera/autoname{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/cargo,
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/hangar)
+"aae" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/thin,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aag" = (
+/obj/structure/closet/secure_closet/engineering_welding/ot_materials,
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
+"aai" = (
+/obj/machinery/door/firedoor,
+/obj/effect/turf_decal/warning_stripes/fulltile,
+/obj/machinery/door/airlock/colony/engineering{
+	dir = 2
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"aaj" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/landmark/start/job/ordnance_tech,
+/turf/open/floor/mainship/orange{
+	dir = 8
+	},
+/area/mainship/engineering/ordnance_workshop)
+"aak" = (
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
+"aal" = (
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/obj/structure/cable,
+/turf/closed/wall/mainship/talos,
+/area/mainship/engineering/ordnance_workshop)
+"aao" = (
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
+	dir = 1
+	},
+/obj/machinery/door/poddoor/shutters/mainship{
+	dir = 2;
+	id = "ot_workshop";
+	name = "\improper Armory Shutters"
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aar" = (
+/obj/structure/table/mainship,
+/obj/machinery/door/window/secure/engineering{
+	dir = 2
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aaC" = (
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"aaD" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"aaE" = (
+/obj/effect/ai_node,
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"aaG" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/machinery/camera/autoname{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"aaH" = (
+/obj/effect/turf_decal/siding/metal{
+	dir = 1
+	},
+/obj/structure/sign/semiotic/firingrange{
+	pixel_x = 8;
+	pixel_y = 24
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/starboard_hallway)
+"aaI" = (
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
+	dir = 6
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aaJ" = (
+/obj/machinery/light/mainship{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/metal{
+	dir = 1
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/starboard_hallway)
 "aaK" = (
 /obj/effect/decal/cleanable/liquid_fuel,
 /obj/structure/largecrate/random,
@@ -19,6 +151,16 @@
 	},
 /turf/open/floor/plating/mainship/reinforced,
 /area/shuttle/vehicle_supply)
+"aaM" = (
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aaN" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
 "aaO" = (
 /obj/structure/sign/semiotic/security{
 	pixel_x = 8;
@@ -28,6 +170,67 @@
 	dir = 6
 	},
 /area/mainship/command/cic)
+"aaQ" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer1/alt{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aaR" = (
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
+	dir = 10
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aaS" = (
+/obj/machinery/camera/autoname,
+/obj/effect/turf_decal/siding/metal{
+	dir = 1
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/starboard_hallway)
+"aaT" = (
+/obj/effect/turf_decal/siding/metal{
+	dir = 1
+	},
+/obj/structure/sign/semiotic/east{
+	pixel_x = 15;
+	pixel_y = 24
+	},
+/obj/structure/sign/semiotic/high_voltage{
+	pixel_y = 24
+	},
+/turf/open/floor/mainship/metal,
+/area/mainship/hallways/starboard_hallway)
+"aaZ" = (
+/obj/structure/bed/chair/office/dark,
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
+"aba" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc/mainship{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/thin,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abb" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/reagent_dispensers/fueltank,
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
+"abc" = (
+/obj/effect/turf_decal/warning_stripes/thin{
+	dir = 8
+	},
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
 "abd" = (
 /obj/structure/bed,
 /obj/item/bedsheet/captain,
@@ -40,9 +243,161 @@
 	},
 /turf/open/floor/mainship/floor,
 /area/mainship/living/basketball)
+"abf" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abg" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/table/mainship,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abh" = (
+/obj/machinery/firealarm{
+	dir = 8
+	},
+/obj/machinery/camera/autoname{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abi" = (
+/obj/structure/reagent_dispensers/watertank,
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
+"abj" = (
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer3{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/obj/structure/bed/chair/office/dark{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abk" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/alt{
+	dir = 8
+	},
+/obj/structure/table/mainship,
+/obj/machinery/computer/demo_sim{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abl" = (
+/obj/structure/table/mainship,
+/obj/item/demolitions_scanner,
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
+"abm" = (
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/machinery/ordnance_lathe,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abn" = (
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/structure/table/mainship,
+/obj/machinery/reagentgrinder/industrial,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abo" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/machinery/chem_master/industry_mixer,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abp" = (
+/obj/effect/turf_decal/warning_stripes/thin,
+/obj/structure/rack,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abq" = (
+/obj/item/stack/sheet/glass/glass/large_stack,
+/obj/structure/rack,
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"abr" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/obj/structure/rack,
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
+"abs" = (
+/obj/machinery/door_control/mainship/engineering{
+	id = "ot_workshop"
+	},
+/obj/structure/rack,
+/turf/open/floor/mainship/metal,
+/area/mainship/engineering/ordnance_workshop)
 "abt" = (
 /turf/closed/wall/mainship/outer/talos,
 /area/mainship/command/cic)
+"abu" = (
+/obj/structure/closet/secure_closet/freezer/industry,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abv" = (
+/obj/machinery/light/mainship{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abw" = (
+/obj/structure/reagent_dispensers/fueltank/ot_flammable/methane,
+/obj/structure/window,
+/obj/structure/window{
+	dir = 4
+	},
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abx" = (
+/obj/structure/reagent_dispensers/fueltank/ot_flammable/ethanol,
+/obj/structure/window,
+/obj/structure/window{
+	dir = 8
+	},
+/obj/structure/window{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"aby" = (
+/obj/structure/reagent_dispensers/fueltank/ot_flammable/oxygen,
+/obj/structure/window{
+	dir = 4
+	},
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abz" = (
+/obj/structure/reagent_dispensers/fueltank/ot_flammable/hydrogen,
+/obj/structure/window{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
 "abA" = (
 /obj/effect/turf_decal/woodsiding{
 	dir = 8
@@ -52,6 +407,16 @@
 	},
 /turf/open/floor/carpet,
 /area/mainship/living/commandbunks)
+"abB" = (
+/obj/structure/window{
+	dir = 4
+	},
+/obj/structure/window/framed,
+/obj/structure/window/framed{
+	dir = 1
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
 "abC" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -70,6 +435,76 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/bow_hallway)
+"abE" = (
+/obj/structure/window{
+	dir = 8
+	},
+/obj/structure/window/framed,
+/obj/structure/window/framed{
+	dir = 1
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abF" = (
+/obj/machinery/camera/autoname{
+	dir = 8
+	},
+/obj/structure/reagent_dispensers/ot_tank/custom,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abG" = (
+/obj/structure/window{
+	dir = 4
+	},
+/obj/structure/reagent_dispensers/ot_tank/sacid,
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abH" = (
+/obj/structure/window{
+	dir = 8
+	},
+/obj/structure/reagent_dispensers/ot_tank/ammonia,
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abI" = (
+/obj/machinery/light/mainship{
+	dir = 4
+	},
+/obj/structure/reagent_dispensers/ot_tank/custom,
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abJ" = (
+/obj/structure/reagent_dispensers/fueltank,
+/obj/structure/window/framed{
+	dir = 1
+	},
+/obj/structure/window/framed{
+	dir = 4
+	},
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
+"abK" = (
+/obj/structure/reagent_dispensers/ot_tank/pacid,
+/obj/structure/window/framed{
+	dir = 1
+	},
+/obj/structure/window/framed{
+	dir = 8
+	},
+/obj/effect/turf_decal/warning_stripes/box/small{
+	dir = 8
+	},
+/turf/open/floor/mainship/metal/full,
+/area/mainship/engineering/ordnance_workshop)
 "abO" = (
 /obj/effect/turf_decal/woodsiding{
 	dir = 10
@@ -445,12 +880,6 @@
 /obj/effect/ai_node,
 /turf/open/floor/plating,
 /area/mainship/hull/port_hull)
-"alg" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/alt{
-	dir = 8
-	},
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "als" = (
 /obj/machinery/marine_selector/clothes/medic,
 /turf/open/floor/mainship/metal,
@@ -799,19 +1228,6 @@
 /obj/machinery/holopad,
 /turf/open/floor/mainship,
 /area/mainship/command/telecomms)
-"asR" = (
-/obj/machinery/light/mainship{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/metal{
-	dir = 1
-	},
-/obj/structure/sign/semiotic/firingrange{
-	pixel_x = 8;
-	pixel_y = 24
-	},
-/turf/open/floor/mainship/metal,
-/area/mainship/hallways/starboard_hallway)
 "atw" = (
 /obj/item/clothing/mask/rebreather/scarf,
 /obj/structure/closet/secure_closet/pilot_officer,
@@ -956,10 +1372,6 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/command/self_destruct)
-"awD" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "axb" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/window/reinforced{
@@ -1062,14 +1474,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk/dark,
 /area/mainship/hallways/starboard_hallway)
-"azk" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "azn" = (
 /obj/machinery/door/poddoor/mainship/ammo{
 	dir = 2;
@@ -1511,13 +1915,6 @@
 	},
 /turf/open/floor/mainship/metal/full,
 /area/mainship/hallways/bow_hallway)
-"aJs" = (
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/obj/structure/largecrate/guns/merc,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "aJT" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/mainship,
@@ -3011,15 +3408,7 @@
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
-"bJi" = (
-/obj/effect/turf_decal/warning_stripes/thin{
-	dir = 8
-	},
-/obj/structure/largecrate/random/case/small,
-/obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "bJH" = (
 /obj/effect/spawner/random/misc/plant,
 /turf/open/floor/mainship/metal/full,
@@ -3258,7 +3647,7 @@
 /obj/effect/ai_node,
 /obj/effect/turf_decal/warning_stripes/thin,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "bQz" = (
 /obj/structure/window/framed/mainship/talos,
 /obj/machinery/door/poddoor/mainship/open{
@@ -3781,7 +4170,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "cfA" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
@@ -3864,20 +4253,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating/plating_catwalk/dark,
 /area/mainship/hallways/hangar)
-"chK" = (
-/obj/machinery/camera/autoname,
-/obj/effect/turf_decal/siding/metal{
-	dir = 1
-	},
-/obj/structure/sign/semiotic/east{
-	pixel_x = 15;
-	pixel_y = 24
-	},
-/obj/structure/sign/semiotic/high_voltage{
-	pixel_y = 24
-	},
-/turf/open/floor/mainship/metal,
-/area/mainship/hallways/starboard_hallway)
 "chQ" = (
 /obj/structure/bed,
 /obj/structure/bed{
@@ -6825,13 +7200,6 @@
 /obj/effect/turf_decal/warning_stripes/fulltile,
 /turf/open/floor/mainship/metal,
 /area/mainship/squads/delta)
-"dWL" = (
-/obj/machinery/vending/weapon,
-/obj/machinery/light/mainship{
-	dir = 8
-	},
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
 "dXc" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/alt,
 /turf/open/floor/mainship/silver/full,
@@ -7032,11 +7400,6 @@
 /obj/effect/ai_node,
 /turf/open/floor/plating,
 /area/mainship/hull/starboard_hull)
-"efv" = (
-/obj/structure/target_stake,
-/obj/item/target,
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "efF" = (
 /obj/effect/turf_decal/siding/metal{
 	dir = 1
@@ -7307,7 +7670,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "emR" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -8318,10 +8681,6 @@
 /obj/structure/largecrate/random/case/small,
 /turf/open/floor/prison/cleanmarked,
 /area/mainship/hallways/hangar/droppod)
-"eQp" = (
-/obj/structure/barricade/folding,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "eQx" = (
 /turf/open/floor/mainship/red/full,
 /area/mainship/command/cic)
@@ -8647,17 +9006,6 @@
 /obj/structure/cable,
 /turf/template_noop,
 /area/template_noop)
-"eZi" = (
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/machinery/power/apc/mainship{
-	dir = 8
-	},
-/obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "eZv" = (
 /obj/machinery/light/mainship{
 	dir = 4
@@ -9004,13 +9352,6 @@
 /obj/structure/bed/namaz,
 /turf/open/floor/plating,
 /area/mainship/command/airoom)
-"fhn" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 6
-	},
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "fht" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
 	dir = 8
@@ -9499,15 +9840,6 @@
 /obj/structure/bed/chair,
 /turf/open/floor/mainship/metal,
 /area/mainship/squads/charlie)
-"fvl" = (
-/obj/machinery/computer/cryopod{
-	dir = 8
-	},
-/obj/structure/sign/semiotic/terminal{
-	pixel_x = -17
-	},
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
 "fvD" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
@@ -9587,7 +9919,7 @@
 "fzh" = (
 /obj/machinery/holopad,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "fzo" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
@@ -9676,7 +10008,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "fBT" = (
 /turf/open/floor/mainship/emerald{
 	dir = 8
@@ -9803,7 +10135,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "fIZ" = (
 /obj/machinery/camera/autoname{
 	dir = 1
@@ -11420,7 +11752,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "gOe" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
@@ -11530,7 +11862,7 @@
 /area/mainship/command/airoom)
 "gSL" = (
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "gTm" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/alt{
 	dir = 1
@@ -11766,17 +12098,6 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/aft_hallway)
-"hct" = (
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/structure/cable,
-/obj/machinery/door/firedoor,
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "hdu" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer1/alt{
 	dir = 8
@@ -11992,13 +12313,6 @@
 /obj/item/clothing/head/det_hat,
 /turf/open/floor/wood,
 /area/mainship/hallways/aft_hallway)
-"hkB" = (
-/obj/structure/reagent_dispensers/fueltank,
-/obj/structure/sign/semiotic/fire_haz{
-	pixel_x = -17
-	},
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
 "hkD" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer3{
 	dir = 1
@@ -12821,7 +13135,7 @@
 "hLH" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "hMu" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -13510,13 +13824,6 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/hull/port_hull)
-"ijr" = (
-/obj/structure/target_stake,
-/obj/item/target,
-/turf/open/floor/plating/mainship/striped{
-	dir = 8
-	},
-/area/mainship/shipboard/ex_firing_range)
 "ijs" = (
 /obj/effect/turf_decal/siding/metal{
 	dir = 4
@@ -13968,13 +14275,6 @@
 /obj/structure/dropship_equipment/shuttle/sentry_holder,
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/hangar)
-"iAh" = (
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer3{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "iAH" = (
 /obj/item/clothing/head/warning_cone,
 /turf/open/floor/plating,
@@ -13994,12 +14294,6 @@
 /obj/effect/turf_decal/warning_stripes/fulltile,
 /turf/open/floor/mainship/metal,
 /area/mainship/squads/delta)
-"iBl" = (
-/obj/structure/table/mainship,
-/obj/effect/spawner/random/weaponry/gun/rifles,
-/obj/effect/spawner/random/weaponry/gun/rifles,
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
 "iBB" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
 	dir = 8
@@ -14044,10 +14338,6 @@
 /obj/effect/spawner/random/misc/structure/barrel,
 /turf/open/floor/prison/cleanmarked,
 /area/mainship/hallways/hangar/droppod)
-"iCk" = (
-/obj/machinery/marine_selector/clothes,
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
 "iCT" = (
 /obj/machinery/light/mainship/small{
 	dir = 1
@@ -15639,14 +15929,6 @@
 	},
 /turf/open/floor/mainship/red/full,
 /area/mainship/hallways/hangar)
-"jwX" = (
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/turf/open/floor/plating/mainship/striped{
-	dir = 4
-	},
-/area/mainship/shipboard/ex_firing_range)
 "jwY" = (
 /obj/structure/disposalpipe/junction/flipped{
 	dir = 4
@@ -15723,10 +16005,6 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/aft_hallway)
-"jBf" = (
-/obj/effect/ai_node,
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "jBI" = (
 /obj/machinery/door/airlock/mainship/marine/requisitions{
 	name = "\improper Requisition's Office"
@@ -15835,17 +16113,6 @@
 /obj/effect/decal/cleanable/liquid_fuel,
 /turf/open/floor/plating/mainship/reinforced,
 /area/mainship/hallways/hangar)
-"jGw" = (
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/obj/machinery/camera/autoname{
-	dir = 8
-	},
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/obj/structure/table/black,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "jGR" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/warning_stripes/fulltile,
@@ -16421,7 +16688,7 @@
 "jZd" = (
 /obj/effect/soundplayer,
 /turf/closed/wall/mainship/talos,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "jZI" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -16560,13 +16827,6 @@
 /obj/effect/turf_decal/siding/metal,
 /turf/open/floor/mainship/metal,
 /area/mainship/command/cic)
-"kcH" = (
-/obj/machinery/light/mainship{
-	dir = 8
-	},
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "kcU" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
@@ -16902,8 +17162,8 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
 "kmJ" = (
 /obj/structure/bed/chair{
 	dir = 1
@@ -17216,9 +17476,6 @@
 /obj/item/reagent_containers/glass/bucket/janibucket,
 /turf/open/floor/plating,
 /area/mainship/hull/upper_hull)
-"kyi" = (
-/turf/open/floor/plating/plating_catwalk/dark,
-/area/mainship/shipboard/ex_firing_range)
 "kyp" = (
 /obj/machinery/camera/autoname{
 	dir = 8
@@ -17857,10 +18114,6 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/hull/upper_hull)
-"kOA" = (
-/obj/effect/spawner/random/misc/structure/barrel,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "kOI" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -18239,15 +18492,6 @@
 	},
 /turf/open/floor/grass,
 /area/mainship/hallways/aft_hallway)
-"kZB" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/largecrate/random/case/small,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "kZT" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
 	dir = 1
@@ -18363,11 +18607,6 @@
 /obj/effect/spawner/random/engineering/cable,
 /turf/open/floor/plating,
 /area/mainship/hull/starboard_hull)
-"ley" = (
-/turf/open/floor/plating/mainship/striped{
-	dir = 8
-	},
-/area/mainship/shipboard/ex_firing_range)
 "leG" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/effect/turf_decal/woodsiding{
@@ -18435,11 +18674,6 @@
 "lhv" = (
 /turf/closed/wall/mainship/white,
 /area/mainship/medical/medical_science)
-"lhA" = (
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/obj/structure/table/black,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "lhM" = (
 /obj/structure/ladder{
 	height = 2;
@@ -18730,7 +18964,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/warning_stripes/thin,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "lpZ" = (
 /obj/structure/cable,
 /obj/machinery/power/monitor{
@@ -20659,10 +20893,6 @@
 /obj/effect/turf_decal/siding/metal,
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/aft_hallway)
-"mrV" = (
-/obj/structure/barricade/sandbags,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "msc" = (
 /obj/effect/ai_node,
 /obj/effect/turf_decal/siding/metal{
@@ -21169,8 +21399,8 @@
 /obj/machinery/air_alarm{
 	dir = 8
 	},
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
 "mFm" = (
 /obj/effect/turf_decal/woodsiding{
 	dir = 6
@@ -21582,12 +21812,6 @@
 /obj/machinery/camera/autoname,
 /turf/open/floor/mainship/metal,
 /area/mainship/shipboard/brig_cells)
-"mPu" = (
-/obj/structure/target_stake,
-/obj/item/target,
-/obj/effect/ai_node,
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "mPw" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
@@ -21859,13 +22083,6 @@
 /obj/effect/spawner/random/decal/blood,
 /turf/open/floor/mainship/research/containment/floor1,
 /area/mainship/medical/medical_science)
-"mWC" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/turf_decal/warning_stripes/cargo,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "mWG" = (
 /obj/effect/spawner/random/misc/structure/barrel,
 /obj/effect/decal/cleanable/cobweb{
@@ -21958,14 +22175,6 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/hull/upper_hull)
-"mYL" = (
-/obj/machinery/door/firedoor,
-/obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass{
-	name = "\improper Firing Range"
-	},
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "mYZ" = (
 /obj/machinery/vending/armor_supply,
 /turf/open/floor/mainship/metal/full,
@@ -23149,8 +23358,8 @@
 /turf/open/floor/mainship/stripesquare,
 /area/mainship/hallways/port_hallway)
 "nKA" = (
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
+/turf/open/floor/mainship/orange/full,
+/area/mainship/engineering/ordnance_workshop)
 "nKE" = (
 /obj/structure/closet/secure_closet/medical2,
 /turf/open/floor/mainship/metal/green,
@@ -23165,15 +23374,6 @@
 /obj/machinery/holopad,
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/hangar)
-"nKJ" = (
-/obj/machinery/firealarm{
-	dir = 8
-	},
-/obj/machinery/camera/autoname{
-	dir = 8
-	},
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "nLy" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
@@ -23224,12 +23424,6 @@
 /obj/item/toy/plush/rouny,
 /turf/open/floor/mainship/metal/full,
 /area/mainship/hull/starboard_hull)
-"nMR" = (
-/obj/structure/barricade/solid{
-	dir = 1
-	},
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "nMZ" = (
 /obj/machinery/computer/shuttle/shuttle_control/dropship,
 /obj/machinery/light/mainship{
@@ -24663,11 +24857,6 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/mainship/squads/bravo)
-"oCG" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
 "oCT" = (
 /obj/machinery/marine_selector/gear/marine,
 /obj/structure/window{
@@ -25294,12 +25483,6 @@
 	dir = 4
 	},
 /area/mainship/hallways/port_hallway)
-"oXR" = (
-/obj/structure/target_stake,
-/obj/item/target,
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "oYi" = (
 /obj/structure/table/mainship,
 /obj/item/reagent_containers/dropper,
@@ -25394,17 +25577,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/mainship/hull/port_hull)
-"paI" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/effect/turf_decal/warning_stripes/cargo,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "paQ" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment{
@@ -26262,14 +26434,6 @@
 /obj/machinery/atmospherics/pipe/manifold4w/scrubbers/hidden/layer3,
 /turf/open/floor/prison/plate,
 /area/mainship/squads/req)
-"pxK" = (
-/obj/machinery/camera/autoname{
-	dir = 8
-	},
-/turf/open/floor/plating/mainship/striped{
-	dir = 4
-	},
-/area/mainship/shipboard/ex_firing_range)
 "pxN" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/metal/full,
@@ -27835,10 +27999,10 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/mainship/red{
-	dir = 9
+/turf/open/floor/mainship/orange{
+	dir = 10
 	},
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "qqG" = (
 /obj/structure/disposalpipe/segment/corner,
 /turf/open/floor/mainship/metal/green,
@@ -29208,12 +29372,6 @@
 	},
 /turf/open/floor/carpet,
 /area/mainship/squads/req)
-"ril" = (
-/obj/machinery/light/mainship{
-	dir = 8
-	},
-/turf/open/floor/plating/plating_catwalk/dark,
-/area/mainship/shipboard/ex_firing_range)
 "riA" = (
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
 	dir = 4
@@ -29373,7 +29531,7 @@
 "rpu" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "rpv" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/hatch,
@@ -29686,14 +29844,6 @@
 /obj/effect/spawner/random/misc/plant,
 /turf/open/floor/wood,
 /area/mainship/living/bridgebunks)
-"rAC" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/ai_node,
-/obj/effect/turf_decal/warning_stripes/cargo,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "rAX" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
@@ -30311,7 +30461,7 @@
 /obj/structure/cable,
 /obj/effect/turf_decal/warning_stripes/thin,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "rTw" = (
 /obj/structure/rock/basalt/pile/alt,
 /obj/structure/flora/tree/jungle,
@@ -30537,7 +30687,7 @@
 	dir = 4
 	},
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "saO" = (
 /obj/machinery/computer/security/marinemainship_network,
 /obj/machinery/air_alarm{
@@ -31451,13 +31601,6 @@
 /obj/effect/ai_node,
 /turf/open/floor/wood,
 /area/mainship/living/numbertwobunks)
-"sDr" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 1
-	},
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "sDs" = (
 /obj/machinery/power/apc/mainship{
 	dir = 8
@@ -32289,10 +32432,10 @@
 /turf/open/floor/mainship/metal,
 /area/mainship/squads/bravo)
 "teP" = (
-/turf/open/floor/mainship/red{
+/turf/open/floor/mainship/orange{
 	dir = 8
 	},
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "tfg" = (
 /obj/machinery/door/airlock/mainship/marine/alpha/medic,
 /obj/machinery/door/firedoor{
@@ -32435,10 +32578,6 @@
 	},
 /turf/open/floor/carpet,
 /area/mainship/squads/req)
-"tiy" = (
-/obj/machinery/vending/weapon,
-/turf/open/floor/mainship/red/full,
-/area/mainship/shipboard/ex_firing_range)
 "tiL" = (
 /obj/prop/hydroponics,
 /obj/effect/turf_decal/siding/metal{
@@ -32991,12 +33130,6 @@
 	dir = 4
 	},
 /area/mainship/living/starboard_garden)
-"tCv" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/mainship/red{
-	dir = 8
-	},
-/area/mainship/shipboard/ex_firing_range)
 "tCF" = (
 /obj/machinery/vending/weapon,
 /obj/machinery/light/mainship{
@@ -33039,15 +33172,6 @@
 "tDO" = (
 /turf/open/floor/carpet,
 /area/mainship/living/commandbunks)
-"tDY" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer3{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1,
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/obj/structure/table/black,
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "tEk" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/window/reinforced{
@@ -33059,12 +33183,6 @@
 	},
 /turf/open/floor/grass,
 /area/mainship/hallways/aft_hallway)
-"tEN" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer1/alt{
-	dir = 4
-	},
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "tEV" = (
 /obj/structure/table/mainship,
 /obj/item/storage/box/monkeycubes,
@@ -33108,13 +33226,6 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/aft_hallway)
-"tGD" = (
-/obj/effect/turf_decal/warning_stripes/fulltile,
-/obj/machinery/door/window{
-	dir = 1
-	},
-/turf/open/floor/mainship/metal,
-/area/mainship/shipboard/ex_firing_range)
 "tGS" = (
 /turf/open/floor/mainship/blue{
 	dir = 4
@@ -34301,12 +34412,6 @@
 	},
 /turf/open/floor/mainship/metal/gray,
 /area/mainship/medical/surgery_hallway)
-"utv" = (
-/obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
-	dir = 10
-	},
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "utP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/semiotic/maint{
@@ -34695,7 +34800,7 @@
 /area/mainship/shipboard/brig)
 "uFR" = (
 /turf/closed/wall/mainship/talos,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "uFW" = (
 /obj/machinery/marine_selector/gear/marine,
 /obj/structure/window{
@@ -34732,7 +34837,7 @@
 "uHE" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "uHI" = (
 /turf/open/floor/plating,
 /area/mainship/command/cic)
@@ -35136,11 +35241,6 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/port_hallway)
-"uVE" = (
-/turf/open/floor/plating/mainship/striped{
-	dir = 4
-	},
-/area/mainship/shipboard/ex_firing_range)
 "uVK" = (
 /obj/structure/bed/chair/comfy/bravo{
 	dir = 1
@@ -35829,9 +35929,6 @@
 /obj/effect/turf_decal/siding/metal,
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/starboard_hallway)
-"vtb" = (
-/turf/open/floor/plating/mainship,
-/area/mainship/shipboard/ex_firing_range)
 "vtu" = (
 /obj/machinery/iv_drip,
 /obj/machinery/camera/autoname{
@@ -36770,7 +36867,7 @@
 	dir = 8
 	},
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "vWj" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/fullgrass,
@@ -36803,18 +36900,6 @@
 /obj/effect/ai_node,
 /turf/open/shuttle/escapepod/eight,
 /area/mainship/command/self_destruct)
-"vWY" = (
-/obj/structure/closet/crate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/machinery/light/mainship{
-	dir = 8
-	},
-/turf/open/floor/plating/plating_catwalk/dark,
-/area/mainship/shipboard/ex_firing_range)
 "vXG" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -38448,7 +38533,7 @@
 	dir = 2
 	},
 /turf/open/floor/mainship/metal/full,
-/area/mainship/shipboard/ex_firing_range)
+/area/mainship/engineering/ordnance_workshop)
 "wZj" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer1{
@@ -39811,15 +39896,6 @@
 	},
 /turf/open/floor/plating,
 /area/mainship/hull/upper_hull)
-"xQP" = (
-/obj/structure/closet/crate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/obj/item/target/syndicate,
-/turf/open/floor/plating/plating_catwalk/dark,
-/area/mainship/shipboard/ex_firing_range)
 "xQR" = (
 /obj/effect/turf_decal/siding/emblem/fifth{
 	dir = 4
@@ -40635,31 +40711,6 @@
 	},
 /turf/open/floor/mainship/metal/full,
 /area/mainship/hull/starboard_hull)
-"aaa" = (
-/obj/effect/decal/cleanable/liquid_fuel,
-/obj/effect/turf_decal/warning_stripes/cargo,
-/turf/open/floor/mainship/metal,
-/area/mainship/hallways/hangar)
-"aab" = (
-/obj/machinery/camera/autoname{
-	dir = 8
-	},
-/obj/effect/turf_decal/warning_stripes/cargo,
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/turf/open/floor/mainship/metal,
-/area/mainship/hallways/hangar)
-"aac" = (
-/obj/machinery/light/mainship{
-	dir = 4
-	},
-/obj/machinery/camera/autoname{
-	dir = 8
-	},
-/obj/effect/turf_decal/warning_stripes/cargo,
-/turf/open/floor/mainship/metal,
-/area/mainship/hallways/hangar)
 
 (1,1,1) = {"
 dBM
@@ -79416,7 +79467,7 @@ uFR
 uFR
 uFR
 uFR
-mHc
+rZU
 mJB
 nmQ
 eWU
@@ -79652,28 +79703,28 @@ iSg
 jLr
 gIY
 uFR
-kyi
-ril
-kyi
-xQP
-kyi
-kyi
-kyi
-vWY
-kyi
-kyi
-kcH
-tGD
 gSL
-iBl
-tiy
-iCk
-dWL
-hkB
-fvl
-kmG
+abv
+gSL
+gSL
+gSL
+gSL
+gSL
+abv
+gSL
 uFR
-mHc
+abr
+aaC
+gSL
+aak
+abl
+abi
+abb
+aag
+nKA
+kmG
+jZd
+aaH
 mJB
 nmQ
 eWU
@@ -79909,28 +79960,28 @@ urI
 bhH
 uVL
 uFR
-ijr
-ley
-ley
-ley
-ley
-ijr
-ley
-ley
-ley
-ley
-lhA
-mWC
+gSL
+gSL
+abJ
+abG
+abB
+aby
+abw
+gSL
+gSL
+uFR
+abs
+aaC
 gSL
 teP
 teP
 teP
-tCv
+aaj
 teP
 teP
 qqB
-jZd
-asR
+uFR
+aaJ
 nzx
 iHE
 eWU
@@ -80166,27 +80217,27 @@ epe
 fON
 mfv
 uFR
-vtb
-tEN
-efv
-vtb
-vtb
-vtb
-vtb
-vtb
-vtb
-vtb
-lhA
-mWC
-hLH
+gSL
+aaQ
+abK
+abH
+abE
+abz
+abx
+gSL
+gSL
+uFR
+aaC
+aaC
+abm
 cfm
 fIM
 cfm
-cfm
+abc
 saN
-bJi
+aae
 fBw
-mYL
+aai
 mHc
 hIy
 eip
@@ -80423,27 +80474,27 @@ epe
 bhH
 uVL
 uFR
-vtb
-utv
-awD
-awD
-awD
-awD
-awD
-oXR
-fhn
-sDr
-tDY
-paI
-azk
+gSL
+aaR
+aaM
+aaM
+aaM
+aaM
+aaM
+aaM
+aaI
+aao
+aaD
+aaD
+abn
 bJb
 emC
-iAh
-kZB
+abj
+abf
 gOb
 bQx
 wYO
-hct
+aal
 mFO
 nmA
 nmQ
@@ -80680,28 +80731,28 @@ uVm
 bhH
 slg
 uFR
-vtb
-vtb
-jBf
-vtb
-vtb
-mPu
-vtb
-vtb
-alg
-vtb
-lhA
-rAC
-oCG
+gSL
+gSL
+uHE
+gSL
+gSL
+uHE
+gSL
+gSL
+vWf
+aao
+aaC
+aaE
+abo
 fzh
 uHE
-vWf
-rpu
-nMR
+abk
+abg
+gSL
 rSo
-nKA
-jZd
-rZU
+aaZ
+aar
+mHc
 nzx
 nmQ
 eWU
@@ -80937,28 +80988,28 @@ jwE
 uCC
 nny
 uFR
-vtb
-efv
-vtb
-vtb
-vtb
-vtb
-efv
-vtb
-vtb
-efv
-lhA
-mWC
+gSL
+gSL
+gSL
+gSL
+gSL
+gSL
+gSL
+gSL
+gSL
+uFR
+aaC
+aaC
 hLH
 rpu
 gSL
 gSL
-mrV
+gSL
 gSL
 lpz
 nKA
-uFR
-chK
+aar
+aaS
 nzx
 xYJ
 eWU
@@ -81194,25 +81245,25 @@ nJN
 hwv
 nJN
 uFR
-uVE
-uVE
-uVE
-jwX
-pxK
-uVE
-uVE
-jwX
-uVE
-uVE
-jGw
-mWC
-hLH
 gSL
-aJs
-kOA
-nKJ
-eQp
-eZi
+gSL
+gSL
+abI
+abF
+gSL
+gSL
+aaN
+abu
+uFR
+aaG
+abq
+abp
+gSL
+aaN
+gSL
+abh
+gSL
+aba
 mES
 uFR
 guL
@@ -81472,7 +81523,7 @@ uFR
 uFR
 uFR
 uFR
-mHc
+aaT
 nzx
 nmQ
 eWU
