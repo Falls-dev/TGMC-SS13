@@ -300,6 +300,14 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 /datum/game_mode/proc/player_respawn(mob/respawnee)
 	respawnee.respawn()
 
+/datum/game_mode/proc/get_respawn_time(mob/respawnee)
+	if(!GLOB.respawn_allowed)
+		return -1
+	var/time = (GLOB.key_to_time_of_role_death[respawnee.key] + SSticker.mode?.respawn_time - world.time)
+	if(time <= 0)
+		return 0
+	return time2text(time, "mm:ss")
+
 /datum/game_mode/proc/grant_eord_respawn(datum/dcs, mob/source)
 	SIGNAL_HANDLER
 	add_verb(source, /mob/proc/eord_respawn)
