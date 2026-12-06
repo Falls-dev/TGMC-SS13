@@ -73,6 +73,7 @@ one type of shotgun ammo, but I think it helps in referencing it. ~N
 
 /obj/item/ammo_magazine/rifle/boltclip //Nearly 1:1 copy of above
 	name = "clip of 7.62x54mmR rifle rounds"
+	icon = 'icons/obj/items/mosin_prikol/magazine.dmi'
 	desc = "A Disposible Stripper clip filled with rifle bullets."
 	icon_state = "clip"
 	default_ammo = /datum/ammo/bullet/sniper/svd
@@ -80,6 +81,65 @@ one type of shotgun ammo, but I think it helps in referencing it. ~N
 	max_rounds = 4
 	w_class = WEIGHT_CLASS_SMALL
 	icon_state_mini = "clips"
+
+/obj/item/ammo_magazine/rifle/boltclip/update_icon_state()
+	. = ..()
+	if(current_rounds > 0 && current_rounds < max_rounds)
+		icon_state = "[base_icon_state]_[current_rounds]"
+
+/obj/item/ammo_magazine/rifle/obrez_mag
+	name = "Obrez 15-round magazine"
+	desc = "An improvised detachable magazine for a rifle-caliber Mosin Obrez. Holds fifteen 7.62x54mmR rounds."
+	icon = 'icons/obj/items/mosin_prikol/magazine.dmi'
+	icon_state = "mosin_m"
+	icon_state_mini = "clips"
+	caliber = CALIBER_762X54
+	default_ammo = /datum/ammo/bullet/sniper/svd
+	max_rounds = 15
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/ammo_magazine/rifle/obrez_mag/update_icon_state()
+	icon_state = current_rounds ? "mosin_m" : "mosin_e"
+
+/obj/item/ammo_magazine/rifle/obrez_mag_s
+	name = "Mosin 10-shell buckshot magazine"
+	desc = "An improvised detachable magazine for a buckshot-converted Mosin or Obrez. Holds ten 12-gauge shells."
+	icon = 'icons/obj/items/mosin_prikol/magazine.dmi'
+	icon_state = "mosin_s_b"
+	icon_state_mini = "buckshot"
+	caliber = CALIBER_12G
+	default_ammo = /datum/ammo/bullet/shotgun/buckshot
+	max_rounds = 10
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/ammo_magazine/rifle/obrez_mag_s/update_icon_state()
+	if(!current_rounds)
+		icon_state = "mosin_s_e"
+		return
+	switch(default_ammo)
+		if(/datum/ammo/bullet/shotgun/slug)
+			icon_state = "mosin_s_s"
+		if(/datum/ammo/bullet/shotgun/flechette)
+			icon_state = "mosin_s_f"
+		if(/datum/ammo/bullet/shotgun/incendiary)
+			icon_state = "mosin_s_i"
+		else
+			icon_state = "mosin_s_b"
+
+/obj/item/ammo_magazine/rifle/obrez_mag_s/slug
+	name = "Mosin 10-shell slug magazine"
+	default_ammo = /datum/ammo/bullet/shotgun/slug
+	icon_state_mini = "slugs"
+
+/obj/item/ammo_magazine/rifle/obrez_mag_s/flechette
+	name = "Mosin 10-shell flechette magazine"
+	default_ammo = /datum/ammo/bullet/shotgun/flechette
+	icon_state_mini = "flechette"
+
+/obj/item/ammo_magazine/rifle/obrez_mag_s/incendiary
+	name = "Mosin 10-shell incendiary magazine"
+	default_ammo = /datum/ammo/bullet/shotgun/incendiary
+	icon_state_mini = "incendiary"
 
 /obj/item/ammo_magazine/rifle/martini
 	name = "box of .557/440 rifle rounds"

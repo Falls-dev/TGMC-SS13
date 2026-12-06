@@ -2,6 +2,31 @@
 	group = "Imports"
 	containertype = /obj/structure/closet/crate/weapon
 
+/datum/supply_packs/imports/mosin_buckshot
+	name = "Mosin buckshot conversion"
+	contains = list(/obj/item/weapon/gun/shotgun/pump/bolt/buckshot)
+	cost = 30
+
+/datum/supply_packs/imports/mosin_obrez
+	name = "Mosin Obrez (4-round internal magazine)"
+	contains = list(/obj/item/weapon/gun/shotgun/pump/bolt/obrez)
+	cost = 20
+
+/datum/supply_packs/imports/mosin_obrez_buckshot
+	name = "Mosin Obrez buckshot conversion"
+	contains = list(/obj/item/weapon/gun/shotgun/pump/bolt/obrez/buckshot)
+	cost = 25
+
+/datum/supply_packs/imports/obrez_mag
+	name = "Obrez 15-round magazine"
+	contains = list(/obj/item/ammo_magazine/rifle/obrez_mag)
+	cost = 15
+
+/datum/supply_packs/imports/obrez_mag_s
+	name = "Mosin 10-shell buckshot magazine"
+	contains = list(/obj/item/ammo_magazine/rifle/obrez_mag_s)
+	cost = 15
+
 /datum/supply_packs/imports/clf_heavyrifle/imported
 	name = "PTR-41/1785I1"
 	contains = list(/obj/item/weapon/gun/clf_heavyrifle/imported)

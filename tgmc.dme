@@ -1132,6 +1132,7 @@
 #include "code\game\objects\items\weapons\harvester.dm"
 #include "code\game\objects\items\weapons\holo_weapons.dm"
 #include "code\game\objects\items\weapons\misc.dm"
+#include "code\game\objects\items\weapons\pole_mine.dm"
 #include "code\game\objects\items\weapons\shields.dm"
 #include "code\game\objects\items\weapons\stunbaton.dm"
 #include "code\game\objects\items\weapons\sword.dm"
