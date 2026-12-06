@@ -166,8 +166,6 @@
 			/obj/item/storage/box/m94/cas = -1,
 		),
 		"Специализированное" = list(
-			/obj/item/weapon/gun/bow/compound = 2,
-			/obj/item/arrow = -1,
 			/obj/item/storage/box/crate/sentry = 4,
 			/obj/item/weapon/gun/rifle/pepperball = 4,
 			/obj/item/ammo_magazine/rifle/pepperball = -1,
