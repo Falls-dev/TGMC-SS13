@@ -300,6 +300,14 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 /datum/game_mode/proc/player_respawn(mob/respawnee)
 	respawnee.respawn()
 
+/datum/game_mode/proc/get_respawn_time(mob/respawnee)
+	if(!GLOB.respawn_allowed)
+		return -1
+	var/time = (GLOB.key_to_time_of_role_death[respawnee.key] + SSticker.mode?.respawn_time - world.time)
+	if(time <= 0)
+		return 0
+	return time2text(time, "mm:ss")
+
 /datum/game_mode/proc/grant_eord_respawn(datum/dcs, mob/source)
 	SIGNAL_HANDLER
 	add_verb(source, /mob/proc/eord_respawn)
@@ -498,6 +506,8 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 		parts += "[GLOB.round_statistics.psy_shields] number of times Warlocks used Psychic Shield."
 	if(GLOB.round_statistics.psy_shield_blasts)
 		parts += "[GLOB.round_statistics.psy_shield_blasts] number of times Warlocks detonated a Psychic Shield."
+	if(GLOB.round_statistics.transfusion_overheal)
+		parts += "[GLOB.round_statistics.transfusion_overheal] points of overhealing were given by Gorgers through Transfusion."
 	if(GLOB.round_statistics.points_from_mining)
 		parts += "[GLOB.round_statistics.points_from_mining] requisitions points gained from mining."
 	if(GLOB.round_statistics.points_from_towers)

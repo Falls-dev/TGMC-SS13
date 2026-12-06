@@ -129,7 +129,7 @@
 	desc = "Very halal prayer rug."
 	icon = 'icons/obj/items/priest.dmi'
 	icon_state = "namaz"
-	buckle_flags = CAN_BUCKLE|BUCKLE_PREVENTS_PULL
+	buckle_flags = CAN_BUCKLE
 	buckle_lying = 0
 	buckling_y = 6
 	dir = NORTH

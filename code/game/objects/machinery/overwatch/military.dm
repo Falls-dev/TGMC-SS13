@@ -49,10 +49,23 @@
 	QDEL_NULL(send_defend_order)
 	QDEL_NULL(send_retreat_order)
 	QDEL_NULL(send_rally_order)
-	selected_target = null
+	set_selected_target(null)
 	current_order = null
 	marked_lase = null
 	return ..()
+
+/obj/machinery/computer/camera_advanced/overwatch/military/proc/set_selected_target(obj/new_target)
+	if(selected_target == new_target)
+		return
+	if(selected_target)
+		UnregisterSignal(selected_target, COMSIG_QDELETING)
+	selected_target = new_target
+	if(selected_target)
+		RegisterSignal(selected_target, COMSIG_QDELETING, PROC_REF(clear_selected_target))
+
+/obj/machinery/computer/camera_advanced/overwatch/military/proc/clear_selected_target(datum/source)
+	SIGNAL_HANDLER
+	set_selected_target(null)
 
 /obj/machinery/computer/camera_advanced/overwatch/military/give_actions(mob/living/user)
 	. = ..()
@@ -87,7 +100,7 @@
 	UnregisterSignal(SSdcs, COMSIG_GLOB_OB_LASER_CREATED)
 
 /obj/machinery/computer/camera_advanced/overwatch/military/do_logout()
-	selected_target = null
+	set_selected_target(null)
 	return ..()
 
 /obj/machinery/computer/camera_advanced/overwatch/military/ui_data(mob/user)
@@ -195,7 +208,7 @@
 			var/atom/new_target = locate(params["target"])
 			if(!new_target)
 				return FALSE
-			selected_target = new_target
+			set_selected_target(new_target)
 			jump_to_target(new_target)
 			. = TRUE
 
@@ -267,7 +280,7 @@
 	.["rail_lasers"] = rail_lasers
 
 	if(selected_target && !(selected_target in target_list) && !(selected_target in GLOB.active_orbital_beacons))
-		selected_target = null
+		set_selected_target(null)
 		.["selected_target"] = null
 		.["selected_target_ref"] = null
 
@@ -316,7 +329,7 @@
 			SSminimaps.add_marker(laser_target, MINIMAP_FLAG_ALL, image('icons/UI_icons/map_blips.dmi', null, "ob_warning", MINIMAP_LOCATOR_LAYER))
 			addtimer(CALLBACK(src, PROC_REF(remove_mark_from_lase)), 30 SECONDS)
 		if(FIRE_LASE)
-			selected_target = laser_target
+			set_selected_target(laser_target)
 			handle_bombard()
 		if(ORBITAL_SPOTLIGHT)
 			attempt_spotlight(source, turf_target, params)

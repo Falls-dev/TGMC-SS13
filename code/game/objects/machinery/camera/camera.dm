@@ -62,10 +62,15 @@
 
 /obj/machinery/camera/Destroy()
 	if(can_use())
-		toggle_cam(null, 0) //kick anyone viewing out and remove from the camera chunks
+		deactivate() //kick anyone viewing out and remove from the camera chunks
 	parent_cameranet.cameras -= src
 	if(isarea(myarea))
 		LAZYREMOVE(myarea.cameras, src)
+	myarea = null
+	for(var/chunk_key in parent_cameranet.chunks)
+		var/datum/camerachunk/chunk = parent_cameranet.chunks[chunk_key]
+		for(var/z_key in chunk.cameras)
+			chunk.cameras[z_key] -= src
 	return ..()
 
 /obj/machinery/camera/proc/camera_ui_data()

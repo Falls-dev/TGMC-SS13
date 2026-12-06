@@ -6,6 +6,7 @@
 
 /datum/ammo/bullet/turret
 	name = "autocannon bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED
 	hud_state = "rifle"
 	hud_state_empty = "rifle_empty"
@@ -31,6 +32,7 @@
 
 /datum/ammo/bullet/turret/sniper
 	name = "antimaterial bullet"
+	icon_state = "bullet_large_red"
 	bullet_color = COLOR_SOFT_RED
 	accurate_range = 14
 	damage = 75
@@ -196,7 +198,7 @@
 //The secondary projectiles
 /datum/ammo/bullet/tx54_spread
 	name = "Shrapnel"
-	icon_state = "flechette"
+	icon_state = "shrapnel"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_MOB
 	accuracy_var_low = 5
 	accuracy_var_high = 5
@@ -211,6 +213,7 @@
 
 /datum/ammo/bullet/tx54_spread/incendiary
 	name = "incendiary flechette"
+	icon_state = "buckshot"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_MOB|AMMO_INCENDIARY|AMMO_LEAVE_TURF
 	damage = 15
 	penetration = 10
@@ -228,6 +231,7 @@
 
 /datum/ammo/bullet/tx54_spread/smoke
 	name = "chemical bomblet"
+	icon_state = "bullet"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_MOB|AMMO_LEAVE_TURF
 	max_range = 3
 	damage = 5
@@ -261,6 +265,7 @@
 
 /datum/ammo/bullet/tx54_spread/razor
 	name = "chemical bomblet"
+	icon_state = "bullet"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_MOB|AMMO_LEAVE_TURF
 	max_range = 4
 	damage = 5
@@ -351,7 +356,7 @@
 //submunitions for micro grenades
 /datum/ammo/bullet/micro_rail_spread
 	name = "Shrapnel"
-	icon_state = "flechette"
+	icon_state = "shrapnel"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_MOB
 	accuracy_var_low = 5
 	accuracy_var_high = 5
@@ -368,6 +373,7 @@
 
 /datum/ammo/bullet/micro_rail_spread/incendiary
 	name = "incendiary flechette"
+	icon_state = "buckshot"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_MOB|AMMO_INCENDIARY|AMMO_LEAVE_TURF
 	damage = 15
 	penetration = 5
@@ -388,7 +394,7 @@
 
 /datum/ammo/micro_rail_cluster
 	name = "bomblet"
-	icon_state = "bullet"
+	icon_state = "buckshot"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_LEAVE_TURF
 	sound_hit 	 = SFX_BALLISTIC_HIT
 	sound_armor = SFX_BALLISTIC_ARMOR

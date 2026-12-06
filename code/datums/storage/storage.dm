@@ -309,7 +309,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 ///This proc is called when you want to place an attacking_item into the storage
 /datum/storage/proc/on_attackby(datum/source, obj/item/attacking_item, mob/user, params)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(length(refill_types))
 		for(var/typepath in refill_types)
 			if(istype(attacking_item, typepath))
@@ -317,14 +317,14 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 				return
 	if(!can_be_inserted(attacking_item, user))
 		if(user.active_storage != src) //this would close the open storage otherwise
-			open(user)
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 		return FALSE
 	INVOKE_ASYNC(src, PROC_REF(handle_item_insertion), attacking_item, FALSE, user)
 	return COMPONENT_NO_AFTERATTACK
 
 ///Called when you click on parent with an empty hand
 /datum/storage/proc/on_attack_hand(datum/source, mob/living/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(parent.loc == user || parent.loc.loc == user)
 		var/obj/item/item_to_attack = source
 		if(item_to_attack.item_flags & IN_STORAGE)
@@ -337,7 +337,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			item_to_attack = parent.contents[length(parent.contents)]
 			INVOKE_ASYNC(item_to_attack, TYPE_PROC_REF(/atom/movable, attack_hand), user)
 			return COMPONENT_NO_ATTACK_HAND
-		else if(open(user))
+		else if(can_open(user))
+			INVOKE_ASYNC(src, PROC_REF(open), user)
 			return COMPONENT_NO_ATTACK_HAND
 	for(var/mob/M AS in content_watchers)
 		close(M)
@@ -369,9 +370,12 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
  */
 
 /datum/storage/proc/on_alt_right_click(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
-	if(parent.Adjacent(user))
-		open(user)
+	SIGNAL_HANDLER
+	//todo: Else where in this datum it just checks ishuman, but it should really just check for dextrous
+	if(isliving(user) && !user.dextrous) //bad xeno.
+		return
+	if(parent.Adjacent(user) && can_open(user))
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 
 /**
  * Called when you ctrl + left click on parent
@@ -383,20 +387,22 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		INVOKE_ASYNC(src, PROC_REF(attempt_draw_object), user, TRUE)
 
 /datum/storage/proc/on_attack_ghost(datum/source, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
-	open(user)
+	SIGNAL_HANDLER
+	if(!can_open(user))
+		return
+	INVOKE_ASYNC(src, PROC_REF(open), user)
 
 ///Signal handler for when you click drag parent to something (usually ourselves or an inventory slot)
 /datum/storage/proc/on_mousedrop_onto(datum/source, obj/over_object as obj, mob/user)
-	SIGNAL_HANDLER_DOES_SLEEP
+	SIGNAL_HANDLER
 	if(!ishuman(user))
 		return COMPONENT_NO_MOUSEDROP
 
 	if(user.lying_angle)
 		return COMPONENT_NO_MOUSEDROP
 
-	if(over_object == user && parent.Adjacent(user)) // this must come before the screen objects only block
-		open(user)
+	if(over_object == user && parent.Adjacent(user) && can_open(user)) // this must come before the screen objects only block
+		INVOKE_ASYNC(src, PROC_REF(open), user)
 		return COMPONENT_NO_MOUSEDROP
 
 	if(HAS_TRAIT(src, TRAIT_NODROP))
@@ -409,7 +415,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(user.restrained() || user.stat)
 		return COMPONENT_NO_MOUSEDROP
 
-	put_storage_in_hand(source, over_object, user)
+	INVOKE_ASYNC(src, PROC_REF(put_storage_in_hand), source, over_object, user)
 	return COMPONENT_NO_MOUSEDROP
 
 ///Wrapper that puts the storage into our chosen hand
@@ -565,11 +571,11 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 ///Hides our inventory from user, sets active_storage to null and removes user from content_watchers
 /datum/storage/proc/hide_from(mob/user)
 	if(user.client)
-		user.client.screen -= boxes
+		user.client.screen -= src.boxes
 		user.client.screen -= storage_start
 		user.client.screen -= storage_continue
 		user.client.screen -= storage_end
-		user.client.screen -= closer
+		user.client.screen -= src.closer
 		user.client.screen -= parent.contents
 	if(user.active_storage == src)
 		user.active_storage = null
@@ -592,6 +598,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			continue
 		lookers |= content_watcher_mob
 	return lookers
+
+///Any special behavior checks to see if we can open
+/datum/storage/proc/can_open(mob/user)
+	return TRUE
 
 ///Opens our storage, closes the storage if we are active_storage
 /datum/storage/proc/open(mob/user)
@@ -795,24 +805,11 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return FALSE
 
 	if(!is_type_in_typecache(item_to_insert, typecacheof(storage_type_limits)) && item_to_insert.w_class > max_w_class)
-		if(!istype(item_to_insert, /obj/item/stack))
-			if(warning)
-				to_chat(user, span_notice("\The [item_to_insert] is too long for this [parent.name]."))
-			return FALSE
+		if(warning)
+			to_chat(user, span_notice("\The [item_to_insert] is too long for this [parent.name]."))
+		return FALSE
 
-		var/obj/item/stack/insert_stack = item_to_insert
-		var/insert_max_fit = max_stack_merging(null, insert_stack)
-		if(insert_max_fit <= 0)
-			if(warning)
-				to_chat(user, span_notice("\The [item_to_insert] is too long for this [parent.name]."))
-			return FALSE
 	var/sum_storage_cost = item_to_insert.w_class
-	if(istype(item_to_insert, /obj/item/stack) && item_to_insert.w_class > max_w_class)
-		var/obj/item/stack/insert_stack = item_to_insert
-		var/insert_max_fit = max_stack_merging(null, insert_stack)
-		if(insert_max_fit > 0)
-			sum_storage_cost = max_w_class
-
 	for(var/obj/item/item in parent.contents)
 		sum_storage_cost += item.w_class
 
@@ -892,17 +889,6 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /datum/storage/proc/handle_item_insertion(obj/item/item, prevent_warning = FALSE, mob/user) //todo: this isnt called when spawning some populated items. lacking INVOKE_ASYNC(storage_datum, TYPE_PROC_REF(/datum/storage, handle_item_insertion), new_item)
 	if(!istype(item))
 		return FALSE
-	if(istype(item, /obj/item/stack) && !is_type_in_typecache(item, typecacheof(storage_type_limits)) && item.w_class > max_w_class)
-		var/obj/item/stack/stack = item
-		var/max_fit = max_stack_merging(null, stack)
-		if(max_fit <= 0)
-			return FALSE
-		if(stack.amount > max_fit)
-			var/obj/item/stack/to_insert = new stack.type(null, max_fit)
-			if(!stack.use(max_fit))
-				qdel(to_insert)
-				return FALSE
-			item = to_insert
 	if(!handle_access_delay(item, user, taking_out = FALSE))
 		item.forceMove(item.drop_location())
 		return FALSE
@@ -1112,20 +1098,18 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	SIGNAL_HANDLER
 	INVOKE_ASYNC(src, PROC_REF(remove_from_storage), item, item.loc, null, FALSE, TRUE, FALSE)
 
-///signal sent from /atom/proc/max_stack_merging()
-/datum/storage/proc/max_stack_merging(datum/source, obj/item/stack/stacks)
+///Returns the max amount that be put into a stack in src without exceeding the weight limit
+/datum/storage/proc/max_stack_merging(datum/source, obj/item/stack/stacks, list/max_list)
+	SIGNAL_HANDLER
 	if(is_type_in_typecache(stacks, typecacheof(storage_type_limits)))
 		return FALSE //No need for limits if we can bypass it.
-	var/full_w_class = initial(stacks.w_class)
-	if(full_w_class <= max_w_class)
-		return FALSE
-	var/w_at_33 = clamp(full_w_class - 2, WEIGHT_CLASS_TINY, full_w_class)
-	if(w_at_33 > max_w_class)
-		return stacks.amount
-	var/w_at_66 = clamp(full_w_class - 1, WEIGHT_CLASS_TINY, full_w_class)
-	if(w_at_66 <= max_w_class)
-		return floor(stacks.max_amount * 0.66)
-	return floor(stacks.max_amount * 0.33)
+	var/weight_diff = initial(stacks.w_class) - max_w_class
+	if(weight_diff <= 0)
+		return FALSE //Nor if the limit is not higher than what we have.
+	var/max_amt = floor((stacks.max_amount / STACK_WEIGHT_STEPS) * (STACK_WEIGHT_STEPS - weight_diff)) //How much we can fill per weight step times the valid steps.
+	if(max_amt <= 0 || max_amt > stacks.max_amount)
+		stack_trace("\The [parent.name] tried to max_stack_merging([stacks]) with [max_w_class] max_w_class and [weight_diff] weight_diff, resulting in [max_amt] max_amt.")
+	max_list += max_amt
 
 ///Called from signal in order to update the color of our storage, it's "fullness" basically
 /datum/storage/proc/recalculate_storage_space(datum/source)

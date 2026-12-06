@@ -174,16 +174,39 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/text/lobby)
 /atom/movable/screen/text/lobby/clickable/x_manifest
 	maptext = span_lobbytext("МАНИФЕСТ КСЕНОМОРФОВ")
 	icon_state = "manifest_xeno"
+	var/datum/hive_status/tracked_hive
 
-/atom/movable/screen/text/lobby/clickable/x_manifest/update_text()
-	var/queue_len = 0
+/atom/movable/screen/text/lobby/clickable/x_manifest/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	try_register_hive()
+	update_text()
 
-	if(GLOB.hive_datums)
-		var/datum/hive_status/hive = GLOB.hive_datums[XENO_HIVE_NORMAL]
-		if(hive)
-			queue_len = LAZYLEN(hive.candidates)
+/atom/movable/screen/text/lobby/clickable/x_manifest/Destroy(force, ...)
+	if(tracked_hive)
+		UnregisterSignal(tracked_hive, COMSIG_HIVE_LARVA_UPDATE)
+		tracked_hive = null
+	return ..()
 
-		maptext = span_lobbytext("МАНИФЕСТ КСЕНОМОРФОВ<br>ОЧЕРЕДЬ НА ЛЯРВУ: [queue_len]")
+/atom/movable/screen/text/lobby/clickable/x_manifest/proc/try_register_hive()
+	if(tracked_hive)
+		return TRUE
+	var/datum/hive_status/hive = GLOB.hive_datums?[XENO_HIVE_NORMAL]
+	if(!hive)
+		return FALSE
+	tracked_hive = hive
+	RegisterSignal(hive, COMSIG_HIVE_LARVA_UPDATE, PROC_REF(on_larva_queue_update))
+	return TRUE
+
+/atom/movable/screen/text/lobby/clickable/x_manifest/proc/on_larva_queue_update(datum/source, queue_size)
+	SIGNAL_HANDLER
+	update_text(queue_size)
+
+/atom/movable/screen/text/lobby/clickable/x_manifest/update_text(queue_len)
+	try_register_hive()
+	if(isnull(queue_len))
+		queue_len = tracked_hive ? LAZYLEN(tracked_hive.candidates) : 0
+
+	maptext = span_lobbytext("МАНИФЕСТ КСЕНОМОРФОВ<br>ОЧЕРЕДЬ НА ЛЯРВУ: [queue_len]")
 
 /atom/movable/screen/text/lobby/clickable/x_manifest/Click()
 	. = ..()

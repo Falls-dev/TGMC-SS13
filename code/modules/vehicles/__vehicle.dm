@@ -39,7 +39,7 @@
 	///assoc list "[bitflag]" = list(typepaths)
 	var/list/autogrant_actions_controller
 	///assoc list mob = list(type = action datum assigned to mob)
-	var/list/occupant_actions
+	var/list/list/mob/occupant_actions
 	///This vehicle will follow us when we move (like atrailer duh)
 	var/obj/vehicle/trailer
 	var/are_legs_exposed = FALSE
