@@ -44,6 +44,8 @@
 	var/obj/machinery/deployable/mounted/sentry/gunslinger/sentry = glove.mini_sentry
 	TEST_ASSERT_NOTNULL(sentry, "Right-click did not deploy a sentry.")
 	TEST_ASSERT_EQUAL(sentry.loc, site, "The sentry should be on the clicked turf.")
+	TEST_ASSERT(!engineer.Move(site, EAST), "An upright mini-sentry should block walking onto its tile.")
+	TEST_ASSERT_EQUAL(engineer.loc, start, "The engineer should remain next to the sentry.")
 	TEST_ASSERT_EQUAL(sentry.iff_signal, TGMC_LOYALIST_IFF, "The sentry should use the engineer's IFF.")
 	TEST_ASSERT(QDELETED(second), "Deployment should use the loose stack before opening the backpack.")
 	TEST_ASSERT_EQUAL(first.get_amount(), 4, "Deployment should consume exactly 25 sheets across stacks.")

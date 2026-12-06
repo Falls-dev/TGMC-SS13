@@ -258,7 +258,6 @@
 	max_rounds = 100
 
 /obj/machinery/deployable/mounted/sentry/gunslinger
-	density = FALSE
 	obj_flags = CAN_BE_HIT|BLOCKS_CONSTRUCTION
 	scan_sound_type = null
 	target_alert_sound = 'sound/items/turrets/gunslinger/spot.ogg'
