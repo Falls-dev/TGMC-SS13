@@ -53,7 +53,10 @@ export const SupersoldierStims = (_props) => {
             const pos = index + 1; // Convert to 1-indexed for byond
 
             return (
-              <Stack.Item key={stim_uid} width={`${100 / data.max_stims}%`}>
+              <Stack.Item
+                key={`${activeStimSet}-${index}-${stim_uid}`}
+                width={`${100 / data.max_stims}%`}
+              >
                 <Section
                   width="100%"
                   title={stim ? stim.name : 'Errored name'}
@@ -65,7 +68,6 @@ export const SupersoldierStims = (_props) => {
                         icon="arrow-left"
                         align="start"
                         content={index}
-                        disabled={selected_stimset.includes(stim_uid)}
                         onClick={() =>
                           act('change_pos', {
                             sequence: activeStimSet,
@@ -91,7 +93,6 @@ export const SupersoldierStims = (_props) => {
                     <Stack.Item>
                       <Button
                         icon="arrow-right"
-                        disabled={selected_stimset.includes(stim_uid)}
                         align="end"
                         onClick={() =>
                           act('change_pos', {
@@ -127,14 +128,35 @@ export const SupersoldierStims = (_props) => {
 const SequenceSelection = (_props) => {
   const { act, data } = useBackend<SupersoldierStimsData>();
   const { activeStimSet, setActiveStimsSet } = _props;
+  const [newName, setNewName] = useState('');
+
+  // Only create the set on Enter or the button, onChange fires on every letter
+  const createSequence = () => {
+    if (!newName) {
+      return;
+    }
+    act('new_sequence', { new_name: newName });
+    setActiveStimsSet(newName);
+    setNewName('');
+  };
+
   return (
     <Stack vertical>
       <Stack.Item>
-        <Input
-          fluid
-          placeholder="New Cocktail"
-          onChange={(value) => act('new_sequence', { new_name: value })}
-        />
+        <Stack>
+          <Stack.Item grow>
+            <Input
+              fluid
+              placeholder="New Cocktail"
+              value={newName}
+              onChange={setNewName}
+              onEnter={createSequence}
+            />
+          </Stack.Item>
+          <Stack.Item>
+            <Button icon="plus" onClick={createSequence} />
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
       {Object.keys(data.active_stimsets || {}).map((entryname) => (
         <Stack.Item key={entryname}>
