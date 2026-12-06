@@ -124,7 +124,7 @@
 
 	if(target_human.stat == DEAD)
 		var/overheal_gain = 0
-		while((xeno_owner.health < xeno_owner.maxHealth || xeno_owner.overheal < xeno_owner.xeno_caste.overheal_max) && do_after(xeno_owner, 2 SECONDS, NONE, target_human, BUSY_ICON_HOSTILE))
+		while((xeno_owner.health < xeno_owner.maxHealth || xeno_owner.overheal < xeno_owner.get_overheal_max()) && do_after(xeno_owner, 2 SECONDS, NONE, target_human, BUSY_ICON_HOSTILE))
 			overheal_gain = xeno_owner.heal_wounds(2.2 * heal_mult)
 			xeno_owner.adjust_overheal(overheal_gain)
 			xeno_owner.adjust_sunder(-2.5)
