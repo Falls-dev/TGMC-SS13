@@ -9,7 +9,7 @@
 		return
 	owner = new_owner
 
-/datum/orbit_menu/Destroy(force)
+/datum/orbit_menu/Destroy(force, ...)
 	owner = null
 	return ..()
 

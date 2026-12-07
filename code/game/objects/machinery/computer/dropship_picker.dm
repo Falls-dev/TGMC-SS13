@@ -17,8 +17,11 @@
 	var/current_template_ref
 
 /obj/machinery/computer/dropship_picker/attack_hand(mob/user)
+	if(!allowed(user))
+		balloon_alert(user, "You cannot access this!")
+		return FALSE
 	if(dropship_selected)
-		balloon_alert(user, "model has already been chosen!")
+		balloon_alert(user, "Model has already been chosen!")
 		return FALSE
 	return ..()
 
@@ -96,7 +99,7 @@
 				shuttle.max_vehicles = template.max_vehicles
 			SSshuttle.moveShuttleQuickToDock(template.shuttle_id, dock_id)
 			shuttle.setTimer(0)
-			balloon_alert(usr, "shuttle selected, locking")
+			balloon_alert(usr, "Shuttle selected, locking")
 			ui.close()
 			log_game("[key_name(usr)] has picked the tadpole")
 	return TRUE

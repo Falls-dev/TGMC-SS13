@@ -79,10 +79,11 @@
 		cant_hold_list = list(/obj/item/matter_ammo_box)
 	)
 
-/datum/storage/backpack/dispenser/open(mob/user)
+/datum/storage/backpack/dispenser/can_open(mob/user)
 	var/obj/item/dispenser = parent
-	if(CHECK_BITFIELD(dispenser.deploy_flags, IS_DEPLOYED))
-		return ..()
+	if(!CHECK_BITFIELD(dispenser.deploy_flags, IS_DEPLOYED))
+		return FALSE
+	. = ..()
 
 /datum/storage/backpack/dispenser/attempt_draw_object(mob/living/user)
 	to_chat(user, span_notice("You can't grab anything out of [parent] while it's not deployed."))
@@ -100,6 +101,11 @@
 			INVOKE_ASYNC(src, PROC_REF(put_item_in_r_hand), source, user)
 		if("l_hand")
 			INVOKE_ASYNC(src, PROC_REF(put_item_in_l_hand), source, user)
+
+/datum/storage/backpack/duffelbag/can_open(mob/user)
+	if(!iscarbon(user))
+		return FALSE
+	. = ..()
 
 /datum/storage/backpack/duffelbag/open(mob/user)
 	if(!iscarbon(user))

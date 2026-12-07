@@ -30,6 +30,8 @@
 	var/next_special_attack = 0
 	///Multiplier for decreasing your plasma on charging
 	var/plasma_use_multiplier = 1
+	///If set, drains this flat amount of plasma per tile instead of speed-based formula
+	var/flat_plasma_cost = 0
 	///If this charge should keep momentum on dir change and if it can charge diagonally
 	var/agile_charge = FALSE
 	/// Whether this ability should be activated when given.
@@ -112,11 +114,13 @@
 
 /datum/action/ability/xeno_action/ready_charge/proc/do_start_crushing()
 	RegisterSignals(xeno_owner, list(COMSIG_MOVABLE_PREBUMP_TURF, COMSIG_MOVABLE_PREBUMP_MOVABLE, COMSIG_MOVABLE_PREBUMP_EXIT_MOVABLE), PROC_REF(do_crush))
+	xeno_owner.add_traits(list(TRAIT_STAGGERIMMUNE, TRAIT_SLOWDOWNIMMUNE), CHARGING_TRAIT)
 	xeno_owner.is_charging = CHARGE_ON
 	xeno_owner.update_icons()
 
 /datum/action/ability/xeno_action/ready_charge/proc/do_stop_crushing()
 	UnregisterSignal(xeno_owner, list(COMSIG_MOVABLE_PREBUMP_TURF, COMSIG_MOVABLE_PREBUMP_MOVABLE, COMSIG_MOVABLE_PREBUMP_EXIT_MOVABLE))
+	xeno_owner.remove_traits(list(TRAIT_STAGGERIMMUNE, TRAIT_SLOWDOWNIMMUNE), CHARGING_TRAIT)
 	if(valid_steps_taken > 0) //If this is false, then do_stop_momentum() should have it handled already.
 		xeno_owner.is_charging = CHARGE_BUILDINGUP
 		xeno_owner.update_icons()
@@ -157,7 +161,8 @@
 	if(lastturf && (!isturf(lastturf) || isspaceturf(lastturf) || (xeno_owner.loc == lastturf))) //Check if the Crusher didn't move from his last turf, aka stopped
 		return FALSE
 
-	if(xeno_owner.plasma_stored < CHARGE_MAX_SPEED)
+	var/min_plasma = max(CHARGE_MAX_SPEED, flat_plasma_cost)
+	if(xeno_owner.plasma_stored < min_plasma)
 		return FALSE
 	return TRUE
 
@@ -176,7 +181,8 @@
 		xeno_owner.add_movespeed_modifier(MOVESPEED_ID_XENO_CHARGE, TRUE, 100, NONE, TRUE, -CHARGE_SPEED(src))
 
 	if(valid_steps_taken > steps_for_charge)
-		xeno_owner.plasma_stored -= round(CHARGE_SPEED(src) * plasma_use_multiplier) //Eats up plasma the faster you go. //now uses a multiplier
+		var/plasma_cost = flat_plasma_cost ? flat_plasma_cost : round(CHARGE_SPEED(src) * plasma_use_multiplier) //Eats up plasma the faster you go. //now uses a multiplier, unless a flat cost is specified.
+		xeno_owner.plasma_stored -= plasma_cost
 
 		switch(charge_type)
 			if(CHARGE_CRUSH) //Xeno Crusher
@@ -346,3 +352,5 @@
 /datum/action/ability/xeno_action/ready_charge/queen_charge
 	action_icon_state = "queen_ready_charge"
 	action_icon = 'icons/Xeno/actions/queen.dmi'
+	speed_per_step = 0.12
+	flat_plasma_cost = 20

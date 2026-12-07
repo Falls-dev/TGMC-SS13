@@ -35,7 +35,6 @@
 	acid_spray_duration = 6 SECONDS
 	acid_spray_damage = 8
 	acid_spray_duration = 10 SECONDS
-	acid_spray_range = 5
 	acid_spray_damage = 16
 	acid_spray_damage_on_hit = 47
 	acid_spray_structure_damage = 69

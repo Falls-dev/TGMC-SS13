@@ -614,27 +614,28 @@
 /datum/status_effect/xeno_carnage/proc/do_carnage_slash(datum/source, mob/living/target, damage)
 	var/mob/living/carbon/xenomorph/owner_xeno = owner
 	var/owner_heal = healing_on_hit
-	owner_xeno.heal_xeno_damage(owner_heal, FALSE)
-	owner_xeno.adjust_overheal(owner_heal * 0.5)
+	var/leftover_heal = owner_xeno.heal_xeno_damage(owner_heal, FALSE)
+	if(leftover_heal > 0)
+		owner_xeno.adjust_overheal(leftover_heal * 0.5)
 
-	if(plasma_mod >= HIGN_THRESHOLD)
-		owner_xeno.AdjustImmobilized(KNOCKDOWN_DURATION)
-		ADD_TRAIT(owner_xeno, TRAIT_HANDS_BLOCKED, src)
-		target.AdjustKnockdown(KNOCKDOWN_DURATION)
+		if(plasma_mod >= HIGN_THRESHOLD)
+			owner_xeno.AdjustImmobilized(KNOCKDOWN_DURATION)
+			ADD_TRAIT(owner_xeno, TRAIT_HANDS_BLOCKED, src)
+			target.AdjustKnockdown(KNOCKDOWN_DURATION)
 
-		if(do_after(owner_xeno, KNOCKDOWN_DURATION, IGNORE_HELD_ITEM, target))
-			owner_xeno.gain_plasma(plasma_gain_on_hit)
-			target.adjust_blood_volume(-30)
-			SEND_SIGNAL(target, COMSIG_XENO_CARNAGE_HIT, owner_xeno.xeno_caste.drain_plasma_gain, owner_xeno)
+			if(do_after(owner_xeno, KNOCKDOWN_DURATION, IGNORE_HELD_ITEM, target))
+				owner_xeno.gain_plasma(plasma_gain_on_hit)
+				target.adjust_blood_volume(-30)
+				SEND_SIGNAL(target, COMSIG_XENO_CARNAGE_HIT, owner_xeno.xeno_caste.drain_plasma_gain, owner_xeno)
 
-	if(owner_xeno.has_status_effect(STATUS_EFFECT_XENO_FEAST))
-		for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(owner_xeno, 4))
-			if(target_xeno == owner_xeno)
-				continue
-			var/heal_amount = healing_on_hit
-			target_xeno.heal_xeno_damage(heal_amount, FALSE)
-			new /obj/effect/temp_visual/telekinesis(get_turf(target_xeno))
-			to_chat(target_xeno, span_notice("You feel your wounds being restored by [owner_xeno]'s pheromones."))
+		if(owner_xeno.has_status_effect(STATUS_EFFECT_XENO_FEAST))
+			for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(owner_xeno, 4))
+				if(target_xeno == owner_xeno)
+					continue
+				var/heal_amount = healing_on_hit
+				target_xeno.heal_xeno_damage(heal_amount, FALSE)
+				new /obj/effect/temp_visual/telekinesis(get_turf(target_xeno))
+				to_chat(target_xeno, span_notice("You feel your wounds being restored by [owner_xeno]'s pheromones."))
 
 	owner_xeno.remove_status_effect(STATUS_EFFECT_XENO_CARNAGE)
 
@@ -681,18 +682,35 @@
 		return
 
 	var/heal_amount = xeno_owner.maxHealth * 0.08
-	var/self_heal_amount = heal_amount * 1.5
-	xeno_owner.heal_xeno_damage(self_heal_amount, FALSE)
-	xeno_owner.adjust_overheal(self_heal_amount * 0.5)
+	var/datum/status_effect/gorger/narcissism/narcissism = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_NARCISSISM)
+	var/datum/status_effect/gorger/plasmogenesis/plasmogenesis = xeno_owner.has_status_effect(STATUS_EFFECT_GORGER_PLASMOGENESIS)
+
+	var/self_mult = 1.4
+	if(narcissism)
+		self_mult = narcissism.feast_heal_mult
+
+	var/self_heal_amount = heal_amount * self_mult
+	var/self_leftover = xeno_owner.heal_xeno_damage(self_heal_amount, FALSE)
+	if(self_leftover > 0)
+		xeno_owner.adjust_overheal(self_leftover * 0.5)
 	xeno_owner.use_plasma(plasma_drain)
+
+	if(narcissism)
+		return
+
+	var/ally_heal_mult = plasmogenesis ? plasmogenesis.other_heal_mult : 1
+	var/ally_heal_amount = heal_amount * ally_heal_mult
 
 	for(var/mob/living/carbon/xenomorph/target_xeno AS in cheap_get_xenos_near(xeno_owner, 4))
 		if(target_xeno == xeno_owner)
 			continue
 		if(target_xeno.faction != xeno_owner.faction)
 			continue
-		target_xeno.heal_xeno_damage(heal_amount, FALSE)
-		target_xeno.adjust_overheal(heal_amount * 0.5)
+		var/ally_leftover = target_xeno.heal_xeno_damage(ally_heal_amount, FALSE)
+		if(ally_leftover > 0)
+			target_xeno.adjust_overheal(ally_leftover * 0.5)
+		if(plasmogenesis && target_xeno.xeno_caste && !(target_xeno.xeno_caste.caste_flags & CASTE_PLASMADRAIN_IMMUNE))
+			target_xeno.gain_plasma(target_xeno.xeno_caste.plasma_max * plasmogenesis.plasma_heal_pct)
 		new /obj/effect/temp_visual/healing(get_turf(target_xeno))
 
 // ***************************************

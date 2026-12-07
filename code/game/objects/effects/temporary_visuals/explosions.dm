@@ -262,6 +262,7 @@
 /obj/effect/temp_visual/explosion/Initialize(mapload, radius, color, power)
 	. = ..()
 	set_light(radius, radius, color)
+	addtimer(CALLBACK(src, PROC_REF(stop_explosion_light)), 0.4 SECONDS)
 	set_generated_particles(power)
 	generate_particles(radius)
 	if(iswater(get_turf(src)))
@@ -278,6 +279,9 @@
 	our_image.transform = rotate
 	overlays += our_image //we use an overlay so the explosion and light source are both in the correct location plus so the particles don't rotate with the explosion
 	icon_state = null
+
+/obj/effect/temp_visual/explosion/proc/stop_explosion_light()
+	set_light(0)
 
 ///Generate the particles
 /obj/effect/temp_visual/explosion/proc/generate_particles(radius)

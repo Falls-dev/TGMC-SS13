@@ -1,6 +1,6 @@
 /datum/ammo/bullet/machinegun //Adding this for the MG Nests (~Art)
 	name = "machinegun bullet"
-	icon_state = "bullet" // Keeping it bog standard with the turret but allows it to be changed.
+	icon_state = "bullet_large"
 	ammo_behavior_flags = AMMO_BALLISTIC
 	hud_state = "minigun"
 	hud_state_empty = "smartgun_empty"
@@ -29,6 +29,7 @@
 
 /datum/ammo/bullet/auto_cannon
 	name = "autocannon high-velocity bullet"
+	icon_state = "bullet_large"
 	hud_state = "minigun"
 	hud_state_empty = "smartgun_empty"
 	ammo_behavior_flags = AMMO_BALLISTIC|AMMO_PASS_THROUGH_TURF|AMMO_PASS_THROUGH_MOVABLE|AMMO_IFF
@@ -75,6 +76,7 @@
 
 /datum/ammo/bullet/smart_minigun
 	name = "smartminigun bullet"
+	icon_state = "bullet_red"
 	bullet_color = COLOR_SOFT_RED //Red bullets to indicate friendly fire restriction
 	hud_state = "smartgun_minigun"
 	hud_state_empty = "smartgun_empty"

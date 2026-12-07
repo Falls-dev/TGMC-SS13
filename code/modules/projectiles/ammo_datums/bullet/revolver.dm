@@ -174,6 +174,7 @@
 
 /datum/ammo/bullet/revolver/heavy
 	name = "heavy revolver bullet"
+	icon_state = "bullet_large"
 	hud_state = "revolver_heavy"
 	damage = 42.5
 	penetration = 5
@@ -188,6 +189,7 @@
 
 /datum/ammo/bullet/revolver/t76
 	name = "magnum 12.7 bullet"
+	icon_state = "bullet_large"
 	handful_amount = 5
 	damage = 130
 	penetration = 30
@@ -199,6 +201,7 @@
 
 /datum/ammo/bullet/revolver/highimpact
 	name = "high-impact revolver bullet"
+	icon_state = "bullet_large"
 	hud_state = "revolver_impact"
 	handful_amount = 6
 	damage = 45

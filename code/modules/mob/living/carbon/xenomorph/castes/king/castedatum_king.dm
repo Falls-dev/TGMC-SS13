@@ -28,7 +28,7 @@
 	// *** Evolution *** //
 	maximum_active_caste = 1
 	evolve_min_xenos = 12
-	death_evolution_delay = 7 MINUTES
+	death_evolution_delay = 15 MINUTES
 
 	// *** Flags *** //
 	caste_flags = CASTE_IS_INTELLIGENT|CASTE_STAGGER_RESISTANT|CASTE_LEADER_TYPE|CASTE_INSTANT_EVOLUTION

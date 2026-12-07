@@ -130,6 +130,11 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 		if(!silent)
 			to_chat(buyer, span_xenowarning("You need [psypoint_cost-SSpoints.xeno_points_by_hive[buyer.hivenumber]] more points to request this blessing!"))
 		return FALSE
+	var/datum/hive_status/buyer_hive = GLOB.hive_datums[buyer.hivenumber]
+	if((upgrade_flags & UPGRADE_FLAG_MUST_BE_HIVE_RULER) && buyer_hive.living_xeno_ruler != buyer)
+		if(!silent)
+			to_chat(buyer, span_xenonotice("You must be a ruler to buy this!"))
+		return FALSE
 	return TRUE
 
 /datum/hive_upgrade/building
@@ -326,14 +331,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 
 /datum/hive_upgrade/primordial
 	category = "Primordial"
-	upgrade_flags = UPGRADE_FLAG_ONETIME|UPGRADE_FLAG_MESSAGE_HIVE
-
-/datum/hive_upgrade/primordial/can_buy(mob/living/carbon/xenomorph/buyer, silent = TRUE)
-	. = ..()
-	if(!isxenoqueen(buyer) && !isxenoshrike(buyer) && !isxenoking(buyer))
-		if(!silent)
-			to_chat(buyer, span_xenonotice("You must be a ruler to buy this!"))
-		return FALSE
+	upgrade_flags = UPGRADE_FLAG_ONETIME|UPGRADE_FLAG_MESSAGE_HIVE|UPGRADE_FLAG_MUST_BE_HIVE_RULER
 
 /datum/hive_upgrade/primordial/tier_four
 	name = PRIMORDIAL_TIER_FOUR

@@ -9,6 +9,7 @@
 	var/datum/marked_datum
 	var/marked_file
 
+	/// Code security critcal token used for authorizing href topic calls
 	var/href_token
 
 	///Reference to filteriffic tgui holder datum
@@ -58,6 +59,11 @@
 		log_admin("[key_name(usr)] has tried to elevate permissions!")
 		message_admins("[ADMIN_TPMONTY(usr)] has tried to elevate permissions!")
 		return QDEL_HINT_LETMELIVE
+	return ..()
+
+/datum/admins/can_vv_get(var_name)
+	if(var_name == NAMEOF(src, href_token))
+		return FALSE
 	return ..()
 
 /datum/admins/proc/activate()
