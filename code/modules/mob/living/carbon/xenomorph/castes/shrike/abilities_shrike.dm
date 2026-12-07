@@ -100,7 +100,7 @@
 	playsound(victim,'sound/weapons/alien_claw_block.ogg', 75, 1)
 	succeed_activate()
 	add_cooldown()
-	apply_shared_psychic_cooldown(2 SECONDS)
+	apply_shared_psychic_cooldown(1.5 SECONDS)
 	if(ishuman(victim))
 		victim.apply_effects(0.4, 0.1) 	// The fling stuns you enough to remove your gun, otherwise the marine effectively isn't stunned for long.
 		shake_camera(victim, 2, 1)
@@ -109,7 +109,7 @@
 
 	victim.throw_at(owner, grab_distance, 1, owner, TRUE)
 
-/datum/action/ability/activable/xeno/psychic_grab/proc/apply_shared_psychic_cooldown(cd_duration = 2 SECONDS)
+/datum/action/ability/activable/xeno/psychic_grab/proc/apply_shared_psychic_cooldown(cd_duration = 1.5 SECONDS)
 	var/mob/living/carbon/xenomorph/user = xeno_owner || owner
 	if(!user || !user.actions_by_path)
 		return
