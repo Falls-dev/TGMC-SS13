@@ -44,6 +44,8 @@ type Props = Partial<{
   theme: string;
   title: string;
   width: number;
+  fitted: boolean;
+  scrollbars: boolean;
 }> &
   PropsWithChildren;
 
@@ -56,6 +58,8 @@ export const Window = (props: Props) => {
     buttons,
     width,
     height,
+    fitted,
+    scrollbars = true,
   } = props;
 
   const { config, suspended, suspending } = useBackend();
@@ -87,29 +91,36 @@ export const Window = (props: Props) => {
     }
     Byond.winset(Byond.windowId, {
       'can-close': Boolean(canClose),
-      ...(!shown.current && { 'is-visible': false }),
+      ...(!shown.current && !fitted && { 'is-visible': false }),
     });
-    recallWindowGeometry(
-      { locked, scale, size: width && height ? [width, height] : DEFAULT_SIZE },
-      isCurrent,
-    ).then(() => {
-      if (isCurrent() && !shown.current) {
-        // Let the native window apply geometry before making it visible.
-        reveal = setTimeout(() => {
-          if (!isCurrent()) {
-            return;
-          }
-          Byond.winset(Byond.windowId, { 'is-visible': true });
-          Byond.sendMessage('visible');
-          shown.current = true;
-        });
-      }
-    });
+    if (fitted) {
+      // The BYOND skin already sizes this embedded browser to fill the map pane.
+      Byond.winset(Byond.windowId, { 'is-visible': true });
+      shown.current = true;
+      Byond.sendMessage('visible');
+    } else {
+      recallWindowGeometry(
+        { locked, scale, size: width && height ? [width, height] : DEFAULT_SIZE },
+        isCurrent,
+      ).then(() => {
+        if (isCurrent() && !shown.current) {
+          // Let the native window apply geometry before making it visible.
+          reveal = setTimeout(() => {
+            if (!isCurrent()) {
+              return;
+            }
+            Byond.winset(Byond.windowId, { 'is-visible': true });
+            Byond.sendMessage('visible');
+            shown.current = true;
+          });
+        }
+      });
+    }
     return () => {
       current = false;
       clearTimeout(reveal);
     };
-  }, [canClose, height, key, locked, scale, suspended, suspending, width]);
+  }, [canClose, fitted, height, key, locked, scale, suspended, suspending, width]);
 
   const dispatch = globalStore.dispatch;
 
@@ -122,34 +133,46 @@ export const Window = (props: Props) => {
 
   return suspended ? null : (
     <Layout className="Window" theme={theme}>
-      <TitleBar
-        title={title || decodeHtmlEntities(config.title)}
-        status={config.status}
-        onDragStart={dragStartHandler}
-        onClose={() => {
-          logger.log('pressed close');
-          dispatch(backendSuspendStart());
-        }}
-        canClose={canClose}
+      {!fitted && (
+        <TitleBar
+          title={title || decodeHtmlEntities(config.title)}
+          status={config.status}
+          onDragStart={dragStartHandler}
+          onClose={() => {
+            logger.log('pressed close');
+            dispatch(backendSuspendStart());
+          }}
+          canClose={canClose}
+        >
+          {buttons}
+        </TitleBar>
+      )}
+      <div
+        className={classes([
+          'Window__rest',
+          !fitted && 'Window__restwithTitlebar',
+          debugLayout && 'debug-layout',
+        ])}
       >
-        {buttons}
-      </TitleBar>
-      <div className={classes(['Window__rest', debugLayout && 'debug-layout'])}>
         {!suspended && children}
         {showDimmer && <div className="Window__dimmer" />}
       </div>
-      <div
-        className="Window__resizeHandle__e"
-        onMouseDown={resizeStartHandler(1, 0) as any}
-      />
-      <div
-        className="Window__resizeHandle__s"
-        onMouseDown={resizeStartHandler(0, 1) as any}
-      />
-      <div
-        className="Window__resizeHandle__se"
-        onMouseDown={resizeStartHandler(1, 1) as any}
-      />
+      {!fitted && scrollbars && (
+        <>
+          <div
+            className="Window__resizeHandle__e"
+            onMouseDown={resizeStartHandler(1, 0) as any}
+          />
+          <div
+            className="Window__resizeHandle__s"
+            onMouseDown={resizeStartHandler(0, 1) as any}
+          />
+          <div
+            className="Window__resizeHandle__se"
+            onMouseDown={resizeStartHandler(1, 1) as any}
+          />
+        </>
+      )}
     </Layout>
   );
 };

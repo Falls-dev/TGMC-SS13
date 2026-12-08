@@ -30,6 +30,7 @@
 /mob/new_player/Destroy()
 	if(ready)
 		GLOB.ready_players -= src
+	close_lobby_screen()
 	GLOB.new_player_list -= src
 	SSticker.queued_players -= src
 	assigned_role = null
@@ -242,6 +243,8 @@
 /mob/new_player/proc/close_spawn_windows(mob/user)
 	if(!user)
 		user = src
+	if(user == src)
+		close_lobby_screen()
 	DIRECT_OUTPUT(user, browse(null, "window=latechoices")) //closes late choices window
 	DIRECT_OUTPUT(user, browse(null, "window=playersetup")) //closes the player setup window
 	user.stop_sound_channel(CHANNEL_LOBBYMUSIC)

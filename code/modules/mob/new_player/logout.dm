@@ -1,4 +1,5 @@
 /mob/new_player/Logout()
+	close_lobby_screen()
 	if(ready)
 		ready = FALSE
 		GLOB.ready_players -= src

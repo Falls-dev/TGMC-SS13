@@ -30,6 +30,10 @@
 // Everything after the title bar
 .Window__rest {
   position: fixed;
+  top: 0;
+}
+
+.Window__rest.Window__restwithTitlebar {
   top: 32px;
   top: base.rem(32px);
   bottom: 0;
