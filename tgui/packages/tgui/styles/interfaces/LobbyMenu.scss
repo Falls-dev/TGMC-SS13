@@ -6,8 +6,16 @@
   overflow: hidden;
   color: #dce9df;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(37, 75, 58, 0.42), transparent 58%),
-    linear-gradient(125deg, rgba(2, 10, 9, 0.88), rgba(6, 22, 18, 0.78)),
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(37, 75, 58, 0.42),
+      transparent 58%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(2, 10, 9, 0.88),
+      rgba(6, 22, 18, 0.78)
+    ),
     url('../assets/bg-tgmc.svg') center / cover no-repeat;
   font-family: var(--font-family-mono);
 }
@@ -29,7 +37,9 @@
   padding: 1.5rem;
   border: 1px solid rgba(151, 203, 167, 0.6);
   background: rgba(3, 14, 12, 0.92);
-  box-shadow: 0 0 2rem rgba(0, 0, 0, 0.75), 0 0 1.1rem rgba(93, 168, 122, 0.18);
+  box-shadow:
+    0 0 2rem rgba(0, 0, 0, 0.75),
+    0 0 1.1rem rgba(93, 168, 122, 0.18);
   animation: lobby-panel-in 650ms ease-out both;
 }
 
@@ -66,7 +76,12 @@
 .LobbyScreen__divider {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(148, 197, 158, 0.8), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148, 197, 158, 0.8),
+    transparent
+  );
 }
 
 .LobbyScreen__actions {
@@ -85,7 +100,10 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 .LobbyScreen__actions .Button:hover:not(.Button--disabled) {

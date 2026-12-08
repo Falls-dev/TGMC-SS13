@@ -1,5 +1,5 @@
-import { BooleanLike } from 'tgui-core/react';
 import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -20,7 +20,13 @@ export const LobbyMenu = () => {
     <Window fitted scrollbars={false}>
       <Window.Content className="LobbyScreen" fitted scrollable={false}>
         <Box className="LobbyScreen__shade" />
-        <Stack vertical align="center" justify="center" height="100%" width="100%">
+        <Stack
+          vertical
+          align="center"
+          justify="center"
+          height="100%"
+          width="100%"
+        >
           <Stack.Item>
             <Section className="LobbyScreen__panel">
               <Stack vertical align="center">
@@ -97,7 +103,11 @@ export const LobbyMenu = () => {
                         </Button>
                       </>
                     )}
-                    <Button fluid icon="eye" onClick={() => act('observe')}>
+                    <Button
+                      fluid
+                      icon="eye"
+                      onClick={() => act('observe')}
+                    >
                       Observe
                     </Button>
                   </Box>

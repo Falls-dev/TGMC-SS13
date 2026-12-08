@@ -120,7 +120,17 @@ export const Window = (props: Props) => {
       current = false;
       clearTimeout(reveal);
     };
-  }, [canClose, fitted, height, key, locked, scale, suspended, suspending, width]);
+  }, [
+    canClose,
+    fitted,
+    height,
+    key,
+    locked,
+    scale,
+    suspended,
+    suspending,
+    width,
+  ]);
 
   const dispatch = globalStore.dispatch;
 
