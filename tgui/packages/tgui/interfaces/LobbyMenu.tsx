@@ -8,7 +8,6 @@ type LobbyMenuData = {
   character_name: string;
   round_start: BooleanLike;
   readied: BooleanLike;
-  tutorials_ready: BooleanLike;
   late_join_enabled: BooleanLike;
 };
 
@@ -51,10 +50,9 @@ export const LobbyMenu = () => {
                     <Button
                       fluid
                       icon="book-open"
-                      disabled={!data.tutorials_ready}
-                      onClick={() => act('tutorial')}
+                      onClick={() => act('lore')}
                     >
-                      Training &amp; Tutorials
+                      Lore &amp; Guides
                     </Button>
                     <Button
                       fluid

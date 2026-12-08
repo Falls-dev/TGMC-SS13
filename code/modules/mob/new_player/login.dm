@@ -37,8 +37,7 @@
 		if(current_ui)
 			current_ui.send_full_update(force = TRUE)
 			return
-		ui_interact(src)
-		return
+		close_lobby_screen()
 
 	QDEL_NULL(lobby_window)
 	lobby_window = new(client, "lobby_browser")
@@ -61,8 +60,7 @@
 
 	if(closing_client)
 		winset(closing_client, "lobby_browser", "is-disabled=true;is-visible=false")
-		if(closing_client.prefs && !closing_client.prefs.hide_statusbar)
-			winset(closing_client, "mapwindow.status_bar", "is-visible=true")
+		winset(closing_client, "mapwindow.status_bar", "is-visible=true")
 
 /mob/new_player/ui_interact(mob/user, datum/tgui/ui)
 	if(!user || !user.client)
@@ -99,7 +97,6 @@
 
 	data["round_start"] = !SSticker || !SSticker.mode || SSticker.current_state <= GAME_STATE_PREGAME
 	data["readied"] = ready
-	data["tutorials_ready"] = SSticker?.current_state == GAME_STATE_PLAYING
 	data["late_join_enabled"] = SSticker && SSticker.mode && SSticker.current_state == GAME_STATE_PLAYING && !(SSticker.mode.round_type_flags & MODE_NO_LATEJOIN)
 	return data
 
@@ -109,16 +106,13 @@
 		return
 
 	switch(action)
-		if("tutorial")
-			tutorial_menu()
+		if("lore")
+			view_lore()
 			return TRUE
 
 		if("preferences")
 			if(!SSticker || SSticker.current_state < GAME_STATE_PREGAME)
 				to_chat(src, span_warning("Game is still starting up, please wait."))
-				return FALSE
-			if(!SSentity_manager.ready)
-				to_chat(src, span_warning("Database is still starting up, please wait."))
 				return FALSE
 			if(!client || !client.prefs)
 				return FALSE
