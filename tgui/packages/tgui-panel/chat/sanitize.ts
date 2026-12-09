@@ -102,6 +102,11 @@ const INLINE_IMAGE =
 
 /** Parse chat markup in an inert document and return nodes ready to mount. */
 export function sanitizeChatHtml(html: string, fromHistory = false) {
+  if (!DOMPurify.isSupported) {
+    const fragment = document.createDocumentFragment();
+    fragment.append(document.createTextNode(html));
+    return fragment;
+  }
   const fragment = DOMPurify.sanitize(html, {
     ALLOWED_TAGS: CHAT_TAGS,
     ALLOWED_ATTR: CHAT_ATTRIBUTES,
@@ -117,6 +122,9 @@ export function sanitizeChatHtml(html: string, fromHistory = false) {
     RETURN_DOM_FRAGMENT: true,
     FORBID_TAGS: fromHistory ? ['a'] : [],
   });
+  if (!fragment) {
+    return document.createDocumentFragment();
+  }
 
   fragment.querySelectorAll('[color]').forEach((element) => {
     const color = element.getAttribute('color') || '';

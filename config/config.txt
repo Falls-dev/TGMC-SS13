@@ -25,6 +25,9 @@ TITLE Change Me
 ## Add a # infront of this if you want to use the SQL based admin system, the legacy system uses admins.txt and files in the data folder. You need to set up your database to use the SQL based system.
 ADMIN_LEGACY_SYSTEM
 
+## Если стоит 1 значит SDQL2 не будет запускаться, если 0 то будет
+DISABLE_SDQL2 0
+
 ## Add a # infront of this to disable the shutdown server verb.
 ALLOW_SHUTDOWN
 

@@ -1,8 +1,21 @@
+import DOMPurify from 'dompurify';
 import { describe, it } from 'vitest';
 
 import { sanitizeText } from './sanitize';
 
 describe('sanitizeText', () => {
+  it('renders literal text when the browser cannot sanitize HTML', ({
+    expect,
+  }) => {
+    const supported = DOMPurify.isSupported;
+    try {
+      DOMPurify.isSupported = false;
+      expect(sanitizeText('<b>Message</b>')).toBe('&lt;b&gt;Message&lt;/b&gt;');
+    } finally {
+      DOMPurify.isSupported = supported;
+    }
+  });
+
   it('should sanitize basic HTML input', ({ expect }) => {
     const input = '<b>Hello, world!</b><script>alert("hack")</script>';
     const expected = '<b>Hello, world!</b>';

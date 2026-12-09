@@ -1,17 +1,10 @@
-import { marked } from 'marked';
+import { Marked } from 'marked';
+import { markedSmartypants } from 'marked-smartypants';
 
 import { sanitizeText } from './sanitize';
 
-export const processedText = (value) => {
-  const textHtml = {
-    __html: sanitizeText(
-      marked(value, {
-        breaks: true,
-        smartypants: true,
-        smartLists: true,
-        baseUrl: 'thisshouldbreakhttp',
-      }),
-    ),
-  };
-  return textHtml;
-};
+const markdown = new Marked({ breaks: true }, markedSmartypants());
+
+export const processedText = (value: string | null | undefined) => ({
+  __html: value ? sanitizeText(markdown.parse(value, { async: false })) : '',
+});

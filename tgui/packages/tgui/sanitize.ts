@@ -67,6 +67,11 @@ export function sanitizeText(
   forbidAttr = defAttr,
   advTags = advTag,
 ) {
+  if (!DOMPurify.isSupported) {
+    const text = document.createElement('span');
+    text.textContent = input;
+    return text.innerHTML;
+  }
   // This is VERY important to think first if you NEED
   // the tag you put in here.  We are pushing all this
   // though dangerouslySetInnerHTML and even though

@@ -10,6 +10,7 @@ import {
 } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { sanitizeText } from '../../sanitize';
 
 export const JobPreferences = (props) => {
   const { act, data } = useBackend<JobPreferencesData>();
@@ -77,7 +78,9 @@ export const JobPreferences = (props) => {
     >
       {shownDescription && (
         <Modal width="500px" min-height="300px">
-          <Box dangerouslySetInnerHTML={{ __html: shownDescription }} />
+          <Box
+            dangerouslySetInnerHTML={{ __html: sanitizeText(shownDescription) }}
+          />
           <Box align="right">
             <Button align="right" onClick={() => setShownDescription(null)}>
               X

@@ -36,8 +36,9 @@ class RspackCompiler {
     const createConfig = await requireFromRoot('./rspack.config.cjs');
     const createDevConfig = await requireFromRoot('./rspack.config-dev.cjs');
 
-    const config = createConfig({}, options);
-    const devConfig = createDevConfig({}, options);
+    const env = { DEV_SERVER_IP: process.env.DEV_SERVER_IP };
+    const config = createConfig(env, options);
+    const devConfig = createDevConfig(env, options);
 
     const mergedConfig = { ...config, ...devConfig };
 
