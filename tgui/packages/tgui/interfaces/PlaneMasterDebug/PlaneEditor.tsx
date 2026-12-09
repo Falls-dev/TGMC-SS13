@@ -8,6 +8,7 @@ import {
 } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { sanitizeText } from '../../sanitize';
 import type { Plane } from './types';
 import { usePlaneDebugContext } from './usePlaneDebug';
 
@@ -17,7 +18,7 @@ export function PlaneEditor() {
 
   const currentPlane: Plane = planesProcessed[activePlane as number];
   const doc_html = {
-    __html: currentPlane.documentation,
+    __html: sanitizeText(currentPlane.documentation),
   };
 
   return (

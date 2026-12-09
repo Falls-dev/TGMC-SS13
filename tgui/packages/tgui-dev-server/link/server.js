@@ -32,19 +32,35 @@ class LinkServer {
   // WebSocket-based client link
   setupWebSocketLink() {
     const port = 3000;
-    this.wss = new WebSocket.WebSocketServer({ port });
+    const host = process.env.DEV_SERVER_IP || '127.0.0.1';
+    this.wss = new WebSocket.WebSocketServer({
+      host,
+      port,
+      maxPayload: 1024 * 1024,
+    });
 
     this.wss.on('connection', (ws) => {
       logger.log('client connected');
-      ws.on('message', (json) => {
-        const msg = deserializeObject(json);
-        this.handleLinkMessage(ws, msg);
+      ws.on('error', (error) => logger.log('client error', error.message));
+      ws.on('message', (json, isBinary) => {
+        if (isBinary) {
+          ws.close(1003, 'Expected a JSON message');
+          return;
+        }
+        try {
+          const msg = deserializeObject(json);
+          if (msg && typeof msg.type === 'string') {
+            this.handleLinkMessage(ws, msg);
+          }
+        } catch {
+          ws.close(1007, 'Invalid JSON message');
+        }
       });
       ws.on('close', () => {
         logger.log('client disconnected');
       });
     });
-    logger.log(`listening on port ${port} (WebSocket)`);
+    logger.log(`listening on ${host}:${port} (WebSocket)`);
   }
 
   /**
@@ -54,6 +70,9 @@ class LinkServer {
   handleLinkMessage(ws, msg) {
     const { type, payload } = msg;
     if (type === 'log') {
+      if (!payload || !Array.isArray(payload.args)) {
+        return;
+      }
       const { level, ns, args } = payload;
       // Skip debug messages
       if (level <= 0 && !DEBUG) {

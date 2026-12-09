@@ -189,7 +189,7 @@ export const AutowikiTarget = new Juke.Target({
 export const YarnTarget = new Juke.Target({
   parameters: [CiParameter],
   inputs: [
-    'tgui/.yarn/+(cache|releases|plugins|sdks)/**/*',
+    'tgui/.yarn/+(cache|releases|plugins|sdks|patches)/**/*',
     'tgui/**/package.json',
     'tgui/yarn.lock',
   ],
