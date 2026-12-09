@@ -4,7 +4,7 @@
 	if(.)
 		return
 	var/msg = !auth ? "no" : "a bad"
-	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key! [href]")
+	log_admin_private("[key_name(usr)] clicked an href with [msg] authorization key ([length(href)] bytes).")
 	message_admins("[ADMIN_TPMONTY(usr)] clicked an href with [msg] authorization key.")
 
 

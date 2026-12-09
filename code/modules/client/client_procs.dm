@@ -28,7 +28,7 @@
 	*/
 
 //the undocumented 4th argument is for ?[0x\ref] style topic links. hsrc is set to the reference and anything after the ] gets put into hsrc_command
-/client/Topic(href, href_list, hsrc, hsrc_command)
+/client/Topic(href, list/href_list, hsrc, hsrc_command)
 	if(!usr || usr != mob) //stops us calling Topic for somebody else's client. Also helps prevent usr=null
 		return
 
@@ -83,8 +83,12 @@
 	if(href_list["reload_statbrowser"])
 		stat_panel.reinitialize()
 
-	//Logs all hrefs.
-	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
+	var/logged_href = href
+	if("admin_token" in href_list)
+		var/list/log_fields = href_list.Copy()
+		log_fields["admin_token"] = "<redacted>"
+		logged_href = list2params(log_fields)
+	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][logged_href]")
 
 	//byond bug ID:2256651
 	if (asset_cache_job && (asset_cache_job in completed_asset_jobs))
