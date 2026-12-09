@@ -1,8 +1,21 @@
+import DOMPurify from 'dompurify';
 import { describe, expect, it } from 'vitest';
 
 import { sanitizeChatHtml } from './sanitize';
 
 describe('sanitizeChatHtml', () => {
+  it('mounts only a text node when the browser cannot sanitize HTML', () => {
+    const supported = DOMPurify.isSupported;
+    try {
+      DOMPurify.isSupported = false;
+      const fragment = sanitizeChatHtml('<b>Message</b>');
+      expect(fragment.querySelector('b')).toBeNull();
+      expect(fragment.textContent).toBe('<b>Message</b>');
+    } finally {
+      DOMPurify.isSupported = supported;
+    }
+  });
+
   it('keeps examine cards, tip headings, and explicit line breaks', ({
     expect,
   }) => {
