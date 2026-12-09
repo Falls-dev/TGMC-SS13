@@ -143,6 +143,71 @@
  */
 /client/var/list/tgui_windows = list()
 
+/// Independent message budgets keep logs and chunks from consuming the action allowance.
+/client/var/list/tgui_message_budgets
+
+/client/proc/tgui_allow_message(type)
+	var/bucket = "action"
+	var/capacity = 60
+	var/rate = 30
+	switch(type)
+		if("ready", "ping", "ping/reply", "visible", "close", "suspend")
+			bucket = "control"
+			capacity = 32
+			rate = 10
+		if("payloadChunk")
+			bucket = "chunk"
+			capacity = 128
+			rate = 64
+		if("log")
+			bucket = "log"
+			capacity = 10
+			rate = 1
+	LAZYINITLIST(tgui_message_budgets)
+	var/list/previous = tgui_message_budgets[bucket]
+	var/available = previous ? min(capacity, previous[1] + (world.time - previous[2]) * rate / (1 SECONDS)) : capacity
+	if(available < 1)
+		return FALSE
+	tgui_message_budgets[bucket] = list(available - 1, world.time)
+	return TRUE
+
+/// Decode only bounded JSON containers that can be consumed as a TGUI payload.
+/proc/tgui_decode_payload(payload_text, max_bytes, require_object = FALSE)
+	if(!istext(payload_text) || length(payload_text) > max_bytes)
+		return null
+	if(require_object && copytext(trim(payload_text), 1, 2) != "{")
+		return null
+	if(!rustg_json_is_valid(payload_text))
+		return null
+	try
+		var/list/decoded = json_decode(payload_text)
+		if(islist(decoded))
+			return decoded
+	catch
+		return null
+
+/datum/proc/tgui_set_shared_state(key, value)
+	if(!istext(key) || !length(key) || length(key) > 64 || (key in list("__proto__", "constructor", "prototype")))
+		return FALSE
+	if(!istext(value) || length(value) > TGUI_SHARED_STATE_MAX_VALUE_BYTES || (length(value) && !rustg_json_is_valid(value)))
+		return FALSE
+	LAZYINITLIST(tgui_shared_states)
+	if(tgui_shared_states[key] == value)
+		return FALSE
+	var/total_bytes = length(value)
+	for(var/stored_key in tgui_shared_states)
+		if(stored_key != key)
+			total_bytes += length(tgui_shared_states[stored_key])
+	for(var/stored_key in tgui_shared_states.Copy())
+		if(total_bytes <= TGUI_SHARED_STATE_MAX_BYTES && (length(tgui_shared_states) < TGUI_SHARED_STATE_MAX_KEYS || (key in tgui_shared_states)))
+			break
+		if(stored_key == key)
+			continue
+		total_bytes -= length(tgui_shared_states[stored_key])
+		tgui_shared_states -= stored_key
+	tgui_shared_states[key] = value
+	return TRUE
+
 /**
  * global
  *
@@ -187,12 +252,21 @@
 	if(!href_list["tgui"])
 		return FALSE
 	var/type = href_list["type"]
-	// Unconditionally collect tgui logs
+	var/client/client = usr?.client
+	if(!client || !istext(type) || !length(type) || length(type) > TGUI_MESSAGE_NAME_MAX_LENGTH || length(href_list) > TGUI_MESSAGE_MAX_FIELDS || !client.tgui_allow_message(type))
+		return TRUE
+	var/window_id = href_list["window_id"]
+	if(window_id && (!istext(window_id) || length(window_id) > TGUI_MESSAGE_NAME_MAX_LENGTH))
+		return TRUE
 	if(type == "log")
-		var/context = href_list["window_id"]
-		if (href_list["ns"])
-			context += " ([href_list["ns"]])"
-		log_tgui(usr, href_list["message"],
+		var/message = href_list["message"]
+		if(!istext(message))
+			return TRUE
+		var/context = window_id
+		var/log_namespace = href_list["ns"]
+		if(istext(log_namespace) && length(log_namespace) <= TGUI_MESSAGE_NAME_MAX_LENGTH)
+			context += " ([log_namespace])"
+		log_tgui(usr, copytext_char(message, 1, TGUI_LOG_MAX_LENGTH + 1),
 			context = context)
 	// Reload all tgui windows
 	if(type == "cacheReloaded")
@@ -202,33 +276,25 @@
 		usr.client.tgui_cache_reloaded = TRUE
 		// Notify windows
 		var/list/windows = usr.client.tgui_windows
-		for(var/window_id in windows)
-			var/datum/tgui_window/window = windows[window_id]
+		for(var/cached_window_id in windows)
+			var/datum/tgui_window/window = windows[cached_window_id]
 			if (window.status == TGUI_WINDOW_READY)
 				window.on_message(type, null, href_list)
 		return TRUE
 	// Locate window
-	var/window_id = href_list["window_id"]
 	var/datum/tgui_window/window
 	if(window_id)
-		window = usr.client.tgui_windows[window_id]
-		if(!window)
-			log_tgui(usr,
-				"Error: Couldn't find the window datum, force closing.",
-				context = window_id)
-			SStgui.force_close_window(usr, window_id)
+		window = client.tgui_windows[window_id]
+		if(!window || window.status == TGUI_WINDOW_CLOSED)
 			return TRUE
 
 	// Decode payload
-	var/payload
+	var/list/payload
 	if(href_list["payload"])
-		var/payload_text = href_list["payload"]
-
-		if (!rustg_json_is_valid(payload_text))
-			log_tgui(usr, "Error: Invalid JSON")
+		var/require_object = copytext(type, 1, 5) == "act/" || (type in list("oversizedPayloadRequest", "payloadChunk"))
+		payload = tgui_decode_payload(href_list["payload"], TGUI_MESSAGE_MAX_BYTES, require_object)
+		if(isnull(payload))
 			return TRUE
-
-		payload = json_decode(payload_text)
 
 	// Pass message to window
 	if(window)

@@ -67,6 +67,7 @@
 		window = src)
 	if(!client || !isclient(client))
 		return
+	clear_oversized_payloads()
 	src.initial_assets = assets
 	src.initial_inline_html = inline_html
 	src.initial_inline_js = inline_js
@@ -179,6 +180,7 @@
  * Release the window lock.
  */
 /datum/tgui_window/proc/release_lock()
+	clear_oversized_payloads()
 	// Clean up assets sent by tgui datum which requested the lock
 	if(locked)
 		sent_assets = list()
@@ -378,46 +380,64 @@
 		if("chat/resend")
 			SSchat.handle_resend(client, payload)
 		if("oversizedPayloadRequest")
-			var/payload_id = payload["id"]
-			var/chunk_count = payload["chunkCount"]
-			var/permit_payload = chunk_count <= CONFIG_GET(number/tgui_max_chunk_count)
-			if(permit_payload)
-				create_oversized_payload(payload_id, payload["type"], chunk_count)
+			var/payload_id = payload?["id"]
+			if(!istext(payload_id) || !length(payload_id) || length(payload_id) > 64)
+				return
+			var/permit_payload = create_oversized_payload(payload_id, payload["type"], payload["chunkCount"])
 			send_message("oversizePayloadResponse", list("allow" = permit_payload, "id" = payload_id))
 		if("payloadChunk")
-			var/payload_id = payload["id"]
-			append_payload_chunk(payload_id, payload["chunk"])
-			send_message("acknowlegePayloadChunk", list("id" = payload_id))
+			var/payload_id = payload?["id"]
+			if(!istext(payload_id) || !length(payload_id) || length(payload_id) > 64)
+				return
+			var/accepted = append_payload_chunk(payload_id, payload["chunk"])
+			send_message("acknowlegePayloadChunk", list("id" = payload_id, "allow" = accepted))
 
 /datum/tgui_window/vv_edit_var(var_name, var_value)
 	return var_name != NAMEOF(src, id) && ..()
 
 
 /datum/tgui_window/proc/create_oversized_payload(payload_id, message_type, chunk_count)
-	if(oversized_payloads[payload_id])
-		stack_trace("Attempted to create oversized tgui payload with duplicate ID.")
-		return
+	if(!locked_by || length(oversized_payloads) >= TGUI_MAX_PENDING_PAYLOADS || oversized_payloads[payload_id])
+		return FALSE
+	if(!istext(message_type) || length(message_type) <= 4 || length(message_type) > TGUI_MESSAGE_NAME_MAX_LENGTH || copytext(message_type, 1, 5) != "act/")
+		return FALSE
+	if(!isnum(chunk_count) || chunk_count < 1 || chunk_count != round(chunk_count) || chunk_count > CONFIG_GET(number/tgui_max_chunk_count))
+		return FALSE
 	oversized_payloads[payload_id] = list(
 		"type" = message_type,
 		"count" = chunk_count,
 		"chunks" = list(),
-		"timeout" = addtimer(CALLBACK(src, PROC_REF(remove_oversized_payload), payload_id), 1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE)
+		"timeout" = addtimer(CALLBACK(src, PROC_REF(remove_oversized_payload), payload_id, FALSE), 1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE)
 	)
+	return TRUE
 
 /datum/tgui_window/proc/append_payload_chunk(payload_id, chunk)
 	var/list/payload = oversized_payloads[payload_id]
 	if(!payload)
-		return
+		return FALSE
+	if(!istext(chunk) || !length(chunk) || length(chunk) > TGUI_PAYLOAD_CHUNK_MAX_BYTES)
+		remove_oversized_payload(payload_id)
+		return FALSE
 	var/list/chunks = payload["chunks"]
 	chunks += chunk
 	if(length(chunks) >= payload["count"])
-		deltimer(payload["timeout"])
 		var/message_type = payload["type"]
 		var/final_payload = chunks.Join()
 		remove_oversized_payload(payload_id)
-		on_message(message_type, json_decode(final_payload), list("type" = message_type, "payload" = final_payload, "tgui" = TRUE, "window_id" = id))
+		var/list/decoded = tgui_decode_payload(final_payload, CONFIG_GET(number/tgui_max_chunk_count) * TGUI_PAYLOAD_CHUNK_MAX_BYTES, TRUE)
+		if(isnull(decoded))
+			return FALSE
+		on_message(message_type, decoded, list("type" = message_type, "payload" = final_payload, "tgui" = TRUE, "window_id" = id))
 	else
-		payload["timeout"] = addtimer(CALLBACK(src, PROC_REF(remove_oversized_payload), payload_id), 1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE)
+		payload["timeout"] = addtimer(CALLBACK(src, PROC_REF(remove_oversized_payload), payload_id, FALSE), 1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE)
+	return TRUE
 
-/datum/tgui_window/proc/remove_oversized_payload(payload_id)
+/datum/tgui_window/proc/remove_oversized_payload(payload_id, cancel_timer = TRUE)
+	var/list/payload = oversized_payloads[payload_id]
 	oversized_payloads -= payload_id
+	if(cancel_timer && payload?["timeout"])
+		deltimer(payload["timeout"])
+
+/datum/tgui_window/proc/clear_oversized_payloads()
+	while(length(oversized_payloads))
+		remove_oversized_payload(oversized_payloads[1])

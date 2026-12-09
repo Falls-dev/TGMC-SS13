@@ -309,12 +309,16 @@
  */
 /datum/tgui/proc/on_message(type, list/payload, list/href_list)
 	// Pass act type messages to ui_act
-	if(type && copytext(type, 1, 5) == "act/")
+	if(length(type) > 4 && copytext(type, 1, 5) == "act/")
+		if(!user || usr != user || closing || QDELETED(src_object) || !islist(payload))
+			return TRUE
+		process_status()
+		if(status != UI_INTERACTIVE || QDELETED(src_object))
+			return TRUE
 		var/act_type = copytext(type, 5)
 		log_tgui(user, "Action: [act_type] [href_list["payload"]]",
 			window = window,
 			src_object = src_object)
-		process_status()
 		//This should have default queue or call verb thing form TG since its lengthy but here it is
 		on_act_message(act_type, payload, state)
 		return FALSE
@@ -334,11 +338,11 @@
 			if(href_list["fatal"])
 				close(can_be_suspended = FALSE)
 		if("setSharedState")
-			if(status != UI_INTERACTIVE)
-				return
-			LAZYINITLIST(src_object.tgui_shared_states)
-			src_object.tgui_shared_states[href_list["key"]] = href_list["value"]
-			SStgui.update_uis(src_object)
+			if(!user || usr != user || closing || QDELETED(src_object))
+				return TRUE
+			process_status()
+			if(status == UI_INTERACTIVE && !QDELETED(src_object) && src_object.tgui_set_shared_state(href_list["key"], href_list["value"]))
+				SStgui.update_uis(src_object)
 
 /// Wrapper for behavior to potentially wait until the next tick if the server is overloaded
 /datum/tgui/proc/on_act_message(act_type, payload, state)

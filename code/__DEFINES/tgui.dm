@@ -17,6 +17,16 @@
 /// Used for rate-limiting to prevent DoS by excessively refreshing a TGUI window
 #define TGUI_REFRESH_FULL_UPDATE_COOLDOWN 1 SECONDS
 
+#define TGUI_MESSAGE_MAX_BYTES (32 * 1024)
+#define TGUI_MESSAGE_MAX_FIELDS 32
+#define TGUI_MESSAGE_NAME_MAX_LENGTH 128
+#define TGUI_LOG_MAX_LENGTH 4096
+#define TGUI_PAYLOAD_CHUNK_MAX_BYTES 4096
+#define TGUI_MAX_PENDING_PAYLOADS 4
+#define TGUI_SHARED_STATE_MAX_VALUE_BYTES (16 * 1024)
+#define TGUI_SHARED_STATE_MAX_BYTES (64 * 1024)
+#define TGUI_SHARED_STATE_MAX_KEYS 64
+
 /// Window does not exist
 #define TGUI_WINDOW_CLOSED 0
 /// Window was just opened, but is still not ready to be sent data
