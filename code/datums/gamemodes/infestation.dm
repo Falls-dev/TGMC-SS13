@@ -119,7 +119,7 @@
 
 				message = "Мои дети и их Королева, я [hosts_shipside ? "":"не"] чувствую [hosts_shipside ? "примерно [hosts_shipside]":""] \
 				потенциальных носителей в их металлическом улье [BIOSCAN_LOCATION(show_locations, host_location_shipside)], за его пределами их ["всего [numHostsPlanet]" || "нет"] \
-				[BIOSCAN_LOCATION(show_locations, host_location_planetside)] и [hosts_transit ? "примерно [hosts_transit]":"вообще нету"] на металлической птице.",
+				и [hosts_transit ? "примерно [hosts_transit]":"вообще нету"] на металлической птице.",
 
 				color_override = "purple"
 			))
