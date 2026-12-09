@@ -211,8 +211,19 @@ ADMIN_VERB(sdql2_query, R_DEBUG, "SDQL2 Query", "Run a SDQL2 query.", ADMIN_CATE
 		to_chat(user, span_admin(html_encode(results[I])))
 	SSblackbox.record_feedback(FEEDBACK_NESTED_TALLY, "SDQL query", 1, list(user.ckey, query_text))
 
+/proc/confirm_sdql2_run(client/user)
+	if(!user || user != usr?.client || !check_rights_for(user, R_DEBUG) || IsAdminAdvancedProcCall())
+		return FALSE
+	if(CONFIG_GET(flag/disable_sdql2))
+		to_chat(user, span_warning("SDQL2 отключён в настройках сервера."))
+		return FALSE
+	var/confirmation = tgui_input_text(user, "Ты точно хочешь запустить SDQL2 скрипт? Если ты не знаешь что это такое то нажми Cancel и оповести других администраторов!", "ВВЕДИ 'ДА' НА АНГЛИЙСКОМ ЕСЛИ ТЫ УВЕРЕН", encode = FALSE)
+	return confirmation == "Yes" && user == usr?.client && check_rights_for(user, R_DEBUG) && !CONFIG_GET(flag/disable_sdql2)
+
 /world/proc/SDQL2_query(query_text, client/user)
-	if(!user || user != usr?.client || !check_rights_for(user, R_DEBUG) || IsAdminAdvancedProcCall() || !istext(query_text) || !length(query_text))
+	if(!istext(query_text) || !length(query_text))
+		return
+	if(!confirm_sdql2_run(user))
 		return
 	var/query_log = "executed SDQL query(s): \"[query_text]\"."
 	message_admins("[key_name_admin(user)] [html_encode(query_log)]")
@@ -272,6 +283,8 @@ ADMIN_VERB(sdql2_query, R_DEBUG, "SDQL2 Query", "Run a SDQL2 query.", ADMIN_CATE
 			if(sequential)
 				QDEL_LIST(waiting_queue)
 			return
+		if(sequential && length(waiting_queue) && CONFIG_GET(flag/disable_sdql2))
+			QDEL_LIST(waiting_queue)
 		finished = TRUE
 		for(var/i in running)
 			var/datum/SDQL2_query/query = i
@@ -463,7 +476,9 @@ GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/SDQL2_VV_all, new(null
 	state = SDQL2_STATE_HALTING
 
 /datum/SDQL2_query/proc/admin_run(mob/user = usr)
-	if(!allow_admin_interact || user != usr || !check_rights_for(user?.client, R_DEBUG) || SDQL2_IS_RUNNING)
+	if(!allow_admin_interact || user != usr || SDQL2_IS_RUNNING)
+		return
+	if(!confirm_sdql2_run(user?.client) || QDELETED(src) || SDQL2_IS_RUNNING)
 		return
 	var/msg = "[key_name(user)] has (re)started query #[id]"
 	message_admins(msg)
@@ -503,10 +518,12 @@ GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/SDQL2_VV_all, new(null
 					ENABLE_BITFIELD(options,SDQL2_OPTION_SEQUENTIAL)
 
 /datum/SDQL2_query/proc/ARun()
+	if(IsAdminAdvancedProcCall())
+		return
 	INVOKE_ASYNC(src, PROC_REF(Run))
 
 /datum/SDQL2_query/proc/Run()
-	if(SDQL2_IS_RUNNING || !check_rights(R_DEBUG, FALSE))
+	if(CONFIG_GET(flag/disable_sdql2) || SDQL2_IS_RUNNING || !check_rights(R_DEBUG, FALSE) || IsAdminAdvancedProcCall())
 		return FALSE
 	if(query_tree["options"])
 		for(var/name in query_tree["options"])
