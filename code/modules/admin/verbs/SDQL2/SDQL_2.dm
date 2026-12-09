@@ -217,7 +217,7 @@ ADMIN_VERB(sdql2_query, R_DEBUG, "SDQL2 Query", "Run a SDQL2 query.", ADMIN_CATE
 	if(CONFIG_GET(flag/disable_sdql2))
 		to_chat(user, span_warning("SDQL2 отключён в настройках сервера."))
 		return FALSE
-	var/confirmation = tgui_input_text(user, "Ты точно хочешь запустить SDQL2 скрипт? Если ты не знаешь что это такое то нажми Cancel и оповести других администраторов!", "ВВЕДИ 'ДА' НА АНГЛИЙСКОМ ЕСЛИ ТЫ УВЕРЕН", encode = FALSE)
+	var/confirmation = input(user, "Ты точно хочешь запустить SDQL2 скрипт? Если ты не знаешь что это такое то нажми Cancel и оповести других администраторов!", "ВВЕДИ 'ДА' НА АНГЛИЙСКОМ ЕСЛИ ТЫ УВЕРЕН", "") as text|null
 	return confirmation == "Yes" && user == usr?.client && check_rights_for(user, R_DEBUG) && !CONFIG_GET(flag/disable_sdql2)
 
 /world/proc/SDQL2_query(query_text, client/user)
@@ -563,7 +563,7 @@ GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/SDQL2_VV_all, new(null
 			if(length(select_text))
 				var/text = islist(select_text)? select_text.Join() : select_text
 				var/static/result_offset = 0
-				showmob << browse(HTML_SKELETON(text), "window=SDQL-result-[result_offset++]")
+				showmob << browse(HTML_STATIC_SKELETON_TITLE("SDQL2", text), "window=SDQL-result-[result_offset++]")
 	show_next_to_key = null
 	if(qdel_on_finish)
 		qdel(src)
