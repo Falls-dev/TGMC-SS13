@@ -2240,6 +2240,7 @@
 #include "code\modules\projectiles\big_ammo_box.dm"
 #include "code\modules\projectiles\gun_helpers.dm"
 #include "code\modules\projectiles\gun_system.dm"
+#include "code\modules\projectiles\gunslinger.dm"
 #include "code\modules\projectiles\handful.dm"
 #include "code\modules\projectiles\image.dm"
 #include "code\modules\projectiles\matter_ammo_box.dm"
