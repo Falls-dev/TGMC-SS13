@@ -438,6 +438,9 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	//END CACHED ICON GENERATION.
 
 	stand_icon.Blend(base_icon,ICON_OVERLAY)
+	for(var/datum/limb/part in limbs)
+		if(part.tattoo && !(part.limb_status & (LIMB_DESTROYED|LIMB_ROBOT)))
+			stand_icon.Blend(part.tattoo, ICON_OVERLAY)
 
 	if(has_head)
 		//Eyes
