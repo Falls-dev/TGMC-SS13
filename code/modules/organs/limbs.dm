@@ -8,6 +8,9 @@
 	var/icon_name = null
 	///What body part are we?
 	var/body_part = null
+	/// Per-facing ink on this limb, composited below clothing.
+	var/icon/tattoo
+	var/tattoo_revision = 0
 	///Whether the icon created for this limb is LEFT, RIGHT or 0. Currently utilised for legs and feet
 	var/icon_position = 0
 	var/damage_state = "00"
@@ -576,6 +579,9 @@ Note that amputating the affected organ does in fact remove the infection from t
 	. = limb_status
 	limb_status |= to_add_flags
 	var/changed_flags = ~(. & to_add_flags) & to_add_flags
+	if(changed_flags & (LIMB_DESTROYED|LIMB_ROBOT))
+		tattoo = null
+		tattoo_revision++
 	if((changed_flags & LIMB_DESTROYED))
 		SEND_SIGNAL(src, COMSIG_LIMB_DESTROYED)
 
