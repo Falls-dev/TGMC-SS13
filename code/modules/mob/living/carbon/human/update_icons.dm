@@ -341,7 +341,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	if(stand_icon)
 		qdel(stand_icon)
 
-	stand_icon = new(species.icon_template ? species.icon_template : 'icons/mob/human.dmi',"blank")
+	stand_icon = species.icon_template ? icon(species.icon_template, "blank") : icon('icons/mob/human.dmi', "")
 
 	var/icon_key = "[species.race_key][g][ethnicity]"
 	for(var/datum/limb/part in limbs)
@@ -438,6 +438,9 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	//END CACHED ICON GENERATION.
 
 	stand_icon.Blend(base_icon,ICON_OVERLAY)
+	for(var/datum/limb/part in limbs)
+		if(part.tattoo && !(part.limb_status & (LIMB_DESTROYED|LIMB_ROBOT)))
+			stand_icon.Blend(part.tattoo, ICON_OVERLAY)
 
 	if(has_head)
 		//Eyes
@@ -547,7 +550,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 ///snowflake replacement handling since we don't have tg's proper handling of individual body parts as overlays
 /mob/living/carbon/human/proc/update_bodyparts()
 	remove_overlay(BODYPARTS_LAYER)
-	overlays_standing[BODYPARTS_LAYER] = image(icon=stand_icon, icon_state="blank", layer=-BODYPARTS_LAYER)
+	overlays_standing[BODYPARTS_LAYER] = image(icon=stand_icon, icon_state="", layer=-BODYPARTS_LAYER)
 	apply_overlay(BODYPARTS_LAYER)
 
 /mob/living/carbon/human/update_inv_w_uniform()
