@@ -9,13 +9,18 @@ type TattooData = {
   cells: { x: number; y: number; color: string }[];
   design: number[];
   inks: string[];
+  pickedInk: number;
+  pickNumber: number;
 };
 
 export const TattooMachine = () => {
   const { act, data } = useBackend<TattooData>();
   const { cells, inks, label } = data;
   const [design, setDesign] = useState(data.design);
-  const [ink, setInk] = useState(1);
+  const [brush, setBrush] = useState({ ink: 1, pickNumber: 0 });
+  const ink = brush.pickNumber === data.pickNumber ? brush.ink : data.pickedInk;
+  const setInk = (ink: number) =>
+    setBrush({ ink, pickNumber: data.pickNumber });
   const left = Math.min(...cells.map((cell) => cell.x));
   const right = Math.max(...cells.map((cell) => cell.x));
   const top = Math.max(...cells.map((cell) => cell.y));
@@ -42,6 +47,7 @@ export const TattooMachine = () => {
           >
             {cells.map((cell, i) => (
               <button
+                type="button"
                 key={`${cell.x},${cell.y}`}
                 title={`Pixel ${cell.x}, ${cell.y}`}
                 onMouseDown={(event) => {
@@ -84,6 +90,9 @@ export const TattooMachine = () => {
               onClick={() => setInk(i + 1)}
             />
           ))}
+          <Button icon="palette" onClick={() => act('pick_color')}>
+            Custom color
+          </Button>
           <Button selected={!ink} onClick={() => setInk(0)}>
             Eraser
           </Button>
