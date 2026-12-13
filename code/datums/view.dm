@@ -132,6 +132,10 @@
 	var/list/temp = getviewsize(default)
 	if(supress_changes)
 		return "[temp[1]]x[temp[2]]"
+	///two tiles on each side, independent of temporary zoom offsets
+	if(chief?.mob && HAS_TRAIT(chief.mob, TRAIT_ON_WATCHTOWER))
+		temp[1] += 4
+		temp[2] += 4
 	return "[width + temp[1]]x[height + temp[2]]"
 
 ///Zooms the client back in with an animate pretty simple

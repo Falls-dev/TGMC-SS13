@@ -1351,6 +1351,7 @@
 #include "code\game\objects\structures\tank_dispenser.dm"
 #include "code\game\objects\structures\teleporter.dm"
 #include "code\game\objects\structures\toolboxtrophy.dm"
+#include "code\game\objects\structures\watchtower.dm"
 #include "code\game\objects\structures\watercloset.dm"
 #include "code\game\objects\structures\windoor_assembly.dm"
 #include "code\game\objects\structures\window.dm"
