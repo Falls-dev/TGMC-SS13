@@ -1360,6 +1360,7 @@
 #include "code\game\objects\structures\barricade\concrete.dm"
 #include "code\game\objects\structures\barricade\folding.dm"
 #include "code\game\objects\structures\barricade\guardrail.dm"
+#include "code\game\objects\structures\barricade\hesco.dm"
 #include "code\game\objects\structures\barricade\sandbag.dm"
 #include "code\game\objects\structures\barricade\snow.dm"
 #include "code\game\objects\structures\barricade\solid.dm"
