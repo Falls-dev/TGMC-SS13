@@ -85,8 +85,26 @@
 		return FALSE
 	. = ..()
 
-/datum/storage/backpack/dispenser/attempt_draw_object(mob/living/user)
-	to_chat(user, span_notice("You can't grab anything out of [parent] while it's not deployed."))
+/datum/storage/backpack/dispenser/open(mob/user)
+	var/obj/item/dispenser = parent
+	if(!CHECK_BITFIELD(dispenser.deploy_flags, IS_DEPLOYED))
+		return FALSE
+	return ..()
+
+/datum/storage/backpack/dispenser/attempt_draw_object(mob/living/user, start_from_left = FALSE)
+	var/obj/item/dispenser = parent
+	if(!CHECK_BITFIELD(dispenser.deploy_flags, IS_DEPLOYED))
+		to_chat(user, span_notice("You can't grab anything out of [parent] while it's not deployed."))
+		return FALSE
+	return ..(user, start_from_left)
+
+/datum/storage/backpack/dispenser/can_be_inserted(obj/item/item_to_insert, mob/user, warning = TRUE)
+	var/obj/item/dispenser = parent
+	if(!CHECK_BITFIELD(dispenser.deploy_flags, IS_DEPLOYED))
+		if(warning)
+			to_chat(user, span_notice("You can't put anything into [parent] while it's not deployed."))
+		return FALSE
+	return ..()
 
 /datum/storage/backpack/duffelbag
 	access_delay = 0
