@@ -39,5 +39,5 @@
 #define PROJECTILE_HIT (1<<1)
 ///This projectile will ignore non targetted mobs
 #define PROJECTILE_PRECISE_TARGET (1<<2)
-/// Fired from a watchtower, pass over intervening mobs at ground level
+///Fired from a watchtower, pass over intervening mobs at ground level
 #define PROJECTILE_ELEVATED (1<<3)

@@ -95,6 +95,17 @@
 			for(var/i = 1, i <= amount, i++)
 				new s (src)
 
+/obj/structure/largecrate/supply/fob_weaponry
+	name = "\improper FOB Weaponry Crate"
+	desc = "Contains three UH-02 systems platforms, two UH-46 heavy sentry modules and one UH-99 smart rocket module."
+	icon = 'icons/obj/machines/fob/crate.dmi'
+	icon_state = "fob_crate"
+	supplies = list(
+		/obj/machinery/fob/equipment/platform = 3,
+		/obj/machinery/fob/module/sentry = 2,
+		/obj/machinery/fob/module/rocket = 1,
+	)
+
 /obj/structure/largecrate/supply/weapons
 	name = "weapons chest"
 	icon_state = "chest"

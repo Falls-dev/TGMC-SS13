@@ -1,22 +1,29 @@
 // Port of CM-SS13 #7754 by Nivrak, sprites by Thwomper.
 
-// the top row is reserved for the back of the tower, not another pair of girders
-/obj/structure/girder/proc/watchtower_site()
+// the northern row needs clearance but no girders.
+/obj/structure/girder/proc/watchtower_site(mob/living/user)
 	if(x + 1 > world.maxx || y + 2 > world.maxy || y <= 1)
+		balloon_alert(user, "too close to the map edge")
 		return
 	var/list/girders = list()
-	for(var/turf/tile AS in CORNER_BLOCK(src, 2, 3))
+	for(var/turf/open/tile AS in CORNER_BLOCK(src, 2, 3))
 		var/area/site = get_area(tile)
-		if(site.ceiling != CEILING_NONE || (!isfloorturf(tile) && !isbasalt(tile) && !isopengroundturf(tile)))
+		if(site.ceiling != CEILING_NONE)
+			to_chat(user, span_warning("All six watchtower tiles must be under open sky. [tile.ceiling_desc()]"))
+			return
+		if(!isopenturf(tile) || tile.density || !tile.allow_construction)
+			to_chat(user, span_warning("You can't build a watchtower on [tile]."))
 			return
 		var/obj/structure/girder/frame
 		if(tile.y < y + 2)
 			frame = locate() in tile
 			if(!frame || frame.anchored || frame.girder_state != GIRDER_NORMAL)
+				to_chat(user, span_warning("Weld the southwest girder of a 2x2 square of loose, undamaged girders."))
 				return
 			girders += frame
 		for(var/atom/movable/obstacle in tile)
 			if(obstacle != frame && (obstacle.density || isliving(obstacle)))
+				to_chat(user, span_warning("[obstacle] is in the way. Clear the girder square and the two tiles directly north of it."))
 				return
 	if(length(girders) == 4 && (src in girders))
 		return girders
@@ -25,12 +32,11 @@
 	if(user.skills.getRating(SKILL_CONSTRUCTION) < SKILL_CONSTRUCTION_ADVANCED)
 		balloon_alert(user, "insufficient construction skill")
 		return TRUE
-	if(!watchtower_site())
-		to_chat(user, span_warning("Weld the southwest corner of a 2x2 square of loose girders on open ground with two clear tiles to the north."))
+	if(!watchtower_site(user))
 		return TRUE
 	if(!welder.tool_start_check(user, 1) || !welder.use_tool(src, user, 3 SECONDS, 1, 25, user_display = BUSY_ICON_BUILD))
 		return TRUE
-	var/list/girders = watchtower_site()
+	var/list/girders = watchtower_site(user)
 	if(!girders)
 		return TRUE
 	new /obj/structure/watchtower(loc)
@@ -68,10 +74,13 @@
 /obj/structure/watchtower/Initialize(mapload)
 	. = ..()
 	for(var/turf/tile AS in CORNER_BLOCK(src, 2, 3))
-		var/obj/effect/watchtower_blocker/blocker = new(tile)
-		blockers += blocker
+		var/obj/effect/watchtower_blocker/blocker
 		if(tile.y == y + 1)
-			blocker.platform = src
+			blocker = new /obj/effect/watchtower_blocker/railing(tile)
+			blocker.setDir(tile.x == x ? WEST : EAST)
+		else
+			blocker = new(tile)
+		blockers += blocker
 		if(tile == loc)
 			roof = blocker
 	update_icon()
@@ -136,7 +145,8 @@
 		if(TOWER_SUPPORTS)
 			. += "Use a welder with 25 plasteel sheets in your other hand to finish the roof."
 		if(TOWER_COMPLETE)
-			. += "Climb from just south of the ladder or from the west side of the platform. Repair with a welder and 5 metal sheets in your other hand."
+			. += "Click the tower with an empty hand from just south of the ladder to climb. Walk east or west on the platform and use the ladder on the west tile to descend."
+			. += "Repair with a welder and 5 metal sheets in your other hand."
 
 /obj/structure/watchtower/attackby(obj/item/item, mob/living/user, params)
 	if(stage != TOWER_FRAME || !istype(item, /obj/item/stack/rods))
@@ -184,7 +194,7 @@
 	if(amount)
 		material = stage == TOWER_FRAME ? tool : user.get_inactive_held_item()
 		if(!istype(material, material_type) || material.amount < amount)
-			to_chat(user, span_warning("You need [amount] [initial(material_type.name)]s[stage == TOWER_FRAME ? "" : " in your other hand"]."))
+			to_chat(user, span_warning("You need [amount] [initial(material_type.singular_name)]s[stage == TOWER_FRAME ? "" : " in your other hand"]."))
 			return TRUE
 	if(stage == TOWER_FRAME)
 		if(!do_after(user, 4 SECONDS, NONE, src, BUSY_ICON_BUILD))
@@ -203,6 +213,8 @@
 		return TRUE
 	stage++
 	update_icon()
+	if(stage == TOWER_WELDED)
+		balloon_alert(user, "columns welded, use a wrench")
 	if(stage == TOWER_COMPLETE)
 		user.record_structures_built()
 	return TRUE
@@ -253,7 +265,6 @@
 		return
 	occupants += user
 	ADD_TRAIT(user, TRAIT_ON_WATCHTOWER, REF(src))
-	RegisterSignal(user, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_move))
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(check_location))
 	RegisterSignal(user, COMSIG_QDELETING, PROC_REF(leave))
 	RegisterSignal(user, COMSIG_MOB_LOGIN, PROC_REF(show_platform))
@@ -271,25 +282,20 @@
 	if(user.client)
 		user.client.images -= hidden_roof
 
-/obj/structure/watchtower/proc/check_move(mob/living/user, atom/destination)
-	SIGNAL_HANDLER
-	if(!(destination in CORNER_BLOCK_OFFSET(src, 2, 1, 0, 1)))
-		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
-
 /obj/structure/watchtower/proc/check_location(mob/living/user)
 	SIGNAL_HANDLER
-	if(!(user.loc in CORNER_BLOCK_OFFSET(src, 2, 1, 0, 1)))
+	if(user.loc != get_step(loc, NORTH) && user.loc != get_step(loc, NORTHEAST))
 		leave(user)
 
 /obj/structure/watchtower/proc/leave(mob/living/user)
 	SIGNAL_HANDLER
-	UnregisterSignal(user, list(COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT))
+	UnregisterSignal(user, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT))
 	occupants -= user
 	REMOVE_TRAIT(user, TRAIT_ON_WATCHTOWER, REF(src))
 	show_roof(user)
 	user.client?.view_size.apply()
 
-// outer rows are solid. Only occupants can walk between the two middle tiles
+// solid front and rear rows.
 /obj/effect/watchtower_blocker
 	name = "watchtower"
 	icon = null
@@ -297,14 +303,15 @@
 	density = TRUE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	allow_pass_flags = NONE
-	var/obj/structure/watchtower/platform
 
-/obj/effect/watchtower_blocker/CanAllowThrough(atom/movable/mover, turf/target)
-	return ..() || (platform && (mover in platform.occupants))
+// only the outside edges of the platform block movement, in both directions.
+/obj/effect/watchtower_blocker/railing
+	atom_flags = ON_BORDER
 
-/obj/effect/watchtower_blocker/Destroy()
-	platform = null
-	return ..()
+/obj/effect/watchtower_blocker/railing/Initialize(mapload)
+	. = ..()
+	var/static/list/connections = list(COMSIG_ATOM_EXIT = PROC_REF(on_try_exit))
+	AddElement(/datum/element/connect_loc, connections)
 
 /obj/structure/watchtower/stage2
 	stage = TOWER_COLUMNS

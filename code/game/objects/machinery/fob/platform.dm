@@ -1,0 +1,144 @@
+/obj/machinery/fob/module
+	anchored = FALSE
+	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
+	pixel_x = -16
+
+/obj/machinery/fob/module/sentry
+	name = "UH-46 heavy sentry module"
+	desc = "An automatic sentry for a deployed FOB platform. Operates independently of grid sensors."
+	icon = 'icons/obj/machines/fob/sentry.dmi'
+	icon_state = "sentry_undeployed"
+
+/obj/machinery/fob/module/rocket
+	name = "UH-99 smart rocket module"
+	desc = "A launcher for a deployed FOB platform. Requires a powered grid sensor to track xenomorphs."
+	icon = 'icons/obj/machines/fob/rocket_launcher.dmi'
+	icon_state = "rocket_launcher_undeployed"
+	pixel_y = -16
+
+/datum/ammo/bullet/turret/fob
+	damage = 100
+
+/obj/machinery/fob/equipment/platform
+	name = "UH-02 systems platform"
+	desc = "Deploy with a wrench, then use a powerloader to install or remove a sentry or rocket module."
+	icon = 'icons/obj/machines/fob/weapons_platform.dmi'
+	icon_state = "platform_undeployed"
+	pixel_x = -16
+	pixel_y = -16
+	/// Module stored inside the platform.
+	var/obj/machinery/fob/module/installed
+	/// Invalidates pending shots on removal or loss of power.
+	var/fire_cycle = 0
+	/// Earliest time the next volley can begin.
+	var/next_volley = 0
+
+/obj/machinery/fob/equipment/platform/Destroy()
+	QDEL_NULL(installed)
+	return ..()
+
+/obj/machinery/fob/equipment/platform/can_toggle_deployment()
+	return !installed && ..()
+
+/obj/machinery/fob/equipment/platform/wrench_act(mob/living/user, obj/item/tool)
+	if(installed)
+		balloon_alert(user, "remove the module first")
+		return TRUE
+	return ..()
+
+/obj/machinery/fob/equipment/platform/attack_powerloader(mob/living/user, obj/item/powerloader_clamp/clamp)
+	if(!anchored)
+		return ..()
+	if(installed && !clamp.loaded)
+		installed.forceMove(clamp.linked_powerloader)
+		clamp.loaded = installed
+		installed = null
+	else if(!installed && istype(clamp.loaded, /obj/machinery/fob/module))
+		installed = clamp.loaded
+		clamp.loaded = null
+		installed.forceMove(src)
+	else
+		return
+	clamp.update_icon()
+	playsound(src, 'sound/machines/hydraulics_2.ogg', 40, TRUE)
+	refresh_grid()
+
+/obj/machinery/fob/equipment/platform/refresh_grid()
+	. = ..()
+	if(grid_powered && installed)
+		start_processing()
+	else
+		fire_cycle++
+		stop_processing()
+
+/obj/machinery/fob/equipment/platform/update_icon_state()
+	. = ..()
+	icon_state = anchored ? (grid_powered ? "platform" : "platform_off") : initial(icon_state)
+	pixel_y = anchored ? 0 : initial(pixel_y)
+
+/obj/machinery/fob/equipment/platform/update_overlays()
+	. = ..()
+	if(istype(installed, /obj/machinery/fob/module/sentry))
+		. += mutable_appearance(installed.icon, "sentry")
+	else if(istype(installed, /obj/machinery/fob/module/rocket))
+		. += mutable_appearance(installed.icon, grid_powered ? "rocket_launcher" : "rocket_launcher_off")
+
+/obj/machinery/fob/equipment/platform/proc/valid_target(mob/living/carbon/xenomorph/target)
+	if(QDELETED(target) || target.stat == DEAD || target.z != z || !isturf(target.loc))
+		return FALSE
+	if(target.invisibility || (target.status_flags & INCORPOREAL) || HAS_TRAIT(target, TRAIT_STEALTH) || HAS_TRAIT(target, TRAIT_BURROWED))
+		return FALSE
+	return !(target.xeno_iff_check() & TGMC_LOYALIST_IFF)
+
+/obj/machinery/fob/equipment/platform/process()
+	if(!grid_powered || !installed)
+		return PROCESS_KILL
+	if(world.time < next_volley)
+		return
+	if(istype(installed, /obj/machinery/fob/module/rocket))
+		var/list/tracked = list()
+		for(var/obj/machinery/fob/equipment/sensor/sensor AS in GLOB.fob_sensors)
+			if(sensor.z != z)
+				continue
+			for(var/mob/living/carbon/xenomorph/target AS in cheap_get_xenos_near(sensor, 7))
+				if(valid_target(target) && line_of_sight(sensor, target))
+					tracked |= target
+		if(!length(tracked))
+			return
+		next_volley = world.time + 3 SECONDS
+		playsound(src, 'sound/weapons/gunship_rocketpod.ogg', 40, TRUE)
+		for(var/index in 1 to min(4, length(tracked)))
+			var/mob/living/carbon/xenomorph/target = pick_n_take(tracked)
+			to_chat(target, span_danger("A rocket has locked onto us! Break contact with the grid sensors!"))
+			target.balloon_alert(target, "rocket lock!")
+			addtimer(CALLBACK(src, PROC_REF(rocket_impact), target, fire_cycle), 3 SECONDS)
+		return
+	var/list/visible = list()
+	for(var/mob/living/carbon/xenomorph/target AS in cheap_get_xenos_near(src, 7))
+		if(valid_target(target) && line_of_sight(src, target))
+			visible += target
+	if(!length(visible))
+		return
+	next_volley = world.time + 1 SECONDS
+	var/mob/living/carbon/xenomorph/chosen = pick(visible)
+	for(var/index in 1 to 4)
+		addtimer(CALLBACK(src, PROC_REF(sentry_shot), chosen, fire_cycle), index * 0.2 SECONDS)
+
+/obj/machinery/fob/equipment/platform/proc/rocket_impact(mob/living/carbon/xenomorph/target, cycle)
+	if(cycle != fire_cycle || !valid_target(target))
+		return
+	for(var/obj/machinery/fob/equipment/sensor/sensor AS in GLOB.fob_sensors)
+		if(sensor.z == z && line_of_sight(sensor, target))
+			cell_explosion(get_turf(target), 199, 199)
+			return
+
+/obj/machinery/fob/equipment/platform/proc/sentry_shot(mob/living/carbon/xenomorph/target, cycle)
+	if(cycle != fire_cycle || !valid_target(target) || !line_of_sight(src, target))
+		return
+	setDir(get_dir(src, target))
+	playsound(src, 'sound/weapons/guns/fire/autocannon_1.ogg', 40, TRUE)
+	var/atom/movable/projectile/shot = new(loc)
+	var/datum/ammo/ammo = GLOB.ammo_list[/datum/ammo/bullet/turret/fob]
+	shot.generate_bullet(ammo)
+	shot.iff_signal = TGMC_LOYALIST_IFF
+	shot.fire_at(target, null, src, ammo.max_range, ammo.shell_speed)

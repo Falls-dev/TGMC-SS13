@@ -34,6 +34,8 @@
 
 /// from /obj/machinery/setAnchored(): (machine, anchoredstate)
 #define COMSIG_GLOB_MACHINERY_ANCHORED_CHANGE "!machinery_anchored_change"
+/// A FOB source changed output. Consumers recheck all sources on their level.
+#define COMSIG_GLOB_FOB_POWER "!fob_power"
 /// called after a successful var edit somewhere in the world: (list/args)
 #define COMSIG_GLOB_VAR_EDIT "!var_edit"
 /// a weather event of some kind occurred
