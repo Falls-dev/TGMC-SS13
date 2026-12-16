@@ -114,9 +114,9 @@
 	supplies = list(
 		/obj/machinery/fob/source/backup = 1,
 		/obj/machinery/fob/equipment/terminal = 1,
-		/obj/machinery/fob/equipment/sensor = 6,
 		/obj/machinery/fob/equipment/illuminator = 4,
-		/obj/item/fob_kit/fence = 60,
+		/obj/item/fob_kit = 6,
+		/obj/item/stack/fob_fence/full = 6,
 	)
 
 /obj/structure/largecrate/supply/weapons

@@ -102,28 +102,44 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	desc = "Activate in hand to deploy on the tile in front of you."
 	icon = 'icons/obj/machines/fob/sensor.dmi'
 	icon_state = "sensor_undeployed"
-	/// The equipment deployed by this kit.
-	var/equipment_type = /obj/machinery/fob/equipment/sensor
-
-/obj/item/fob_kit/fence
-	name = "folded UE-02 electric fence"
-	icon = 'icons/obj/machines/fob/electric_fence.dmi'
-	icon_state = "fence_stack"
-	equipment_type = /obj/structure/fence/fob
-
-/obj/item/fob_kit/proc/can_deploy(turf/site)
-	return istype(site, /turf/open) && is_ground_level(site.z) && !isdropshiparea(get_area(site)) && !is_blocked_turf(site) && !(locate(/obj/machinery/fob) in site)
 
 /obj/item/fob_kit/attack_self(mob/user)
 	. = ..()
+	var/turf/site = prepare_fob_site(src, user)
+	if(site)
+		new /obj/machinery/fob/equipment/sensor(site)
+		qdel(src)
+
+/obj/item/stack/fob_fence
+	name = "folded UE-02 electric fences"
+	singular_name = "electric fence"
+	desc = "Activate in hand to deploy one fence on the tile in front of you."
+	icon = 'icons/obj/machines/fob/electric_fence.dmi'
+	icon_state = "fence_stack"
+	max_amount = 10
+	merge_type = /obj/item/stack/fob_fence
+
+/obj/item/stack/fob_fence/full
+	amount = 10
+
+/obj/item/stack/fob_fence/attack_self(mob/user)
+	. = ..()
+	var/turf/site = prepare_fob_site(src, user)
+	if(site && use(1))
+		new /obj/structure/fence/fob(site)
+
+/proc/can_deploy_fob_kit(turf/site)
+	return istype(site, /turf/open) && is_ground_level(site.z) && !isdropshiparea(get_area(site)) && !is_blocked_turf(site) && !(locate(/obj/machinery/fob) in site)
+
+//return the site only if it stayed clear and the user still holds the kit.
+/proc/prepare_fob_site(obj/item/kit, mob/user)
 	var/turf/site = get_step(user, user.dir)
-	if(!can_deploy(site))
-		balloon_alert(user, "need clear ground ahead")
+	if(!can_deploy_fob_kit(site))
+		kit.balloon_alert(user, "need clear ground ahead")
 		return
-	if(!do_after(user, 3 SECONDS, NONE, site, BUSY_ICON_BUILD) || loc != user || !can_deploy(site))
+	if(!do_after(user, 3 SECONDS, NONE, site, BUSY_ICON_BUILD) || QDELETED(kit) || kit.loc != user || !can_deploy_fob_kit(site))
 		return
-	new equipment_type(site)
-	qdel(src)
+	return site
 
 /obj/structure/fence/fob
 	name = "UE-02 electric fence"
@@ -178,5 +194,5 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/structure/fence/fob/deconstruct(disassembled = TRUE, mob/living/blame_mob)
 	SHOULD_CALL_PARENT(FALSE)
-	new /obj/item/fob_kit/fence(loc)
+	new /obj/item/stack/fob_fence(loc)
 	qdel(src)
