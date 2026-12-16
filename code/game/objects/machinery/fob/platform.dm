@@ -1,3 +1,5 @@
+#define FOB_ROCKET_FLIGHT_TIME (3 SECONDS)
+
 /obj/machinery/fob/module
 	anchored = FALSE
 	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
@@ -15,9 +17,6 @@
 	icon = 'icons/obj/machines/fob/rocket_launcher.dmi'
 	icon_state = "rocket_launcher_undeployed"
 	pixel_y = -16
-
-/datum/ammo/bullet/turret/fob
-	damage = 100
 
 /obj/machinery/fob/equipment/platform
 	name = "UH-02 systems platform"
@@ -105,13 +104,17 @@
 					tracked |= target
 		if(!length(tracked))
 			return
-		next_volley = world.time + 3 SECONDS
+		next_volley = world.time + FOB_ROCKET_FLIGHT_TIME
 		playsound(src, 'sound/weapons/gunship_rocketpod.ogg', 40, TRUE)
 		for(var/index in 1 to min(4, length(tracked)))
 			var/mob/living/carbon/xenomorph/target = pick_n_take(tracked)
+			new /obj/effect/overlay/temp/fob_rocket(loc, FOB_ROCKET_FLIGHT_TIME, index)
+			var/obj/effect/overlay/blinking_laser/laser/marker = new
+			target.vis_contents += marker
+			QDEL_IN(marker, FOB_ROCKET_FLIGHT_TIME)
 			to_chat(target, span_danger("A rocket has locked onto us! Break contact with the grid sensors!"))
 			target.balloon_alert(target, "rocket lock!")
-			addtimer(CALLBACK(src, PROC_REF(rocket_impact), target, fire_cycle), 3 SECONDS)
+			addtimer(CALLBACK(src, PROC_REF(rocket_impact), target, fire_cycle), FOB_ROCKET_FLIGHT_TIME)
 		return
 	var/list/visible = list()
 	for(var/mob/living/carbon/xenomorph/target AS in cheap_get_xenos_near(src, 7))
@@ -142,3 +145,5 @@
 	shot.generate_bullet(ammo)
 	shot.iff_signal = TGMC_LOYALIST_IFF
 	shot.fire_at(target, null, src, ammo.max_range, ammo.shell_speed)
+
+#undef FOB_ROCKET_FLIGHT_TIME
