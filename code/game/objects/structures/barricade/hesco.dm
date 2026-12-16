@@ -5,10 +5,10 @@
 	stack_name = "bundle"
 	icon = 'icons/obj/structures/barricades/hesco.dmi'
 	icon_state = "sand_wall"
-	worn_icon_state = "sand_wall"
+	worn_icon_state = "sandbag_pile"
 	worn_icon_list = list(
-		slot_l_hand_str = 'icons/obj/structures/barricades/hesco.dmi',
-		slot_r_hand_str = 'icons/obj/structures/barricades/hesco.dmi',
+		slot_l_hand_str = 'icons/mob/inhands/items/stacks_left.dmi',
+		slot_r_hand_str = 'icons/mob/inhands/items/stacks_right.dmi',
 	)
 	color = "#a98c7c"
 	w_class = WEIGHT_CLASS_BULKY

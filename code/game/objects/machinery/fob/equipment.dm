@@ -157,7 +157,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 		var/mob/living/xeno = bumper
 		xeno.electrocute_act(25, src)
 
-/obj/structure/fence/fob/attack_alien(mob/living/carbon/xenomorph/xeno)
+/obj/structure/fence/fob/attack_alien(mob/living/carbon/xenomorph/xeno, damage_amount = xeno.xeno_caste.melee_damage, damage_type = BRUTE, damage_flag = MELEE, effects = TRUE, armor_penetration = xeno.xeno_caste.melee_ap, isrightclick = FALSE)
 	if(!electrified)
 		return ..()
 	xeno.electrocute_act(25, src)

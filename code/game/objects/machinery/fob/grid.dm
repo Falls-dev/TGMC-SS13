@@ -109,7 +109,7 @@ GLOBAL_LIST_EMPTY(fob_sources)
 	active_since = world.time
 	return ..()
 
-/obj/machinery/fob/source/transformer/attack_alien(mob/living/carbon/xenomorph/xeno)
+/obj/machinery/fob/source/transformer/attack_alien(mob/living/carbon/xenomorph/xeno, damage_amount = xeno.xeno_caste.melee_damage, damage_type = BRUTE, damage_flag = MELEE, effects = TRUE, armor_penetration = xeno.xeno_caste.melee_ap, isrightclick = FALSE)
 	if((isnull(active_since) && !startup_timer) || (xeno.status_flags & INCORPOREAL))
 		return
 	if(xeno.mob_size < MOB_SIZE_BIG)
