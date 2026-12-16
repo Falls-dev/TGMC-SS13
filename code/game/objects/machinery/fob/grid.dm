@@ -1,7 +1,6 @@
-// Adapted from Git-Nivrak's FOB defenses (cmss13-devs/cmss13#9293).
 GLOBAL_LIST_EMPTY(fob_sources)
 
-/// A starting source reserves the grid for backup activation, but cannot power equipment yet.
+//a starting source reserves the grid for backup activation, but cannot power equipment yet.
 /proc/fob_power_source(level, include_starting = FALSE)
 	var/obj/machinery/fob/source/reserve
 	for(var/obj/machinery/fob/source/supply AS in GLOB.fob_sources)
@@ -19,11 +18,11 @@ GLOBAL_LIST_EMPTY(fob_sources)
 	density = TRUE
 
 /obj/machinery/fob/source
-	/// True while supplying power, including stored power after sabotage.
+	//true while supplying power, including stored power after sabotage.
 	var/online = FALSE
-	/// Stoppable timer for the startup delay.
+	//stoppable timer for the startup delay.
 	var/startup_timer
-	/// Stoppable timer for exhaustion of stored power.
+	//stoppable timer for exhaustion of stored power.
 	var/shutdown_timer
 
 /obj/machinery/fob/source/Initialize(mapload)
@@ -74,7 +73,7 @@ GLOBAL_LIST_EMPTY(fob_sources)
 	icon_state = "transformer"
 	bound_width = 64
 	bound_height = 64
-	/// Used to cap stored power at the time spent running.
+	//used to cap stored power at the time spent running.
 	var/active_since
 
 /obj/machinery/fob/source/transformer/active
@@ -142,7 +141,7 @@ GLOBAL_LIST_EMPTY(fob_sources)
 	icon_state = "backup_generator"
 	anchored = FALSE
 	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
-	/// Permanently consumed once activation succeeds.
+	//permanently consumed once activation succeeds.
 	var/spent = FALSE
 
 /obj/machinery/fob/source/backup/attack_hand(mob/living/user)

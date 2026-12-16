@@ -25,11 +25,11 @@
 	icon_state = "platform_undeployed"
 	pixel_x = -16
 	pixel_y = -16
-	/// Module stored inside the platform.
+	//module stored inside the platform.
 	var/obj/machinery/fob/module/installed
-	/// Invalidates pending shots on removal or loss of power.
+	//invalidates pending shots on removal or loss of power.
 	var/fire_cycle = 0
-	/// Earliest time the next volley can begin.
+	//earliest time the next volley can begin.
 	var/next_volley = 0
 
 /obj/machinery/fob/equipment/platform/Destroy()

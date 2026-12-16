@@ -3,7 +3,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 /obj/machinery/fob/equipment
 	anchored = FALSE
 	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
-	/// Only deployed equipment draws from the FOB grid.
+	//only deployed equipment draws from the FOB grid.
 	var/grid_powered = FALSE
 
 /obj/machinery/fob/equipment/Initialize(mapload)
@@ -131,7 +131,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	icon = 'icons/obj/machines/fob/electric_fence.dmi'
 	icon_state = "fence0_off"
 	chance_to_break = 0
-	/// Powered sections repel attacks instead of taking damage.
+	//powered sections repel attacks instead of taking damage.
 	var/electrified = FALSE
 
 /obj/structure/fence/fob/Initialize(mapload)
@@ -147,7 +147,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	set_smoothed_icon_state(smoothing_junction)
 
 /obj/structure/fence/fob/set_smoothed_icon_state(new_junction)
-	// This sheet only has the sixteen cardinal connection masks.
+	//this sheet only has the sixteen cardinal connection masks.
 	smoothing_junction = new_junction & (NORTH|SOUTH|EAST|WEST)
 	icon_state = "fence[smoothing_junction][electrified ? "" : "_off"]"
 

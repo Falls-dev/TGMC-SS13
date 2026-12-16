@@ -1,6 +1,4 @@
-// Port of CM-SS13 #7754 by Nivrak, sprites by Thwomper.
-
-// the northern row needs clearance but no girders.
+//the northern row needs clearance but no girders.
 /obj/structure/girder/proc/watchtower_site(mob/living/user)
 	if(x + 1 > world.maxx || y + 2 > world.maxy || y <= 1)
 		balloon_alert(user, "too close to the map edge")
@@ -295,7 +293,7 @@
 	show_roof(user)
 	user.client?.view_size.apply()
 
-// solid front and rear rows.
+//solid front and rear rows.
 /obj/effect/watchtower_blocker
 	name = "watchtower"
 	icon = null
@@ -304,7 +302,7 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	allow_pass_flags = NONE
 
-// only the outside edges of the platform block movement, in both directions.
+//only the outside edges of the platform block movement, in both directions.
 /obj/effect/watchtower_blocker/railing
 	atom_flags = ON_BORDER
 
