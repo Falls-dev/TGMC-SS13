@@ -179,6 +179,7 @@ GLOBAL_LIST_INIT(wood_radial_images, list(
 	number_of_extra_variants = 3
 
 GLOBAL_LIST_INIT(wood_recipes, list ( \
+	new/datum/stack_recipe("trench bridge", /obj/item/trench_bridge, 3, time = 2 SECONDS), \
 	new/datum/stack_recipe("pair of wooden sandals", /obj/item/clothing/shoes/sandal, 1), \
 	new/datum/stack_recipe("wood floor tile", /obj/item/stack/tile/wood, 1, 4, 20), \
 	/*

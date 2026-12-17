@@ -6,6 +6,7 @@ GLOBAL_LIST_INIT(engineer_gear_listed_products, list(
 	/obj/item/stack/sheet/metal/small_stack = list(CAT_ENGSUP, "Metal x10", METAL_PRICE_IN_GEAR_VENDOR, "orange"),
 	/obj/item/stack/sheet/plasteel/small_stack = list(CAT_ENGSUP, "Plasteel x10", PLASTEEL_PRICE_IN_GEAR_VENDOR, "orange"),
 	/obj/item/stack/sandbags_empty/half = list(CAT_ENGSUP, "Sandbags x25", SANDBAG_PRICE_IN_GEAR_VENDOR, "orange"),
+	/obj/item/stack/hesco = list(CAT_ENGSUP, "HESCO barricades x3", 4, "orange"),
 	/obj/item/tool/weldingtool/hugetank = list(CAT_ENGSUP, "High-capacity industrial blowtorch", 5, "orange"),
 	/obj/item/clothing/head/welding/advanced/tagilla = list(CAT_ENGSUP, "'Tagilla' welding helmet", 8, "blue"),
 	/obj/item/clothing/glasses/welding/superior = list(CAT_ENGSUP, "Superior welding goggles", 4, "orange"),
