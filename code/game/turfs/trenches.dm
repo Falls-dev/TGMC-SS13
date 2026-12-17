@@ -11,6 +11,7 @@
 		/turf/open/floor/plating/ground/desertdam/desert,
 		/turf/open/floor/plating/ground/mars/random/dirt,
 		/turf/open/floor/plating/ground/mars/random/sand,
+		/turf/open/floor/plating/ground/mars/dirttosand,
 	))
 	if(type == /turf/open/floor/plating/ground || type == /turf/open/floor/plating/ground/desertdam || type == /turf/open/floor/plating/ground/drought)
 		return TRUE
@@ -46,9 +47,14 @@
 		restored.update_appearance()
 		restored.update_sides()
 
+/turf/open/trench/is_weedable()
+	return FALSE
+
 /turf/open/trench/Initialize(mapload)
 	AddElement(/datum/element/submerge)
 	. = ..()
+	for(var/obj/alien/weeds/weed in src)
+		qdel(weed)
 	update_appearance(UPDATE_OVERLAYS)
 	if(!mapload)
 		refresh_trench_banks()

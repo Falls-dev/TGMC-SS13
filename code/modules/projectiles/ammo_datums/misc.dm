@@ -20,7 +20,7 @@
 	icon_state = "bullet"
 
 /datum/ammo/bullet/turret/fob
-	damage = 50
+	damage = 40
 
 /datum/ammo/bullet/turret/gauss
 	name = "heavy gauss turret slug"

@@ -1,25 +1,52 @@
 GLOBAL_LIST_EMPTY(fob_sources)
 
-//a starting source reserves the grid for backup activation, but cannot power equipment yet.
-/proc/fob_power_source(level, include_starting = FALSE)
+/// Prefer full output over standby, even when the transformer is on stored power.
+/proc/fob_power_source(level, include_starting = FALSE, allow_standby = FALSE)
 	var/obj/machinery/fob/source/reserve
+	var/obj/machinery/fob/source/standby_source
+	var/obj/machinery/fob/source/starting
 	for(var/obj/machinery/fob/source/supply AS in GLOB.fob_sources)
 		if(supply.z != level)
 			continue
-		if(supply.online && !supply.shutdown_timer)
+		if(!supply.online)
+			if(include_starting && supply.startup_timer)
+				starting = supply
+			continue
+		if(supply.standby)
+			if(allow_standby)
+				standby_source = supply
+			continue
+		if(!supply.shutdown_timer)
 			return supply
-		if(supply.online || (include_starting && supply.startup_timer))
-			reserve = supply
-	return reserve
+		reserve = supply
+	if(reserve)
+		return reserve
+	return standby_source ? standby_source : starting
 
 /obj/machinery/fob
 	use_power = NO_POWER_USE
-	resistance_flags = RESIST_ALL
+	resistance_flags = XENO_DAMAGEABLE|UNACIDABLE|PLASMACUTTER_IMMUNE
+	obj_flags = CAN_BE_HIT
+	max_integrity = 250
 	density = TRUE
+
+/obj/machinery/fob/examine(mob/user)
+	. = ..()
+	if(!(resistance_flags & INDESTRUCTIBLE))
+		. += "Integrity: [obj_integrity]/[max_integrity]."
+
+//machinery normally has a random chance to deconstruct outright on explosion.
+/obj/machinery/fob/ex_act(severity, direction)
+	take_damage(severity, BRUTE, BOMB, FALSE, direction)
+
+/obj/machinery/fob/welder_act(mob/living/user, obj/item/tool)
+	return welder_repair_act(user, tool, skill_required = SKILL_ENGINEER_ENGI)
 
 /obj/machinery/fob/source
 	//true while supplying power, including stored power after sabotage.
 	var/online = FALSE
+	//limits output to floodlights and electric fences.
+	var/standby = FALSE
 	//stoppable timer for the startup delay.
 	var/startup_timer
 	//stoppable timer for exhaustion of stored power.
@@ -39,7 +66,7 @@ GLOBAL_LIST_EMPTY(fob_sources)
 	return ..()
 
 /obj/machinery/fob/source/proc/announce_status(message)
-	minor_announce(message, "FOB power grid")
+	minor_announce(message, "ADS power grid")
 	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list)
 		if(xeno.z == z)
 			to_chat(xeno, span_xenowarning(message))
@@ -57,7 +84,7 @@ GLOBAL_LIST_EMPTY(fob_sources)
 	online = TRUE
 	update_icon()
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_FOB_POWER)
-	announce_status("[name] online.")
+	announce_status(standby ? "[name] on standby. Floodlights and fences powered." : "[name] online.")
 
 /obj/machinery/fob/source/proc/turn_off()
 	shutdown_timer = null
@@ -68,11 +95,13 @@ GLOBAL_LIST_EMPTY(fob_sources)
 
 /obj/machinery/fob/source/transformer
 	name = "HVT-7T high voltage transformer"
-	desc = "An independent power source for FOB equipment. A trained engineer can restore it with a welder."
+	desc = "An independent power source for ADS equipment. A trained engineer can restore it with a welder."
 	icon = 'icons/obj/machines/fob/transformer.dmi'
 	icon_state = "transformer"
 	bound_width = 64
 	bound_height = 64
+	resistance_flags = RESIST_ALL
+	obj_flags = NONE
 	//used to cap stored power at the time spent running.
 	var/active_since
 
@@ -136,41 +165,75 @@ GLOBAL_LIST_EMPTY(fob_sources)
 
 /obj/machinery/fob/source/backup
 	name = "UE-11 backup generator"
-	desc = "A single-use emergency generator. Provides five minutes of power after a 30-second startup."
+	max_integrity = 500
+	desc = "A emergency generator used to power up automatic defense systems. Utilizes two modes: standby powers floodlights and fences indefinitely. Full power runs all ADS equipment for 10 minutes, followed by 5 minutes offline to cool before returning to standby."
 	icon = 'icons/obj/machines/fob/backup_generator.dmi'
 	icon_state = "backup_generator"
 	anchored = FALSE
 	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
-	//permanently consumed once activation succeeds.
-	var/spent = FALSE
+	/// While cooling the generator remains anchored and supplies no power.
+	var/cooling_timer
+
+/obj/machinery/fob/source/backup/examine(mob/user)
+	. = ..()
+	. += generator_status()
+
+/obj/machinery/fob/source/backup/proc/generator_status()
+	if(cooling_timer)
+		return "Cooling down. Standby resumes in [DisplayTimeText(timeleft(cooling_timer))]."
+	if(startup_timer)
+		return "Starting in [standby ? "standby" : "full"] mode in [DisplayTimeText(timeleft(startup_timer))]."
+	if(shutdown_timer)
+		return "Full power. Cooling begins in [DisplayTimeText(timeleft(shutdown_timer))]."
+	return online ? "Standby: floodlights and fences only." : "Offline."
 
 /obj/machinery/fob/source/backup/attack_hand(mob/living/user)
-	if(spent || !isturf(loc))
+	if(!isturf(loc))
 		return
-	if(world.time < SSticker.round_start_time + 35 MINUTES)
-		balloon_alert(user, "unlocks 35 minutes into the operation")
+	if(startup_timer || shutdown_timer || cooling_timer)
+		to_chat(user, span_notice(generator_status()))
 		return
-	if(fob_power_source(z, TRUE))
+	var/was_online = online
+	var/list/options = list(online ? "Off" : "Standby", "Full", "Cancel")
+	var/choice = tgui_alert(user, desc, name, options)
+	if(!choice || choice == "Cancel" || !user.Adjacent(src))
+		return
+	if(choice != "Off" && fob_power_source(z, TRUE, allow_standby = !was_online))
 		balloon_alert(user, "grid powered or starting up")
 		return
-	if(tgui_alert(user, "Use this generator's only charge?", name, list("Yes", "No")) != "Yes")
+	if(!do_after(user, 10 SECONDS, NONE, src, BUSY_ICON_BUILD))
 		return
-	if(!user.Adjacent(src) || !do_after(user, 10 SECONDS, NONE, src, BUSY_ICON_BUILD))
+	if(!isturf(loc) || was_online != online || startup_timer || shutdown_timer || cooling_timer)
 		return
-	if(spent || !isturf(loc) || fob_power_source(z, TRUE))
+	if(choice == "Off")
+		setAnchored(FALSE)
+		standby = FALSE
+		turn_off()
 		return
-	spent = TRUE
+	if(fob_power_source(z, TRUE, allow_standby = !was_online))
+		balloon_alert(user, "grid powered or starting up")
+		return
+	standby = choice == "Standby"
+	if(online)
+		turn_on()
+		return
 	setAnchored(TRUE)
 	begin_startup()
 
 /obj/machinery/fob/source/backup/turn_on()
 	. = ..()
-	shutdown_timer = addtimer(CALLBACK(src, PROC_REF(turn_off)), 5 MINUTES, TIMER_STOPPABLE)
+	if(!standby)
+		shutdown_timer = addtimer(CALLBACK(src, PROC_REF(begin_cooling)), 10 MINUTES, TIMER_STOPPABLE)
 
-/obj/machinery/fob/source/backup/turn_off()
-	setAnchored(FALSE)
-	return ..()
+/obj/machinery/fob/source/backup/proc/begin_cooling()
+	cooling_timer = addtimer(CALLBACK(src, PROC_REF(resume_standby)), 5 MINUTES, TIMER_STOPPABLE)
+	turn_off()
+
+/obj/machinery/fob/source/backup/proc/resume_standby()
+	cooling_timer = null
+	standby = TRUE
+	turn_on()
 
 /obj/machinery/fob/source/backup/update_icon_state()
 	. = ..()
-	icon_state = online ? "backup_generator_on" : (spent && !startup_timer ? "backup_generator_depleted" : initial(icon_state))
+	icon_state = online ? "backup_generator_on" : (cooling_timer ? "backup_generator_depleted" : initial(icon_state))

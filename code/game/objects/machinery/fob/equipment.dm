@@ -5,6 +5,8 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
 	//only deployed equipment draws from the FOB grid.
 	var/grid_powered = FALSE
+	//can run on a backup generator's limited standby output.
+	var/accepts_standby = FALSE
 
 /obj/machinery/fob/equipment/Initialize(mapload)
 	. = ..()
@@ -14,7 +16,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/machinery/fob/equipment/proc/refresh_grid()
 	SIGNAL_HANDLER
-	grid_powered = anchored && isturf(loc) && !isnull(fob_power_source(z))
+	grid_powered = anchored && !(machine_stat & BROKEN) && isturf(loc) && !isnull(fob_power_source(z, allow_standby = accepts_standby))
 	update_icon()
 
 /obj/machinery/fob/equipment/proc/can_toggle_deployment()
@@ -33,7 +35,8 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/machinery/fob/equipment/illuminator
 	name = "UE-92 area illuminator"
-	desc = "A large floodlight powered by the FOB grid. Deploy with a wrench."
+	accepts_standby = TRUE
+	desc = "A large floodlight powered by the ADS grid. Deploy with a wrench."
 	icon = 'icons/obj/machines/fob/illuminator.dmi'
 	icon_state = "floodlight_undeployed"
 	layer = ABOVE_MOB_LAYER
@@ -50,7 +53,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/machinery/fob/equipment/terminal
 	name = "UE-09 service terminal"
-	desc = "Displays the status of the FOB grid. Deploy with a wrench."
+	desc = "Displays the status of the ADS grid. Deploy with a wrench."
 	icon = 'icons/obj/machines/fob/service_terminal.dmi'
 	icon_state = "terminal_undeployed"
 
@@ -64,7 +67,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 		return
 	var/obj/machinery/fob/source/supply = fob_power_source(z, TRUE)
 	if(!supply)
-		to_chat(user, span_warning("The FOB grid is offline."))
+		to_chat(user, span_warning("The ADS grid is offline."))
 		return
 	if(supply.startup_timer)
 		to_chat(user, span_notice("[supply] starts in [DisplayTimeText(timeleft(supply.startup_timer))]."))
@@ -75,11 +78,13 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/machinery/fob/equipment/sensor
 	name = "UE-04 grid sensor"
-	desc = "Reports visible xenomorphs within seven tiles to FOB rocket platforms. Fold with a wrench."
+	desc = "Reports visible xenomorphs within seven tiles to ADS rocket platforms. Fold with a wrench."
 	icon = 'icons/obj/machines/fob/sensor.dmi'
 	icon_state = "sensor"
 	anchored = TRUE
 	density = FALSE
+	max_integrity = 160
+	resistance_flags = XENO_DAMAGEABLE
 
 /obj/machinery/fob/equipment/sensor/refresh_grid()
 	. = ..()
@@ -93,9 +98,19 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	return ..()
 
 /obj/machinery/fob/equipment/sensor/wrench_act(mob/living/user, obj/item/tool)
+	fold()
+	return TRUE
+
+/obj/machinery/fob/equipment/sensor/attack_generic(mob/user, damage_amount = 0, damage_type = BRUTE, damage_flag = MELEE, effects = TRUE, armor_penetration = 0)
+	if(!isxeno(user))
+		return ..()
+	user.changeNext_move(CLICK_CD_MELEE)
+	fold()
+	return TRUE
+
+/obj/machinery/fob/equipment/sensor/proc/fold()
 	new /obj/item/fob_kit(loc)
 	qdel(src)
-	return TRUE
 
 /obj/item/fob_kit
 	name = "folded UE-04 grid sensor"
@@ -143,10 +158,11 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/structure/fence/fob
 	name = "UE-02 electric fence"
-	desc = "Electrified while the FOB grid is online. Use wirecutters when offline to fold it."
+	desc = "Electrified while the ADS grid is online. Use wirecutters when offline to fold it."
 	icon = 'icons/obj/machines/fob/electric_fence.dmi'
 	icon_state = "fence0_off"
 	chance_to_break = 0
+	resistance_flags = UNACIDABLE|XENO_DAMAGEABLE
 	//powered sections repel attacks instead of taking damage.
 	var/electrified = FALSE
 
@@ -158,8 +174,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/structure/fence/fob/proc/refresh_grid()
 	SIGNAL_HANDLER
-	electrified = !isnull(fob_power_source(z))
-	resistance_flags = electrified ? RESIST_ALL : UNACIDABLE|XENO_DAMAGEABLE
+	electrified = !isnull(fob_power_source(z, allow_standby = TRUE))
 	set_smoothed_icon_state(smoothing_junction)
 
 /obj/structure/fence/fob/set_smoothed_icon_state(new_junction)

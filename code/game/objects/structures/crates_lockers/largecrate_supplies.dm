@@ -96,7 +96,7 @@
 				new s (src)
 
 /obj/structure/largecrate/supply/fob_weaponry
-	name = "\improper FOB Weaponry Crate"
+	name = "\improper ADS Weaponry Crate"
 	desc = "Contains three UH-02 systems platforms, two UH-46 heavy sentry modules and one UH-99 smart rocket module."
 	icon = 'icons/obj/machines/fob/crate.dmi'
 	icon_state = "fob_crate"
@@ -107,7 +107,7 @@
 	)
 
 /obj/structure/largecrate/supply/fob_support
-	name = "\improper FOB Support Crate"
+	name = "\improper ADS Support Crate"
 	desc = "Contains one UE-11 Generator Unit, one UE-09 Service Terminal, six UE-04 Grid Sensors, four UE-92 Area Illuminators and sixty UE-02 Deployable Fences."
 	icon = 'icons/obj/machines/fob/crate.dmi'
 	icon_state = "fob_crate"
@@ -116,7 +116,7 @@
 		/obj/machinery/fob/equipment/terminal = 1,
 		/obj/machinery/fob/equipment/illuminator = 4,
 		/obj/item/fob_kit = 6,
-		/obj/item/stack/fob_fence/full = 6,
+		/obj/item/stack/fob_fence/full = 4,
 	)
 
 /obj/structure/largecrate/supply/weapons
