@@ -13,6 +13,7 @@ import { byondMessages } from './timers';
 
 type ByondOpen = {
   channel: Channel;
+  radioPrefix?: keyof typeof RADIO_PREFIXES;
 };
 
 type ByondProps = {
@@ -31,6 +32,7 @@ export function TguiSay() {
   // I initially wanted to make these an object or a reducer, but it's not really worth it.
   // You lose the granulatity and add a lot of boilerplate.
   const [buttonContent, setButtonContent] = useState('');
+  const [channelTheme, setChannelTheme] = useState('Say');
   const [currentPrefix, setCurrentPrefix] = useState<
     keyof typeof RADIO_PREFIXES | null
   >(null);
@@ -44,7 +46,6 @@ export function TguiSay() {
 
   function handleArrowKeys(direction: KEY.Up | KEY.Down): void {
     const chat = chatHistory.current;
-    const iterator = channelIterator.current;
 
     if (direction === KEY.Up) {
       if (chat.isAtLatest() && value) {
@@ -62,7 +63,7 @@ export function TguiSay() {
       const nextMessage = chat.getNewerMessage() || chat.getTemp() || '';
 
       const newContent = chat.isAtLatest()
-        ? iterator.current()
+        ? channelTheme
         : chat.getIndex().toString();
 
       setButtonContent(newContent);
@@ -77,12 +78,12 @@ export function TguiSay() {
     // User is on a chat history message
     if (!chat.isAtLatest()) {
       chat.reset();
-      setButtonContent(currentPrefix ?? iterator.current());
+      setButtonContent(currentPrefix ?? channelTheme);
 
       // Empty input, resets the channel
     } else if (currentPrefix && iterator.isSay() && value?.length === 0) {
       setCurrentPrefix(null);
-      setButtonContent(iterator.current());
+      setButtonContent(channelTheme);
     }
   }
 
@@ -117,7 +118,8 @@ export function TguiSay() {
     setTimeout(() => {
       chatHistory.current.reset();
       channelIterator.current.reset();
-      unloadChat();
+      setChannelTheme('Say');
+      unloadChat('Say');
     }, 25);
   }
 
@@ -153,6 +155,7 @@ export function TguiSay() {
     const iterator = channelIterator.current;
 
     iterator.next();
+    setChannelTheme(iterator.current());
     setButtonContent(iterator.current());
     setCurrentPrefix(null);
     messages.current.channelIncrementMsg(iterator.isVisible());
@@ -169,6 +172,7 @@ export function TguiSay() {
       setCurrentPrefix(newPrefix);
       newValue = newValue.slice(3);
       iterator.set('Say');
+      setChannelTheme('Say');
 
       if (newPrefix === ':b ') {
         Byond.sendMessage('thinking', { visible: false });
@@ -218,10 +222,22 @@ export function TguiSay() {
   }
 
   function handleOpen(data: ByondOpen): void {
-    channelIterator.current.set(data.channel);
+    if (!data?.channel) {
+      return;
+    }
+
+    const channelLabel = data.radioPrefix
+      ? RADIO_PREFIXES[data.radioPrefix]
+      : data.channel === 'Squad Radio'
+        ? 'Radio'
+        : data.channel;
+    if (!channelIterator.current.set(data.channel)) {
+      return;
+    }
 
     setCurrentPrefix(null);
-    setButtonContent(channelIterator.current.current());
+    setChannelTheme(channelLabel);
+    setButtonContent(channelLabel);
 
     windowOpen(channelIterator.current.current(), scale.current);
 
@@ -234,9 +250,9 @@ export function TguiSay() {
     scale.current = !!data.scale;
   }
 
-  function unloadChat(): void {
+  function unloadChat(channel = channelTheme): void {
     setCurrentPrefix(null);
-    setButtonContent(channelIterator.current.current());
+    setButtonContent(channel);
     setValue('');
   }
 
@@ -269,7 +285,7 @@ export function TguiSay() {
   const theme =
     (lightMode && 'lightMode') ||
     (currentPrefix && RADIO_PREFIXES[currentPrefix]) ||
-    channelIterator.current.current();
+    channelTheme;
 
   return (
     <>
