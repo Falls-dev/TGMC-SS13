@@ -37,9 +37,6 @@
 
 /obj/alien/weeds/Initialize(mapload, obj/alien/weeds/node/node, from_swapping = FALSE)
 	. = ..()
-	//a trench may have been dug after spread was queued. Direct spawns also bypass spread checks.
-	if(istype(loc, /turf/open/trench))
-		return INITIALIZE_HINT_QDEL
 	if(!set_parent_node(node))
 		return INITIALIZE_HINT_QDEL
 
@@ -290,8 +287,6 @@
 		qdel(replaced_weed)
 		break
 	. = ..(mapload, node, are_we_swapping)
-	if(. == INITIALIZE_HINT_QDEL)
-		return
 
 	// Generate our full graph before adding to SSweeds.
 	node_turfs = filled_turfs(src, node_range, "square")

@@ -791,10 +791,6 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	if(proj.ammo.ammo_behavior_flags & AMMO_UNWIELDY)
 		hit_chance *= 0.5
 
-	var/turf/open/trench/trench = loc
-	if(istype(trench) && trench.provides_cover(src, proj, cardinal_move))
-		hit_chance = min(100, hit_chance) * (lying_angle ? 0.25 : 0.5)
-
 	hit_chance = max(5, hit_chance) //It's never impossible to hit
 
 	//BULLET_DEBUG("Final accuracy is <b>[hit_chance]</b>")

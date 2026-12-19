@@ -7,9 +7,10 @@
 	use_power = FALSE
 	hud_possible = list(MACHINE_HEALTH_HUD, MACHINE_AMMO_HUD)
 	allow_pass_flags = PASSABLE
-	///Keep the mount animation separate from terrain depth changes on pixel_y.
-	var/user_old_w = 0
-	var/user_old_z = 0
+	///Store user old pixel x
+	var/user_old_x = 0
+	///Store user old pixel y
+	var/user_old_y = 0
 	///Stores user old move resist and apply on unset interaction
 	var/user_old_move_resist
 	///If the gun has different sprites for being anchored.
@@ -158,27 +159,33 @@
 
 	gun.set_gun_user(operator)
 	operator.setDir(dir)
-	user_old_w = operator.pixel_w
-	user_old_z = operator.pixel_z
+	user_old_x = operator.pixel_x
+	user_old_y = operator.pixel_y
 	update_pixels(operator, TRUE)
 	user_old_move_resist = operator.move_resist
 	operator.set_move_resist(MOVE_FORCE_STRONG)
 
-/// Position the operator behind the gun without resetting their terrain offset.
+///Updates the pixel offset of user so it looks like their manning the gun from behind
 /obj/machinery/deployable/mounted/proc/update_pixels(mob/user, mounting)
-	var/offset_w = user_old_w
-	var/offset_z = user_old_z
-	if(mounting)
-		switch(dir)
-			if(NORTH)
-				offset_z -= 16
-			if(SOUTH)
-				offset_z += 16
-			if(EAST)
-				offset_w -= 16
-			if(WEST)
-				offset_w += 16
-	animate(user, pixel_w = offset_w, pixel_z = offset_z, time = 0.4 SECONDS, flags = ANIMATION_PARALLEL)
+	if(!mounting)
+		animate(user, pixel_x=user_old_x, pixel_y=user_old_y, 4, 1)
+		return
+	var/diff_x = 0
+	var/diff_y = 0
+	switch(dir)
+		if(NORTH)
+			diff_y = -16 + user_old_y
+			diff_x = 0
+		if(SOUTH)
+			diff_y = 16 + user_old_y
+			diff_x = 0
+		if(EAST)
+			diff_x = -16 + user_old_x
+			diff_y = 0
+		if(WEST)
+			diff_x = 16 + user_old_x
+			diff_y = 0
+	animate(user, pixel_x=diff_x, pixel_y=diff_y, 0.4 SECONDS)
 
 ///Begins the Firing Process, does custom checks before calling the guns start_fire()
 /obj/machinery/deployable/mounted/proc/start_fire(datum/source, atom/object, turf/location, control, params)
@@ -311,8 +318,8 @@
 	operator = null
 	gun?.set_gun_user(null)
 	update_pixels(user, FALSE)
-	user_old_w = 0
-	user_old_z = 0
+	user_old_x = 0
+	user_old_y = 0
 	density = initial(density)
 	user.set_move_resist(user_old_move_resist)
 

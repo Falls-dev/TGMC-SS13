@@ -37,7 +37,6 @@
 
 /obj/item/tool/shovel/examine(mob/user)
 	. = ..()
-	. += span_notice("Right-click soil, snow or ice to dig a trench, or a trench to fill it in.")
 	if(dirt_amt)
 		var/dirt_name = dirt_type == DIRT_TYPE_SNOW ? "snow" : "dirt"
 		. += "It holds [dirt_amt] layer\s of [dirt_name]."
@@ -108,42 +107,6 @@
 	dirt_amt = transf_amt
 	dirt_type = turfdirt
 	update_appearance(UPDATE_ICON)
-
-/obj/item/tool/shovel/afterattack_alternate(atom/target, mob/user, has_proximity, click_parameters)
-	. = ..()
-	if(!has_proximity || !isturf(target) || user.do_actions)
-		return
-	if(user.lying_angle)
-		balloon_alert(user, "Stand up to dig")
-		return
-	var/turf/site = target
-	var/filling = istype(site, /turf/open/trench)
-	if(!filling && !site.is_trench_soil())
-		balloon_alert(user, "Can't dig a trench here")
-		return
-	if(folded || dirt_amt)
-		balloon_alert(user, folded ? "Unfold the tool first" : "Empty the shovel first")
-		return
-	if(!site.clear_for_trench_work())
-		balloon_alert(user, "Something is in the way")
-		return
-	var/original_type = site.type
-	balloon_alert(user, filling ? "Filling trench" : "Digging trench")
-	playsound(site, 'sound/effects/thud.ogg', 40, TRUE, 6)
-	if(!do_after(user, 3 * shovelspeed, NONE, site, BUSY_ICON_BUILD))
-		return
-	if(site.type != original_type || folded || dirt_amt || !site.clear_for_trench_work())
-		return
-	if(filling)
-		var/turf/open/trench/trench = site
-		trench.fill_trench()
-	else
-		var/turf/open/floor/plating/ground/snow/snow = site
-		var/depth = istype(snow) ? snow.slayer : null
-		var/turf/open/trench/trench = site.PlaceOnTop(/turf/open/trench)
-		if(istype(trench))
-			trench.previous_snow_depth = depth
-	playsound(site, SFX_RUSTLE, 30, TRUE, 6)
 
 /obj/item/tool/shovel/melee_attack_chain(mob/user, atom/target, params, rightclick)
 	if(target == user && !user.do_self_harm)

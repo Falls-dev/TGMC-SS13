@@ -13,11 +13,6 @@
 	contains = list(/obj/item/stack/sandbags_empty/full)
 	cost = 100
 
-/datum/supply_packs/engineering/hesco
-	name = "3 HESCO barricades"
-	contains = list(/obj/item/stack/hesco)
-	cost = 100
-
 /datum/supply_packs/engineering/metal50
 	name = "50 metal sheets"
 	contains = list(/obj/item/stack/sheet/metal/large_stack)
