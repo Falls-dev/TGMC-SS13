@@ -232,6 +232,7 @@
 #define TRAIT_IMMEDIATE_DEFIB "immediate_defib"//immediately revives when defibbed, rather than just healing
 #define TRAIT_IS_RELOADING "is_reloading"
 #define TRAIT_IS_CLIMBING "is_climbing"
+#define TRAIT_ON_WATCHTOWER "on_watchtower"
 #define TRAIT_IS_SHRAP_REMOVING "is_shrap_removing"
 #define TRAIT_IS_EQUIPPING_ITEM "is_equipping_item"
 #define TRAIT_CRIT_IS_DEATH "crit_is_death" ///instantly causes enough oxy damage to kill the user when they hit critical health

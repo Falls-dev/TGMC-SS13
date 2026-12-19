@@ -58,6 +58,18 @@
 	flick(icon_state, src)
 	QDEL_IN(src, effect_duration ? effect_duration : src.effect_duration)
 
+/obj/effect/overlay/temp/fob_rocket
+	name = "smart rocket"
+	icon = 'icons/obj/items/projectiles.dmi'
+	icon_state = "missile"
+
+/obj/effect/overlay/temp/fob_rocket/Initialize(mapload, effect_duration, launch_index = 1)
+	. = ..()
+	//the launcher sprite has two rows of tubes on the right of the platform.
+	pixel_x = launch_index % 2 ? 10 : 15
+	pixel_y = launch_index <= 2 ? 37 : 33
+	animate(src, pixel_y = 256, time = effect_duration, easing = CUBIC_EASING|EASE_IN)
+
 /obj/effect/overlay/temp/point
 	name = "arrow"
 	desc = "It's an arrow hanging in mid-air. There may be a wizard about."

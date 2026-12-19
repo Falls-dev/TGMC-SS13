@@ -120,6 +120,9 @@
 	if(!welder.isOn())
 		return FALSE
 	switch(girder_state)
+		if(GIRDER_NORMAL)
+			if(!anchored)
+				return weld_watchtower(user, welder)
 		if(GIRDER_BUILDING1_SECURED, GIRDER_BUILDING2_SECURED)
 			var/old_girder_state = girder_state
 			var/work_time = 3 SECONDS
@@ -305,7 +308,8 @@
 			if(anchored)
 				. += "To start building the wall, add a two sheets of metal or fifteen of plasteel plate to the girder. To unanchor it, use a crowbar."
 			else
-				. += "To anchor it, wrench it down. Do disassemble it, use a screwdriver."
+				. += "To anchor it, wrench it down. To disassemble it, use a screwdriver."
+				. += "Weld the southwest girder of a 2x2 square of loose girders outdoors to start a watchtower. Leave the two tiles north of the square clear."
 		if(GIRDER_BUILDING1_LOOSE)
 			. += "To continue building the wall, secure the inner plate layer with a screwdriver. To deconstruct it, pry it off with a crowbar."
 		if(GIRDER_BUILDING1_SECURED)

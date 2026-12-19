@@ -33,6 +33,8 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	var/home_id = "supply_home"
 	///prefix for railings and gear todo should probbaly be defines instead?
 	var/railing_gear_name = "supply"
+	///free FOB equipment rides up with the first requisitions delivery.
+	var/fob_delivery_pending = TRUE
 
 /obj/docking_port/mobile/supply/Destroy(force)
 	for(var/i in railings)
@@ -118,9 +120,8 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 	return ..()
 
 /obj/docking_port/mobile/supply/proc/buy(mob/user, datum/supply_ui/supply_ui)
-	if(!length(SSpoints.shoppinglist[faction]))
+	if(!fob_delivery_pending && !length(SSpoints.shoppinglist[faction]))
 		return
-	log_game("Supply pack orders have been purchased by [key_name(user)]")
 
 	var/list/empty_turfs = list()
 	for(var/place in shuttle_areas)
@@ -130,6 +131,14 @@ GLOBAL_LIST_INIT(blacklisted_cargo_types, typecacheof(list(
 				continue
 			empty_turfs += T
 
+	if(fob_delivery_pending && length(empty_turfs) >= 2)
+		fob_delivery_pending = FALSE
+		new /obj/structure/largecrate/supply/fob_weaponry(pick_n_take(empty_turfs))
+		new /obj/structure/largecrate/supply/fob_support(pick_n_take(empty_turfs))
+
+	if(!length(SSpoints.shoppinglist[faction]))
+		return
+	log_game("Supply pack orders have been purchased by [key_name(user)]")
 	for(var/i in SSpoints.shoppinglist[faction])
 		if(!length(empty_turfs))
 			break
