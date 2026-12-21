@@ -50,6 +50,8 @@
 	. += emissive_appearance(icon, "[icon_state]_emissive", src)
 
 /obj/machinery/marine_selector/can_interact(mob/user)
+	if(istype(SSticker.mode, /datum/game_mode/extraction))
+		return FALSE
 	. = ..()
 	if(!.)
 		return FALSE

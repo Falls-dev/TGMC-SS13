@@ -801,6 +801,8 @@
 
 ///Wrapper proc to complete the whole firing process.
 /obj/item/weapon/gun/proc/Fire()
+	if(istype(get_area(src), /area/mainship/petrel))
+		return NONE
 	if(!target || !(gun_user || issentry(loc)) || !(CHECK_BITFIELD(deploy_flags, IS_DEPLOYED) || able_to_fire(gun_user)) || windup_checked == WEAPON_WINDUP_CHECKING)
 		return NONE
 	if(windup_delay && windup_checked == WEAPON_WINDUP_NOT_CHECKED)
@@ -1679,6 +1681,9 @@
 //----------------------------------------------------------
 
 /obj/item/weapon/gun/proc/able_to_fire(mob/user)
+	if(istype(get_area(user), /area/mainship/petrel))
+		balloon_alert(user, "safe zone")
+		return FALSE
 	if(!user || user.incapacitated()  || user.lying_angle || !isturf(user.loc))
 		return
 	if(rounds - rounds_per_shot < 0 && rounds)

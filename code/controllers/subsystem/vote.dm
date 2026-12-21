@@ -156,7 +156,9 @@ SUBSYSTEM_DEF(vote)
 				if(!(new_gamemode.whitelist_ground_maps && (SSmapping.configs[GROUND_MAP].map_name in new_gamemode.whitelist_ground_maps)) && !(new_gamemode.blacklist_ground_maps && !(SSmapping.configs[GROUND_MAP].map_name in new_gamemode.blacklist_ground_maps)))
 					ground_change_required = TRUE
 				//we queue up the required votes and restarts
-				if(ground_change_required)
+				if(istype(new_gamemode, /datum/game_mode/extraction) || SSmapping.configs[SHIP_MAP].map_name == MAP_PETREL)
+					SSticker.Reboot("Loading the ship for [new_gamemode.name]", 15 SECONDS)
+				else if(ground_change_required)
 					addtimer(CALLBACK(src, PROC_REF(initiate_vote), "groundmap", null, TRUE), 5 SECONDS)
 					SSticker.Reboot("Restarting server when valid ground map selected", CONFIG_GET(number/vote_period) + 15 SECONDS)
 			return
@@ -254,6 +256,8 @@ SUBSYSTEM_DEF(vote)
 					to_chat(usr, span_warning("The next ground map has already been selected."))
 					return FALSE
 				var/datum/game_mode/next_gamemode = config.pick_mode(trim(file2text("data/mode.txt")))
+				if(istype(next_gamemode, /datum/game_mode/extraction))
+					return FALSE
 				var/list/maps = list()
 				if(!config.maplist)
 					return
@@ -284,6 +288,8 @@ SUBSYSTEM_DEF(vote)
 					to_chat(usr, span_warning("The next ship map has already been selected."))
 					return FALSE
 				var/datum/game_mode/next_gamemode = config.pick_mode(trim(file2text("data/mode.txt")))
+				if(istype(next_gamemode, /datum/game_mode/extraction))
+					return FALSE
 				choices = get_shipmap_vote_choices(config.maplist?[SHIP_MAP], next_gamemode, length(GLOB.clients))
 				multiple_vote = TRUE
 				shuffle_choices = TRUE

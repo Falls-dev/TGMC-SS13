@@ -51,6 +51,9 @@
 	det_time = rand(det_time - 1 SECONDS, det_time + 1 SECONDS)
 
 /obj/item/explosive/grenade/attack_self(mob/user)
+	if(istype(get_area(user), /area/mainship/petrel))
+		balloon_alert(user, "safe zone")
+		return
 	if(active)
 		return
 
@@ -92,6 +95,8 @@
 
 ///Activates the grenade
 /obj/item/explosive/grenade/proc/activate(mob/user)
+	if(istype(get_area(src), /area/mainship/petrel))
+		return
 	if(active)
 		return
 

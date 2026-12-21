@@ -67,6 +67,7 @@
 #include "create_and_destroy.dm"
 #include "dcs_get_id_from_elements.dm"
 #include "drink_icons.dm"
+#include "extraction.dm"
 #include "focus_only_tests.dm"
 #include "font_awesome_icons.dm"
 #include "implanting.dm"

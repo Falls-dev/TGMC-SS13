@@ -23,6 +23,7 @@
 #define MAP_SLUMBRIDGE "Slumbridge"
 #define MAP_VAPOR_PROCESSING "Vapor Processing"
 #define MAP_TALOS "Talos"
+#define MAP_PETREL "Petrel"
 
 //Object specific defines
 #define CANDLE_LUM 3 //For how bright candles are

@@ -38,6 +38,8 @@
 	. += emissive_appearance(icon, "[icon_state]_emissive", src)
 
 /obj/machinery/loadout_vendor/can_interact(mob/user)
+	if(istype(SSticker.mode, /datum/game_mode/extraction))
+		return FALSE
 	. = ..()
 	if(!.)
 		return FALSE
