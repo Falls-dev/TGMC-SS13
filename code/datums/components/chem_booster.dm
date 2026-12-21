@@ -202,7 +202,8 @@
 	wearer.adjust_tox_loss(-tox_heal * boost_amount)
 	wearer.heal_overall_damage(6 * boost_amount*brute_heal_amp, 6 * boost_amount * burn_heal_amp)
 	if(wearer.reagents.get_reagent_amount(/datum/reagent/medicalnanites))
-		wearer.reagents.add_reagent(/datum/reagent/medicalnanites)
+		wearer.reagents.add_reagent(/datum/reagent/medicalnanites, 2 * boost_amount)
+		update_resource(-resource_drain_amount) //twice blood drain
 	vali_necro_timer = world.time - processing_start
 	if(vali_necro_timer > 20 SECONDS)
 		return
