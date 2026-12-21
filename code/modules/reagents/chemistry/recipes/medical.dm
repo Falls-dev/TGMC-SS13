@@ -185,6 +185,11 @@
 	results = list(/datum/reagent/medicine/tricordrazine = 2)
 	required_reagents = list(/datum/reagent/virilyth = 1, /datum/reagent/medicine/tricordrazine = 1)
 
+/datum/chemical_reaction/dupl_nanites_xeno
+	name = "Duplicate Nanites"
+	results = list(/datum/reagent/medicalnanites = 4)
+	required_reagents = list(/datum/reagent/virilyth = 3, /datum/reagent/medicalnanites = 2)
+
 /datum/chemical_reaction/bihexajuline
 	name = "Bihexajuline"
 	results = list(/datum/reagent/medicine/bihexajuline = 5)
