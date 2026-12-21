@@ -90,6 +90,8 @@
 		/datum/reagent/toxin/xeno_sanguinal = list(NAME = "Sanguinal", REQ = 3, BRUTE_AMP = -0.3, BURN_AMP = 0, TOX_HEAL = 0, STAM_REG_AMP = 0, SPEED_BOOST = 0),
 		/datum/reagent/toxin/xeno_ozelomelyn = list(NAME = "Ozelomelyn", REQ = 3, BRUTE_AMP = -0.2, BURN_AMP = -0.2, TOX_HEAL = -0.2, STAM_REG_AMP = 0, SPEED_BOOST = 0),
 		/datum/reagent/toxin/satrapine = list(NAME = "Satrapine", REQ = 3, BRUTE_AMP = 0, BURN_AMP = 0, TOX_HEAL = -0.3, STAM_REG_AMP = -0.3, SPEED_BOOST = 0),
+		/datum/reagent/medicalnanites = list(NAME = "Nanites", REQ = 10, BRUTE_AMP = 0.1, BURN_AMP = 0.1, TOX_HEAL = 0.1, STAM_REG_AMP = 0.1, SPEED_BOOST = -0.2),
+		
 	)
 
 /datum/component/chem_booster/Initialize()
@@ -199,6 +201,8 @@
 
 	wearer.adjust_tox_loss(-tox_heal * boost_amount)
 	wearer.heal_overall_damage(6 * boost_amount*brute_heal_amp, 6 * boost_amount * burn_heal_amp)
+	if(wearer.reagents.get_reagent_amount(/datum/reagent/medicalnanites))
+		wearer.reagents.add_reagent(/datum/reagent/medicalnanites)
 	vali_necro_timer = world.time - processing_start
 	if(vali_necro_timer > 20 SECONDS)
 		return
