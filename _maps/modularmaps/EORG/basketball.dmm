@@ -10,7 +10,7 @@
 /area/deathmatch)
 "ad" = (
 /obj/effect/turf_decal/warning_stripes/nscenter,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ae" = (
 /turf/open/floor/mainship/green{
@@ -31,7 +31,7 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ag" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -41,7 +41,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ah" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -51,30 +51,30 @@
 	dir = 1
 	},
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ai" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aj" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 1
 	},
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ak" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "al" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "am" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -89,7 +89,7 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "an" = (
 /obj/effect/turf_decal/warning_stripes/nscenter,
@@ -102,7 +102,7 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ao" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -117,25 +117,25 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ap" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aq" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 5
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ar" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 9
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "as" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -154,7 +154,7 @@
 	dir = 8
 	},
 /obj/machinery/floodlight/landing/testroom,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "at" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -173,17 +173,17 @@
 	dir = 4
 	},
 /obj/machinery/floodlight/landing/testroom,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "au" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 6
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "av" = (
 /obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aw" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -199,13 +199,13 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ax" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 10
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ay" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -214,14 +214,14 @@
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/structure/window/reinforced,
 /obj/structure/platform,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "az" = (
 /obj/effect/turf_decal/warning_stripes/nscenter,
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/structure/window/reinforced,
 /obj/structure/platform,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aA" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -230,7 +230,7 @@
 	},
 /obj/structure/window/reinforced,
 /obj/structure/platform,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aB" = (
 /turf/open/floor/mainship/green,
@@ -259,11 +259,11 @@
 /area/deathmatch)
 "aG" = (
 /obj/effect/ai_node,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aH" = (
 /obj/structure/window/framed/mainship/requisitions,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aI" = (
 /turf/open/floor/mainship/red,
@@ -277,7 +277,7 @@
 /obj/effect/turf_decal/warning_stripes/nscenter,
 /obj/effect/turf_decal/warning_stripes,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aN" = (
 /obj/effect/turf_decal/warning_stripes/nscenter,
@@ -285,7 +285,7 @@
 /obj/item/toy/beach_ball/basketball,
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
 /obj/machinery/floodlight/landing/testroom,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aO" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -294,7 +294,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aP" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -302,7 +302,7 @@
 	},
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aQ" = (
 /obj/structure/bed/chair,
@@ -324,12 +324,12 @@
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /obj/structure/window/reinforced,
 /obj/structure/platform,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aT" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aU" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -339,11 +339,11 @@
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /obj/structure/window/reinforced,
 /obj/structure/platform,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aV" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aW" = (
 /obj/structure/bed/chair,
@@ -359,7 +359,7 @@
 /area/deathmatch)
 "aY" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "aZ" = (
 /obj/structure/window/reinforced/tinted/frosted{
@@ -444,7 +444,7 @@
 /obj/structure/bed/chair{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ca" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -456,7 +456,7 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "cd" = (
 /obj/machinery/door/window/right,
@@ -473,7 +473,7 @@
 "dt" = (
 /obj/effect/turf_decal/warning_stripes/nscenter,
 /obj/effect/spawner/random/misc/gnome/fiftyfifty,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "dH" = (
 /obj/effect/ai_node,
@@ -486,12 +486,12 @@
 /obj/structure/window/reinforced/tinted/frosted{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "eo" = (
 /obj/effect/ai_node,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "et" = (
 /obj/item/storage/belt/champion,
 /turf/open/floor/mainship/sterile/plain,
@@ -523,7 +523,7 @@
 /area/deathmatch)
 "hr" = (
 /obj/structure/bed/chair,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "it" = (
 /obj/machinery/light,
@@ -532,7 +532,7 @@
 "jf" = (
 /obj/structure/bed/chair,
 /obj/effect/ai_node,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "jl" = (
 /obj/structure/closet/swimsuit,
@@ -540,12 +540,12 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "ki" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "kQ" = (
 /obj/machinery/floodlight/landing/testroom,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "me" = (
 /turf/open/floor/mainship/red{
@@ -554,7 +554,7 @@
 /area/deathmatch)
 "mJ" = (
 /obj/structure/table/reinforced/prison,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "mT" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -569,22 +569,22 @@
 /obj/structure/window/reinforced/toughened{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "nl" = (
 /obj/structure/closet/lasertag/blue,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "nu" = (
 /obj/structure/prop/mainship/valmoric,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "nQ" = (
 /obj/effect/landmark/deathmatch,
 /obj/structure/window/reinforced/toughened{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "pV" = (
 /obj/effect/landmark/deathmatch,
@@ -594,14 +594,14 @@
 /area/deathmatch)
 "qx" = (
 /obj/machinery/light,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ri" = (
 /obj/structure/bed/chair{
 	dir = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "rl" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
@@ -642,7 +642,7 @@
 "tG" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "ue" = (
 /obj/structure/bed/chair,
@@ -674,7 +674,7 @@
 /obj/structure/window/reinforced/tinted/frosted{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "yi" = (
 /obj/machinery/light{
@@ -686,13 +686,13 @@
 /obj/structure/bed/chair{
 	dir = 8
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "yt" = (
 /obj/machinery/door/window{
 	dir = 8
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "zl" = (
 /obj/structure/bed/chair{
@@ -700,7 +700,7 @@
 	},
 /obj/effect/landmark/deathmatch,
 /obj/structure/window/reinforced/tinted/frosted,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Al" = (
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
@@ -724,7 +724,7 @@
 	dir = 4
 	},
 /obj/structure/window/reinforced/tinted/frosted,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "BC" = (
 /obj/structure/prop/mainship/ship_memorial,
@@ -743,14 +743,14 @@
 /turf/open/floor/plating/mainship,
 /area/deathmatch)
 "Dn" = (
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "DC" = (
 /obj/structure/bed/chair{
 	dir = 4
 	},
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Ec" = (
 /obj/structure/closet/swimsuit,
@@ -761,7 +761,7 @@
 	dir = 4
 	},
 /obj/machinery/light,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "FT" = (
 /obj/structure/table/reinforced/prison,
@@ -772,7 +772,7 @@
 "GD" = (
 /obj/item/toy/beach_ball,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "Hf" = (
 /turf/open/floor/mainship/blue{
 	dir = 8
@@ -785,10 +785,10 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "HL" = (
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "IC" = (
 /turf/closed/wall/mainship/outer,
@@ -799,7 +799,7 @@
 "JI" = (
 /obj/structure/table/reinforced/prison,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "JU" = (
 /obj/machinery/floodlight/landing/hq,
@@ -813,18 +813,18 @@
 /area/deathmatch)
 "Kh" = (
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "Kr" = (
 /obj/item/toy/inflatable_duck,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "KK" = (
 /obj/structure/closet/lasertag/red,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Mn" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Ms" = (
 /obj/machinery/floodlight/landing/hq,
@@ -854,12 +854,12 @@
 "OO" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/ai_node,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "OY" = (
 /obj/machinery/light,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "PK" = (
 /obj/machinery/disposal,
 /turf/open/floor/plating/plating_catwalk,
@@ -899,7 +899,7 @@
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/structure/window/reinforced,
 /obj/structure/platform,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Tn" = (
 /turf/open/floor/mainship/orange{
@@ -913,33 +913,33 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Tx" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "TC" = (
 /obj/structure/bed/chair{
 	dir = 8
 	},
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "TL" = (
 /obj/structure/bed/chair{
 	dir = 4
 	},
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Uc" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ud" = (
 /obj/machinery/disposal,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Uo" = (
 /obj/machinery/floodlight/landing/hq,
@@ -951,13 +951,13 @@
 	},
 /obj/effect/landmark/deathmatch,
 /obj/machinery/light,
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Vg" = (
 /obj/structure/bed/chair{
 	dir = 4
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Vy" = (
 /obj/effect/landmark/deathmatch,
@@ -998,8 +998,8 @@
 	pixel_y = 4
 	},
 /obj/effect/spawner/random/misc/plushie/fiftyfifty,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Xx" = (
 /obj/machinery/door/window{
 	dir = 8
@@ -1020,7 +1020,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/wood,
+/turf/open/floor/freezer,
 /area/deathmatch)
 "Zn" = (
 /obj/structure/bed/chair{

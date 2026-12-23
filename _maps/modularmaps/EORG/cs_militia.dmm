@@ -1,32 +1,29 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aB" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "bl" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/structure/flora/desert/grass,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bE" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bP" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "bZ" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "dg" = (
 /obj/effect/spawner/random/engineering/ore_box,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ds" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access{
 	dir = 2;
@@ -35,24 +32,21 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "dA" = (
-/turf/closed/mineral/smooth/desertdamrockwall/indestructible,
-/area/deathmatch)
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
+/area/deathmatch/outdoors)
 "eN" = (
 /obj/structure/largecrate/random/barrel/blue,
 /turf/open/floor/wood,
 /area/deathmatch)
 "gb" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
 /obj/structure/bed/chair/wood/wings,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "gi" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "gK" = (
 /obj/structure/window/framed/mainship/requisitions,
 /obj/structure/window/framed/wood,
@@ -60,10 +54,8 @@
 /area/deathmatch)
 "hw" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "hy" = (
 /obj/structure/table/mainship,
 /obj/effect/spawner/random/misc/plushie/nospawnninetyfive,
@@ -79,10 +71,8 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "kv" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "lX" = (
 /obj/effect/decal/cleanable/cobweb{
 	dir = 4
@@ -90,8 +80,8 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "mY" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "no" = (
 /obj/item/frame/rack,
 /turf/open/floor/wood,
@@ -102,14 +92,12 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "oE" = (
-/obj/structure/flora/desert/cactus/multiple,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "pl" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "pC" = (
 /obj/structure/table/mainship,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
@@ -127,14 +115,12 @@
 	id = "cs_militia_2";
 	pixel_y = 8
 	},
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "rf" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "rj" = (
 /obj/effect/landmark/deathmatch,
 /obj/structure/toilet{
@@ -145,12 +131,11 @@
 /area/deathmatch)
 "rn" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/ground/mars/random/dirt,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "rs" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "rK" = (
 /obj/machinery/door/window/right,
 /turf/open/floor/wood,
@@ -161,10 +146,8 @@
 	id = "cs_militia_1";
 	pixel_y = 8
 	},
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "sM" = (
 /obj/structure/desertdam/decals/road/edge{
 	pixel_x = -16;
@@ -190,34 +173,30 @@
 	id = "cs_militia_4";
 	pixel_y = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "uN" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/wood,
 /area/deathmatch)
 "uR" = (
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "uT" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "vb" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "xg" = (
-/obj/structure/flora/desert/grass,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "xp" = (
-/obj/structure/flora/desert/grass,
-/turf/open/floor/plating/ground/mars/random/dirt,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "xA" = (
 /obj/structure/desertdam/decals/road/edge{
 	pixel_x = -16;
@@ -243,8 +222,8 @@
 	id = "cs_militia_3";
 	pixel_y = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Bm" = (
 /obj/structure/table/mainship,
 /obj/machinery/microwave,
@@ -252,18 +231,15 @@
 /area/deathmatch)
 "Bs" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "BJ" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "BL" = (
 /obj/structure/table/mainship,
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
@@ -271,81 +247,64 @@
 /area/deathmatch)
 "BN" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "CC" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Dq" = (
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "DH" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "EP" = (
 /turf/closed/wall/wood,
 /area/deathmatch)
 "EV" = (
 /obj/effect/spawner/random/misc/plushie/nospawnninetynine,
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Gk" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Gx" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "GB" = (
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "GH" = (
 /obj/structure/ladder{
 	height = 1;
 	id = "cs_militia_4";
 	pixel_y = 8
 	},
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Ih" = (
 /obj/structure/rack,
 /turf/open/floor/wood,
 /area/deathmatch)
 "Is" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "IB" = (
 /obj/structure/barricade/wood{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Jj" = (
 /obj/structure/window/framed/wood,
 /turf/open/floor/wood,
@@ -360,10 +319,8 @@
 	id = "cs_militia_3";
 	pixel_y = 8
 	},
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "LK" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/wood,
@@ -385,10 +342,8 @@
 /area/deathmatch)
 "NB" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Od" = (
 /obj/structure/largecrate/random/barrel/white,
 /turf/open/floor/wood,
@@ -423,42 +378,38 @@
 /turf/closed/wall,
 /area/deathmatch)
 "RD" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "RZ" = (
 /obj/item/storage/belt/champion,
 /turf/open/floor/wood,
 /area/deathmatch)
 "Tb" = (
 /obj/structure/bed/chair/wood/wings,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "TA" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/wood,
 /area/deathmatch)
 "TC" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Uv" = (
-/turf/closed/mineral/smooth/desertdamrockwall,
-/area/deathmatch)
+/turf/closed/mineral/smooth/bluefrostwall,
+/area/deathmatch/outdoors)
 "US" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Vo" = (
 /obj/effect/landmark/deathmatch,
-/obj/structure/flora/desert/grass,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Vu" = (
 /obj/structure/ladder{
 	height = 2;
@@ -484,45 +435,39 @@
 	pixel_x = -16;
 	pixel_y = -16
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "WC" = (
 /turf/closed/wall{
 	color = "#888888"
 	},
 /area/deathmatch)
 "WV" = (
-/turf/open/floor/plating/asteroidplating{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "XA" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Yq" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Yw" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "YH" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/wood,
 /area/deathmatch)
 "YW" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/chair/wood/wings,
-/turf/open/floor/plating/ground/mars/random/sand,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Zh" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/mars/random/dirt,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "ZK" = (
 /obj/machinery/door/window{
 	dir = 8
