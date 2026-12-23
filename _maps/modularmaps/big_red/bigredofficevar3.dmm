@@ -71,7 +71,7 @@
 /turf/open/floor/grimy,
 /area/bigredv2/outside/office_complex)
 "dO" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "dR" = (
 /obj/effect/landmark/weed_node,
@@ -123,7 +123,7 @@
 /area/bigredv2/outside/office_complex)
 "gz" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "gS" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -147,7 +147,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "hB" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "iy" = (
 /obj/structure/table,
@@ -156,9 +156,7 @@
 /turf/open/floor/tile/white,
 /area/bigredv2/outside/office_complex)
 "iP" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "iQ" = (
 /turf/open/floor/tile/dark,
@@ -266,7 +264,7 @@
 /area/bigredv2/outside/office_complex)
 "mv" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "mO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -296,7 +294,7 @@
 /area/bigredv2/outside/se)
 "oD" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "oM" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -346,9 +344,7 @@
 /turf/open/floor/grimy,
 /area/bigredv2/outside/office_complex)
 "rl" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "rm" = (
 /obj/effect/landmark/weed_node,
@@ -378,7 +374,7 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/bigredv2/outside/office_complex)
 "rN" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "so" = (
 /obj/structure/window_frame/colony,
@@ -767,7 +763,7 @@
 /area/bigredv2/outside/office_complex)
 "Jd" = (
 /obj/effect/spawner/random/misc/structure/broken_window/colonyspawn,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/office_complex)
 "Jh" = (
 /obj/structure/bed/chair{
@@ -857,7 +853,7 @@
 /turf/open/floor/tile/red/redtaupecorner,
 /area/bigredv2/outside/office_complex)
 "Ot" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "OJ" = (
 /obj/effect/landmark/start/job/survivor,
@@ -893,11 +889,11 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "Pp" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "Qh" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Qi" = (
 /obj/structure/table,

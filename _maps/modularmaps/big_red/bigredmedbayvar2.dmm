@@ -35,7 +35,7 @@
 /area/bigredv2/outside/medical)
 "bv" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "bw" = (
 /obj/effect/ai_node,
@@ -667,7 +667,7 @@
 	},
 /area/bigredv2/outside/medical)
 "vu" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "vA" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -1151,7 +1151,7 @@
 /area/bigredv2/outside/medical)
 "Gk" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Gq" = (
 /obj/machinery/light,
@@ -1313,7 +1313,7 @@
 "JR" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Ke" = (
 /obj/structure/table,
@@ -1619,7 +1619,7 @@
 /area/bigredv2/outside/medical)
 "RH" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "RN" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,

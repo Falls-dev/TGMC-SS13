@@ -321,7 +321,7 @@
 /turf/open/floor/wood,
 /area/bigredv2/outside/library)
 "QC" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "Sj" = (
 /turf/open/floor/carpet/side{

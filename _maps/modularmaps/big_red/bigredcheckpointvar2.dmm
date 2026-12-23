@@ -3,14 +3,14 @@
 /obj/machinery/door/poddoor/mainship{
 	dir = 8
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/se)
 "h" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/se)
 "i" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/se)
 "I" = (
 /obj/machinery/door/poddoor/mainship{
@@ -21,14 +21,14 @@
 	},
 /area/bigredv2/outside/se)
 "N" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "T" = (
 /obj/effect/landmark/weed_node,
 /obj/machinery/door/poddoor/mainship{
 	dir = 8
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/se)
 "W" = (
 /turf/open/floor/marking/asteroidwarning{

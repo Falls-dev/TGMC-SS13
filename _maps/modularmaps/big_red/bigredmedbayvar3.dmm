@@ -71,7 +71,7 @@
 /turf/open/floor/tile/green/whitegreencorner,
 /area/bigredv2/outside/medical)
 "bP" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "bW" = (
 /obj/item/alien_embryo,
@@ -474,7 +474,7 @@
 /area/bigredv2/outside/medical)
 "mH" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "mQ" = (
 /turf/open/floor/tile/green/whitegreen{
@@ -1283,7 +1283,7 @@
 /area/bigredv2/outside/medical)
 "Jf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Jg" = (
 /obj/structure/bed/chair,
@@ -1321,7 +1321,7 @@
 "JI" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "JM" = (
 /obj/machinery/computer/body_scanconsole,

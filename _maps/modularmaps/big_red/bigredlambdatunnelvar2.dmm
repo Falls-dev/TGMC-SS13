@@ -8,7 +8,7 @@
 	},
 /area/bigredv2/caves/lambda_lab)
 "c" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "e" = (
 /obj/structure/curtain/medical,
@@ -17,7 +17,7 @@
 	},
 /area/bigredv2/caves/lambda_lab)
 "i" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "j" = (
 /obj/structure/bed,
@@ -35,10 +35,10 @@
 "n" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "v" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "B" = (
 /obj/structure/bed,
@@ -78,7 +78,7 @@
 /area/bigredv2/caves/lambda_lab)
 "Z" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 
 (1,1,1) = {"

@@ -895,7 +895,7 @@
 "xh" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "yk" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -986,7 +986,7 @@
 /area/bigredv2/outside/medical)
 "AP" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "AU" = (
 /obj/machinery/computer/sleep_console,
@@ -1346,7 +1346,7 @@
 	},
 /area/bigredv2/outside/medical)
 "IX" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "IZ" = (
 /obj/effect/decal/cleanable/blood,
@@ -1533,7 +1533,7 @@
 /area/bigredv2/outside/medical)
 "Ot" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Ow" = (
 /obj/structure/table,
