@@ -99,9 +99,7 @@
 		affectareas -= get_areas(V)
 	for(var/V in affectareas)
 		var/area/A = V
-		if(protect_indoors && !A.outside)
-			continue
-		if(A.z in impacted_z_levels)
+		if(can_affect_area(A))
 			impacted_areas |= A
 	weather_duration = rand(weather_duration_lower, weather_duration_upper)
 	SSweather.processing |= src
@@ -117,6 +115,9 @@
 		if(telegraph_sound)
 			SEND_SOUND(impacted_mob, sound(telegraph_sound, volume = 60 * (impacted_mob.client.prefs.volume_weather / 100)))
 	addtimer(CALLBACK(src, PROC_REF(start)), telegraph_duration)
+
+/datum/weather/proc/can_affect_area(area/target_area)
+	return (!protect_indoors || target_area.outside) && (target_area.z in impacted_z_levels)
 
 /**
  * Starts the actual weather and effects from it

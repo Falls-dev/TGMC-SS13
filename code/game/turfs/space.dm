@@ -128,7 +128,12 @@
 
 /turf/open/space/sea/Initialize(mapload, ...)
 	. = ..()
-	icon_state = "seadeep"
+	icon_state = initial(icon_state)
+
+/turf/open/space/sea/pack_ice
+	name = "pack ice"
+	icon = 'icons/turf/ice.dmi'
+	icon_state = "ice_floor"
 
 //Same as regular space, but it applies a debuff type that doesn't hurt as much
 /turf/open/space/basic/light

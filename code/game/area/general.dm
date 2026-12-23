@@ -324,6 +324,9 @@
 
 	requires_power = 0
 
+/area/deathmatch/outdoors
+	outside = TRUE
+
 
 /area/syndicate_station
 	name = "Abandoned Syndicate Station"
