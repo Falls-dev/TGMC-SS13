@@ -104,6 +104,9 @@
 	if(organ_damaged && heal_by_type(patient, ORGAN_DAMAGE))
 		. = TRUE
 
+/// Serialize delayed AI treatments across self-healing and assisting medics.
+/mob/living/carbon/human/var/ai_receiving_medicine = FALSE
+
 ///Tries to heal damage of a given type
 /datum/ai_behavior/human/proc/heal_by_type(mob/living/carbon/human/patient, dam_type)
 	if(!mob_parent.CanReach(patient))
@@ -136,6 +139,8 @@
 			med_list = mob_inventory.infection_list
 
 	for(var/obj/item/stored_item AS in med_list)
+		if(patient.ai_receiving_medicine && istype(stored_item, /obj/item/reagent_containers))
+			continue
 		if(!stored_item.ai_should_use(patient, mob_parent))
 			continue
 		heal_item = stored_item
@@ -143,7 +148,12 @@
 
 	if(!heal_item)
 		return FALSE
+	var/medicating = istype(heal_item, /obj/item/reagent_containers)
+	if(medicating)
+		patient.ai_receiving_medicine = TRUE
 	heal_item.ai_use(patient, mob_parent)
+	if(medicating && !QDELETED(patient))
+		patient.ai_receiving_medicine = FALSE
 	return TRUE
 
 ///Tries to splint a limb
