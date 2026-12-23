@@ -69,7 +69,7 @@
 	if(player.ckey)
 		raid.get_account(player.ckey)
 	raid.protect_raider(raider)
-	raid.track_contract_target(raider)
+	raid.track_contract_target(raider, player.ckey)
 	raid.register_tag(raider, player.ckey)
 	to_chat(player, span_boldnotice("You belong to [comm_title]. The Petrel is neutral ground. On Big Red, fight the rival crew and patrols. Recover an enemy's dog tag after their first death for 50 credits and crew points. Click the hologram with an empty hand to trade or deploy."))
 

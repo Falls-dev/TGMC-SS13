@@ -30,6 +30,8 @@
 	var/mob/living/carbon/human/officer
 	var/list/combat_rewards = list("captain" = 200, "patrol" = 150, "mixed" = 125)
 	var/list/recent_shooters = list()
+	//bind the body to its account at spawn, before character key transfer.
+	var/list/raider_keys = list()
 
 /datum/extraction_account
 	//contracts belong to the current operation, including across respawns.
@@ -58,37 +60,39 @@
 		if("mixed")
 			return "Eliminate SOM troops or rival raiders"
 
-/datum/game_mode/extraction/proc/track_contract_target(mob/living/carbon/human/target)
-	RegisterSignal(target, COMSIG_ATOM_BULLET_ACT, PROC_REF(record_shooter))
+/datum/game_mode/extraction/proc/track_contract_target(mob/living/carbon/human/target, player_key)
+	if(player_key)
+		raider_keys[target] = player_key
+	RegisterSignal(target, COMSIG_LIVING_PROJECTILE_DAMAGE, PROC_REF(record_shooter))
 	RegisterSignal(target, COMSIG_MOB_DEATH, PROC_REF(contract_death))
 	RegisterSignal(target, COMSIG_QDELETING, PROC_REF(forget_shooter))
 
 /datum/game_mode/extraction/proc/forget_shooter(mob/living/target)
 	SIGNAL_HANDLER
 	recent_shooters -= target
+	raider_keys -= target
 
 /datum/game_mode/extraction/proc/record_shooter(mob/living/target, atom/movable/projectile/shot)
 	SIGNAL_HANDLER
-	if(shot.damage > 0)
-		recent_shooters[target] = list(shot.firer, world.time)
+	recent_shooters[target] = list(shot.firer, world.time)
 
 /datum/game_mode/extraction/proc/contract_death(mob/living/carbon/human/victim)
 	SIGNAL_HANDLER
 	if(istype(victim.job, /datum/job/raider))
 		mark_tag(victim)
 	//a revived body cannot be farmed. Projectile processing may have no usr.
-	UnregisterSignal(victim, list(COMSIG_MOB_DEATH, COMSIG_ATOM_BULLET_ACT, COMSIG_QDELETING))
+	UnregisterSignal(victim, list(COMSIG_MOB_DEATH, COMSIG_LIVING_PROJECTILE_DAMAGE))
 	var/list/hit = recent_shooters[victim]
 	recent_shooters -= victim
 	var/mob/living/carbon/human/killer = victim.last_damage_source
-	if(!ishuman(killer) && hit && world.time <= hit[2] + 15 SECONDS)
+	if((!ishuman(killer) || killer == victim) && hit && world.time <= hit[2] + 15 SECONDS)
 		killer = hit[1]
-	if(!ishuman(killer) || !killer.ckey || !istype(killer.job, /datum/job/raider) || !is_ground_level(victim.z) || victim.faction == killer.faction)
+	if(!ishuman(killer) || !raider_keys[killer] || !is_ground_level(victim.z) || victim.faction == killer.faction)
 		return
 	var/is_patrol = (victim in patrols)
-	if(!is_patrol && (!victim.ckey || !istype(victim.job, /datum/job/raider)))
+	if(!is_patrol && (!raider_keys[victim] || raider_keys[victim] == raider_keys[killer]))
 		return
-	var/datum/extraction_account/account = accounts[killer.ckey]
+	var/datum/extraction_account/account = accounts[raider_keys[killer]]
 	if(!account || !advance_contract(account, is_patrol, victim == officer))
 		return
 	to_chat(killer, span_boldnotice("Contract: [account.kills]/[account.kill_goal]. [account.kills == account.kill_goal ? "Claim your reward aboard the Petrel." : ""]"))
