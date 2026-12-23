@@ -8,25 +8,25 @@
 /area/bigredv2/outside/general_offices)
 "ac" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "ag" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "ak" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 1
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "am" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 8
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "an" = (
 /obj/machinery/floodlight/landing,
@@ -68,7 +68,7 @@
 "ax" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "ay" = (
 /obj/machinery/light{
@@ -95,7 +95,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "aC" = (
 /obj/structure/table/reinforced,
@@ -141,7 +141,7 @@
 "aT" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "aU" = (
 /obj/structure/bed/chair/wood/normal{
@@ -166,7 +166,7 @@
 	dir = 8
 	},
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "ba" = (
 /obj/effect/decal/cleanable/dirt,
@@ -176,7 +176,7 @@
 "bc" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "bd" = (
 /obj/structure/sign/poster,
@@ -195,7 +195,7 @@
 /area/shuttle/drop1/lz1)
 "bj" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "bl" = (
 /obj/effect/decal/cleanable/cobweb2,
@@ -252,7 +252,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "bw" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -281,7 +281,7 @@
 /area/barren/misc/genstorage)
 "bB" = (
 /obj/structure/sign/poster,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "bD" = (
 /obj/machinery/camera/autoname/lz_camera,
@@ -313,18 +313,18 @@
 "bK" = (
 /obj/effect/landmark/miner_phoron,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "bL" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "bN" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "bQ" = (
 /obj/machinery/vending/engivend,
@@ -357,7 +357,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "bZ" = (
 /obj/machinery/light{
@@ -368,11 +368,11 @@
 /area/barren/misc/genstorage)
 "ca" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "cb" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "cd" = (
 /obj/structure/disposalpipe/trunk{
@@ -393,7 +393,7 @@
 /area/barren/medical)
 "cg" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "ch" = (
 /obj/effect/ai_node,
@@ -403,7 +403,7 @@
 /area/shuttle/drop1/lz1)
 "ci" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "cj" = (
 /obj/structure/table,
@@ -433,7 +433,7 @@
 /area/barren/misc/eastarmory)
 "cs" = (
 /obj/item/trash/cigbutt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "ct" = (
 /obj/effect/decal/remains/human,
@@ -443,7 +443,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "cx" = (
 /obj/structure/girder/reinforced,
@@ -492,7 +492,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/misc/eastarmory)
 "cN" = (
 /obj/structure/table/reinforced/prison,
@@ -503,7 +503,7 @@
 "cO" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "cP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -530,7 +530,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "cU" = (
 /obj/structure/cable,
@@ -557,11 +557,11 @@
 	dir = 4;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "da" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "db" = (
 /obj/machinery/light{
@@ -577,7 +577,7 @@
 /turf/open/floor/tile/dark2,
 /area/bigredv2/outside/general_offices)
 "de" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "df" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -627,7 +627,7 @@
 /area/barren/engie/engine)
 "dt" = (
 /obj/item/tool/pickaxe,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "dw" = (
 /obj/structure/noticeboard,
@@ -635,12 +635,12 @@
 /area/barren/civilian)
 "dy" = (
 /obj/item/ore/silver,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "dz" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "dA" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -665,12 +665,11 @@
 /area/barren/medical)
 "dF" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "dG" = (
 /obj/structure/lattice,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "dH" = (
 /obj/structure/window/framed/colony,
@@ -684,7 +683,7 @@
 /area/barren/security)
 "dJ" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "dK" = (
 /turf/open/floor/prison/sterilewhite,
@@ -747,11 +746,11 @@
 /area/barren/misc/ashshelter)
 "dU" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "dV" = (
 /obj/item/ore/silver,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "dX" = (
 /obj/effect/decal/cleanable/blood/writing,
@@ -761,7 +760,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "ea" = (
 /obj/structure/rack,
@@ -774,14 +773,14 @@
 "ed" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "ee" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "eg" = (
 /obj/structure/disposalpipe/junction/yjunc{
@@ -798,7 +797,7 @@
 "ek" = (
 /obj/item/ore/iron,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "el" = (
 /obj/machinery/light,
@@ -840,7 +839,7 @@
 /area/barren/medical/chemistry)
 "er" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "et" = (
 /obj/structure/fence,
@@ -848,7 +847,7 @@
 	dir = 8
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "eu" = (
 /turf/open/liquid/lava/autosmoothing,
@@ -865,7 +864,7 @@
 	dir = 4;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "ex" = (
 /obj/structure/cable,
@@ -896,7 +895,7 @@
 /area/barren)
 "eB" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "eC" = (
 /obj/structure/window/framed/colony,
@@ -922,7 +921,7 @@
 /area/barren/civilian)
 "eH" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "eI" = (
 /obj/structure/largecrate/random/case/small,
@@ -931,7 +930,7 @@
 "eJ" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "eK" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -946,7 +945,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "eN" = (
 /obj/item/toy/gun,
@@ -981,7 +980,7 @@
 /area/barren/misc/refinery)
 "eT" = (
 /obj/item/ore/iron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "eU" = (
 /obj/effect/decal/remains/human,
@@ -1033,7 +1032,7 @@
 /area/barren/civilian)
 "fi" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "fk" = (
 /obj/structure/cable,
@@ -1073,7 +1072,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "fs" = (
 /obj/effect/turf_decal/woodsiding,
@@ -1085,7 +1084,7 @@
 /area/barren/security)
 "ft" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "fu" = (
 /obj/effect/decal/cleanable/blood/writing,
@@ -1102,7 +1101,7 @@
 /area/barren/engie/engine)
 "fx" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "fz" = (
 /obj/machinery/power/apc/drained,
@@ -1149,7 +1148,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/remains/human,
 /obj/item/clothing/head/hardhat/orange,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "fI" = (
 /obj/structure/cable,
@@ -1177,7 +1176,7 @@
 /turf/open/floor,
 /area/barren/civilian)
 "fM" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "fN" = (
 /obj/structure/largecrate/supply/supplies,
@@ -1235,7 +1234,7 @@
 "fZ" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/corpsespawner/pmc,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "gb" = (
 /obj/structure/window/framed/colony,
@@ -1308,19 +1307,18 @@
 /area/barren/civilian)
 "gp" = (
 /obj/item/clothing/head/hardhat/orange,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "gq" = (
 /obj/structure/bookcase/manuals/engineering,
 /turf/open/floor/tile/dark2,
 /area/barren/engie/engine)
 "gr" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "gs" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "gt" = (
 /obj/structure/cable,
@@ -1337,11 +1335,11 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "gy" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "gz" = (
 /obj/structure/table/mainship,
@@ -1352,7 +1350,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "gB" = (
 /obj/machinery/door/airlock/mainship/engineering/free_access{
@@ -1387,7 +1385,7 @@
 "gH" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "gI" = (
 /obj/structure/flora/pottedplant,
@@ -1481,7 +1479,7 @@
 /area/barren/misc/ashshelter)
 "hc" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "he" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -1596,16 +1594,16 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "hE" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "hF" = (
 /obj/effect/decal/remains/human,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "hH" = (
 /turf/open/floor/grimy,
@@ -1637,7 +1635,7 @@
 /area/barren/misc/genstorage)
 "hN" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "hO" = (
 /obj/machinery/light{
@@ -1683,21 +1681,21 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "hZ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "ia" = (
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "ib" = (
 /obj/structure/table,
@@ -1731,9 +1729,7 @@
 /turf/open/floor/carpet,
 /area/barren/misc/ashshelter)
 "il" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/barren/civilian)
 "im" = (
 /obj/structure/table/reinforced,
@@ -1750,7 +1746,7 @@
 	name = "Ash Shelter";
 	use_power = 0
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "ip" = (
 /obj/structure/bed/chair/wood/wings{
@@ -1770,7 +1766,7 @@
 "it" = (
 /obj/structure/fence,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "iu" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1792,7 +1788,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "ix" = (
 /obj/structure/sign/poster,
@@ -1815,7 +1811,7 @@
 "iB" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "iD" = (
 /obj/structure/table/reinforced,
@@ -1833,7 +1829,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "iG" = (
 /obj/structure/cable,
@@ -1843,7 +1839,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "iH" = (
 /obj/item/storage/firstaid,
@@ -1877,11 +1873,11 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "iN" = (
 /obj/structure/powerloader_wreckage,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "iO" = (
 /obj/structure/cable,
@@ -1893,7 +1889,7 @@
 /area/barren/civilian)
 "iP" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "iQ" = (
 /obj/structure/table/mainship,
@@ -1913,7 +1909,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "iU" = (
 /obj/effect/landmark/corpsespawner/pmc,
@@ -1948,7 +1944,7 @@
 /area/barren/civilian)
 "jc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "jd" = (
 /obj/machinery/light{
@@ -1958,7 +1954,7 @@
 /area/barren/cave/central)
 "je" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "jf" = (
 /obj/structure/barricade/wood,
@@ -2000,7 +1996,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "jp" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
@@ -2009,7 +2005,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "jr" = (
 /obj/structure/bed,
@@ -2036,13 +2032,13 @@
 /area/barren/cave/central)
 "jx" = (
 /obj/structure/barricade/solid,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "jy" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "jz" = (
 /obj/effect/landmark/weed_node,
@@ -2052,7 +2048,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "jB" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -2083,14 +2079,14 @@
 /area/barren/cave/central)
 "jG" = (
 /obj/item/clothing/head/warning_cone,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "jH" = (
 /turf/closed/wall,
 /area/barren/medical)
 "jI" = (
 /obj/effect/landmark/corpsespawner/pmc,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "jK" = (
 /obj/structure/cable,
@@ -2114,7 +2110,7 @@
 /area/barren/medical)
 "jN" = (
 /obj/item/assembly/mousetrap/armed,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "jO" = (
 /obj/machinery/vending/coffee,
@@ -2122,7 +2118,7 @@
 /area/barren/cave/lz1)
 "jP" = (
 /obj/item/tool/pickaxe,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "jQ" = (
 /turf/open/floor/tile/red/redtaupecorner{
@@ -2135,7 +2131,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "jS" = (
 /obj/structure/window/framed/colony,
@@ -2164,7 +2160,7 @@
 "kb" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "kc" = (
 /obj/structure/window/reinforced{
@@ -2184,7 +2180,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "kf" = (
 /obj/machinery/door/poddoor/mainship/indestructible{
@@ -2193,7 +2189,7 @@
 	name = "\improper Ash Shelter";
 	desc = "That loosks like it doesn't open easily."
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/misc/ashshelter)
 "ki" = (
 /turf/open/floor/tile/blue/whitebluecorner{
@@ -2221,7 +2217,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "kp" = (
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor/medbay,
@@ -2254,7 +2250,7 @@
 /obj/item/stack/sheet/wood{
 	amount = 50
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "kx" = (
 /obj/structure/cable,
@@ -2272,7 +2268,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "kC" = (
 /obj/structure/rack,
@@ -2300,11 +2296,11 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "kH" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "kK" = (
 /obj/structure/table,
@@ -2330,17 +2326,17 @@
 /area/barren/civilian)
 "kQ" = (
 /obj/structure/barricade/guardrail,
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "kR" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "kS" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "kT" = (
 /obj/structure/barricade/guardrail{
@@ -2398,7 +2394,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "lh" = (
 /obj/effect/turf_decal/woodsiding{
@@ -2448,7 +2444,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "ls" = (
 /obj/effect/landmark/corpsespawner/doctor,
@@ -2464,7 +2460,7 @@
 	dir = 8
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "lu" = (
 /obj/machinery/computer/intel_computer,
@@ -2477,7 +2473,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "lx" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -2491,7 +2487,7 @@
 /area/barren/security)
 "lz" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "lF" = (
 /obj/effect/decal/cleanable/blood/writing,
@@ -2519,7 +2515,7 @@
 /area/barren/civilian/workdorm)
 "lJ" = (
 /obj/structure/fence,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/cave/west)
 "lK" = (
 /obj/structure/sign/nosmoking_2,
@@ -2608,7 +2604,7 @@
 /area/barren/cave/lz2)
 "mf" = (
 /obj/structure/barricade/guardrail,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "mg" = (
 /obj/machinery/door/airlock/mainship/secure/open,
@@ -2638,7 +2634,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "mn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2652,11 +2648,11 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "mq" = (
 /obj/item/tool/crowbar,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "mt" = (
 /obj/machinery/light{
@@ -2693,7 +2689,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "mA" = (
 /obj/structure/rack,
@@ -2752,7 +2748,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "mP" = (
 /turf/open/floor/tile/dark,
@@ -2770,7 +2766,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "mT" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -2821,8 +2817,7 @@
 /turf/open/floor/wood,
 /area/barren/civilian/workdorm)
 "ne" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "nf" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2857,7 +2852,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "nm" = (
 /obj/structure/cable,
@@ -2866,7 +2861,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "nn" = (
 /obj/machinery/vending/cola,
@@ -2897,7 +2892,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "nv" = (
 /obj/structure/cable,
@@ -2945,7 +2940,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "nE" = (
 /obj/structure/window/framed/colony,
@@ -2958,9 +2953,7 @@
 /turf/open/floor/tile/blue/whiteblue,
 /area/barren/medical/chemistry)
 "nH" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/barren/civilian)
 "nI" = (
 /turf/closed/wall/r_wall,
@@ -2969,7 +2962,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "nK" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -2992,7 +2985,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "nR" = (
 /obj/structure/cable,
@@ -3009,7 +3002,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "nV" = (
 /obj/structure/table,
@@ -3020,7 +3013,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "nZ" = (
 /obj/structure/flora/pottedplant/twentyone,
@@ -3043,7 +3036,7 @@
 /area/barren/misc/refinery)
 "og" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "oh" = (
 /obj/structure/closet/secure_closet/medical_doctor,
@@ -3083,7 +3076,7 @@
 /obj/effect/decal/remains/human,
 /obj/item/clothing/head/hardhat/orange,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "or" = (
 /obj/machinery/vending/cola,
@@ -3117,15 +3110,15 @@
 /area/barren/civilian/botany)
 "oA" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "oB" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "oC" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "oD" = (
 /obj/machinery/vending/cigarette/colony,
@@ -3156,7 +3149,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "oK" = (
 /obj/effect/decal/cleanable/blood/writing{
@@ -3174,7 +3167,7 @@
 "oM" = (
 /obj/item/tool/pickaxe,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "oO" = (
 /obj/structure/bed/alien,
@@ -3201,14 +3194,14 @@
 	id = "secure_blast5";
 	name = "\improper Ash Shelter"
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/misc/ashshelter)
 "oT" = (
 /obj/effect/ai_node,
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "oU" = (
 /obj/structure/filingcabinet,
@@ -3236,7 +3229,7 @@
 /turf/open/floor/prison/sterilewhite,
 /area/barren/medical/research)
 "pc" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/barren/civilian)
 "pd" = (
 /obj/structure/bed/chair/wood/wings{
@@ -3247,7 +3240,7 @@
 /area/barren/cave/lz1)
 "ph" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "pj" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3276,7 +3269,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "pq" = (
 /turf/open/floor/plating,
@@ -3292,7 +3285,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "pv" = (
 /obj/item/trash/chips,
@@ -3349,7 +3342,7 @@
 /area/barren/civilian/cook)
 "pF" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "pG" = (
 /obj/structure/table/reinforced,
@@ -3397,11 +3390,11 @@
 /area/barren/civilian)
 "pW" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "pX" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "pY" = (
 /obj/effect/decal/cleanable/blood/oil,
@@ -3475,12 +3468,12 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/lz2)
 "qk" = (
 /obj/item/lightstick/red/anchored,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "ql" = (
 /obj/structure/cable,
@@ -3494,7 +3487,7 @@
 /area/barren/civilian/laundry)
 "qn" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "qp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3531,7 +3524,7 @@
 /area/barren/medical)
 "qx" = (
 /obj/structure/barricade/guardrail,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "qy" = (
 /obj/machinery/light{
@@ -3564,7 +3557,7 @@
 "qG" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "qI" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -3596,7 +3589,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "qO" = (
 /obj/structure/filingcabinet,
@@ -3637,7 +3630,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "qW" = (
 /turf/open/floor/freezer,
@@ -3661,13 +3654,13 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "rb" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 1
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/cave/lz1)
 "rd" = (
 /obj/structure/barricade/wood{
@@ -3698,7 +3691,7 @@
 "rj" = (
 /obj/item/tool/pickaxe,
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "rk" = (
 /obj/structure/barricade/wood{
@@ -3739,7 +3732,7 @@
 /area/barren/security)
 "rs" = (
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "rt" = (
 /obj/effect/landmark/weed_node,
@@ -3751,7 +3744,7 @@
 "ru" = (
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "rv" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -3780,7 +3773,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "rA" = (
 /obj/machinery/door/airlock/mainship/security/glass/free_access,
@@ -3827,7 +3820,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "rN" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -3983,7 +3976,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "sC" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4004,9 +3997,8 @@
 /turf/open/floor/tile/dark,
 /area/barren/cave/lz2)
 "sF" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "sG" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4028,11 +4020,11 @@
 	dir = 4
 	},
 /obj/effect/landmark/start/job/survivor,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "sL" = (
 /obj/item/ore/iron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "sM" = (
 /obj/effect/decal/cleanable/ash,
@@ -4195,7 +4187,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/cave/lz1)
 "ty" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4229,20 +4221,19 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "tF" = (
 /obj/item/shard,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "tG" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "tI" = (
 /obj/structure/table/mainship,
@@ -4294,11 +4285,11 @@
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "tW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "tX" = (
 /obj/structure/largecrate/random/barrel,
@@ -4313,16 +4304,16 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 1
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "ua" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "ub" = (
 /obj/item/tool/pickaxe,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "uc" = (
 /obj/structure/cable,
@@ -4344,12 +4335,11 @@
 /turf/open/floor/wood,
 /area/barren/security)
 "uf" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "uh" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "ul" = (
 /obj/structure/bed,
@@ -4443,10 +4433,9 @@
 /turf/closed/wall,
 /area/barren/medical/research)
 "uE" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/remains/human,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "uF" = (
 /obj/effect/decal/cleanable/blood,
@@ -4489,7 +4478,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "uT" = (
 /obj/structure/cable,
@@ -4497,7 +4486,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "uU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4542,7 +4531,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "vd" = (
 /obj/machinery/door/airlock/colony/medical{
@@ -4556,14 +4545,14 @@
 /area/barren/medical)
 "ve" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "vf" = (
 /obj/item/trash/chips,
 /turf/open/floor/wood,
 /area/barren/civilian/cook)
 "vg" = (
-/turf/closed/mineral/smooth/basalt/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/barren/cave/lz1)
 "vh" = (
 /obj/machinery/iv_drip,
@@ -4610,7 +4599,7 @@
 "vw" = (
 /obj/effect/landmark/xeno_silo_spawn,
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "vx" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4621,10 +4610,8 @@
 	},
 /area/barren/medical)
 "vy" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "vA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4634,7 +4621,7 @@
 "vC" = (
 /obj/effect/landmark/corpsespawner/miner,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "vE" = (
 /obj/effect/ai_node,
@@ -4737,7 +4724,7 @@
 /area/bigredv2/outside/general_offices)
 "wb" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "wc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4765,7 +4752,7 @@
 /turf/open/floor/tile/blue/whitebluefull,
 /area/barren/medical)
 "wj" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "wk" = (
 /obj/structure/rack,
@@ -4786,7 +4773,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "wo" = (
 /obj/structure/largecrate/random/case,
@@ -4809,7 +4796,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "wr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4989,7 +4976,7 @@
 /turf/open/liquid/lava/autosmoothing,
 /area/barren)
 "xl" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "xo" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5043,14 +5030,14 @@
 "xA" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "xB" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "xF" = (
 /obj/structure/table/mainship,
@@ -5066,7 +5053,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "xI" = (
 /obj/structure/barricade/guardrail,
@@ -5089,7 +5076,7 @@
 /area/barren/misc/eastarmory)
 "xN" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/core,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "xO" = (
 /obj/effect/decal/cleanable/blood/oil,
@@ -5118,7 +5105,7 @@
 /area/bigredv2/outside/general_offices)
 "xU" = (
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "xV" = (
 /obj/machinery/door/airlock/mainship/secure/free_access{
@@ -5178,7 +5165,7 @@
 /area/barren/misc/eastarmory)
 "yj" = (
 /obj/structure/girder/reinforced,
-/turf/closed/mineral/smooth/basalt/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/template_noop)
 "yk" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5190,7 +5177,7 @@
 /area/barren/security)
 "ym" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "yn" = (
 /obj/structure/cable,
@@ -5252,7 +5239,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "yC" = (
 /obj/structure/table,
@@ -5268,7 +5255,7 @@
 "yE" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "yH" = (
 /turf/closed/wall/r_wall,
@@ -5277,14 +5264,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "yJ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "yL" = (
 /obj/structure/largecrate/random,
@@ -5365,7 +5352,7 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "zf" = (
 /obj/structure/cable,
@@ -5384,10 +5371,10 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "zj" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "zl" = (
 /obj/structure/table/reinforced/prison,
@@ -5397,7 +5384,7 @@
 "zm" = (
 /obj/structure/lattice,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "zn" = (
 /obj/item/clothing/head/warning_cone,
@@ -5427,7 +5414,7 @@
 "zr" = (
 /obj/item/tool/pickaxe,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "zs" = (
 /obj/item/lightstick/red/anchored,
@@ -5435,7 +5422,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "zt" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -5445,10 +5432,9 @@
 /area/barren/cave/lz2)
 "zu" = (
 /obj/structure/cable,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "zw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5464,7 +5450,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "zz" = (
 /obj/structure/cable,
@@ -5544,7 +5530,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "zT" = (
 /obj/structure/flora/pottedplant,
@@ -5564,7 +5550,7 @@
 /area/barren/civilian/cook)
 "zY" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Aa" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5573,7 +5559,7 @@
 "Ab" = (
 /obj/effect/landmark/xeno_silo_spawn,
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Ac" = (
 /obj/structure/table/reinforced,
@@ -5583,7 +5569,7 @@
 "Af" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Ag" = (
 /turf/open/floor/marking/delivery,
@@ -5650,15 +5636,15 @@
 	dir = 8
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/cave/lz1)
 "Az" = (
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "AB" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "AC" = (
 /obj/structure/closet/secure_closet/engineering_personal,
@@ -5671,11 +5657,11 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "AE" = (
 /obj/item/tool/pickaxe,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "AF" = (
 /obj/structure/table/mainship,
@@ -5689,7 +5675,7 @@
 /area/barren/cave/central)
 "AH" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/southwest)
 "AI" = (
 /obj/structure/cable,
@@ -5697,7 +5683,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "AK" = (
 /turf/closed/wall/r_wall,
@@ -5739,7 +5725,7 @@
 /area/barren/civilian/laundry)
 "AW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "AX" = (
 /obj/structure/rack,
@@ -5752,10 +5738,10 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Ba" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/civilian)
 "Bc" = (
 /obj/structure/cable,
@@ -5763,7 +5749,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Bf" = (
 /turf/open/floor/plating,
@@ -5792,7 +5778,7 @@
 "Bo" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Bp" = (
 /obj/effect/landmark/weed_node,
@@ -5835,11 +5821,11 @@
 "Bx" = (
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Bz" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "BA" = (
 /obj/structure/sign/chemistry2,
@@ -5876,7 +5862,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "BH" = (
 /obj/structure/closet/secure_closet/freezer/kitchen,
@@ -5902,7 +5888,7 @@
 /area/barren/engie/three)
 "BL" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "BM" = (
 /obj/structure/closet/secure_closet/security,
@@ -5911,7 +5897,7 @@
 /area/barren/security)
 "BN" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "BO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5931,11 +5917,10 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "BS" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "BT" = (
 /obj/item/clothing/head/warning_cone,
@@ -5945,19 +5930,18 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "BU" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "BV" = (
 /obj/structure/lattice,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "BW" = (
 /obj/structure/bed/chair/wood/wings,
@@ -5966,7 +5950,7 @@
 /area/barren/civilian/workdorm)
 "BX" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "BY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6020,7 +6004,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Ch" = (
 /obj/structure/cable,
@@ -6032,7 +6016,7 @@
 "Cj" = (
 /obj/item/tool/pickaxe,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Cn" = (
 /obj/machinery/door/airlock/freezer,
@@ -6045,7 +6029,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Cq" = (
 /obj/machinery/floodlight/outpost,
@@ -6061,7 +6045,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Ct" = (
 /obj/structure/cable,
@@ -6071,7 +6055,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "Cv" = (
 /obj/effect/turf_decal/woodsiding{
@@ -6140,7 +6124,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "CR" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6159,7 +6143,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "CU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6186,7 +6170,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "Db" = (
 /obj/structure/closet,
@@ -6246,7 +6230,7 @@
 /area/barren/civilian/botany)
 "Dq" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Dr" = (
 /obj/structure/bed/chair/wood/normal{
@@ -6267,7 +6251,7 @@
 "Dw" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "DB" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6322,7 +6306,7 @@
 /area/barren/medical)
 "DW" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "DY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6330,7 +6314,7 @@
 /area/bigredv2/outside/general_offices)
 "DZ" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Ea" = (
 /obj/structure/table/reinforced,
@@ -6359,7 +6343,7 @@
 "Ee" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Eh" = (
 /obj/structure/filingcabinet,
@@ -6419,14 +6403,14 @@
 /area/barren/medical)
 "Et" = (
 /obj/effect/decal/remains/xeno,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Eu" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Ew" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6463,7 +6447,7 @@
 "ED" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "EG" = (
 /obj/effect/decal/cleanable/blood/writing{
@@ -6520,7 +6504,7 @@
 	dir = 9
 	},
 /obj/structure/sign/science,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "ET" = (
 /obj/structure/cable,
@@ -6531,7 +6515,7 @@
 /area/barren/security)
 "EV" = (
 /obj/item/trash/cigbutt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "EW" = (
 /obj/structure/table/reinforced,
@@ -6617,7 +6601,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Fo" = (
 /obj/machinery/door/airlock/colony/medical{
@@ -6640,7 +6624,7 @@
 /area/barren/security/nuke)
 "Fs" = (
 /obj/item/ore/iron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Ft" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6666,7 +6650,7 @@
 	dir = 8
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "Fx" = (
 /obj/structure/flora/pottedplant,
@@ -6750,7 +6734,7 @@
 /turf/open/floor/tile/brown/full,
 /area/barren/misc/genstorage)
 "FO" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/cave/lz1)
 "FP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6833,7 +6817,7 @@
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Gl" = (
 /obj/machinery/light{
@@ -6860,7 +6844,7 @@
 /area/barren/security)
 "Go" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "Gp" = (
 /obj/structure/barricade/guardrail{
@@ -6874,7 +6858,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Gr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6908,11 +6892,11 @@
 /area/barren/civilian/workdorm)
 "Gy" = (
 /obj/effect/decal/cleanable/ash,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Gz" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "GB" = (
 /obj/machinery/door_control/unmeltable{
@@ -6922,7 +6906,7 @@
 	dir = 8;
 	pixel_x = null
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "GC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -6931,13 +6915,13 @@
 /area/barren/engie/engine)
 "GD" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "GE" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "GH" = (
 /obj/structure/cable,
@@ -6950,7 +6934,7 @@
 /area/barren/security)
 "GK" = (
 /obj/structure/cable,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "GL" = (
 /obj/structure/bed/chair/comfy/black{
@@ -6969,7 +6953,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "GO" = (
 /turf/closed/wall,
@@ -6989,12 +6973,11 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "GU" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/item/clothing/head/hardhat/orange,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "GV" = (
 /obj/structure/cable,
@@ -7062,7 +7045,7 @@
 "Hj" = (
 /obj/structure/lattice,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Hk" = (
 /obj/structure/window_frame/colony/reinforced,
@@ -7085,7 +7068,7 @@
 /area/barren/cave/central)
 "Hn" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Ho" = (
 /obj/structure/table/mainship,
@@ -7125,7 +7108,7 @@
 /area/barren/security)
 "Hw" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Hz" = (
 /turf/open/floor/prison,
@@ -7133,16 +7116,16 @@
 "HA" = (
 /obj/structure/barricade/solid,
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "HB" = (
-/turf/closed/mineral/smooth/basalt/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/barren/caves/rock)
 "HC" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "HF" = (
 /obj/effect/landmark/weed_node,
@@ -7213,7 +7196,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Id" = (
 /obj/effect/decal/cleanable/cobweb,
@@ -7315,7 +7298,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/cave/lz1)
 "Iz" = (
 /obj/effect/landmark/nuke_spawn,
@@ -7325,7 +7308,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "IB" = (
 /obj/structure/toilet{
@@ -7348,7 +7331,7 @@
 "IE" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "IG" = (
 /obj/structure/closet/crate/radiation,
@@ -7362,7 +7345,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "IK" = (
 /obj/structure/table/reinforced/prison,
@@ -7417,7 +7400,7 @@
 /area/barren/civilian/workdorm)
 "Ja" = (
 /obj/item/ore/phoron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Jb" = (
 /obj/structure/table/mainship,
@@ -7433,7 +7416,7 @@
 "Jd" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Je" = (
 /obj/structure/table/reinforced/prison,
@@ -7488,7 +7471,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Jr" = (
 /obj/structure/mirror,
@@ -7506,21 +7489,21 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "Jv" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Jw" = (
 /obj/item/ore/iron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Jx" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Jy" = (
 /obj/structure/barricade/guardrail{
@@ -7585,7 +7568,7 @@
 /area/barren/civilian/cook)
 "JM" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "JP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7621,13 +7604,13 @@
 /area/barren/civilian/cook)
 "JZ" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Ka" = (
 /obj/structure/bed/chair/pew{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Kc" = (
 /obj/structure/bed/chair/comfy/beige{
@@ -7659,19 +7642,19 @@
 /obj/effect/decal/remains/human,
 /obj/item/clothing/head/hardhat/orange,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Ki" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Kk" = (
 /obj/effect/ai_node,
 /obj/structure/girder,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Kl" = (
 /obj/structure/closet/secure_closet/freezer/money,
@@ -7680,7 +7663,7 @@
 /area/barren/civilian/cook)
 "Ko" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Kp" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -7694,7 +7677,7 @@
 /area/barren/engie/engine)
 "Ks" = (
 /obj/effect/xenomorph/acid,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Ku" = (
 /obj/structure/window/reinforced/toughened{
@@ -7710,7 +7693,7 @@
 /obj/structure/bed/chair/pew{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Kz" = (
 /obj/structure/table/reinforced,
@@ -7740,7 +7723,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "KF" = (
 /obj/structure/closet/secure_closet/atmos_personal,
@@ -7769,7 +7752,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "KK" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -7839,12 +7822,11 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/barren/medical/research)
 "Lb" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Lc" = (
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Lf" = (
 /obj/machinery/conveyor{
@@ -7861,11 +7843,11 @@
 "Lh" = (
 /obj/effect/decal/cleanable/blood/writing,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Lj" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Lk" = (
 /obj/effect/spawner/random/misc/trash,
@@ -7873,7 +7855,7 @@
 /area/barren/cave/lz2)
 "Lm" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Ln" = (
 /obj/structure/bed/chair/wood,
@@ -7881,7 +7863,7 @@
 /area/barren/cave/lz1)
 "Lo" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Lq" = (
 /obj/effect/landmark/weed_node,
@@ -7889,7 +7871,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Ls" = (
 /obj/structure/table/wood,
@@ -7924,7 +7906,7 @@
 /area/barren/medical/research)
 "Lz" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "LA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7939,7 +7921,7 @@
 /area/barren/misc/refinery)
 "LC" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "LD" = (
 /obj/structure/table/reinforced,
@@ -8004,7 +7986,7 @@
 "LQ" = (
 /obj/item/assembly/mousetrap/armed,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "LS" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -8018,7 +8000,7 @@
 "LT" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "LU" = (
 /obj/effect/decal/cleanable/cobweb,
@@ -8091,7 +8073,7 @@
 /area/barren/security)
 "Mo" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Mp" = (
 /obj/structure/fence,
@@ -8099,7 +8081,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Mq" = (
 /turf/closed/wall/wood,
@@ -8107,7 +8089,7 @@
 "Mt" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Mw" = (
 /turf/open/floor/plating/ground/lavaland/catwalk,
@@ -8115,7 +8097,7 @@
 "Mx" = (
 /obj/item/lightstick/red/anchored,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "MA" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -8127,7 +8109,7 @@
 /area/barren/caves/south)
 "MF" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "MG" = (
 /obj/structure/cargo_container/horizontal{
@@ -8164,7 +8146,7 @@
 /area/barren/civilian/workdorm)
 "MR" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "MS" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8185,7 +8167,7 @@
 /area/barren/cave/central)
 "MV" = (
 /obj/effect/landmark/corpsespawner/miner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "MX" = (
 /obj/structure/cable,
@@ -8256,7 +8238,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Nk" = (
 /obj/structure/table/mainship,
@@ -8271,7 +8253,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "Nm" = (
 /obj/structure/barricade/guardrail{
@@ -8364,7 +8346,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "ND" = (
 /obj/structure/table/reinforced,
@@ -8389,7 +8371,7 @@
 /turf/open/floor/freezer,
 /area/barren/medical/research)
 "NJ" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "NL" = (
 /obj/item/clothing/head/warning_cone,
@@ -8450,7 +8432,7 @@
 /area/barren/cave/lz2)
 "NX" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "NY" = (
 /turf/open/floor/wood,
@@ -8498,7 +8480,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Om" = (
 /obj/effect/decal/cleanable/blood/writing{
@@ -8541,7 +8523,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "OA" = (
 /obj/structure/cable,
@@ -8560,7 +8542,7 @@
 /turf/open/floor/plating,
 /area/barren/cave/lz1)
 "OD" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northeast)
 "OG" = (
 /obj/effect/landmark/weed_node,
@@ -8583,16 +8565,16 @@
 /area/barren/civilian)
 "OK" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "OL" = (
 /obj/structure/razorwire,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "OM" = (
 /obj/structure/fence,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "OO" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8618,7 +8600,7 @@
 "OS" = (
 /obj/effect/landmark/weed_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "OT" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -8664,7 +8646,7 @@
 /turf/open/floor/wood,
 /area/barren/security)
 "Pd" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "Pf" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
@@ -8742,7 +8724,7 @@
 /turf/open/floor/wood,
 /area/barren/security)
 "Pv" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "Pw" = (
 /turf/open/floor,
@@ -8751,7 +8733,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "PA" = (
 /obj/structure/cable,
@@ -8767,7 +8749,7 @@
 /area/barren/cave/lz1)
 "PE" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "PH" = (
 /obj/structure/cable,
@@ -8787,7 +8769,7 @@
 "PK" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "PL" = (
 /turf/closed/wall,
@@ -8798,7 +8780,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "PN" = (
 /obj/machinery/computer/intel_computer,
@@ -8808,7 +8790,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "PP" = (
 /obj/structure/closet/secure_closet/chemical/colony,
@@ -8820,14 +8802,13 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "PR" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "PT" = (
 /obj/structure/nuke_disk_candidate,
@@ -8849,14 +8830,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "Qb" = (
 /obj/effect/decal/cleanable/blood,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Qc" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
@@ -8871,14 +8852,14 @@
 /area/bigredv2/outside/general_offices)
 "Qf" = (
 /obj/structure/sign/poster,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Qi" = (
 /obj/effect/decal/remains/human,
 /obj/item/clothing/head/hardhat/orange,
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Qj" = (
 /obj/effect/turf_decal/woodsiding{
@@ -8918,7 +8899,7 @@
 "Qo" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "Qp" = (
 /obj/structure/flora/pottedplant/twentyone,
@@ -8956,7 +8937,7 @@
 "Qw" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Qx" = (
 /obj/effect/landmark/weed_node,
@@ -8969,21 +8950,21 @@
 "Qz" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "QB" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "QC" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "QD" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "QF" = (
 /obj/structure/cable,
@@ -9015,12 +8996,12 @@
 "QK" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/cave/lz1)
 "QM" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "QN" = (
 /turf/open/floor/plating,
@@ -9082,7 +9063,7 @@
 /area/barren/engie/two)
 "Rf" = (
 /obj/structure/girder/reinforced,
-/turf/closed/mineral/smooth/basalt/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/barren/cave/lz1)
 "Rg" = (
 /obj/structure/closet/secure_closet/engineering_welding,
@@ -9117,7 +9098,7 @@
 "Rl" = (
 /obj/item/tool/pickaxe,
 /obj/item/ore/phoron,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Rn" = (
 /obj/structure/cable,
@@ -9133,7 +9114,7 @@
 /area/barren/civilian)
 "Rq" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Rr" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -9149,7 +9130,7 @@
 /area/barren/engie/engine)
 "Ru" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Rw" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -9165,12 +9146,12 @@
 /area/barren/medical)
 "Ry" = (
 /obj/structure/barricade/guardrail,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Rz" = (
 /obj/item/tool/pickaxe,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "RA" = (
 /turf/open/floor/plating,
@@ -9185,14 +9166,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "RF" = (
 /turf/open/floor/plating,
 /area/shuttle/drop2/lz2)
 "RH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "RI" = (
 /obj/structure/cable,
@@ -9221,19 +9202,19 @@
 /area/barren/misc/ruin)
 "RO" = (
 /obj/docking_port/stationary/crashmode,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "RP" = (
 /obj/structure/closet/crate/trashcart,
 /obj/item/storage/bag/trash,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "RQ" = (
 /obj/effect/decal/remains/human,
 /obj/item/clothing/head/hardhat/orange,
 /obj/effect/decal/cleanable/blood,
 /obj/structure/fence,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "RS" = (
 /obj/structure/rack,
@@ -9307,7 +9288,7 @@
 /area/barren/civilian)
 "Si" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Sk" = (
 /obj/machinery/portable_atmospherics/scrubber,
@@ -9332,28 +9313,28 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Sp" = (
 /turf/open/floor/prison/bright_clean/two,
 /area/barren/security)
 "Sr" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "St" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Su" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Sw" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Sx" = (
 /obj/structure/table/reinforced/prison,
@@ -9361,7 +9342,7 @@
 /area/barren/security)
 "SA" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "SB" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9406,7 +9387,7 @@
 /area/barren/medical/research)
 "SM" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "SN" = (
 /obj/effect/decal/cleanable/blood/writing{
@@ -9420,13 +9401,13 @@
 "SO" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "SP" = (
 /obj/structure/bed/chair/pew{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "SQ" = (
 /turf/open/floor/marking,
@@ -9456,7 +9437,7 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "SY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -9468,11 +9449,11 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Ta" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Tb" = (
 /obj/machinery/light{
@@ -9503,7 +9484,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 8
 	},
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/cave/west)
 "Tk" = (
 /obj/structure/cable,
@@ -9528,7 +9509,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Tp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -9557,7 +9538,7 @@
 "Tv" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Tx" = (
 /obj/structure/rack,
@@ -9583,7 +9564,7 @@
 /area/bigredv2/outside/general_offices)
 "TB" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "TC" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -9616,7 +9597,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "TK" = (
 /obj/effect/decal/cleanable/dirt,
@@ -9661,7 +9642,7 @@
 /obj/structure/barricade/wood{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "TV" = (
 /obj/structure/cable,
@@ -9669,7 +9650,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "TW" = (
 /obj/item/toy/plush,
@@ -9689,7 +9670,7 @@
 /area/barren/civilian/workdorm)
 "Ub" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Ud" = (
 /turf/open/floor/tile/blue/whiteblue{
@@ -9712,7 +9693,7 @@
 /area/barren/medical)
 "Ui" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "Uk" = (
 /obj/structure/cable,
@@ -9739,7 +9720,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Up" = (
 /obj/effect/decal/cleanable/dirt,
@@ -9846,7 +9827,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "UN" = (
 /obj/structure/table/reinforced,
@@ -9866,7 +9847,7 @@
 /area/barren/security)
 "UW" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "UX" = (
 /obj/structure/girder/reinforced,
@@ -9890,7 +9871,7 @@
 "Vg" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Vi" = (
 /obj/structure/bed/chair/wood/wings,
@@ -9976,22 +9957,22 @@
 "VE" = (
 /obj/structure/lattice,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "VF" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/core,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "VG" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "VH" = (
 /obj/structure/cable,
 /turf/open/floor/vault,
 /area/barren/civilian/laundry)
 "VJ" = (
-/turf/closed/mineral/smooth/basalt/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/template_noop)
 "VK" = (
 /obj/effect/ai_node,
@@ -10047,20 +10028,19 @@
 "VT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/northwest)
 "VV" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "VX" = (
 /obj/structure/cable,
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "VY" = (
 /obj/machinery/light_construct{
@@ -10079,7 +10059,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/misc/ashshelter)
 "Wg" = (
 /obj/machinery/light,
@@ -10115,7 +10095,7 @@
 	pixel_x = -5;
 	use_power = 0
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Wm" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -10150,10 +10130,8 @@
 /turf/open/floor/tile/dark2,
 /area/barren/misc/refinery)
 "Wv" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/barren/civilian)
 "Ww" = (
 /obj/effect/decal/cleanable/dirt,
@@ -10180,7 +10158,7 @@
 /area/barren/medical)
 "WD" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "WE" = (
 /obj/structure/toilet{
@@ -10191,7 +10169,7 @@
 /area/barren/civilian/workdorm)
 "WF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "WG" = (
 /obj/structure/window/framed/colony,
@@ -10224,7 +10202,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "WQ" = (
 /obj/structure/table/wood,
@@ -10233,11 +10211,11 @@
 /area/barren/civilian/workdorm)
 "WR" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "WS" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "WT" = (
 /obj/machinery/door/airlock/colony/medical{
@@ -10271,7 +10249,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "Xa" = (
 /obj/structure/closet/crate/hydroponics,
@@ -10282,14 +10260,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "Xd" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "Xe" = (
 /obj/structure/window/framed/colony,
@@ -10322,7 +10300,7 @@
 /area/barren/civilian/workdorm)
 "Xj" = (
 /obj/effect/decal/remains/human,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Xm" = (
 /obj/structure/filingcabinet,
@@ -10341,7 +10319,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Xr" = (
 /obj/structure/bed/chair/wood/normal{
@@ -10359,7 +10337,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Xu" = (
 /obj/effect/decal/cleanable/dirt,
@@ -10380,7 +10358,7 @@
 	id = "secure_blast4";
 	name = "\improper Secure Storage"
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/barren/misc/eastarmory)
 "Xy" = (
 /obj/effect/turf_decal/woodsiding,
@@ -10388,21 +10366,21 @@
 /area/barren/security)
 "XB" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "XD" = (
-/turf/open/floor/plating/ground/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "XG" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "XH" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "XJ" = (
 /obj/structure/table/reinforced,
@@ -10476,7 +10454,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Yc" = (
 /obj/structure/closet/emcloset,
@@ -10499,7 +10477,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/east)
 "Yh" = (
 /obj/structure/bed,
@@ -10524,7 +10502,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "Yr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -10560,7 +10538,7 @@
 /obj/structure/lattice,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "Yy" = (
 /obj/item/stack/sheet/wood,
@@ -10594,7 +10572,7 @@
 "YG" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "YH" = (
 /obj/structure/flora/pottedplant,
@@ -10602,20 +10580,20 @@
 /turf/open/floor/mainship/black/full,
 /area/barren/security)
 "YI" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southwest)
 "YJ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "YK" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "YL" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -10641,7 +10619,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/north)
 "YQ" = (
 /turf/open/floor/freezer,
@@ -10657,7 +10635,7 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "YW" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -10679,7 +10657,7 @@
 /area/barren/medical/research)
 "Zb" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Zc" = (
 /turf/open/floor/plating/warning{
@@ -10704,7 +10682,7 @@
 /turf/open/liquid/lava/autosmoothing,
 /area/barren)
 "Zg" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Zh" = (
 /obj/structure/table/reinforced/prison,
@@ -10736,7 +10714,7 @@
 "Zl" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "Zn" = (
 /obj/item/trash/used_stasis_bag,
@@ -10756,7 +10734,7 @@
 /area/barren/civilian/cook)
 "Zr" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/southeast)
 "Zs" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -10773,7 +10751,7 @@
 "Zv" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/caves/south)
 "Zw" = (
 /obj/structure/table/reinforced,
@@ -10839,10 +10817,10 @@
 /turf/open/floor,
 /area/barren/misc/eastarmory)
 "ZK" = (
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/cave/central)
 "ZL" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/central)
 "ZM" = (
 /obj/structure/filingcabinet,
@@ -10853,7 +10831,7 @@
 /turf/open/floor/wood,
 /area/barren/security)
 "ZN" = (
-/turf/open/floor/plating/ground/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/barren/cave/west)
 "ZO" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -10874,7 +10852,7 @@
 /turf/open/floor/prison/sterilewhite,
 /area/barren/medical/research)
 "ZS" = (
-/turf/closed/mineral/smooth/basalt,
+/turf/closed/mineral/smooth/snowrock,
 /area/barren/caves/rock)
 "ZT" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{

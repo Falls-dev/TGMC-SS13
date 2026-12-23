@@ -10,7 +10,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "ai" = (
 /obj/structure/barricade/sandbags{
@@ -18,13 +18,11 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "ao" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "aq" = (
 /obj/structure/barricade/sandbags{
@@ -37,7 +35,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "at" = (
 /obj/structure/bed/chair{
@@ -68,9 +66,7 @@
 /area/oscar_outpost)
 "aM" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "aN" = (
 /obj/structure/barricade/sandbags{
@@ -81,7 +77,7 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "aT" = (
 /obj/structure/table/wood/rustic,
@@ -98,20 +94,20 @@
 	name = "trench lining";
 	pixel_y = 2
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "be" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "bi" = (
 /obj/item/mortar_kit/howitzer{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "bn" = (
 /obj/structure/barricade/sandbags{
@@ -149,13 +145,11 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "bo" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "bu" = (
 /obj/structure/barricade/sandbags{
@@ -167,7 +161,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "bz" = (
 /obj/structure/barricade/sandbags{
@@ -180,7 +174,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "bD" = (
 /obj/structure/barricade/sandbags{
@@ -193,14 +187,14 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "bU" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "bZ" = (
 /obj/structure/barricade/sandbags{
@@ -213,7 +207,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "cd" = (
 /obj/structure/table/mainship,
@@ -237,27 +231,25 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "ck" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "cm" = (
 /obj/docking_port/stationary/crashmode,
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "co" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "cy" = (
 /obj/structure/table/reinforced,
@@ -265,7 +257,7 @@
 /turf/open/floor/plating,
 /area/oscar_outpost/outside/north)
 "cz" = (
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "cA" = (
 /obj/structure/barricade/sandbags{
@@ -277,7 +269,7 @@
 	dir = 8;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "cL" = (
 /obj/structure/table/mainship,
@@ -305,7 +297,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "cO" = (
 /obj/structure/barricade/sandbags{
@@ -313,7 +305,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "cQ" = (
 /obj/structure/table/mainship,
@@ -340,9 +332,7 @@
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/oscar_outpost/outside/north)
 "cY" = (
 /turf/closed/wall,
@@ -423,7 +413,7 @@
 	pixel_y = -7
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "do" = (
 /obj/item/mortal_shell/he,
@@ -446,15 +436,13 @@
 /obj/item/mortal_shell/he,
 /obj/item/mortal_shell/he,
 /obj/item/mortal_shell/he,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "dp" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "dt" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "dx" = (
 /obj/effect/spawner/random/medical/structure/crate/medsupplies/alwaysspawns,
@@ -500,11 +488,9 @@
 	},
 /area/oscar_outpost)
 "dT" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled wine bush"
-	},
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "dU" = (
 /obj/structure/table/mainship,
@@ -533,12 +519,10 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "ej" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "er" = (
 /obj/structure/barricade/sandbags{
@@ -550,10 +534,10 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "eC" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "eE" = (
 /obj/structure/table/mainship,
@@ -579,9 +563,7 @@
 	},
 /area/oscar_outpost)
 "eI" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "eJ" = (
 /obj/structure/table/mainship,
@@ -624,7 +606,7 @@
 /obj/item/mortal_shell/incendiary,
 /obj/item/mortal_shell/incendiary,
 /obj/item/mortal_shell/incendiary,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "eZ" = (
 /obj/structure/table/mainship,
@@ -669,29 +651,27 @@
 	},
 /area/oscar_outpost)
 "ft" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "fD" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "fL" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "fO" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "fP" = (
 /obj/item/ammo_magazine/hsg102{
@@ -745,7 +725,7 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "gl" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -757,16 +737,16 @@
 /area/oscar_outpost)
 "gp" = (
 /obj/structure/fence,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "gv" = (
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "gC" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "gI" = (
 /turf/open/floor,
@@ -830,7 +810,7 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "hc" = (
 /obj/structure/barricade/sandbags{
@@ -841,7 +821,7 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "hh" = (
 /obj/structure/barricade/sandbags{
@@ -853,10 +833,10 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "hi" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "hq" = (
 /obj/structure/barricade/sandbags{
@@ -872,27 +852,25 @@
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "ht" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "hz" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "hP" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "hV" = (
 /obj/structure/fence,
 /obj/effect/ai_node,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "hZ" = (
 /obj/item/reagent_containers/food/snacks/grown/wheat{
@@ -935,25 +913,21 @@
 /area/oscar_outpost)
 "ic" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "ik" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "in" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "io" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "is" = (
 /obj/structure/barricade/sandbags{
@@ -966,7 +940,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "iv" = (
 /obj/structure/barricade/sandbags{
@@ -979,7 +953,7 @@
 	pixel_y = -7
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "iB" = (
 /obj/machinery/light{
@@ -988,27 +962,23 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "iD" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "iM" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -13
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "iP" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "iS" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "iX" = (
 /obj/structure/table/mainship,
@@ -1029,7 +999,7 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "jm" = (
 /obj/machinery/iv_drip,
@@ -1046,13 +1016,13 @@
 	dir = 8;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "jq" = (
 /obj/machinery/door/airlock/mainship/generic{
 	name = "\improper Backroom"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost)
 "jM" = (
 /obj/structure/barricade/sandbags{
@@ -1063,7 +1033,7 @@
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "kk" = (
 /obj/structure/table/wood/rustic,
@@ -1076,7 +1046,7 @@
 /area/oscar_outpost)
 "kT" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "kY" = (
 /obj/structure/barricade/sandbags{
@@ -1088,7 +1058,7 @@
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "lc" = (
 /obj/effect/ai_node,
@@ -1103,10 +1073,10 @@
 /obj/item/weapon/gun/hsg102/hsg_nest/sandless{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "ls" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 4
 	},
 /turf/open/floor/mainship_hull/dir{
@@ -1114,9 +1084,7 @@
 	},
 /area/oscar_outpost)
 "lv" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "lz" = (
 /obj/structure/barricade/sandbags{
@@ -1129,7 +1097,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "lC" = (
 /obj/item/bedsheet,
@@ -1150,15 +1118,15 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "lM" = (
 /obj/machinery/camera/autoname/mainship,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "lO" = (
 /obj/structure/fence,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "lZ" = (
 /obj/effect/spawner/random/misc/plushie/nospawnninetynine,
@@ -1172,10 +1140,10 @@
 /area/oscar_outpost/outside/north)
 "mk" = (
 /obj/structure/stairs,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "mu" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 5
 	},
 /turf/open/floor/mainship_hull/dir{
@@ -1193,7 +1161,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "my" = (
 /obj/structure/barricade/sandbags{
@@ -1205,7 +1173,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "mI" = (
 /obj/structure/table/mainship,
@@ -1237,7 +1205,7 @@
 /area/oscar_outpost)
 "mO" = (
 /obj/structure/stairs,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "mP" = (
 /obj/structure/barricade/sandbags{
@@ -1245,13 +1213,13 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "mS" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "mW" = (
 /obj/structure/barricade/sandbags{
@@ -1263,7 +1231,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "na" = (
 /obj/structure/barricade/sandbags{
@@ -1271,10 +1239,10 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost)
 "no" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost)
 "nv" = (
 /obj/structure/table/wood/rustic,
@@ -1320,10 +1288,10 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "ny" = (
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "nB" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 9
 	},
 /turf/open/floor/mainship_hull/dir{
@@ -1336,10 +1304,10 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "nW" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
 /turf/open/floor/mainship_hull/dir{
@@ -1357,18 +1325,18 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "ol" = (
 /turf/closed/wall,
 /area/oscar_outpost/outside/northeast)
 "on" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "op" = (
 /obj/effect/ai_node,
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
 /turf/open/floor/mainship_hull/dir{
@@ -1376,14 +1344,14 @@
 	},
 /area/oscar_outpost)
 "os" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "ow" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "ox" = (
 /obj/structure/window_frame/colony/reinforced,
@@ -1409,7 +1377,7 @@
 /area/oscar_outpost)
 "oI" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "oO" = (
 /obj/structure/barricade/sandbags{
@@ -1417,7 +1385,7 @@
 	name = "trench lining"
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "oS" = (
 /obj/structure/barricade/sandbags{
@@ -1425,14 +1393,14 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "oT" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -13
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "oV" = (
 /obj/structure/barricade/sandbags{
@@ -1444,7 +1412,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "oY" = (
 /obj/item/reagent_containers/food/snacks/grown/wheat{
@@ -1509,7 +1477,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "pi" = (
 /obj/machinery/light{
@@ -1534,13 +1502,11 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "pp" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "py" = (
 /turf/closed/wall/mainship/research,
@@ -1614,9 +1580,7 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "pF" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "pI" = (
 /obj/structure/table/mainship,
@@ -1641,7 +1605,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "qa" = (
 /turf/open/floor/mainship_hull/dir{
@@ -1663,7 +1627,7 @@
 	pixel_y = 1
 	},
 /obj/effect/spawner/random/weaponry/explosive/plastiqueexplosive,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "qC" = (
 /obj/structure/barricade/sandbags{
@@ -1671,19 +1635,17 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "qH" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "qN" = (
 /obj/structure/barricade/sandbags{
 	dir = 4;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "qO" = (
 /obj/structure/barricade/sandbags{
@@ -1703,7 +1665,7 @@
 /obj/item/mortal_shell/howitzer/he,
 /obj/item/mortal_shell/howitzer/he,
 /obj/item/mortal_shell/howitzer/he,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "rg" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -1718,7 +1680,7 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "rk" = (
 /turf/closed/wall,
@@ -1770,7 +1732,7 @@
 	name = "trench lining";
 	pixel_y = -13
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "rw" = (
 /obj/structure/barricade/sandbags{
@@ -1826,7 +1788,7 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "ry" = (
 /obj/structure/barricade/sandbags{
@@ -1836,14 +1798,14 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "rA" = (
 /obj/effect/ai_node,
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "rC" = (
 /obj/structure/barricade/sandbags{
@@ -1855,7 +1817,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "rG" = (
 /obj/structure/table/wood/rustic,
@@ -1863,7 +1825,7 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "rI" = (
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "rJ" = (
 /obj/structure/bed/chair{
@@ -1876,15 +1838,13 @@
 /area/oscar_outpost)
 "rR" = (
 /obj/effect/ai_node,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/oscar_outpost/outside/north)
 "rZ" = (
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "sc" = (
 /obj/structure/barricade/sandbags{
@@ -1892,7 +1852,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "sk" = (
 /turf/open/floor/mainship/sterile/dark,
@@ -1905,9 +1865,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost)
 "su" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "sx" = (
 /obj/structure/barricade/sandbags{
@@ -1920,7 +1878,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "sy" = (
 /obj/structure/barricade/sandbags{
@@ -1931,7 +1889,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "sB" = (
 /obj/structure/barricade/sandbags{
@@ -1943,10 +1901,10 @@
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "sC" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "sD" = (
 /obj/machinery/sleeper,
@@ -1958,15 +1916,13 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "sP" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "sT" = (
 /obj/machinery/sleeper,
@@ -1974,7 +1930,7 @@
 /area/oscar_outpost)
 "sV" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "sX" = (
 /obj/machinery/vending/boozeomat,
@@ -1989,21 +1945,19 @@
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "tg" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "th" = (
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "tu" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "tw" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 8
 	},
 /turf/open/floor/mainship_hull/dir{
@@ -2020,14 +1974,14 @@
 	dir = 1;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "tz" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "tG" = (
 /obj/structure/barricade/sandbags{
@@ -2038,10 +1992,10 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "tI" = (
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "tJ" = (
 /obj/structure/table/wood/rustic,
@@ -2087,9 +2041,7 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "tK" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "tL" = (
 /obj/structure/barricade/sandbags{
@@ -2101,7 +2053,7 @@
 	dir = 4;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "tM" = (
 /obj/item/bedsheet,
@@ -2110,23 +2062,19 @@
 /area/oscar_outpost)
 "tN" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "tO" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "ue" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "us" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "ut" = (
 /obj/structure/window/framed/mainship,
@@ -2134,24 +2082,22 @@
 /area/oscar_outpost)
 "uD" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "uG" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "uN" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "ve" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "vg" = (
 /obj/structure/barricade/sandbags{
@@ -2194,13 +2140,11 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "vl" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "vt" = (
 /obj/structure/table/mainship,
@@ -2211,7 +2155,7 @@
 /area/oscar_outpost)
 "vG" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "vH" = (
 /obj/structure/barricade/sandbags{
@@ -2219,7 +2163,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "vI" = (
 /obj/structure/barricade/sandbags{
@@ -2231,7 +2175,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "vJ" = (
 /obj/structure/table/mainship,
@@ -2271,15 +2215,12 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "vQ" = (
-/obj/structure/flora/ausbushes/grassybush{
-	color = "#F5F5DC";
-	name = "barley bush"
-	},
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "vV" = (
 /obj/structure/barricade/sandbags{
@@ -2287,29 +2228,27 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "vX" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "wf" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 8;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "wh" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "wx" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "wB" = (
 /obj/structure/sink/kitchen{
@@ -2321,11 +2260,8 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "wD" = (
-/obj/structure/flora/ausbushes/grassybush{
-	color = "#F5F5DC";
-	name = "barley bush"
-	},
-/turf/open/floor/plating/ground/dirt2,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "wH" = (
 /obj/structure/stairs/seamless{
@@ -2336,7 +2272,7 @@
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "wJ" = (
 /obj/structure/barricade/sandbags{
@@ -2349,7 +2285,7 @@
 	pixel_y = -7
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "wK" = (
 /obj/structure/barricade/sandbags{
@@ -2362,7 +2298,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "wL" = (
 /obj/structure/barricade/sandbags{
@@ -2373,7 +2309,7 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "wM" = (
 /obj/structure/barricade/sandbags{
@@ -2386,12 +2322,10 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "wR" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "wV" = (
 /obj/structure/barricade/sandbags{
@@ -2404,7 +2338,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "wY" = (
 /obj/structure/table/mainship,
@@ -2446,28 +2380,24 @@
 /area/oscar_outpost)
 "xj" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "xr" = (
 /obj/machinery/light,
 /turf/open/floor,
 /area/oscar_outpost)
 "xu" = (
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "xw" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "xC" = (
 /obj/effect/landmark/sensor_tower,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "xD" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/oscar_outpost/outside/north)
 "xG" = (
 /obj/structure/barricade/sandbags{
@@ -2476,7 +2406,7 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "xK" = (
 /obj/structure/barricade/sandbags{
@@ -2485,7 +2415,7 @@
 	pixel_y = 1
 	},
 /obj/structure/stairs,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "xL" = (
 /obj/structure/table/reinforced/prison,
@@ -2498,13 +2428,9 @@
 /turf/open/floor/mainship/sterile,
 /area/oscar_outpost)
 "xZ" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled wine bush"
-	},
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled wine bush"
-	},
-/turf/open/floor/plating/ground/dirt2,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "yc" = (
 /obj/structure/barricade/sandbags{
@@ -2517,12 +2443,12 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "yl" = (
 /obj/effect/ai_node,
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "ym" = (
 /turf/closed/wall/r_wall{
@@ -2533,7 +2459,7 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "yt" = (
 /obj/structure/barricade/sandbags{
@@ -2546,7 +2472,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "yu" = (
 /obj/structure/barricade/sandbags{
@@ -2559,22 +2485,20 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "yD" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "yG" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "yP" = (
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "yQ" = (
 /obj/machinery/vending/nanomed{
@@ -2616,7 +2540,7 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "zf" = (
 /obj/structure/barricade/sandbags{
@@ -2629,13 +2553,13 @@
 	pixel_y = -7
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "zg" = (
 /obj/item/mortar_kit/howitzer{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "zh" = (
 /obj/structure/barricade/sandbags{
@@ -2648,7 +2572,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "zm" = (
 /obj/structure/barricade/sandbags{
@@ -2660,7 +2584,7 @@
 	color = "#b29082";
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "zq" = (
 /obj/structure/barricade/sandbags{
@@ -2672,7 +2596,7 @@
 	color = "#b29082";
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "zs" = (
 /obj/structure/barricade/sandbags{
@@ -2685,7 +2609,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "zx" = (
 /obj/effect/ai_node,
@@ -2707,7 +2631,7 @@
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "zG" = (
 /obj/machinery/computer/sleep_console{
@@ -2727,7 +2651,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost)
 "zN" = (
 /obj/structure/closet/secure_closet/medical3,
@@ -2739,11 +2663,11 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "zV" = (
 /obj/machinery/camera/autoname/mainship,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "Aa" = (
 /obj/structure/barricade/sandbags{
@@ -2751,7 +2675,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "Ak" = (
 /obj/machinery/optable,
@@ -2761,9 +2685,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost)
 "Ay" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Az" = (
 /obj/structure/barricade/sandbags{
@@ -2771,7 +2693,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "AF" = (
 /obj/structure/barricade/sandbags{
@@ -2783,11 +2705,11 @@
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "AM" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "AO" = (
 /obj/machinery/vending/medical,
@@ -2795,27 +2717,23 @@
 /area/oscar_outpost)
 "AS" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "AX" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "AZ" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "Bo" = (
 /obj/item/weapon/gun/hsg102/hsg_nest/sandless{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Bu" = (
 /obj/machinery/camera/autoname/mainship,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "BA" = (
 /obj/machinery/light{
@@ -2828,12 +2746,10 @@
 /turf/open/floor/mainship/sterile,
 /area/oscar_outpost)
 "Ce" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Ck" = (
 /obj/machinery/computer/autodoc_console,
@@ -2841,7 +2757,7 @@
 /area/oscar_outpost)
 "Cr" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "Cs" = (
 /obj/effect/ai_node,
@@ -2850,7 +2766,7 @@
 	},
 /area/oscar_outpost)
 "Cv" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "CC" = (
 /obj/structure/sign/nosmoking_2{
@@ -2874,7 +2790,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "CK" = (
 /obj/structure/bed/chair{
@@ -2900,7 +2816,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Df" = (
 /obj/structure/closet/crate/freezer,
@@ -2931,7 +2847,7 @@
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Dj" = (
 /obj/structure/table/wood/rustic,
@@ -3042,7 +2958,7 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Dl" = (
 /obj/structure/sign/nosmoking_2{
@@ -3061,7 +2977,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Dn" = (
 /obj/structure/table/mainship,
@@ -3080,12 +2996,10 @@
 	},
 /area/oscar_outpost)
 "Do" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/east)
 "Dp" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "Du" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -3097,7 +3011,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Dx" = (
 /obj/structure/barricade/sandbags{
@@ -3106,12 +3020,10 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Dz" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "DE" = (
 /obj/structure/barricade/sandbags{
@@ -3123,7 +3035,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "DI" = (
 /obj/structure/barricade/sandbags{
@@ -3135,7 +3047,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "DK" = (
 /obj/structure/barricade/sandbags{
@@ -3147,7 +3059,7 @@
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "DS" = (
 /obj/structure/barricade/sandbags{
@@ -3159,20 +3071,20 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "DW" = (
 /obj/structure/barricade/sandbags{
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "Ei" = (
 /obj/structure/barricade/folding{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "EF" = (
 /obj/machinery/vending/nanomed{
@@ -3190,7 +3102,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Fd" = (
 /obj/machinery/optable,
@@ -3199,9 +3111,7 @@
 	},
 /area/oscar_outpost)
 "Ff" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "Fn" = (
 /turf/closed/wall/r_wall,
@@ -3248,15 +3158,15 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Fw" = (
 /obj/structure/fence,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Fz" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "FC" = (
 /obj/structure/barricade/sandbags{
@@ -3265,13 +3175,13 @@
 	pixel_y = 1
 	},
 /obj/structure/stairs,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "FD" = (
 /obj/structure/fence{
 	cut = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "FI" = (
 /obj/machinery/bodyscanner{
@@ -3291,24 +3201,22 @@
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "FL" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "FM" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 4;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "FQ" = (
 /obj/effect/spawner/random/misc/structure/m42c,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "FY" = (
 /obj/structure/barricade/sandbags{
@@ -3320,7 +3228,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Gf" = (
 /obj/structure/barricade/sandbags{
@@ -3332,7 +3240,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "Gg" = (
 /obj/structure/barricade/sandbags{
@@ -3340,10 +3248,10 @@
 	pixel_y = -7
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Gt" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Gv" = (
 /obj/structure/barricade/sandbags{
@@ -3355,14 +3263,14 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "GD" = (
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "GH" = (
 /turf/open/floor/mainship_hull/dir{
@@ -3370,7 +3278,7 @@
 	},
 /area/oscar_outpost)
 "GJ" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "GQ" = (
 /obj/structure/table/reinforced,
@@ -3391,11 +3299,11 @@
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "GU" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "GY" = (
 /obj/machinery/vending/cigarette,
@@ -3403,16 +3311,14 @@
 /area/oscar_outpost)
 "Ha" = (
 /obj/item/mortar_kit,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Hn" = (
 /obj/structure/platform,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "Hr" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "Ht" = (
 /obj/structure/closet,
@@ -3434,11 +3340,11 @@
 /area/oscar_outpost)
 "Hz" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "HC" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "HG" = (
 /obj/structure/barricade/sandbags{
@@ -3450,7 +3356,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "HH" = (
 /obj/structure/barricade/sandbags{
@@ -3462,7 +3368,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "HP" = (
 /obj/structure/barricade/sandbags{
@@ -3473,7 +3379,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Ie" = (
 /obj/structure/barricade/sandbags{
@@ -3489,18 +3395,16 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Ig" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled barley bush"
-	},
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Ij" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Iw" = (
 /obj/item/reagent_containers/food/snacks/grown/wheat{
@@ -3560,12 +3464,10 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "IO" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "IQ" = (
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "IT" = (
 /obj/structure/barricade/sandbags{
@@ -3608,18 +3510,14 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Jc" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "Jg" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "Ji" = (
 /obj/structure/barricade/sandbags{
@@ -3632,12 +3530,10 @@
 	name = "trench lining";
 	pixel_y = 2
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Jl" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "Jn" = (
 /turf/open/floor/plating{
@@ -3666,7 +3562,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Jy" = (
 /obj/structure/table/mainship,
@@ -3683,10 +3579,10 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "JF" = (
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "JK" = (
 /obj/structure/barricade/sandbags{
@@ -3706,7 +3602,7 @@
 /obj/item/mortal_shell/howitzer/he,
 /obj/item/mortal_shell/howitzer/he,
 /obj/item/mortal_shell/howitzer/he,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "JN" = (
 /obj/structure/barricade/sandbags{
@@ -3718,17 +3614,17 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "Kb" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Kk" = (
 /obj/structure/stairs/seamless{
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "KD" = (
 /obj/structure/table/wood/rustic,
@@ -3748,9 +3644,7 @@
 /area/oscar_outpost)
 "KL" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "Lg" = (
 /obj/item/reagent_containers/food/snacks/grown/wheat{
@@ -3802,15 +3696,13 @@
 	},
 /area/oscar_outpost)
 "Ly" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "LA" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "LJ" = (
 /obj/structure/table/mainship,
@@ -3828,14 +3720,14 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "LX" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "LY" = (
 /obj/structure/barricade/sandbags{
@@ -3844,14 +3736,14 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Mj" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Mk" = (
 /obj/machinery/camera/autoname/mainship,
@@ -3865,7 +3757,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "MB" = (
 /turf/open/floor/plating,
@@ -3889,17 +3781,17 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "MM" = (
 /turf/closed/wall,
 /area/oscar_outpost/outside/west)
 "MU" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "MY" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Nb" = (
 /obj/structure/table/mainship,
@@ -3933,7 +3825,7 @@
 /turf/open/floor/plating,
 /area/oscar_outpost/outside/north)
 "Nm" = (
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "No" = (
 /obj/item/reagent_containers/glass/bottle/cyanide{
@@ -3944,25 +3836,23 @@
 /area/oscar_outpost)
 "Np" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "Nu" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Nv" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Nz" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "NG" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -3984,10 +3874,8 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "NL" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled barley bush"
-	},
-/turf/open/floor/plating/ground/dirt2,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "NS" = (
 /obj/structure/barricade/sandbags{
@@ -3998,12 +3886,10 @@
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "NV" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "Oe" = (
 /obj/structure/barricade/sandbags{
@@ -4016,19 +3902,19 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Oi" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost)
 "Oj" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "On" = (
 /obj/structure/table/mainship,
@@ -4037,22 +3923,20 @@
 /area/oscar_outpost)
 "Ox" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Oy" = (
 /obj/structure/barricade/sandbags{
 	dir = 4;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "OF" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "OI" = (
 /obj/effect/spawner/random/food_or_drink/beer/oscaroutpost{
@@ -4116,7 +4000,7 @@
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "OO" = (
 /obj/structure/table/wood/rustic,
@@ -4175,7 +4059,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "OT" = (
 /obj/structure/barricade/sandbags{
@@ -4188,7 +4072,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "OY" = (
 /obj/structure/table/wood/rustic,
@@ -4246,24 +4130,20 @@
 /turf/open/floor/wood,
 /area/oscar_outpost)
 "Pb" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Pm" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "Pn" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 8;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Ps" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -4273,13 +4153,9 @@
 /turf/open/floor,
 /area/oscar_outpost)
 "Pu" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "wine bush"
-	},
-/obj/structure/flora/ausbushes/lavendergrass{
-	name = "wine grapes"
-	},
-/turf/open/floor/plating/ground/dirt2,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Pv" = (
 /turf/open/floor/engine/cult{
@@ -4288,9 +4164,7 @@
 /area/oscar_outpost)
 "PE" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "PF" = (
 /obj/structure/table/mainship,
@@ -4344,7 +4218,7 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "PM" = (
 /obj/structure/barricade/sandbags{
@@ -4415,14 +4289,12 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "PP" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled barley bush"
-	},
+/obj/structure/flora/grass/brown,
 /obj/machinery/camera/autoname/mainship,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "PS" = (
 /turf/closed/wall/mainship/research,
@@ -4434,7 +4306,7 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Qi" = (
 /obj/structure/bed/chair,
@@ -4458,7 +4330,7 @@
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "QA" = (
 /obj/structure/barricade/sandbags{
@@ -4471,7 +4343,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "QH" = (
 /obj/item/ammo_magazine/hsg102{
@@ -4526,7 +4398,7 @@
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "QM" = (
 /obj/structure/table/reinforced/prison,
@@ -4562,12 +4434,10 @@
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Re" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Rj" = (
 /obj/structure/table/wood/rustic,
@@ -4647,7 +4517,7 @@
 /obj/item/mortal_shell/flare,
 /obj/item/mortal_shell/flare,
 /obj/item/mortal_shell/flare,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Rv" = (
 /obj/effect/spawner/random/medical/structure/crate/medsupplies/alwaysspawns,
@@ -4666,7 +4536,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "RA" = (
 /obj/structure/barricade/sandbags{
@@ -4678,7 +4548,7 @@
 	dir = 4;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "RB" = (
 /obj/structure/table/mainship,
@@ -4694,7 +4564,7 @@
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Sd" = (
 /obj/structure/barricade/sandbags{
@@ -4732,14 +4602,14 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Sh" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Sl" = (
 /obj/effect/spawner/random/medical/structure/rollerbed,
@@ -4758,7 +4628,7 @@
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "Sx" = (
 /obj/structure/barricade/sandbags{
@@ -4771,7 +4641,7 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "SC" = (
 /obj/structure/barricade/sandbags{
@@ -4780,23 +4650,21 @@
 	pixel_y = 1
 	},
 /obj/structure/stairs,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "SD" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "SM" = (
 /obj/structure/fence,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Tn" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "To" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "Tr" = (
 /obj/structure/barricade/sandbags{
@@ -4808,12 +4676,10 @@
 	color = "#b29082";
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Tt" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Tv" = (
 /obj/structure/barricade/sandbags{
@@ -4822,7 +4688,7 @@
 	pixel_y = 1
 	},
 /obj/structure/stairs,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Tx" = (
 /obj/structure/barricade/sandbags{
@@ -4836,17 +4702,17 @@
 	pixel_y = 1
 	},
 /obj/effect/spawner/random/weaponry/explosive/plastiqueexplosive,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "TH" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "TI" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/east)
 "TP" = (
 /obj/structure/barricade/sandbags{
@@ -4879,32 +4745,30 @@
 /obj/item/mortal_shell/incendiary,
 /obj/item/mortal_shell/incendiary,
 /obj/item/mortal_shell/incendiary,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "TT" = (
 /obj/item/mortar_kit,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "TV" = (
 /obj/effect/spawner/random/weaponry/explosive/rocketlauncher{
 	name = "\improper T99A3 Anti-Tank Disposable Rocket Launcher"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Ug" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 8;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Um" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Up" = (
 /obj/structure/barricade/sandbags{
@@ -4916,7 +4780,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "Us" = (
 /obj/structure/barricade/sandbags{
@@ -4929,12 +4793,10 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Uw" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Uz" = (
 /obj/structure/platform,
@@ -4951,23 +4813,21 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "UD" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/rock)
 "UK" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "UP" = (
 /obj/effect/landmark/sensor_tower,
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost)
 "UV" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/oscar_outpost/outside/rock)
 "UW" = (
 /obj/structure/barricade/sandbags{
@@ -4979,7 +4839,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Vc" = (
 /obj/machinery/vending/nanomed,
@@ -5011,12 +4871,10 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Vn" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Vw" = (
 /obj/effect/spawner/random/medical/beaker/regularweighted{
@@ -5031,9 +4889,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost)
 "Vx" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "Vy" = (
 /obj/structure/platform{
@@ -5052,7 +4908,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "VI" = (
 /turf/open/floor/mainship/sterile,
@@ -5066,14 +4922,14 @@
 /area/oscar_outpost)
 "Wf" = (
 /obj/machinery/camera/autoname/mainship,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Wi" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "Wv" = (
 /obj/structure/barricade/sandbags{
@@ -5081,17 +4937,17 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "WB" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/west)
 "WC" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 4;
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "WO" = (
 /obj/structure/barricade/sandbags{
@@ -5103,13 +4959,13 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "WX" = (
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Xc" = (
 /obj/structure/barricade/sandbags{
@@ -5136,7 +4992,7 @@
 /obj/item/mortal_shell/he,
 /obj/item/mortal_shell/he,
 /obj/item/mortal_shell/he,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Xf" = (
 /obj/structure/barricade/sandbags{
@@ -5148,7 +5004,7 @@
 	name = "trench lining";
 	pixel_y = -13
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Xn" = (
 /obj/structure/barricade/sandbags{
@@ -5186,13 +5042,13 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Xr" = (
 /obj/machinery/camera/autoname/mainship{
 	dir = 4
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Xt" = (
 /obj/structure/barricade/sandbags{
@@ -5205,7 +5061,7 @@
 	pixel_y = -7
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Xz" = (
 /obj/structure/barricade/sandbags{
@@ -5213,18 +5069,16 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "XJ" = (
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "XL" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "XM" = (
 /obj/structure/barricade/sandbags{
@@ -5252,23 +5106,21 @@
 /obj/item/mortal_shell/flare,
 /obj/item/mortal_shell/flare,
 /obj/item/mortal_shell/flare,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "XP" = (
 /obj/structure/barricade/sandbags{
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "XS" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/road)
 "XY" = (
-/obj/structure/flora/ausbushes/grassybush{
-	name = "shrivelled wine bush"
-	},
-/turf/open/floor/plating/ground/dirt2,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "XZ" = (
 /obj/structure/barricade/sandbags{
@@ -5282,7 +5134,7 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Yc" = (
 /obj/structure/barricade/sandbags{
@@ -5294,7 +5146,7 @@
 	color = "#b29082";
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/road)
 "Ye" = (
 /obj/structure/table/wood/rustic,
@@ -5352,7 +5204,7 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Yk" = (
 /obj/structure/barricade/sandbags{
@@ -5364,12 +5216,10 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "Ym" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Yq" = (
 /obj/structure/barricade/sandbags{
@@ -5377,18 +5227,16 @@
 	name = "trench lining";
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Yu" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northeast)
 "Yz" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "YC" = (
 /obj/structure/barricade/sandbags{
@@ -5396,26 +5244,26 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "YM" = (
 /obj/item/weapon/gun/hsg102/hsg_nest/sandless{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "YO" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	dir = 1;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "YT" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
 	name = "\improper T37 Medium Machinegun"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/east)
 "YU" = (
 /obj/structure/barricade/sandbags{
@@ -5427,7 +5275,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "YV" = (
 /obj/structure/closet,
@@ -5451,11 +5299,11 @@
 	},
 /area/oscar_outpost)
 "Zc" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "Ze" = (
 /obj/machinery/floodlight/outpost/oscar,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northeast)
 "Zf" = (
 /obj/structure/barricade/sandbags{
@@ -5467,14 +5315,14 @@
 	dir = 8;
 	name = "trench lining"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "Zg" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost)
 "Zi" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 "Zl" = (
 /obj/structure/barricade/sandbags{
@@ -5482,7 +5330,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/north)
 "Zp" = (
 /obj/item/reagent_containers/food/snacks/grown/wheat{
@@ -5585,7 +5433,7 @@
 /obj/item/ammo_magazine/hsg102{
 	name = "T37 MMG ammunition box (10x28mm tungsten rounds)"
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "Zz" = (
 /obj/item/ammo_magazine/hsg102,
@@ -5613,7 +5461,7 @@
 	name = "trench lining";
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "ZD" = (
 /obj/structure/barricade/sandbags{
@@ -5626,7 +5474,7 @@
 	name = "trench lining";
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/northwest)
 "ZN" = (
 /obj/structure/barricade/sandbags{
@@ -5638,7 +5486,7 @@
 	name = "trench lining";
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirt2,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/west)
 "ZO" = (
 /turf/open/liquid/water/river,
@@ -5654,9 +5502,7 @@
 /area/oscar_outpost)
 "ZZ" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/oscar_outpost/outside/northwest)
 
 (1,1,1) = {"
