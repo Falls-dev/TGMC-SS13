@@ -23,6 +23,10 @@ type Data = {
   value: number;
   canStore: number;
   contract: string;
+  combat: string;
+  kills: number;
+  goal: number;
+  bounty: number;
   reward: number;
   canDeliver: number;
 };
@@ -36,7 +40,7 @@ export function RaidTrader() {
   const items = data.stash || [];
 
   return (
-    <Window width={640} height={600}>
+    <Window width={640} height={690}>
       <Window.Content scrollable>
         <Section
           title={`${data.crew} crew`}
@@ -69,6 +73,20 @@ export function RaidTrader() {
           reputation. Delivery also scores for your crew.
         </Section>
         <Section
+          title={`Combat contract · ${data.kills}/${data.goal}`}
+          buttons={
+            <Button
+              icon="crosshairs"
+              disabled={data.kills < data.goal}
+              onClick={() => act('claim')}
+            >
+              Claim
+            </Button>
+          }
+        >
+          <b>{data.combat}</b> · {data.bounty} credits and 1 reputation.
+        </Section>
+        <Section
           title="Other hand"
           buttons={
             <>
@@ -89,8 +107,8 @@ export function RaidTrader() {
             'Hold an item in your inactive hand to sell or store it.'}
           {!!data.held && !data.canStore && (
             <Box color="label">
-              Empty bags, remove attachments and fully load or unload guns.
-              Medical supplies must be full. Kits and NVGs cannot be stored.
+              Check for armed explosives, occupants or externally connected
+              ammunition. Filled bags and modified weapons are supported.
             </Box>
           )}
         </Section>

@@ -11,6 +11,17 @@ GLOBAL_DATUM_INIT(latejoin_menu, /datum/latejoin_menu, new)
 
 /datum/latejoin_menu
 
+/datum/asset/simple/raid_portraits
+	assets = list(
+		"raid_kestrel.png" = 'icons/UI_Icons/tgui/raid_kestrel.png',
+		"raid_jackal.png" = 'icons/UI_Icons/tgui/raid_jackal.png',
+	)
+
+/datum/latejoin_menu/ui_assets(mob/user)
+	. = ..()
+	if(istype(SSticker.mode, /datum/game_mode/extraction))
+		. += get_asset_datum(/datum/asset/simple/raid_portraits)
+
 /datum/latejoin_menu/ui_interact(mob/new_player/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -50,7 +61,7 @@ GLOBAL_LIST_INIT(latejoin_menu_department_colors, list(
 				"duty" = job_datum.job_desc,
 			)
 
-	return list("departments_static" = departments)
+	return list("departments_static" = departments, "extraction" = istype(SSticker.mode, /datum/game_mode/extraction))
 
 /// Per-round, per-user info (open slots, availability). Refreshed whenever the UI updates.
 /datum/latejoin_menu/ui_data(mob/user)
