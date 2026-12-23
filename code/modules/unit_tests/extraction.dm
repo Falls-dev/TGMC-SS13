@@ -55,9 +55,12 @@
 	TEST_ASSERT_EQUAL(raid.tier_rep[raid.product_tier(/obj/item/attachable/lasersight)], 5, "Laser sights unlock after five contracts.")
 	var/obj/item/stack/medical/splint/splints = allocate(/obj/item/stack/medical/splint)
 	splints.amount--
-	TEST_ASSERT(!raid.stash_entry(splints), "A partial stack cannot be restored as a full stack.")
+	var/obj/item/stack/medical/splint/recovered = raid.restore_equipment(raid.stash_entry(splints))
+	TEST_ASSERT_EQUAL(recovered.amount, splints.amount, "Storage must preserve partial stacks.")
+	qdel(recovered)
 	TEST_ASSERT(!raid.buy(customer, account, armor), "Reputation locks must be enforced server-side.")
 	var/obj/item/binoculars/loot = allocate(/obj/item/binoculars)
+	account.recovery = loot.type
 	customer.put_in_inactive_hand(loot)
 	TEST_ASSERT(!raid.deliver(customer, account, loot), "Only marked salvage fulfills a contract.")
 	raid.mark_salvage(loot)
@@ -68,17 +71,45 @@
 	mag.current_rounds = 3
 	customer.put_in_inactive_hand(mag)
 	TEST_ASSERT(raid.deposit(customer, account, mag), "A partially used magazine can be stored.")
+	var/obj/item/storage/backpack/satchel/bag = allocate(/obj/item/storage/backpack/satchel)
+	var/obj/item/weapon/gun/rifle/ar12/rifle = allocate(/obj/item/weapon/gun/rifle/ar12)
+	var/obj/item/attachable/lasersight/laser = allocate(/obj/item/attachable/lasersight)
+	var/datum/component/attachment_handler/handler = rifle.GetComponent(/datum/component/attachment_handler)
+	handler.handle_attachment(laser, null, TRUE)
+	TEST_ASSERT(laser.loc == rifle, "Install the laser before saving.")
+	var/obj/item/ammo_magazine/rifle/ar12/rifle_mag = locate() in rifle
+	rifle_mag.current_rounds = 6
+	rifle.update_ammo_count()
+	var/rounds = rifle.rounds
+	bag.storage_datum.handle_item_insertion(rifle, TRUE)
+	var/obj/item/tool/wrench/tool = allocate(/obj/item/tool/wrench)
+	bag.storage_datum.handle_item_insertion(tool, TRUE)
+	var/obj/item/explosive/grenade/grenade = allocate(/obj/item/explosive/grenade)
+	bag.storage_datum.handle_item_insertion(grenade, TRUE)
+	grenade.active = TRUE
+	TEST_ASSERT(!raid.stash_entry(bag), "A bag cannot hide an armed grenade.")
+	grenade.active = FALSE
+	customer.put_in_inactive_hand(bag)
+	TEST_ASSERT(raid.deposit(customer, account, bag), "Store a modified rifle and non-catalog tool in one bag.")
 	var/datum/extraction_account/restored = allocate(/datum/extraction_account)
 	restored.load_account(save_path)
 	restored.save_path = null
 	fdel(save_path)
 	TEST_ASSERT_EQUAL(restored.credits, 195, "Save and restore the contract payment.")
 	TEST_ASSERT_EQUAL(restored.reputation, 1, "Restore reputation and the next contract.")
-	TEST_ASSERT_EQUAL(raid.contract_item(restored), /obj/item/cell/high, "The contract should rotate.")
+	TEST_ASSERT(account.recovery != /obj/item/binoculars, "The contract should rotate.")
 	TEST_ASSERT(!raid.withdraw(customer, restored, 0), "Reject invalid slots.")
 	TEST_ASSERT(raid.withdraw(customer, restored, 1), "Restore stored equipment.")
 	mag = customer.get_active_held_item()
 	TEST_ASSERT_EQUAL(mag.current_rounds, 3, "Storage must not refill ammunition.")
+	TEST_ASSERT(!raid.withdraw(customer, restored, 1), "An occupied hand must not consume the saved bag.")
+	customer.dropItemToGround(mag)
+	TEST_ASSERT(raid.withdraw(customer, restored, 1), "Withdraw the saved bag.")
+	bag = customer.get_active_held_item()
+	TEST_ASSERT(locate(/obj/item/tool/wrench) in bag, "Restore non-catalog equipment.")
+	rifle = locate() in bag
+	TEST_ASSERT(rifle && rifle.rounds == rounds, "Preserve the magazine and chambered round.")
+	TEST_ASSERT(istype(rifle.attachments_by_slot[ATTACHMENT_SLOT_UNDER], /obj/item/attachable/lasersight), "Reinstall the laser.")
 	TEST_ASSERT_EQUAL(length(restored.stash), 0, "Remove withdrawn equipment.")
 	var/obj/item/card/id/dogtag/raider/tag = allocate(/obj/item/card/id/dogtag/raider)
 	TEST_ASSERT_EQUAL(raid.offer_price(customer, tag), 0, "Live crew tags have no bounty.")
@@ -86,3 +117,18 @@
 	TEST_ASSERT_EQUAL(raid.offer_price(customer, tag), 0, "Allied tags have no bounty.")
 	tag.fallen_crew = FACTION_TERRAGOV
 	TEST_ASSERT_EQUAL(raid.offer_price(customer, tag), 50, "An opposing casualty's tag pays a bounty.")
+	restored.combat = "captain"
+	restored.kill_goal = 1
+	TEST_ASSERT(!raid.advance_contract(restored, TRUE, FALSE), "Regular troops cannot fulfill a captain bounty.")
+	TEST_ASSERT(raid.advance_contract(restored, TRUE, TRUE), "The captain fulfills the bounty.")
+	TEST_ASSERT(raid.claim_combat(restored), "Claim a completed contract.")
+	TEST_ASSERT_EQUAL(restored.credits, 395, "Pay the captain bounty once.")
+	TEST_ASSERT_EQUAL(restored.reputation, 2, "Combat contracts also grant reputation.")
+	TEST_ASSERT(!raid.claim_combat(restored), "No double claims.")
+	restored.combat = "patrol"
+	TEST_ASSERT(!raid.advance_contract(restored, FALSE, FALSE), "Rival players do not count as patrol troops.")
+	restored.combat = "mixed"
+	for(var/i in 1 to 5)
+		TEST_ASSERT(!raid.claim_combat(restored), "Five eliminations are required.")
+		raid.advance_contract(restored, i % 2, FALSE)
+	TEST_ASSERT(raid.claim_combat(restored), "Both rival players and patrols count.")

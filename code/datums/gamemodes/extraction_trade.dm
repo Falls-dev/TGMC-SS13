@@ -1,4 +1,4 @@
-/// Store only primitive account data and catalog entries, never live objects or client-supplied paths.
+//store primitive account data and server-created item snapshots, never live objects.
 /datum/extraction_account/proc/load_account(path)
 	save_path = path
 	if(!fexists(path))
@@ -26,18 +26,100 @@
 		/obj/item/attachable/scope/mini = "2x mini rail scope",
 		/obj/item/storage/belt/utility/full = "Stocked tool belt",
 	)
-	var/list/contracts = list(/obj/item/binoculars, /obj/item/cell/high, /obj/item/disk/colony_records)
+	var/list/contracts = list(/obj/item/binoculars, /obj/item/cell/high, /obj/item/disk/colony_records, /obj/item/weapon/gun/pistol/m1911, /obj/item/weapon/gun/smg/uzi, /obj/item/clothing/suit/armor/bulletproof, /obj/item/reagent_containers/hypospray/autoinjector/combat)
+	var/mob/living/carbon/human/officer
+	var/list/combat_rewards = list("captain" = 200, "patrol" = 150, "mixed" = 125)
+	var/list/recent_shooters = list()
 
-/datum/game_mode/extraction/proc/contract_item(datum/extraction_account/account)
-	return contracts[1 + (account.reputation % length(contracts))]
+/datum/extraction_account
+	//contracts belong to the current operation, including across respawns.
+	var/obj/item/recovery
+	var/combat
+	var/kills = 0
+	var/kill_goal
+
+/datum/game_mode/extraction/proc/roll_contracts(datum/extraction_account/account)
+	if(!account.recovery)
+		account.recovery = pick(contracts)
+	if(!account.combat)
+		account.combat = pick(combat_rewards)
+		account.kill_goal = account.combat == "captain" ? 1 : 5
+
+/datum/game_mode/extraction/proc/combat_objective(datum/extraction_account/account)
+	switch(account.combat)
+		if("captain")
+			if(account.kills)
+				return "Patrol captain eliminated"
+			if(QDELETED(officer) || officer.stat == DEAD)
+				return "Eliminate the next patrol captain (awaiting reinforcements)"
+			return "Eliminate [officer.real_name] near [get_area(officer)]"
+		if("patrol")
+			return "Eliminate SOM patrol troops"
+		if("mixed")
+			return "Eliminate SOM troops or rival raiders"
+
+/datum/game_mode/extraction/proc/track_contract_target(mob/living/carbon/human/target)
+	RegisterSignal(target, COMSIG_ATOM_BULLET_ACT, PROC_REF(record_shooter))
+	RegisterSignal(target, COMSIG_MOB_DEATH, PROC_REF(contract_death))
+	RegisterSignal(target, COMSIG_QDELETING, PROC_REF(forget_shooter))
+
+/datum/game_mode/extraction/proc/forget_shooter(mob/living/target)
+	SIGNAL_HANDLER
+	recent_shooters -= target
+
+/datum/game_mode/extraction/proc/record_shooter(mob/living/target, atom/movable/projectile/shot)
+	SIGNAL_HANDLER
+	if(shot.damage > 0)
+		recent_shooters[target] = list(shot.firer, world.time)
+
+/datum/game_mode/extraction/proc/contract_death(mob/living/carbon/human/victim)
+	SIGNAL_HANDLER
+	if(istype(victim.job, /datum/job/raider))
+		mark_tag(victim)
+	//a revived body cannot be farmed. Projectile processing may have no usr.
+	UnregisterSignal(victim, list(COMSIG_MOB_DEATH, COMSIG_ATOM_BULLET_ACT, COMSIG_QDELETING))
+	var/list/hit = recent_shooters[victim]
+	recent_shooters -= victim
+	var/mob/living/carbon/human/killer = victim.last_damage_source
+	if(!ishuman(killer) && hit && world.time <= hit[2] + 15 SECONDS)
+		killer = hit[1]
+	if(!ishuman(killer) || !killer.ckey || !istype(killer.job, /datum/job/raider) || !is_ground_level(victim.z) || victim.faction == killer.faction)
+		return
+	var/is_patrol = (victim in patrols)
+	if(!is_patrol && (!victim.ckey || !istype(victim.job, /datum/job/raider)))
+		return
+	var/datum/extraction_account/account = accounts[killer.ckey]
+	if(!account || !advance_contract(account, is_patrol, victim == officer))
+		return
+	to_chat(killer, span_boldnotice("Contract: [account.kills]/[account.kill_goal]. [account.kills == account.kill_goal ? "Claim your reward aboard the Petrel." : ""]"))
+
+/datum/game_mode/extraction/proc/advance_contract(datum/extraction_account/account, is_patrol, is_officer)
+	if(account.kills >= account.kill_goal || (account.combat == "captain" && !is_officer) || (account.combat == "patrol" && !is_patrol))
+		return FALSE
+	account.kills++
+	return TRUE
+
+/datum/game_mode/extraction/proc/claim_combat(datum/extraction_account/account)
+	if(!combat_rewards[account.combat] || account.kills < account.kill_goal)
+		return FALSE
+	account.credits += combat_rewards[account.combat]
+	account.reputation++
+	account.kills = 0
+	var/list/choices = combat_rewards.Copy()
+	choices -= account.combat
+	account.combat = pick(choices)
+	account.kill_goal = account.combat == "captain" ? 1 : 5
+	account.save_account()
+	return TRUE
 
 /datum/game_mode/extraction/proc/deliver(mob/living/user, datum/extraction_account/account, obj/item/offered)
-	if(QDELETED(offered) || offered.type != contract_item(account) || offered != user.get_inactive_held_item())
+	if(QDELETED(offered) || offered.type != account.recovery || offered != user.get_inactive_held_item())
 		return FALSE
 	var/price = salvage[offered]
 	if(!price || !user.dropItemToGround(offered))
 		return FALSE
 	account.reputation++
+	account.recovery = pick(contracts - account.recovery)
 	account.credits += price + 50
 	if(user.faction in score)
 		score[user.faction] += price
@@ -45,45 +127,66 @@
 	account.save_account()
 	return TRUE
 
-/// Only intact, standard equipment can be reconstructed without duplicating ammo or losing modifications.
-/datum/game_mode/extraction/proc/stash_entry(obj/item/item)
-	if(!item || (!stock[item.type] && !loot_values[item.type]))
+//record each physical item once, slot and chamber indices refer to its children.
+/datum/game_mode/extraction/proc/stash_entry(obj/item/item, depth = 0)
+	if(QDELETED(item) || depth > 12 || istype(item, /obj/item/grab) || (istype(item, /obj/item/explosive) && item.active))
 		return
-	// Recreating these items could restock their contents or reset an active fuse.
-	if(istype(item, /obj/item/storage/box/tgmc_mre) || istype(item, /obj/item/storage/belt/utility/full) || istype(item, /obj/item/clothing/glasses/night_vision))
-		return
-	if(istype(item, /obj/item/explosive/grenade))
-		var/obj/item/explosive/grenade/grenade = item
-		if(grenade.active)
+	var/list/children = list()
+	var/list/entry = list("type" = item.type, "name" = item.name, "salvage" = !!salvage[item], "children" = children)
+	var/list/indices = list()
+	for(var/atom/movable/child in item)
+		if(ismob(child))
 			return
-	if(istype(item, /obj/item/stack))
-		var/obj/item/stack/stack = item
-		if(stack.amount != initial(stack.amount))
+		if(!isitem(child))
+			continue
+		var/list/saved = stash_entry(child, depth + 1)
+		if(!saved)
 			return
-	var/list/entry = list("type" = item.type, "salvage" = !!salvage[item])
+		children += list(saved)
+		indices[child] = length(children)
+	var/datum/component/attachment_handler/handler = item.GetComponent(/datum/component/attachment_handler)
+	for(var/slot in handler?.slots)
+		var/obj/item/attachment = handler.slots[slot]
+		if(!attachment)
+			continue
+		if(!indices[attachment])
+			return
+		children[indices[attachment]]["slot"] = slot
 	if(istype(item, /obj/item/weapon/gun))
 		var/obj/item/weapon/gun/gun = item
-		for(var/slot in gun.attachments_by_slot)
-			if(gun.attachments_by_slot[slot])
+		var/list/chambers = list()
+		for(var/obj/loaded AS in gun.chamber_items)
+			if(loaded && !indices[loaded])
 				return
-		if(!length(gun.chamber_items) && !gun.in_chamber)
-			entry["empty"] = TRUE
-		else
-			var/obj/item/ammo_magazine/mag = locate() in gun
-			if(!mag || mag.type != gun.default_ammo_type || gun.rounds != mag.max_rounds)
+			chambers += loaded ? indices[loaded] : 0
+		entry["chambers"] = chambers
+		entry["position"] = gun.current_chamber_position
+		entry["ammo"] = gun.ammo_datum_type
+		entry["rounds"] = gun.rounds
+		if(istype(gun.in_chamber, /atom/movable/projectile))
+			var/atom/movable/projectile/shot = gun.in_chamber
+			entry["projectile"] = shot.ammo.type
+		else if(gun.in_chamber)
+			if(!indices[gun.in_chamber])
 				return
-	else if(length(item.contents))
-		return
+			entry["loaded"] = indices[gun.in_chamber]
+	if(istype(item, /obj/item/stack))
+		var/obj/item/stack/stack = item
+		entry["amount"] = stack.amount
 	if(istype(item, /obj/item/ammo_magazine))
 		var/obj/item/ammo_magazine/mag = item
 		entry["rounds"] = mag.current_rounds
+		entry["ammo"] = mag.default_ammo
+		entry["caliber"] = mag.caliber
+		entry["capacity"] = mag.max_rounds
 	if(istype(item, /obj/item/cell))
 		var/obj/item/cell/cell = item
 		entry["charge"] = cell.charge
-	if(istype(item, /obj/item/reagent_containers))
-		var/obj/item/reagent_containers/med = item
-		if(!med.has_initial_reagents())
-			return
+	if(item.reagents)
+		var/list/chemicals = list()
+		for(var/datum/reagent/reagent AS in item.reagents.reagent_list)
+			chemicals[reagent.type] = reagent.volume
+		entry["chemicals"] = chemicals
 	return entry
 
 /datum/game_mode/extraction/proc/deposit(mob/living/user, datum/extraction_account/account, obj/item/offered)
@@ -102,26 +205,111 @@
 		return FALSE
 	var/list/entry = account.stash[index]
 	var/product = entry["type"]
-	if(!stock[product] && !loot_values[product])
+	if(!ispath(product, /obj/item))
+		return FALSE
+	var/obj/item/item = restore_equipment(entry)
+	if(!item)
+		to_chat(user, span_warning("Equipment could not be restored. Your stash slot has been kept."))
+		return FALSE
+	if(!user.put_in_active_hand(item))
+		qdel(item)
 		return FALSE
 	account.stash.Cut(index, index + 1)
 	account.save_account()
+	return TRUE
+
+//nullspace suppresses default attachments, older saves have no children field.
+/datum/game_mode/extraction/proc/restore_equipment(list/entry, obj/item/existing, depth = 0)
+	var/product = entry["type"]
+	if(!ispath(product, /obj/item) || depth > 12)
+		return
 	var/obj/item/item
-	if(entry["empty"])
-		item = new product(get_turf(user), TRUE)
+	if(existing)
+		item = existing
+	else if(ispath(product, /obj/item/weapon/gun) && (entry["empty"] || islist(entry["children"])))
+		item = new product(null, TRUE)
 	else
-		item = create_product(product, get_turf(user))
+		item = create_product(product, null)
+	if(QDELETED(item))
+		return
+	if(islist(entry["children"]) && !restore_contents(item, entry, depth))
+		qdel(item)
+		return
+	if(istype(item, /obj/item/stack) && entry["amount"])
+		var/obj/item/stack/stack = item
+		stack.amount = entry["amount"]
 	if(istype(item, /obj/item/ammo_magazine))
 		var/obj/item/ammo_magazine/mag = item
-		mag.current_rounds = entry["rounds"]
-		mag.update_icon()
+		if(ishandful(mag))
+			mag.generate_handful(entry["ammo"], entry["caliber"], entry["rounds"], entry["capacity"])
+		else
+			mag.current_rounds = entry["rounds"]
+			if(entry["ammo"])
+				mag.default_ammo = entry["ammo"]
 	if(istype(item, /obj/item/cell))
 		var/obj/item/cell/cell = item
 		cell.charge = entry["charge"]
-		cell.update_icon()
+	var/list/chemicals = entry["chemicals"]
+	if(islist(chemicals) && item.reagents)
+		item.reagents.clear_reagents()
+		for(var/chemical in chemicals)
+			item.reagents.add_reagent(chemical, chemicals[chemical], no_react = TRUE)
+	item.update_icon()
 	if(entry["salvage"] && loot_values[product])
 		mark_salvage(item)
-	user.put_in_hands(item)
+	return item
+
+/datum/game_mode/extraction/proc/restore_contents(obj/item/item, list/entry, depth)
+	var/list/restored = list()
+	var/list/defaults = list()
+	for(var/obj/item/part in item)
+		defaults += part
+	var/datum/component/attachment_handler/handler = item.GetComponent(/datum/component/attachment_handler)
+	for(var/list/saved AS in entry["children"])
+		//reuse built-in parts (e.g. NVG batteries) so their owner references remain valid.
+		var/obj/item/existing
+		if(!item.storage_datum && !saved["slot"])
+			for(var/obj/item/part AS in defaults)
+				if(part.type == saved["type"])
+					existing = part
+					defaults -= part
+					break
+		var/obj/item/child = restore_equipment(saved, existing, depth + 1)
+		if(!child)
+			return FALSE
+		restored += child
+		if(saved["slot"])
+			handler?.handle_attachment(child, null, TRUE)
+			if(!handler || QDELETED(child) || handler.slots[saved["slot"]] != child)
+				qdel(child)
+				return FALSE
+		else if(item.storage_datum)
+			item.storage_datum.handle_item_insertion(child, TRUE)
+			if(child.loc != item)
+				qdel(child)
+				return FALSE
+		else if(!existing)
+			child.forceMove(item)
+	for(var/obj/item/extra AS in defaults)
+		qdel(extra)
+	if(isgun(item))
+		var/obj/item/weapon/gun/gun = item
+		gun.chamber_items = list()
+		for(var/idx in entry["chambers"])
+			gun.chamber_items.Add(idx ? restored[idx] : null)
+		gun.current_chamber_position = entry["position"]
+		gun.ammo_datum_type = entry["ammo"]
+		if(entry["loaded"])
+			gun.in_chamber = restored[entry["loaded"]]
+		else if(entry["projectile"])
+			var/datum/ammo/ammo = GLOB.ammo_list[entry["projectile"]]
+			if(!ammo)
+				return FALSE
+			var/shot_type = (ammo.ammo_behavior_flags & AMMO_HITSCAN) ? /atom/movable/projectile/hitscan : /atom/movable/projectile
+			var/atom/movable/projectile/shot = new shot_type(null, ammo.hitscan_effect_icon)
+			shot.generate_bullet(ammo)
+			gun.in_chamber = shot
+		gun.update_ammo_count()
 	return TRUE
 
 /obj/structure/raid_trader/ui_state(mob/user)
@@ -144,7 +332,7 @@
 	var/datum/game_mode/extraction/raid = SSticker.mode
 	var/datum/extraction_account/account = raid.get_account(user.ckey)
 	var/obj/item/offered = user.get_inactive_held_item()
-	var/obj/item/target = raid.contract_item(account)
+	var/obj/item/target = account.recovery
 	var/list/products = list()
 	for(var/obj/item/product AS in raid.stock)
 		var/tier = raid.product_tier(product)
@@ -153,7 +341,10 @@
 	var/list/items = list()
 	for(var/list/entry AS in account.stash)
 		var/obj/item/product = entry["type"]
-		items += list(list("name" = raid.product_labels[product] || initial(product.name), "salvage" = entry["salvage"], "empty" = entry["empty"], "rounds" = entry["rounds"]))
+		if(!ispath(product, /obj/item))
+			items += list(list("name" = "Unavailable equipment"))
+			continue
+		items += list(list("name" = entry["name"] || raid.product_labels[product] || initial(product.name), "salvage" = entry["salvage"], "empty" = entry["empty"], "rounds" = entry["rounds"]))
 	return list(
 		"credits" = account.credits,
 		"rep" = account.reputation,
@@ -168,6 +359,10 @@
 		"value" = raid.offer_price(user, offered),
 		"canStore" = !!raid.stash_entry(offered),
 		"contract" = initial(target.name),
+		"combat" = raid.combat_objective(account),
+		"kills" = account.kills,
+		"goal" = account.kill_goal,
+		"bounty" = raid.combat_rewards[account.combat],
 		"reward" = raid.loot_values[target] + 50,
 		"canDeliver" = offered?.type == target && !!raid.salvage[offered],
 	)
@@ -185,6 +380,8 @@
 		if(!offered || REF(offered) != params["ref"])
 			return FALSE
 	switch(action)
+		if("claim")
+			return raid.claim_combat(account)
 		if("deploy")
 			ui.close()
 			raid.deploy(user)

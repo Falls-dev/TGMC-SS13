@@ -66,7 +66,10 @@
 	if(!istype(raid))
 		return
 	raid.crews[player.ckey] = faction
+	if(player.ckey)
+		raid.get_account(player.ckey)
 	raid.protect_raider(raider)
+	raid.track_contract_target(raider)
 	raid.register_tag(raider, player.ckey)
 	to_chat(player, span_boldnotice("You belong to [comm_title]. The Petrel is neutral ground. On Big Red, fight the rival crew and patrols. Recover an enemy's dog tag after their first death for 50 credits and crew points. Click the hologram with an empty hand to trade or deploy."))
 
@@ -83,11 +86,9 @@
 	if(!istype(tag) || !player_key)
 		return
 	tag.owner_key = player_key
-	RegisterSignal(raider, COMSIG_MOB_DEATH, PROC_REF(mark_tag))
 
-/// One bounty per opponent per round. Swapping tags cannot manufacture more.
+//one bounty per opponent per round. Swapping tags cannot manufacture more.
 /datum/game_mode/extraction/proc/mark_tag(mob/living/carbon/human/raider)
-	SIGNAL_HANDLER
 	var/obj/item/card/id/dogtag/raider/tag = raider.wear_id
 	if(!istype(tag) || !is_ground_level(raider.z) || !raider.ckey || tag.owner_key != raider.ckey || fallen[raider.ckey])
 		return
@@ -101,7 +102,7 @@
 		return tag.fallen_crew && tag.fallen_crew != user.faction ? 50 : 0
 	return offered ? salvage[offered] : 0
 
-/// Remove only the immunity granted by the ship, including on nonstandard z-transfers.
+//remove only the immunity granted by the ship, including on nonstandard z-transfers.
 /datum/game_mode/extraction/proc/protect_raider(mob/living/raider)
 	if(raider.status_flags & GODMODE)
 		return

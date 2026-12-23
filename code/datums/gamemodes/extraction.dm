@@ -200,8 +200,15 @@
 		mark_salvage(create_product(product, cache))
 
 /datum/game_mode/extraction/proc/spawn_patrol(turf/site)
-	var/guard = pick(40; /datum/job/som/ert/recruit, 45; /datum/job/som/ert/standard, 15; /datum/job/som/ert/veteran)
-	patrols += spawn_npc_squad(site, list(guard), /datum/ai_behavior/human/raid_patrol)
+	var/special = QDELETED(officer) || officer.stat == DEAD
+	var/guard = special ? /datum/job/som/ert/veteran : pick(40; /datum/job/som/ert/recruit, 45; /datum/job/som/ert/standard, 15; /datum/job/som/ert/veteran)
+	var/list/squad = spawn_npc_squad(site, list(guard), /datum/ai_behavior/human/raid_patrol)
+	for(var/mob/living/carbon/human/patrol AS in squad)
+		patrols += patrol
+		if(special)
+			officer = patrol
+			officer.fully_replace_character_name(officer.real_name, "Captain [pick("Rook", "Viper", "Flint", "Wolf")]")
+		track_contract_target(patrol)
 
 /datum/game_mode/extraction/process()
 	. = ..()
@@ -290,6 +297,7 @@
 		var/datum/extraction_account/account = new
 		if(src == SSticker.mode && ckey(player_key) == player_key && !findtext(player_key, "guest", 1, 6))
 			account.load_account("data/extraction/[player_key].sav")
+		roll_contracts(account)
 		accounts[player_key] = account
 	return accounts[player_key]
 
@@ -353,6 +361,9 @@
 	var/datum/extraction_account/account = get_account(source.ckey)
 	items += "Credits: [account.credits] | Extractions: [account.extractions]"
 	items += "Kestrel [score[FACTION_TERRAGOV]] : [score[FACTION_ICC]] Jackal"
+	items += "[combat_objective(account)] ([account.kills]/[account.kill_goal])"
+	var/obj/item/recovery = account.recovery
+	items += "Recover: [initial(recovery.name)]"
 	var/atom/destination = nearest(source, is_ground_level(source.z) ? beacons : traders)
 	if(destination)
 		items += "[destination.name]: [get_dist(source, destination)] tiles [dir2text(get_dir(source, destination))] ([get_area(destination)])"
@@ -444,14 +455,13 @@
 		look_for_next_node()
 
 /datum/ai_behavior/human/raid_patrol/finished_node_move()
-	SIGNAL_HANDLER
 	if(goal_node || !length(current_node?.adjacent_nodes))
 		return ..()
 	set_current_node(current_node.get_best_adj_node())
 	change_action(MOVING_TO_NODE, current_node)
 	return COMSIG_MAINTAIN_POSITION
 
-ADMIN_VERB(extraction_tank, R_FUN, "Spawn Extraction tank boss", "Deploy a hostile Banteng at your current ground location.", ADMIN_CATEGORY_FUN)
+ADMIN_VERB(extraction_tank, R_FUN, "Spawn tank boss", "Deploy a hostile Banteng at your current ground location.", ADMIN_CATEGORY_FUN)
 	var/datum/game_mode/extraction/raid = SSticker.mode
 	var/turf/site = get_turf(user.mob)
 	if(!istype(raid) || raid.round_finished || !site || !is_ground_level(site.z))
