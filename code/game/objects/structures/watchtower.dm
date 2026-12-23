@@ -129,19 +129,19 @@
 	. += "Structural integrity: [round(100 * obj_integrity / max_integrity)]%."
 	switch(stage)
 		if(TOWER_FRAME)
-			. += "Add 60 metal rods to connect the frame."
+			. += "Add 30 metal rods to connect the frame."
 		if(TOWER_COLUMNS)
 			. += "Weld the columns together."
 		if(TOWER_WELDED)
 			. += "Raise the frame with a wrench."
 		if(TOWER_RAISED)
-			. += "Use a screwdriver with 50 metal sheets in your other hand to install the platform."
+			. += "Use a screwdriver with 25 metal sheets in your other hand to install the platform."
 		if(TOWER_PLATFORM)
-			. += "Use a crowbar with 25 plasteel sheets in your other hand to install the railings."
+			. += "Use a crowbar with 15 plasteel sheets in your other hand to install the railings."
 		if(TOWER_RAILINGS)
-			. += "Use a wrench with 60 metal rods in your other hand to install the roof supports."
+			. += "Use a wrench with 30 metal rods in your other hand to install the roof supports."
 		if(TOWER_SUPPORTS)
-			. += "Use a welder with 25 plasteel sheets in your other hand to finish the roof."
+			. += "Use a welder with 15 plasteel sheets in your other hand to finish the roof."
 		if(TOWER_COMPLETE)
 			. += "Click the tower with an empty hand from just south of the ladder to climb. Walk east or west on the platform and use the ladder on the west tile to descend."
 			. += "Repair with a welder and 5 metal sheets in your other hand."
@@ -149,14 +149,14 @@
 /obj/structure/watchtower/attackby(obj/item/item, mob/living/user, params)
 	if(stage != TOWER_FRAME || !istype(item, /obj/item/stack/rods))
 		return ..()
-	return build(user, item, /obj/item/stack/rods, 60)
+	return build(user, item, /obj/item/stack/rods, 30)
 
 /obj/structure/watchtower/welder_act(mob/living/user, obj/item/tool)
 	switch(stage)
 		if(TOWER_COLUMNS)
 			return build(user, tool)
 		if(TOWER_SUPPORTS)
-			return build(user, tool, /obj/item/stack/sheet/plasteel, 25)
+			return build(user, tool, /obj/item/stack/sheet/plasteel, 15)
 		if(TOWER_COMPLETE)
 			if(obj_integrity >= max_integrity)
 				balloon_alert(user, "already fully repaired")
@@ -168,17 +168,17 @@
 	if(stage == TOWER_WELDED)
 		return build(user, tool)
 	if(stage == TOWER_RAILINGS)
-		return build(user, tool, /obj/item/stack/rods, 60)
+		return build(user, tool, /obj/item/stack/rods, 30)
 	return ..()
 
 /obj/structure/watchtower/screwdriver_act(mob/living/user, obj/item/tool)
 	if(stage == TOWER_RAISED)
-		return build(user, tool, /obj/item/stack/sheet/metal, 50)
+		return build(user, tool, /obj/item/stack/sheet/metal, 25)
 	return ..()
 
 /obj/structure/watchtower/crowbar_act(mob/living/user, obj/item/tool)
 	if(stage == TOWER_PLATFORM)
-		return build(user, tool, /obj/item/stack/sheet/plasteel, 25)
+		return build(user, tool, /obj/item/stack/sheet/plasteel, 15)
 	return ..()
 
 /obj/structure/watchtower/proc/build(mob/living/user, obj/item/tool, obj/item/stack/material_type, amount = 0)
