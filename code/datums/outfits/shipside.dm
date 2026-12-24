@@ -320,6 +320,8 @@
 	id = /obj/item/card/id/sec
 	ears = /obj/item/radio/headset/mainship/mp
 	belt = /obj/item/storage/belt/security/mp
+	r_hand = /obj/item/explosive/grenade/cagenade
+	l_hand = /obj/item/explosive/grenade/cagenade
 	w_uniform = /obj/item/clothing/under/marine/mp
 	shoes = /obj/item/clothing/shoes/jackboots/mp
 	head = /obj/item/clothing/head/beret/sec/mp
