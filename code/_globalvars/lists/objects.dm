@@ -54,6 +54,7 @@ GLOBAL_LIST_EMPTY(mainship_lights)
 GLOBAL_LIST_EMPTY(ship_alarms)
 ///All the intel computers for the random events
 GLOBAL_LIST_EMPTY(intel_computers)
+GLOBAL_LIST_EMPTY(newyeartrees)
 GLOBAL_LIST_EMPTY(nuke_disk_generators)
 ///list of all /obj/machinery/nuclearbomb
 GLOBAL_LIST_EMPTY(nuke_list)

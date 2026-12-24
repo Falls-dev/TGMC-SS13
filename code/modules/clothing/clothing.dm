@@ -295,3 +295,50 @@
 	if(ismob(loc))
 		var/mob/M = loc
 		M.update_inv_shoes()
+/obj/item/clothing/suit/space/dedmoroz
+	name = "Ded Moroz suit"
+	desc = "Festive!"
+	icon_state = "dedmoroz"
+	worn_icon_state = "dedmoroz"
+	slowdown = 0
+	allowed = list(/obj/item) //for stuffing exta special presents
+	species_exception = list(/datum/species/robot)
+
+/obj/item/clothing/suit/space/dedmoroz/special //for ERT, when santa has to give presents to REALLY naughty children
+	desc = "That's not red dye. That's red blood."
+	soft_armor = list(MELEE = 90, BULLET = 85, LASER = 120, ENERGY = 120, BOMB = 120, BIO = 85, FIRE = 120, ACID = 40)
+	slowdown = 1
+	item_flags = DELONDROP
+	armor_protection_flags = CHEST|GROIN|ARMS|LEGS|FEET|HANDS
+	cold_protection_flags = CHEST|GROIN|ARMS|LEGS|FEET|HANDS
+	heat_protection_flags = CHEST|GROIN|ARMS|LEGS|FEET|HANDS
+
+	resistance_flags = UNACIDABLE
+
+/obj/item/clothing/suit/space/dedmoroz/special/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_DED_MOROZ)
+
+/obj/item/clothing/suit/space/dedmoroz/special/eventspawn //lesser version of above suit, still mostly bomb proof
+	soft_armor = list(MELEE = 75, BULLET = 90, LASER = 90, ENERGY = 65, BOMB = 120, BIO = 70, FIRE = 55, ACID = 25)
+
+/obj/item/clothing/suit/space/dedmoroz/special/eventspawn/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_DED_MOROZ)
+
+/obj/item/clothing/suit/space/snowman
+	name = "Snow man suit"
+	desc = "Festive!"
+	icon_state = "snowmancostume"
+	worn_icon_state = "snowmancostume"
+	soft_armor = list(MELEE = 40, BULLET = 45, LASER = 15, ENERGY = 15, BOMB = 100, BIO = 30, FIRE = 80, ACID = 10)
+	slowdown = 0.6
+	allowed = list(/obj/item/weapon/twohanded/spear/candycane/snowman)
+
+/obj/item/clothing/suit/space/snowman/nodrop
+	item_flags = DELONDROP
+
+/obj/item/clothing/suit/space/snowman/nodrop/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_SNOW_MAN)
+

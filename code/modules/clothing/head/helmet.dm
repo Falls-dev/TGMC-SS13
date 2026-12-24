@@ -541,3 +541,19 @@
 	icon_state = "vsd_juggernaut_two"
 	worn_icon_state = "vsd_juggernaut_two"
 	soft_armor = list(MELEE = 50, BULLET = 60, LASER = 10, ENERGY = 10, BOMB = 60, BIO = 10, FIRE = 20, ACID = 30)
+	//Space santa outfit suit
+/obj/item/clothing/head/helmet/space/dedmorozhat
+	name = "Ded Moroz hat"
+	desc = "Ho ho ho. Happy New Year"
+	icon_state = "dedmoroz"
+	worn_icon_list = list(
+		slot_head_str = 'icons/mob/clothing/headwear/head_0.dmi',
+	)
+	inventory_flags = BLOCKSHARPOBJ
+	inv_hide_flags = HIDEEYES|HIDETOPHAIR
+	armor_protection_flags = HEAD
+	soft_armor = list(MELEE = 15, BULLET = 15, LASER = 15, ENERGY = 15, BOMB = 10, BIO = 10, FIRE = 10, ACID = 10)
+	item_map_variant_flags = NONE
+	armor_features_flags = ARMOR_NO_DECAP
+	species_exception = list(/datum/species/robot)
+

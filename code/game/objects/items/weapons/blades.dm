@@ -247,3 +247,22 @@
 	if(target == user && !user.do_self_harm)
 		return
 	return ..()
+
+/obj/item/stack/throwing_knife/snowball
+	name = "snow ball"
+	icon = 'icons/obj/items/toy.dmi'
+	icon_state = "snowball"
+	desc = "Увесистый снежок из которого виднеется кусочки льда."
+	force = 25
+	throwforce = 40 //less than throwing knife
+	sharp = IS_NOT_SHARP_ITEM
+	stack_name = "stack"
+	singular_name = "snow ball"
+	throw_speed = 7 //twice as fast though
+	hitsound = 'sound/weapons/punch4.ogg'
+	attack_verb = list("bruised", "smashed", "cracked", "whomped", "walloped", "battered", "smacked")
+
+/obj/item/stack/throwing_knife/snowball/update_icon_state()
+	. = ..()
+	icon_state = "snowball"
+

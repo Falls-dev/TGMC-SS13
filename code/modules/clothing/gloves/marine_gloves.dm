@@ -178,3 +178,15 @@
 	name = "security combat gloves"
 	desc = "Standard issue military police tactical gloves. It reads: 'knit by Marine Widows Association'."
 	soft_armor = list(MELEE = 15, BULLET = 80, LASER = 80, ENERGY = 0, BOMB = 0, BIO = 90, FIRE = 0, ACID = 0)
+/obj/item/clothing/gloves/marine/veteran/pmc/commando/dedmoroz
+	name = "\improper reindeer gloves"
+	desc = "A pair of wooly insulated gloves worn exclusively by Santa Claus."
+	icon = 'icons/obj/clothing/gloves.dmi'
+	icon_state = "christmas"
+	worn_icon_state = "green"
+	soft_armor = list(MELEE = 35, BULLET = 75, LASER = 75, ENERGY = 75, BOMB = 80, BIO = 20, FIRE = 20, ACID = 25)
+	item_flags = DELONDROP
+
+/obj/item/clothing/gloves/marine/veteran/pmc/commando/dedmoroz/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_DED_MOROZ)
