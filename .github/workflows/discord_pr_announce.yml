@@ -1,29 +1,44 @@
-name: 'New PR Notification'
+name: New PR Notification
 on:
   pull_request_target:
     types: [opened, reopened, closed]
-
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open PR number to announce
+        required: true
+        type: number
+permissions:
+  pull-requests: read
 jobs:
   notify:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-      - name: "Check for DISCORD_WEBHOOK"
-        id: secrets_set
-        env:
-          ENABLER_SECRET: ${{ secrets.DISCORD_WEBHOOK }}
-        run: |
-          unset SECRET_EXISTS
-          if [ -n "$ENABLER_SECRET" ]; then SECRET_EXISTS=true ; fi
-          echo "SECRETS_ENABLED=$SECRET_EXISTS" >> $GITHUB_OUTPUT
       - name: Send Discord notification
-        uses: tgstation/discord-notify@v2
-        if: >
-          steps.secrets_set.outputs.SECRETS_ENABLED &&
-          github.event.pull_request.author_association != 'FIRST_TIMER' &&
-          github.event.pull_request.author_association != 'FIRST_TIME_CONTRIBUTOR'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
-          webhook_url: ${{ secrets.DISCORD_WEBHOOK }}
-          include_image: true
-          avatar_url: https://raw.githubusercontent.com/tgstation/TerraGov-Marine-Corps/refs/heads/master/icons/tgmc_64.png
-          username: GitHub
-          title_url: "${{ github.event.pull_request.html_url }}"
+          script: |
+            let pr = context.payload.pull_request;
+            let action = context.payload.action;
+            if (context.eventName === 'workflow_dispatch') {
+              const number = Number(context.payload.inputs.pr_number);
+              if (!Number.isSafeInteger(number) || number < 1) throw new Error('Invalid PR number');
+              ({ data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: number }));
+              if (pr.state !== 'open') throw new Error('Expected an open PR');
+              action = 'opened';
+            }
+            const webhook = process.env.DISCORD_WEBHOOK;
+            if (!webhook) throw new Error('Discord webhook is not configured');
+            const status = pr.merged ? 'merged' : action;
+            const content = `PR #${pr.number} - ${status} | ${pr.user.login}\n${pr.title}\n${pr.html_url}`;
+            const response = await fetch(webhook, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ content, allowed_mentions: { parse: [] }, username: 'GitHub' }),
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!response.ok) throw new Error(`Discord rejected notification: HTTP ${response.status}`);
+            core.info(`Discord notification sent: HTTP ${response.status}`);

@@ -14,33 +14,14 @@ permissions:
 
 jobs:
   check_ci_skip:
-    name: Check CI skip
+    name: Require CI checks
     runs-on: ubuntu-22.04
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
     steps:
-      - uses: actions/checkout@v4
-        if: github.event_name == 'pull_request'
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 1
-
       - id: check
         shell: bash
-        run: |
-          if [[ "${{ github.event_name }}" != "pull_request" ]]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          message="$(git log -1 --format=%B)"
-
-          if grep -Fq '[ci skip]' <<< "$message"; then
-            echo "Commit contains [ci skip], skipping CI."
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          fi
+        run: echo "should_run=true" >> "$GITHUB_OUTPUT"
 
   run_linters:
     if: needs.check_ci_skip.outputs.should_run == 'true'
@@ -51,9 +32,11 @@ jobs:
       group: run_linters-${{ github.head_ref || github.run_id }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Restore SpacemanDMM cache
-        uses: actions/cache@v4
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/SpacemanDMM
           key: ${{ runner.os }}-spacemandmm-${{ hashFiles('dependencies.sh') }}
@@ -64,25 +47,25 @@ jobs:
         with:
           restore-yarn-cache: true
       - name: Restore Bootstrap cache
-        uses: actions/cache@v4
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: tools/bootstrap/.cache
           key: ${{ runner.os }}-bootstrap-${{ hashFiles('tools/requirements.txt') }}
           restore-keys: |
             ${{ runner.os }}-bootstrap-
       - name: Restore Rust cache
-        uses: actions/cache@v4
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/.cargo
           key: ${{ runner.os }}-rust-${{ hashFiles('tools/ci/ci_dependencies.sh')}}
           restore-keys: |
             ${{ runner.os }}-rust-
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v4.2.0
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: 9.x
       - name: Install OpenDream
-        uses: robinraju/release-downloader@v1.9
+        uses: robinraju/release-downloader@368754b9c6f47c345fcfbf42bcb577c2f0f5f395 # v1.9
         with:
           repository: "OpenDreamProject/OpenDream"
           tag: "latest"
@@ -146,7 +129,9 @@ jobs:
       group: compile_all_maps-${{ github.head_ref || github.run_id }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Setup Node
         uses: ./.github/actions/setup_node
       - name: Restore BYOND from Cache
@@ -156,7 +141,7 @@ jobs:
           source $HOME/BYOND/byond/bin/byondsetup
           tools/build/build --ci dm -DCIBUILDING -DCITESTING -DALL_MAPS
       - name: Check client Compatibility
-        uses: tgstation/byond-client-compatibility-check@v3
+        uses: tgstation/byond-client-compatibility-check@d9fac1c9713569fa6681906325ddce115bb53365 # v3
         with:
           dmb-location: tgmc.dmb
           max-required-client-version: ${{needs.collect_data.outputs.max_required_byond_client}}
@@ -174,14 +159,20 @@ jobs:
       group: find_all_maps-${{ github.head_ref || github.run_id }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Find Maps
         id: map_finder
         run: |
-          echo "$(ls -mw0 _maps/*.json)" > maps_output.txt
-          sed -i -e s+_maps/+\"+g -e s+.json+\"+g maps_output.txt
-          echo "Maps: $(cat maps_output.txt)"
-          echo "maps={\"paths\":[$(cat maps_output.txt)]}" >> $GITHUB_OUTPUT
+          python3 - <<'PYTHON'
+          import glob, json, os, re
+          maps = [os.path.splitext(os.path.basename(path))[0] for path in sorted(glob.glob('_maps/*.json'))]
+          if not maps or any(not re.fullmatch(r'[A-Za-z0-9_]+', name) for name in maps):
+              raise SystemExit('Invalid map filenames')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('maps=' + json.dumps({'paths': maps}) + '\n')
+          PYTHON
       - name: Find Alternate Tests
         id: alternate_test_finder
         run: |
@@ -191,7 +182,12 @@ jobs:
         id: max_required_byond_client
         #the regex here does not filter out non-numbers because error messages about no input are less helpful then error messages about bad input (which includes the bad input)
         run: |
-          echo "max_required_byond_client=$(grep -Ev '^[[:blank:]]{0,}#{1,}|^[[:blank:]]{0,}$' .github/max_required_byond_client.txt | tail -n1)" >> $GITHUB_OUTPUT
+          max_client=$(grep -Ev '^[[:blank:]]{0,}#{1,}|^[[:blank:]]{0,}$' .github/max_required_byond_client.txt | tail -n1 | tr -d '\r\n')
+          if [[ ! "$max_client" =~ ^[0-9]+$ ]]; then
+            echo "Invalid max required BYOND client version"
+            exit 1
+          fi
+          echo "max_required_byond_client=$max_client" >> "$GITHUB_OUTPUT"
       - name: Set up BYOND cache
         uses: ./.github/actions/restore_or_install_byond
 

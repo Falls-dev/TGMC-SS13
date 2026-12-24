@@ -7,21 +7,45 @@ on:
       - closed
     branches:
       - master
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Merged pull request number to replay
+        required: true
+        type: number
 permissions:
   contents: write
+  pull-requests: read
 jobs:
   auto_changelog:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.merged == true
+    if: github.event.pull_request.merged == true || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
       - name: Run auto changelog + Discord
-        uses: actions/github-script@v7
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
           CHANGELOG_DISCORD_HOOK: ${{ secrets.CHANGELOG_DISCORD_HOOK }}
         with:
           script: |
+            if (context.eventName === 'workflow_dispatch') {
+              const prNumber = Number(context.payload.inputs.pr_number);
+              if (!Number.isSafeInteger(prNumber) || prNumber < 1) {
+                throw new Error('Invalid pull request number');
+              }
+              const { data: pullRequest } = await github.rest.pulls.get({
+                ...context.repo,
+                pull_number: prNumber,
+              });
+              if (!pullRequest.merged || pullRequest.base.ref !== 'master') {
+                throw new Error('Only merged pull requests targeting master may be replayed');
+              }
+              context.payload.pull_request = pullRequest;
+            }
             const { processAutoChangelog } = await import('${{ github.workspace }}/tools/pull_request_hooks/autoChangelog.js')
             await processAutoChangelog({ github, context })
           github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -99,6 +99,10 @@
 #define CALIBER_ANTIMATTER "antimatter" //BFG
 #define CALIBER_105MM "105mm" //MBT Main Cannon
 
+#define CALIBER_93MM "93mm rocket"
+
+#define CALIBER_98x22 "9.8x22mm"
+
 /// Smart-guns
 #define CALIBER_SG29 "SG-29 rounds"
 #define CALIBER_SG85 "SG-85 rounds"

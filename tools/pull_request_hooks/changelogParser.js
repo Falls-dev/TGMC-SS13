@@ -2,7 +2,7 @@ import * as changelogConfig from "./changelogConfig.js";
 
 const REGEX_CHANGELOG_LINE = /^(\w+): (.+)$/;
 
-const CHANGELOG_KEYS_TO_ENTRY = {};
+const CHANGELOG_KEYS_TO_ENTRY = Object.create(null);
 for (const [types, entry] of changelogConfig.CHANGELOG_ENTRIES) {
 	const entryWithChangelogKey = {
 		...entry,
@@ -42,7 +42,7 @@ function parseChangelogBody(lines, openTag) {
 
 			const entry = CHANGELOG_KEYS_TO_ENTRY[type];
 
-			if (entry.placeholders.includes(description)) {
+			if (!entry || entry.placeholders.includes(description)) {
 				continue;
 			}
 
@@ -64,6 +64,7 @@ function parseChangelogBody(lines, openTag) {
 }
 
 export function parseChangelog(text) {
+	if (typeof text !== "string") return undefined;
 	const lines = text.split("\n").map((line) => line.trim());
 
 	for (let index = 0; index < lines.length; index++) {

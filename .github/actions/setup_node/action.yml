@@ -7,8 +7,7 @@ inputs:
   restore-yarn-cache:
     description: 'If `true`, restores the Yarn cache alongside installing node.'
     required: false
-    type: boolean
-    default: false
+    default: "false"
 
 runs:
   using: composite
@@ -19,7 +18,7 @@ runs:
         source dependencies.sh
         echo "NODE_VERSION_REQUIRED=$NODE_VERSION_LTS" >> $GITHUB_ENV
     - name: Install Node
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
       with:
         node-version: ${{ env.NODE_VERSION_REQUIRED }}
         cache: ${{ fromJSON(inputs.restore-yarn-cache) && 'yarn' || '' }}

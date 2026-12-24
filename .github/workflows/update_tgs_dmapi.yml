@@ -1,47 +1,64 @@
 name: Update TGS DMAPI
-
 on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
-
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: tgs-dmapi-update
+  cancel-in-progress: false
 jobs:
   update-dmapi:
-    runs-on: ubuntu-20.04
-    name: Update the TGS DMAPI
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
     steps:
-    - name: Clone
-      uses: actions/checkout@v3
-
-    - name: Branch
-      run: |
-        git branch -f tgs-dmapi-update
-        git checkout tgs-dmapi-update
-        git reset --hard master
-
-    - name: Apply DMAPI update
-      uses: tgstation/tgs-dmapi-updater@v2
-      with:
-        header-path: 'code/__DEFINES/tgs.dm'
-        library-path: 'code/modules/tgs'
-
-    - name: Commit and Push
-      continue-on-error: true
-      run: |
-        git config user.name tgstation-server
-        git config user.email tgstation-server@users.noreply.github.com
-        git add .
-        git commit -m 'Update TGS DMAPI'
-        git push -f -u origin tgs-dmapi-update
-
-    - name: Create Pull Request
-      uses: repo-sync/pull-request@v2
-      if: ${{ success() }}
-      with:
-        source_branch: "tgs-dmapi-update"
-        destination_branch: "master"
-        pr_title: "Automatic TGS DMAPI Update"
-        pr_body: "This pull request updates the TGS DMAPI to the latest version. Please note any breaking or unimplemented changes before merging."
-        pr_label: "Tools"
-        pr_allow_empty: false
-        github_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Configure update commit identity
+        run: |
+          git config user.name tgstation-server
+          git config user.email tgstation-server@users.noreply.github.com
+      - name: Apply validated DMAPI update
+        run: python3 tools/ci/update_tgs_dmapi.py
+      - name: Commit and push
+        id: update
+        run: |
+          git add -- code/__DEFINES/tgs.dm code/modules/tgs
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'DMAPI is already up to date'
+            exit 0
+          fi
+          git commit -m 'Update TGS DMAPI'
+          update_id=$(git rev-parse HEAD:code/__DEFINES/tgs.dm HEAD:code/modules/tgs | sha256sum | cut -c1-12)
+          branch="tgs-dmapi-update-$update_id"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            echo "Update branch $branch already exists; preserving it"
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Create Pull Request
+        if: steps.update.outputs.changed == 'true'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          UPDATE_BRANCH: ${{ steps.update.outputs.branch }}
+        with:
+          script: |
+            const branch = process.env.UPDATE_BRANCH;
+            if (!/^tgs-dmapi-update-[a-f0-9]{12}$/.test(branch)) throw new Error('Invalid update branch');
+            const { data } = await github.rest.pulls.list({ ...context.repo, state: 'open', base: 'master', head: `${context.repo.owner}:${branch}` });
+            if (data.length) return;
+            try {
+              await github.rest.pulls.create({ ...context.repo, head: branch, base: 'master', title: 'Automatic TGS DMAPI Update', body: 'Updates the TGS DMAPI. Review breaking or unimplemented changes before merging.' });
+            } catch (error) {
+              if (error.status !== 403 || !/not permitted to create or approve pull requests|does not allow GitHub Actions to create/i.test(error.message)) throw error;
+              const link = `https://github.com/${context.repo.owner}/${context.repo.repo}/compare/master...${branch}?expand=1`;
+              core.warning('Organization policy prevents automatic PR creation. The validated update branch has been published.');
+              await core.summary.addLink('Open DMAPI update PR', link).write();
+            }

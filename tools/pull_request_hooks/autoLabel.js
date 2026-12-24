@@ -1,7 +1,7 @@
 import * as autoLabelConfig from './autoLabelConfig.js';
 
 function keyword_to_cl_label() {
-	const keyword_to_cl_label = {};
+	const keyword_to_cl_label = Object.create(null);
 	for (let label in autoLabelConfig.changelog_labels) {
 		for (let keyword of autoLabelConfig.changelog_labels[label].keywords) {
 			keyword_to_cl_label[keyword] = label;
@@ -15,7 +15,7 @@ function check_body_for_labels(body) {
 	const labels_to_add = [];
 
 	// if the body contains a github "fixes #1234" line, add the Fix tag
-	const fix_regex = new RegExp(`(fix[des]*|resolve[sd]*)\s*#\d+`, 'gmi');
+	const fix_regex = /(fix[des]*|resolve[sd]*)\s*#\d+/gmi;
 	if (fix_regex.test(body)) {
 		labels_to_add.push('Fix');
 	}
@@ -23,7 +23,8 @@ function check_body_for_labels(body) {
 	const keywords = keyword_to_cl_label();
 
 	let found_cl = false;
-	for (let line of body.split('\n')) {
+	for (const rawLine of body.split('\n')) {
+		const line = rawLine.trim();
 		if(line.startsWith(':cl:')) {
 			found_cl = true;
 			continue;
@@ -33,10 +34,11 @@ function check_body_for_labels(body) {
 			continue;
 		}
 		// see if the first segment of the line is one of the keywords
-		const found_label = keywords[line.split(':')[0]?.toLowerCase()];
+		const separator = line.indexOf(':');
+		const found_label = separator < 0 ? undefined : keywords[line.slice(0, separator).trim().toLowerCase()];
 		if (found_label) {
 			// don't add a billion tags if they forgot to clear all the default ones
-			const line_text = line.split(':')[1].trim();
+			const line_text = line.slice(separator + 1).trim();
 			const cl_label = autoLabelConfig.changelog_labels[found_label];
 			if (line_text !== cl_label.default_text && line_text !== cl_label.alt_default_text) {
 				labels_to_add.push(found_label);
@@ -65,42 +67,20 @@ function check_title_for_labels(title) {
 	return labels_to_add;
 }
 
-function check_diff_line_for_element(diff, element) {
-	const tag_re = new RegExp(`^diff --git a/${element}/`);
-	return tag_re.test(diff);
-}
-
-// Checks the file diff for labels to add or remove
-async function check_diff_for_labels(diff_url) {
+// Use the authenticated GitHub API and compare the actual file paths.
+async function check_files_for_labels({ github, context, pullNumber }) {
 	const labels_to_add = [];
 	const labels_to_remove = [];
-	try {
-		const diff = await fetch(diff_url);
-		if (diff.ok) {
-			const diff_txt = await diff.text();
-			for (let label in autoLabelConfig.file_labels) {
-				let found = false;
-				const { filepaths, add_only } = autoLabelConfig.file_labels[label];
-				for (let filepath of filepaths) {
-					if(check_diff_line_for_element(diff_txt, filepath)) {
-						found = true;
-						break;
-					}
-				}
-				if (found) {
-					labels_to_add.push(label);
-				}
-				else if (!add_only) {
-					labels_to_remove.push(label);
-				}
-			}
-		}
-		else {
-			console.error(`Failed to fetch diff: ${diff.status} ${diff.statusText}`);
-		}
-	}
-	catch (e) {
-		console.error(e);
+	const files = await github.paginate(github.rest.pulls.listFiles, {
+		...context.repo,
+		pull_number: pullNumber,
+		per_page: 100,
+	});
+	const filenames = files.flatMap(file => [file.filename, file.previous_filename].filter(Boolean));
+	for (const [label, { filepaths, add_only }] of Object.entries(autoLabelConfig.file_labels)) {
+		const found = filenames.some(filename => filepaths.some(path => filename === path || filename.startsWith(`${path}/`)));
+		if (found) labels_to_add.push(label);
+		else if (!add_only) labels_to_remove.push(label);
 	}
 	return { labels_to_add, labels_to_remove };
 }
@@ -112,7 +92,6 @@ export async function get_updated_label_set({ github, context }) {
 	} = context.payload;
 	const {
 		body = '',
-		diff_url,
 		labels = [],
 		mergeable,
 		title = '',
@@ -124,8 +103,8 @@ export async function get_updated_label_set({ github, context }) {
 	}
 
 	// diff is always checked
-	if (diff_url) {
-		const diff_tags = await check_diff_for_labels(diff_url);
+	if (pull_request.number) {
+		const diff_tags = await check_files_for_labels({ github, context, pullNumber: pull_request.number });
 		for (let label of diff_tags.labels_to_add) {
 			updated_labels.add(label);
 		}
@@ -151,10 +130,10 @@ export async function get_updated_label_set({ github, context }) {
 	updated_labels.delete('Test Merge Candidate');
 
 	// update merge conflict label
-	let merge_conflict = mergeable === false;
+	let mergeStatus = mergeable;
 	// null means it was not reported yet
 	// it is not normally included in the payload - a "get" is needed
-	if(mergeable === null){
+	if(mergeable == null){
 		try {
 			let response = await github.rest.pulls.get({
 				owner: context.repo.owner,
@@ -175,14 +154,14 @@ export async function get_updated_label_set({ github, context }) {
 				}
 			}
 
-			merge_conflict = response.data.mergeable === false;
+			mergeStatus = response.data.mergeable;
 		} catch (e) {
 			console.error(e);
 		}
 	}
-	if(merge_conflict){
+	if(mergeStatus === false){
 		updated_labels.add('Merge Conflict');
-	} else {
+	} else if (mergeStatus === true) {
 		updated_labels.delete('Merge Conflict');
 	}
 

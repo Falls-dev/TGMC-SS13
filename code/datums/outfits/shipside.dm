@@ -7,7 +7,7 @@
 	w_uniform = /obj/item/clothing/under/marine/officer/command
 	shoes = /obj/item/clothing/shoes/marinechief/captain
 	gloves = /obj/item/clothing/gloves/marine/techofficer/captain
-	r_pocket = /obj/item/storage/pouch/general/large/command
+	r_pocket = /obj/item/storage/pouch/general/large/command/captain
 	l_pocket = /obj/item/hud_tablet/leadership
 	belt = /obj/item/storage/holster/blade/officer/sabre/full
 	glasses = /obj/item/clothing/glasses/sunglasses/aviator/yellow
@@ -320,6 +320,8 @@
 	id = /obj/item/card/id/sec
 	ears = /obj/item/radio/headset/mainship/mp
 	belt = /obj/item/storage/belt/security/mp
+	r_hand = /obj/item/explosive/grenade/cagenade
+	l_hand = /obj/item/explosive/grenade/cagenade
 	w_uniform = /obj/item/clothing/under/marine/mp
 	shoes = /obj/item/clothing/shoes/jackboots/mp
 	head = /obj/item/clothing/head/beret/sec/mp
