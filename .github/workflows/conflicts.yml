@@ -1,14 +1,36 @@
-name: 'Check for merge conflicts'
+name: Check for merge conflicts
 on:
   push:
-    branches:
-      - master
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  pull-requests: read
+  issues: write
+concurrency:
+  group: merge-conflict-labels
+  cancel-in-progress: true
 jobs:
   triage:
-    runs-on: ubuntu-20.04
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
     steps:
-      - uses: mschilde/auto-label-merge-conflicts@2e8fcc76c6430272ec8bb64fb74ec1592156aa6a
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
-          CONFLICT_LABEL_NAME: 'Merge Conflict'
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WAIT_MS: 8000
+          script: |
+            const label = 'Merge Conflict';
+            const prs = await github.paginate(github.rest.pulls.list, { ...context.repo, state: 'open', base: 'master' });
+            for (const pr of prs) {
+              const { data } = await github.rest.pulls.get({ ...context.repo, pull_number: pr.number });
+              if (data.mergeable === null) {
+                core.info(`PR #${pr.number}: mergeability pending`);
+                continue;
+              }
+              const hasLabel = data.labels.some(item => item.name === label);
+              if (!data.mergeable && !hasLabel) {
+                await github.rest.issues.addLabels({ ...context.repo, issue_number: pr.number, labels: [label] });
+              } else if (data.mergeable && hasLabel) {
+                await github.rest.issues.removeLabel({ ...context.repo, issue_number: pr.number, name: label }).catch(error => {
+                  if (error.status !== 404) throw error;
+                });
+              }
+            }

@@ -42,3 +42,19 @@ const title_pr = {
 };
 const title_label_set = await get_updated_label_set({ github: null, context: { payload: title_pr } });
 assert.ok(title_label_set.includes("Logging"), "Logging label should be added");
+
+// File paths come from the paginated API, not an externally supplied diff URL.
+const fakeGithub = {
+	rest: { pulls: { listFiles: Symbol("listFiles") } },
+	paginate: async () => [
+		{ filename: "README.md" },
+		{ filename: "icons/example.dmi" },
+		{ filename: "code/new.dm", previous_filename: "_maps/old.dmm" },
+	],
+};
+const fileLabels = await get_updated_label_set({
+	github: fakeGithub,
+	context: { repo: { owner: "owner", repo: "repo" }, payload: { action: "synchronize", pull_request: { number: 7, mergeable: true } } },
+});
+assert.ok(fileLabels.includes("Sprites"));
+assert.ok(fileLabels.includes("Mapping"));

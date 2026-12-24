@@ -1,47 +1,59 @@
 name: Update TGS DMAPI
-
 on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
-
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: tgs-dmapi-update
+  cancel-in-progress: false
 jobs:
   update-dmapi:
-    runs-on: ubuntu-20.04
-    name: Update the TGS DMAPI
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
     steps:
-    - name: Clone
-      uses: actions/checkout@v3
-
-    - name: Branch
-      run: |
-        git branch -f tgs-dmapi-update
-        git checkout tgs-dmapi-update
-        git reset --hard master
-
-    - name: Apply DMAPI update
-      uses: tgstation/tgs-dmapi-updater@v2
-      with:
-        header-path: 'code/__DEFINES/tgs.dm'
-        library-path: 'code/modules/tgs'
-
-    - name: Commit and Push
-      continue-on-error: true
-      run: |
-        git config user.name tgstation-server
-        git config user.email tgstation-server@users.noreply.github.com
-        git add .
-        git commit -m 'Update TGS DMAPI'
-        git push -f -u origin tgs-dmapi-update
-
-    - name: Create Pull Request
-      uses: repo-sync/pull-request@v2
-      if: ${{ success() }}
-      with:
-        source_branch: "tgs-dmapi-update"
-        destination_branch: "master"
-        pr_title: "Automatic TGS DMAPI Update"
-        pr_body: "This pull request updates the TGS DMAPI to the latest version. Please note any breaking or unimplemented changes before merging."
-        pr_label: "Tools"
-        pr_allow_empty: false
-        github_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Prepare update branch
+        run: |
+          git config user.name tgstation-server
+          git config user.email tgstation-server@users.noreply.github.com
+          if git show-ref --verify --quiet refs/remotes/origin/tgs-dmapi-update; then
+            git diff --name-only -z origin/master...origin/tgs-dmapi-update | while IFS= read -r -d '' path; do
+              case "$path" in
+                code/__DEFINES/tgs.dm|code/modules/tgs/*) ;;
+                *) echo "Unexpected path in automated update branch"; exit 1 ;;
+              esac
+            done
+            git switch -c tgs-dmapi-update origin/tgs-dmapi-update
+            git merge --no-edit origin/master
+          else
+            git switch -c tgs-dmapi-update origin/master
+          fi
+      - name: Apply validated DMAPI update
+        run: python3 tools/ci/update_tgs_dmapi.py
+      - name: Commit and push
+        id: update
+        run: |
+          git add -- code/__DEFINES/tgs.dm code/modules/tgs
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update TGS DMAPI'
+          fi
+          if git diff --quiet origin/master...HEAD; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git push origin HEAD:refs/heads/tgs-dmapi-update
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Create Pull Request
+        if: steps.update.outputs.changed == 'true'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { data } = await github.rest.pulls.list({ ...context.repo, state: 'open', base: 'master', head: `${context.repo.owner}:tgs-dmapi-update` });
+            if (data.length) return;
+            await github.rest.pulls.create({ ...context.repo, head: 'tgs-dmapi-update', base: 'master', title: 'Automatic TGS DMAPI Update', body: 'Updates the TGS DMAPI. Review breaking or unimplemented changes before merging.' });
