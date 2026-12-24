@@ -51,6 +51,9 @@
 
 	),
 		"Снайперские винтовки" = list(
+			/obj/item/weapon/gun/rifle/dragoon = -1,
+			/obj/item/ammo_magazine/rifle/boltclip/dragoon = -1,
+			/obj/item/ammo_magazine/rifle/boltclip/dragoon/pox = -1,
 			/obj/item/weapon/gun/rifle/dmr37 = -1,
 			/obj/item/ammo_magazine/rifle/dmr37 = -1,
 			/obj/item/weapon/gun/rifle/br64 = -1,
@@ -61,6 +64,8 @@
 			/obj/item/ammo_magazine/sniper/svd = -1,
 		),
 		"Энергетическое" = list(
+			/obj/item/weapon/gun/rifle/plasma_dmr = 2,
+			/obj/item/ammo_magazine/rifle/plasma_dmr = -1,
 			/obj/item/cell/lasgun/lasrifle = -1,
 			/obj/item/cell/lasgun/volkite/powerpack/marine = -1,
 			/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_rifle = -1,
