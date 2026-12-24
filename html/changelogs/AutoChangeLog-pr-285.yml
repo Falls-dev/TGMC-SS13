@@ -1,0 +1,4 @@
+author: "SanecMan"
+delete-after: True
+changes:
+  - refactor: "E-50 теперь лазерная пушка на батарейке от лазгана - жрёт 150 энергии за выстрел и бьёт больно"
