@@ -18,7 +18,7 @@ jobs:
       - name: Send Discord notification
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK || secrets.CHANGELOG_DISCORD_HOOK }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
           script: |
             let pr = context.payload.pull_request;
@@ -30,11 +30,10 @@ jobs:
               if (pr.state !== 'open') throw new Error('Expected an open PR');
               action = 'opened';
             }
-            if (['FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR'].includes(pr.author_association)) return;
             const webhook = process.env.DISCORD_WEBHOOK;
             if (!webhook) throw new Error('Discord webhook is not configured');
             const status = pr.merged ? 'merged' : action;
-            const content = `PR #${pr.number} — ${status} | ${pr.user.login}\n${pr.title}\n${pr.html_url}`;
+            const content = `PR #${pr.number} - ${status} | ${pr.user.login}\n${pr.title}\n${pr.html_url}`;
             const response = await fetch(webhook, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
