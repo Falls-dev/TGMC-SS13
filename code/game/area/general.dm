@@ -761,6 +761,7 @@
 /area/holodeck
 	name = "Abandoned Holodeck"
 	icon_state = "Holodeck"
+	weather_outside = FALSE
 	static_lighting = FALSE
 	base_lighting_alpha = 255
 	always_unpowered = TRUE
@@ -1039,6 +1040,7 @@
 /area/security/nuke_storage
 	name = "Abandoned Vault"
 	icon_state = "nuke_storage"
+	weather_outside = FALSE
 
 /area/security/checkpoint
 	name = "Abandoned Security Checkpoint"
@@ -1279,6 +1281,7 @@
 /area/ai_monitored/storage/eva
 	name = "EVA Storage"
 	icon_state = "eva"
+	weather_outside = FALSE
 
 /area/ai_monitored/storage/secure
 	name = "Secure Storage"

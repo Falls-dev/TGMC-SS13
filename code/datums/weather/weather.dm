@@ -117,7 +117,8 @@
 	addtimer(CALLBACK(src, PROC_REF(start)), telegraph_duration)
 
 /datum/weather/proc/can_affect_area(area/target_area)
-	return (!protect_indoors || target_area.outside) && (target_area.z in impacted_z_levels)
+	var/outside_for_weather = isnull(target_area.weather_outside) ? target_area.outside : target_area.weather_outside
+	return (!protect_indoors || outside_for_weather) && (target_area.z in impacted_z_levels)
 
 /**
  * Starts the actual weather and effects from it

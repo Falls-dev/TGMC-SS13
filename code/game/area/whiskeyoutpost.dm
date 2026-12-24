@@ -19,18 +19,22 @@
 /area/whiskey_outpost/outside/north
 	name = "Whiskey Outpost North"
 	icon_state = "north"
+	weather_outside = TRUE
 
 /area/whiskey_outpost/outside/west
 	name = "Whiskey Outpost West"
 	icon_state = "west"
+	weather_outside = TRUE
 
 /area/whiskey_outpost/outside/east
 	name = "Whiskey Outpost East"
 	icon_state = "east"
+	weather_outside = TRUE
 
 /area/whiskey_outpost/outside/south
 	name = "Whiskey Outpost South"
 	icon_state = "south"
+	weather_outside = TRUE
 
 /area/whiskey_outpost/outside/rock
 	name = "Enclosed Area"

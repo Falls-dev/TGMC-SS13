@@ -55,6 +55,8 @@
 	var/fake_zlevel
 	///Is this area considered inside or outside
 	var/outside = TRUE
+	///Optional override of outside for weather that protects indoor areas.
+	var/weather_outside
 
 	var/area_flags = NONE
 	///Cameras in this area
