@@ -2618,5 +2618,6 @@
 #include "interface\fonts\tiny_unicode.dm"
 #include "code\game\objects\structures\rappel_system.dm"
 #include "code\modules\projectiles\guns\erp_sentries.dm"
+#include "code\modules\projectiles\guns\erp_imports.dm"
 #include "interface\fonts\vcr_osd_mono.dm"
 // END_INCLUDE
