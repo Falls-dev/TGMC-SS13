@@ -137,7 +137,7 @@ export async function postChangelogToDiscord(webhookUrl, content) {
 				"Content-Type": "application/json",
 				"User-Agent": "TGMC-autoChangelog-discord",
 			},
-			body: JSON.stringify({ content: messages[index] }),
+			body: JSON.stringify({ content: messages[index], allowed_mentions: { parse: [] } }),
 		});
 
 		if (!response.ok) {
