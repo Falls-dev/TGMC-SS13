@@ -7,9 +7,9 @@
 	contains = list(/obj/item/weapon/gun/energy/lasgun/lasrifle/tesla)
 	cost = 600
 
-/datum/supply_packs/weapons/e50
-	name = "E-50 laser emitter"
-	contains = list(/obj/item/weapon/gun/energy/lasgun/lasrifle/e50)
+/datum/supply_packs/weapons/beam_cannon
+	name = "E-50 Beam Cannon"
+	contains = list(/obj/item/weapon/gun/energy/beam_cannon)
 	cost = 400
 
 /datum/supply_packs/weapons/tx55
