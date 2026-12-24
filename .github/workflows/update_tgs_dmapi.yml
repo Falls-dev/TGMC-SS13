@@ -18,42 +18,47 @@ jobs:
         with:
           ref: master
           fetch-depth: 0
-      - name: Prepare update branch
+      - name: Configure update commit identity
         run: |
           git config user.name tgstation-server
           git config user.email tgstation-server@users.noreply.github.com
-          if git show-ref --verify --quiet refs/remotes/origin/tgs-dmapi-update; then
-            git diff --name-only -z origin/master...origin/tgs-dmapi-update | while IFS= read -r -d '' path; do
-              case "$path" in
-                code/__DEFINES/tgs.dm|code/modules/tgs/*) ;;
-                *) echo "Unexpected path in automated update branch"; exit 1 ;;
-              esac
-            done
-            git switch -c tgs-dmapi-update origin/tgs-dmapi-update
-            git merge --no-edit origin/master
-          else
-            git switch -c tgs-dmapi-update origin/master
-          fi
       - name: Apply validated DMAPI update
         run: python3 tools/ci/update_tgs_dmapi.py
       - name: Commit and push
         id: update
         run: |
           git add -- code/__DEFINES/tgs.dm code/modules/tgs
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update TGS DMAPI'
-          fi
-          if git diff --quiet origin/master...HEAD; then
+          if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'DMAPI is already up to date'
             exit 0
           fi
-          git push origin HEAD:refs/heads/tgs-dmapi-update
+          git commit -m 'Update TGS DMAPI'
+          update_id=$(git rev-parse HEAD:code/__DEFINES/tgs.dm HEAD:code/modules/tgs | sha256sum | cut -c1-12)
+          branch="tgs-dmapi-update-$update_id"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            echo "Update branch $branch already exists; preserving it"
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Create Pull Request
         if: steps.update.outputs.changed == 'true'
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          UPDATE_BRANCH: ${{ steps.update.outputs.branch }}
         with:
           script: |
-            const { data } = await github.rest.pulls.list({ ...context.repo, state: 'open', base: 'master', head: `${context.repo.owner}:tgs-dmapi-update` });
+            const branch = process.env.UPDATE_BRANCH;
+            if (!/^tgs-dmapi-update-[a-f0-9]{12}$/.test(branch)) throw new Error('Invalid update branch');
+            const { data } = await github.rest.pulls.list({ ...context.repo, state: 'open', base: 'master', head: `${context.repo.owner}:${branch}` });
             if (data.length) return;
-            await github.rest.pulls.create({ ...context.repo, head: 'tgs-dmapi-update', base: 'master', title: 'Automatic TGS DMAPI Update', body: 'Updates the TGS DMAPI. Review breaking or unimplemented changes before merging.' });
+            try {
+              await github.rest.pulls.create({ ...context.repo, head: branch, base: 'master', title: 'Automatic TGS DMAPI Update', body: 'Updates the TGS DMAPI. Review breaking or unimplemented changes before merging.' });
+            } catch (error) {
+              if (error.status !== 403 || !/not permitted to create or approve pull requests|does not allow GitHub Actions to create/i.test(error.message)) throw error;
+              const link = `https://github.com/${context.repo.owner}/${context.repo.repo}/compare/master...${branch}?expand=1`;
+              core.warning('Organization policy prevents automatic PR creation. The validated update branch has been published.');
+              await core.summary.addLink('Open DMAPI update PR', link).write();
+            }

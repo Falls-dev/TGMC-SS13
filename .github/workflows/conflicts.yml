@@ -4,7 +4,7 @@ on:
     branches: [master]
   workflow_dispatch:
 permissions:
-  pull-requests: read
+  pull-requests: write
   issues: write
 concurrency:
   group: merge-conflict-labels
