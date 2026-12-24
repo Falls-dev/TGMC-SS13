@@ -1026,6 +1026,7 @@
 #include "code\game\objects\items\explosives\grenades\flare.dm"
 #include "code\game\objects\items\explosives\grenades\flashbang.dm"
 #include "code\game\objects\items\explosives\grenades\grenade.dm"
+#include "code\game\objects\items\explosives\grenades\erp_grenades.dm"
 #include "code\game\objects\items\explosives\grenades\incendiary.dm"
 #include "code\game\objects\items\explosives\grenades\radiation.dm"
 #include "code\game\objects\items\explosives\grenades\smoke.dm"
