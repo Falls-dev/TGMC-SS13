@@ -131,7 +131,7 @@
 
 /obj/vehicle/unmanned/droid/ripley
 	name = "XN-27-C cargo droid"
-	desc = "A cargo droid, rigged with experimental technology to allow AI control. The claw is not standard and cannot grasp warheads."
+	desc = "A cargo droid, rigged with experimental technology to allow AI control. The claw can transport orbital warheads and solid fuel."
 	icon = 'icons/obj/powerloader.dmi'
 	icon_state = "ai_powerloader"
 	move_delay = 7
@@ -168,7 +168,9 @@
 		return
 	if(ismob(clamptarget) || isvehicle(clamptarget) ||  isturf(clamptarget) || istype(clamptarget, /obj/machinery/nuclearbomb))
 		return
-	if(!Adjacent(target) || clamptarget.anchored == TRUE)
+	if(!Adjacent(target))
+		return
+	if(clamptarget.anchored && !(istype(clamptarget, /obj/structure/ob_ammo) && isturf(clamptarget.loc)))
 		return
 	if(locate(/mob) in clamptarget.contents) //keep the droid from loading people or mobs in its cargo
 		to_chat(user, "[icon2html(src, user)][span_notice("[target] contains a living organism, cannot load.")]")
