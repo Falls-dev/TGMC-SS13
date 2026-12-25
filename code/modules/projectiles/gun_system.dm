@@ -1686,6 +1686,9 @@
 //----------------------------------------------------------
 
 /obj/item/weapon/gun/proc/able_to_fire(mob/user)
+	if(istype(get_area(user), /area/mainship/petrel))
+		balloon_alert(user, "safe zone")
+		return FALSE
 	if(!user || user.incapacitated()  || user.lying_angle || !isturf(user.loc))
 		return
 	if(HAS_TRAIT(user, TRAIT_KNIGHT))

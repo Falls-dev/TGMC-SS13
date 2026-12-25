@@ -9,6 +9,7 @@ import {
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
+import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -27,6 +28,7 @@ type Department = {
 };
 
 type Data = {
+  extraction: BooleanLike;
   departments_static: Record<string, Department>;
   departments: Record<string, Department>;
   shuttle_status: string | null;
@@ -181,6 +183,100 @@ function DepartmentEntry(props: DepartmentEntryProps) {
   );
 }
 
+const crews = [
+  {
+    name: 'Kestrel',
+    role: 'Engineer',
+    color: '#86cafa',
+    image: 'raid_kestrel.png',
+  },
+  { name: 'Jackal', role: 'Medic', color: '#ffad80', image: 'raid_jackal.png' },
+];
+
+function CrewSelection({
+  departments,
+}: {
+  departments: Record<string, Department>;
+}) {
+  const { act, data } = useBackend<Data>();
+  const jobs = Object.assign(
+    {},
+    ...Object.values(departments).map((d) => d.jobs),
+  );
+  return (
+    <Window width={580} height={390}>
+      <Window.Content scrollable>
+        <Section
+          title="Extraction · Choose your crew"
+          buttons={`Big Red · ${data.round_duration}`}
+        >
+          <Box mb={1} color="label">
+            Your crew stays the same for the rest of the round.
+          </Box>
+          {data.shuttle_status && (
+            <NoticeBox danger>{data.shuttle_status}</NoticeBox>
+          )}
+          <Stack justify="center">
+            {crews.map(({ name, role, color, image }) => {
+              const job: Job | undefined = jobs[`${name} Raider`];
+              const reason =
+                data.shuttle_status ||
+                job?.unavailable_reason ||
+                (!job?.ref && 'Unavailable');
+              return (
+                <Stack.Item key={name}>
+                  <Button
+                    disabled={!!reason}
+                    tooltip={reason || job?.duty}
+                    tooltipPosition="bottom"
+                    onClick={() =>
+                      job?.ref && !reason && act('select_job', { job: job.ref })
+                    }
+                    style={{
+                      width: '252px',
+                      height: '252px',
+                      padding: 0,
+                      border: `2px solid ${reason ? '#68717a' : color}`,
+                      backgroundImage: `linear-gradient(transparent 44%, rgba(5,12,18,0.96) 95%), url("${resolveAsset(image)}")`,
+                      backgroundSize: 'cover',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'flex-end',
+                      alignItems: 'stretch',
+                      textAlign: 'left',
+                    }}
+                  >
+                    <Box
+                      mx={1.5}
+                      bold
+                      fontSize="2rem"
+                      lineHeight={1.2}
+                      color={color}
+                    >
+                      {name.toUpperCase()}
+                    </Box>
+                    <Box mx={1.5} mb={1} color="white" fontSize="1.1rem">
+                      {role} · {job?.position_label ?? '–'} assigned
+                    </Box>
+                  </Button>
+                  <Box
+                    width="252px"
+                    textAlign="center"
+                    mt={0.5}
+                    color={reason ? 'average' : color}
+                  >
+                    {reason || `Join ${name}`}
+                  </Box>
+                </Stack.Item>
+              );
+            })}
+          </Stack>
+        </Section>
+      </Window.Content>
+    </Window>
+  );
+}
+
 export function JobSelection(props) {
   const { data } = useBackend<Data>();
   if (!data?.departments_static) {
@@ -191,6 +287,9 @@ export function JobSelection(props) {
     data.departments_static,
     data.departments || {},
   );
+  if (data.extraction) {
+    return <CrewSelection departments={departments} />;
+  }
   const {
     shuttle_status,
     round_duration,
