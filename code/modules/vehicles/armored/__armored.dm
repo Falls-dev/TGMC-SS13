@@ -218,14 +218,13 @@
 /obj/vehicle/sealed/armored/update_overlays()
 	. = ..()
 	if(secondary_weapon_overlay)
+		secondary_weapon_overlay.icon_state = "[secondary_weapon.icon_state]_[dir]"
 		. += secondary_weapon_overlay
 
 /obj/vehicle/sealed/armored/setDir(newdir)
 	. = ..()
 	if(secondary_weapon_overlay)
-		cut_overlay(secondary_weapon_overlay)
-		secondary_weapon_overlay.icon_state = secondary_weapon.icon_state + "_" + "[newdir]"
-		add_overlay(secondary_weapon_overlay)
+		update_appearance(UPDATE_OVERLAYS)
 
 /obj/vehicle/sealed/armored/examine(mob/user)
 	. = ..()

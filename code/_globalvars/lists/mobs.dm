@@ -99,6 +99,8 @@ GLOBAL_LIST_INIT(all_xeno_types, list(
 	/mob/living/carbon/xenomorph/queen/primordial,
 	/mob/living/carbon/xenomorph/king,
 	/mob/living/carbon/xenomorph/king/primordial,
+	/mob/living/carbon/xenomorph/king/conqueror,
+	/mob/living/carbon/xenomorph/king/conqueror/primordial,
 	/mob/living/carbon/xenomorph/ravager,
 	/mob/living/carbon/xenomorph/ravager/primordial,
 	/mob/living/carbon/xenomorph/praetorian,
@@ -110,6 +112,8 @@ GLOBAL_LIST_INIT(all_xeno_types, list(
 	/mob/living/carbon/xenomorph/predalien,
 	/mob/living/carbon/xenomorph/boiler,
 	/mob/living/carbon/xenomorph/boiler/primordial,
+	/mob/living/carbon/xenomorph/boiler/sizzler,
+	/mob/living/carbon/xenomorph/boiler/sizzler/primordial,
 	/mob/living/carbon/xenomorph/defiler,
 	/mob/living/carbon/xenomorph/defiler/primordial,
 	/mob/living/carbon/xenomorph/crusher,
@@ -179,6 +183,7 @@ GLOBAL_LIST_INIT(xeno_types_tier_four, list(
 	/datum/xeno_caste/shrike,
 	/datum/xeno_caste/queen,
 	/datum/xeno_caste/king,
+	/datum/xeno_caste/dragon,
 ))
 
 GLOBAL_LIST_INIT_TYPED(hive_datums, /datum/hive_status, init_hive_datum_list()) // init by make_datum_references_lists()

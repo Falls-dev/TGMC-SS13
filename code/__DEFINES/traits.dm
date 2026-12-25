@@ -116,6 +116,9 @@
 #define VALHALLA_TRAIT "valhalla"
 #define WEIGHTBENCH_TRAIT "weightbench"
 #define BOILER_ROOTED_TRAIT "boiler_rooted"
+#define CONQUEROR_ABILITY_TRAIT "conqueror_ability_trait"
+#define CONQUEROR_ENDURANCE_TRAIT "conqueror_endurance_trait"
+#define CONQUEROR_OBLITERATION_TRAIT "conqueror_obliteration_trait"
 #define STRAPPABLE_ITEM_TRAIT "strappable_item"
 #define MOUNTED_TRAIT "mounted"
 #define VALI_TRAIT "vali"
@@ -128,6 +131,7 @@
 #define TRAIT_DWARF "dwarf"
 #define MOVEMENT_SWAP_TRAIT "movement_swap_trait"
 #define MANIFESTED_TRAIT "manifested_trait"
+#define BIGBIKE_TRAIT "bigbike_trait"
 #define HOVERBIKE_TRAIT "hoverbike_trait"
 #define MUTATION_TRAIT "mutation_trait"
 /// This trait comes from when a mob is currently typing.
@@ -336,3 +340,6 @@ GLOBAL_LIST_INIT(traits_to_pass_flags, list(
 	TRAIT_PASS_WALKOVER = PASS_WALKOVER,
 	TRAIT_PASS_TANK = PASS_TANK,
 ))
+
+/// Prevents firearm and grenade use while the Magni module is worn.
+#define TRAIT_KNIGHT "knight"

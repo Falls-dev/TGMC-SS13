@@ -32,8 +32,7 @@ const PREFIX_EMOJI = {
 	experiment: "⚠️",
 };
 
-const safeYml = (string) =>
-	string.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+const safeYml = (string) => JSON.stringify(String(string)).slice(1, -1);
 
 export function changelogToYml(changelog, login) {
 	const author = changelog.author || login;
@@ -137,7 +136,7 @@ export async function postChangelogToDiscord(webhookUrl, content) {
 				"Content-Type": "application/json",
 				"User-Agent": "TGMC-autoChangelog-discord",
 			},
-			body: JSON.stringify({ content: messages[index] }),
+			body: JSON.stringify({ content: messages[index], allowed_mentions: { parse: [] } }),
 		});
 
 		if (!response.ok) {

@@ -20,6 +20,7 @@
 		/obj/item/ammo_magazine/tank/ltb_cannon/heavy,
 		/obj/item/ammo_magazine/tank/ltb_cannon/apfds,
 		/obj/item/ammo_magazine/tank/ltb_cannon/canister,
+		/obj/item/ammo_magazine/tank/ltb_cannon/canister/incendiary,
 		/obj/item/ammo_magazine/tank/tank_glauncher,
 	)
 	///current tracked target for fire(), updated when user drags
@@ -199,10 +200,9 @@
 	else if(chassis.turret_overlay)
 		chassis.turret_overlay.secondary_overlay?.dir = get_cardinal_dir(chassis, current_target)
 		chassis.turret_overlay.update_appearance(UPDATE_OVERLAYS)
-	else
-		chassis.cut_overlay(chassis.secondary_weapon_overlay)
-		chassis.secondary_weapon_overlay?.dir = get_cardinal_dir(chassis, current_target)
-		chassis.add_overlay(chassis.secondary_weapon_overlay)
+	else if(chassis.secondary_weapon_overlay)
+		chassis.secondary_weapon_overlay.dir = get_cardinal_dir(chassis, current_target)
+		chassis.update_appearance(UPDATE_OVERLAYS)
 
 	do_fire(source_turf)
 	// if we have a interior fire sound and an interior area we use this instead to make the breech play a sound

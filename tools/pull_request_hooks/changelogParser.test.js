@@ -70,3 +70,9 @@ const arbitraryTextChangelog = parseChangelog(`
 `);
 
 assert.equal(arbitraryTextChangelog.changes.length, 0);
+
+// Untrusted PR content must not crash the automation.
+assert.equal(parseChangelog(null), undefined);
+const unknownKeyword = parseChangelog(":cl:\nconstructor: invalid\nadd: valid\n/:cl:");
+assert.equal(unknownKeyword.changes.length, 1);
+assert.equal(unknownKeyword.changes[0].description, "valid");
