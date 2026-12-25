@@ -6,11 +6,9 @@ inputs:
   major:
     description: "The major BYOND version to install. Defaults to the BYOND_MAJOR specified in `dependencies.sh`."
     required: false
-    type: string
   minor:
     description: "The minor BYOND version to install. Defaults to the BYOND_MINOR specified in `dependencies.sh`."
     required: false
-    type: string
 
 runs:
   using: composite
@@ -18,9 +16,16 @@ runs:
     - name: Configure BYOND version from inputs
       if: ${{ inputs.major }}
       shell: bash
+      env:
+        REQUESTED_BYOND_MAJOR: ${{ inputs.major }}
+        REQUESTED_BYOND_MINOR: ${{ inputs.minor }}
       run: |
-        echo "BYOND_MAJOR=${{ inputs.major }}" >> $GITHUB_ENV
-        echo "BYOND_MINOR=${{ inputs.minor }}" >> $GITHUB_ENV
+        if [[ ! "$REQUESTED_BYOND_MAJOR" =~ ^[0-9]+$ || ! "$REQUESTED_BYOND_MINOR" =~ ^[0-9]+$ ]]; then
+          echo "Invalid BYOND version"
+          exit 1
+        fi
+        echo "BYOND_MAJOR=$REQUESTED_BYOND_MAJOR" >> "$GITHUB_ENV"
+        echo "BYOND_MINOR=$REQUESTED_BYOND_MINOR" >> "$GITHUB_ENV"
     - name: Configure BYOND version from dependencies.sh
       if: ${{ !inputs.major }}
       shell: bash
@@ -35,7 +40,7 @@ runs:
     # is cancelled, we already have a cache to restore from.
     - name: Restore BYOND cache
       id: restore_byond_cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
         path: ~/BYOND
         key: ${{ runner.os }}-byond-${{ env.BYOND_MAJOR }}-${{ env.BYOND_MINOR }}
@@ -45,7 +50,7 @@ runs:
       run: bash tools/ci/install_byond.sh
     - name: Save BYOND cache
       if: ${{ !steps.restore_byond_cache.outputs.cache-hit }}
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
         path: ~/BYOND
         key: ${{ steps.restore_byond_cache.outputs.cache-primary-key }}

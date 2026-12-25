@@ -1,6 +1,6 @@
 import fs from "fs";
 
-const REGEX_COMMENT = /<!--.+?-->/g;
+const REGEX_COMMENT = /<!--[\s\S]+?-->/g;
 
 // Make sure we only remove default comments
 const comments = [];

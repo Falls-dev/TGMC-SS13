@@ -14,9 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     concurrency: gen-docs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Setup cache
-        uses: actions/cache@v4
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/SpacemanDMM
           key: ${{ runner.os }}-spacemandmm-${{ secrets.CACHE_PURGE_KEY }}
@@ -29,8 +31,9 @@ jobs:
       - name: Add client storage iframe
         run: cp tgui/public/iframe.html dmdoc/iframe.html
       - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
           clean: true
           single-commit: true

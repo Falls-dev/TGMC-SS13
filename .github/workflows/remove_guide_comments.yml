@@ -1,18 +1,32 @@
-# Removes guide comments from PRs when opened, so that when we merge them
-# and reuse the pull request description, the clutter is not left behind
+# Removes default template guide comments from the PR body.
 name: Remove guide comments
 on:
   pull_request_target:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open PR number to clean
+        required: true
+        type: number
+permissions:
+  contents: read
+  pull-requests: write
 jobs:
   remove_guide_comments:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v3
-    - name: Remove guide comments
-      uses: actions/github-script@v6
-      with:
-        script: |
-          const { removeGuideComments } = await import('${{ github.workspace }}/tools/pull_request_hooks/removeGuideComments.js')
-          await removeGuideComments({ github, context })
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { removeGuideComments } = await import('${{ github.workspace }}/tools/pull_request_hooks/removeGuideComments.js');
+            const number = context.eventName === 'workflow_dispatch' ? Number(context.payload.inputs.pr_number) : context.payload.pull_request.number;
+            if (!Number.isSafeInteger(number) || number < 1) throw new Error('Invalid PR number');
+            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: number });
+            if (pr.state !== 'open') return;
+            await removeGuideComments({ github, context: { repo: context.repo, payload: { pull_request: pr } } });

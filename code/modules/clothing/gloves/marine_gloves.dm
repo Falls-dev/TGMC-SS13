@@ -178,6 +178,11 @@
 	name = "security combat gloves"
 	desc = "Standard issue military police tactical gloves. It reads: 'knit by Marine Widows Association'."
 	soft_armor = list(MELEE = 15, BULLET = 80, LASER = 80, ENERGY = 0, BOMB = 0, BIO = 90, FIRE = 0, ACID = 0)
+
+/obj/item/clothing/gloves/marine/specialist/tdf
+	icon_state = "armored_tdf"
+	worn_icon_state = "armored_tdf"
+
 /obj/item/clothing/gloves/marine/veteran/pmc/commando/dedmoroz
 	name = "\improper reindeer gloves"
 	desc = "A pair of wooly insulated gloves worn exclusively by Santa Claus."

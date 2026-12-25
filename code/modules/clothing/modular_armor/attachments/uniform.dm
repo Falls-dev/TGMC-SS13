@@ -29,9 +29,9 @@
 
 /obj/item/armor_module/storage/uniform/white_vest
 	name = "white webbing vest"
-	desc = "A clean white Nylon vest with large pockets specially designed for medical supplies"
+	desc = "A clean white Nylon vest with large pockets for general equipment"
 	icon_state = "vest_white"
-	storage_type = /datum/storage/internal/white_vest
+	storage_type = /datum/storage/internal/vest
 
 /obj/item/armor_module/storage/uniform/surgery_webbing
 	name = "surgical webbing"
@@ -95,3 +95,17 @@
 	desc = "A handgun holster. Made of expensive leather."
 	icon_state = "holster"
 	worn_icon_state = "holster_low"
+
+/obj/item/armor_module/storage/uniform/black_vest/sling
+	name = "black sling pouch"
+	icon_state = "webbing"
+	color = COLOR_ALMOST_BLACK
+
+/obj/item/armor_module/storage/uniform/brown_vest/sling
+	name = "brown sling pouch"
+	icon_state = "webbing"
+
+/obj/item/armor_module/storage/uniform/white_vest/sling
+	name = "white sling pouch"
+	icon_state = "webbing"
+	color = COLOR_SILVER
