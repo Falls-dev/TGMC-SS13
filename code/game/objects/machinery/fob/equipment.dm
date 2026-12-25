@@ -11,25 +11,37 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 /obj/machinery/fob/equipment/Initialize(mapload)
 	. = ..()
 	RegisterSignal(SSdcs, COMSIG_GLOB_FOB_POWER, PROC_REF(refresh_grid))
-	RegisterSignal(src, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(refresh_grid))
+	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(refresh_grid))
 	refresh_grid()
 
 /obj/machinery/fob/equipment/proc/refresh_grid()
 	SIGNAL_HANDLER
-	grid_powered = anchored && !(machine_stat & BROKEN) && isturf(loc) && !isnull(fob_power_source(z, allow_standby = accepts_standby))
+	grid_powered = anchored && !(machine_stat & BROKEN) && isturf(loc) && !isnull(fob_power_source(src, allow_standby = accepts_standby))
 	update_icon()
 
-/obj/machinery/fob/equipment/proc/can_toggle_deployment()
-	return isturf(loc) && (anchored || (is_ground_level(z) && !isdropshiparea(get_area(src))))
+/obj/machinery/fob/equipment/on_critical_change()
+	refresh_grid()
 
-/obj/machinery/fob/equipment/wrench_act(mob/living/user, obj/item/tool)
+/obj/machinery/fob/proc/can_toggle_deployment()
+	return !repair_step && isturf(loc) && (anchored || (is_ground_level(z) && !isdropshiparea(get_area(src))))
+
+/// Shared wrench action for deployable equipment and backup generators.
+/obj/machinery/fob/proc/toggle_deployment(mob/living/user, obj/item/tool)
+	if(repair_step)
+		balloon_alert(user, "repair first")
+		return FALSE
 	if(!can_toggle_deployment())
 		balloon_alert(user, "deploy on the ground outside the dropship")
-		return TRUE
+		return FALSE
 	var/was_anchored = anchored
 	balloon_alert(user, anchored ? "packing up..." : "deploying...")
-	if(tool.use_tool(src, user, 5 SECONDS, volume = 25, user_display = BUSY_ICON_BUILD) && anchored == was_anchored && can_toggle_deployment())
-		setAnchored(!anchored)
+	if(!tool.use_tool(src, user, 5 SECONDS, volume = 25, user_display = BUSY_ICON_BUILD) || anchored != was_anchored || !can_toggle_deployment())
+		return FALSE
+	setAnchored(!anchored)
+	return TRUE
+
+/obj/machinery/fob/equipment/wrench_act(mob/living/user, obj/item/tool)
+	if(toggle_deployment(user, tool))
 		refresh_grid()
 	return TRUE
 
@@ -51,40 +63,21 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	. = ..()
 	icon_state = anchored ? (grid_powered ? "floodlight" : "floodlight_off") : initial(icon_state)
 
-/obj/machinery/fob/equipment/terminal
-	name = "UE-09 service terminal"
-	desc = "Displays the status of the ADS grid. Deploy with a wrench."
-	icon = 'icons/obj/machines/fob/service_terminal.dmi'
-	icon_state = "terminal_undeployed"
-
-/obj/machinery/fob/equipment/terminal/update_icon_state()
-	. = ..()
-	icon_state = anchored ? (grid_powered ? "terminal" : "terminal_off") : initial(icon_state)
-
-/obj/machinery/fob/equipment/terminal/attack_hand(mob/living/user)
-	if(!anchored)
-		balloon_alert(user, "deploy with a wrench")
-		return
-	var/obj/machinery/fob/source/supply = fob_power_source(z, TRUE)
-	if(!supply)
-		to_chat(user, span_warning("The ADS grid is offline."))
-		return
-	if(supply.startup_timer)
-		to_chat(user, span_notice("[supply] starts in [DisplayTimeText(timeleft(supply.startup_timer))]."))
-	if(supply.shutdown_timer)
-		to_chat(user, span_warning("[supply] has [DisplayTimeText(timeleft(supply.shutdown_timer))] of power remaining."))
-	else if(supply.online)
-		to_chat(user, span_notice("[supply] online. All systems nominal."))
-
 /obj/machinery/fob/equipment/sensor
 	name = "UE-04 grid sensor"
-	desc = "Reports visible xenomorphs within seven tiles to ADS rocket platforms. Fold with a wrench."
+	desc = "A blast-proof sensor that reports visible xenomorphs within seven tiles to ADS rocket platforms. Fold with a wrench."
 	icon = 'icons/obj/machines/fob/sensor.dmi'
 	icon_state = "sensor"
 	anchored = TRUE
 	density = FALSE
 	max_integrity = 160
 	resistance_flags = XENO_DAMAGEABLE
+
+// Rockets can detonate directly on their tracking sensor. Ignore blasts even with armor penetration.
+/obj/machinery/fob/equipment/sensor/take_damage(damage_amount, damage_type = BRUTE, damage_flag = null, effects = TRUE, attack_dir, armour_penetration = 0, mob/living/blame_mob)
+	if(damage_flag == BOMB)
+		return 0
+	return ..()
 
 /obj/machinery/fob/equipment/sensor/refresh_grid()
 	. = ..()
@@ -131,8 +124,13 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	desc = "Activate in hand to deploy one fence on the tile in front of you."
 	icon = 'icons/obj/machines/fob/electric_fence.dmi'
 	icon_state = "fence_stack"
+	w_class = WEIGHT_CLASS_NORMAL
 	max_amount = 10
 	merge_type = /obj/item/stack/fob_fence
+
+// Even one folded fence takes up a medium slot.
+/obj/item/stack/fob_fence/update_weight()
+	return
 
 /obj/item/stack/fob_fence/full
 	amount = 10
@@ -158,23 +156,31 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/structure/fence/fob
 	name = "UE-02 electric fence"
-	desc = "Electrified while the ADS grid is online. Use wirecutters when offline to fold it."
+	desc = "An engineer can fold this fence with wirecutters. Insulated gloves are required while the fence is live."
 	icon = 'icons/obj/machines/fob/electric_fence.dmi'
 	icon_state = "fence0_off"
 	chance_to_break = 0
+	max_integrity = 300
+	soft_armor = list(MELEE = 10, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 50, BIO = 0, FIRE = 0, ACID = 0)
 	resistance_flags = UNACIDABLE|XENO_DAMAGEABLE
-	//powered sections repel attacks instead of taking damage.
+	/// Live sections shock attackers even when the hit breaks the fence.
 	var/electrified = FALSE
+
+/obj/structure/fence/fob/examine(mob/user)
+	. = ..()
+	. += "Integrity: [obj_integrity]/[max_integrity]."
+	if(electrified)
+		. += span_warning("The fence is live. Striking it will shock and stagger you.")
 
 /obj/structure/fence/fob/Initialize(mapload)
 	. = ..()
 	RegisterSignal(SSdcs, COMSIG_GLOB_FOB_POWER, PROC_REF(refresh_grid))
-	RegisterSignal(src, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(refresh_grid))
+	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(refresh_grid))
 	refresh_grid()
 
 /obj/structure/fence/fob/proc/refresh_grid()
 	SIGNAL_HANDLER
-	electrified = !isnull(fob_power_source(z, allow_standby = TRUE))
+	electrified = !isnull(fob_power_source(src, allow_standby = TRUE))
 	set_smoothed_icon_state(smoothing_junction)
 
 /obj/structure/fence/fob/set_smoothed_icon_state(new_junction)
@@ -182,32 +188,63 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	smoothing_junction = new_junction & (NORTH|SOUTH|EAST|WEST)
 	icon_state = "fence[smoothing_junction][electrified ? "" : "_off"]"
 
+/// Fence shocks stagger instead of applying the paralysis from electrocute_act.
+/obj/structure/fence/fob/proc/shock(mob/living/carbon/victim)
+	if(!istype(victim) || (victim.status_flags & GODMODE))
+		return
+	var/damage = 25
+	var/zone
+	if(ishuman(victim))
+		var/mob/living/carbon/human/human = victim
+		zone = pick(BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_HAND)
+		damage *= human.get_siemens_coefficient_organ(human.get_limb(check_zone(zone)))
+		if(damage < 1)
+			return
+	victim.apply_damage(damage, BURN, zone, updating_health = TRUE)
+	if(damage > 10)
+		victim.Stagger(1 SECONDS)
+	playsound(victim, SFX_SPARKS, 25, TRUE, MEDIUM_SOUND_RANGE)
+	do_sparks(5, TRUE, victim)
+	victim.visible_message(span_warning("[src] shocks [victim]!"), span_danger("[src] shocks you!"))
+
 /obj/structure/fence/fob/Bumped(atom/movable/bumper)
 	. = ..()
 	if(electrified && isxeno(bumper))
-		var/mob/living/xeno = bumper
-		xeno.electrocute_act(25, src)
+		shock(bumper)
 
-/obj/structure/fence/fob/attack_alien(mob/living/carbon/xenomorph/xeno, damage_amount = xeno.xeno_caste.melee_damage, damage_type = BRUTE, damage_flag = MELEE, effects = TRUE, armor_penetration = xeno.xeno_caste.melee_ap, isrightclick = FALSE)
-	if(!electrified)
-		return ..()
-	xeno.electrocute_act(25, src)
+/obj/structure/fence/fob/attack_generic(mob/user, damage_amount = 0, damage_type = BRUTE, damage_flag = MELEE, effects = TRUE, armor_penetration = 0)
+	if(electrified && isxeno(user))
+		shock(user)
+	return ..()
 
 /obj/structure/fence/fob/attackby(obj/item/tool, mob/living/user, params)
 	if(!electrified)
 		return ..()
-	user.electrocute_act(25, src)
+	shock(user)
+	if(user.a_intent == INTENT_HARM)
+		return ..()
+	return TRUE
+
+/obj/structure/fence/fob/proc/can_fold(mob/living/user)
+	if(user.skills.getRating(SKILL_ENGINEER) < SKILL_ENGINEER_ENGI)
+		balloon_alert(user, "requires engineering training")
+		return FALSE
+	if(electrified)
+		var/mob/living/carbon/human/engineer = user
+		if(!istype(engineer) || !engineer.gloves || engineer.gloves.siemens_coefficient)
+			balloon_alert(user, "live fence requires insulated gloves")
+			return FALSE
 	return TRUE
 
 /obj/structure/fence/fob/wirecutter_act(mob/living/user, obj/item/tool)
-	if(electrified || user.skills.getRating(SKILL_ENGINEER) < SKILL_ENGINEER_ENGI)
-		balloon_alert(user, electrified ? "fence is live" : "requires engineering training")
+	if(!can_fold(user))
 		return TRUE
-	if(tool.use_tool(src, user, 5 SECONDS, volume = 25, user_display = BUSY_ICON_BUILD) && !electrified)
+	if(tool.use_tool(src, user, 5 SECONDS, volume = 25, extra_checks = CALLBACK(src, PROC_REF(can_fold), user), user_display = BUSY_ICON_BUILD))
 		deconstruct(TRUE)
 	return TRUE
 
 /obj/structure/fence/fob/deconstruct(disassembled = TRUE, mob/living/blame_mob)
 	SHOULD_CALL_PARENT(FALSE)
-	new /obj/item/stack/fob_fence(loc)
+	if(disassembled)
+		new /obj/item/stack/fob_fence(loc)
 	qdel(src)

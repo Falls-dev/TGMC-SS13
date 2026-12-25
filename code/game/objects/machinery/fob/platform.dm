@@ -1,5 +1,7 @@
 #define FOB_ROCKET_FLIGHT_TIME (3 SECONDS)
 
+GLOBAL_LIST_EMPTY(fob_platforms)
+
 /obj/machinery/fob/module
 	anchored = FALSE
 	interaction_flags = INTERACT_MACHINE_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED
@@ -59,6 +61,7 @@
 	icon = 'icons/obj/machines/fob/weapons_platform.dmi'
 	icon_state = "platform_undeployed"
 	max_integrity = 600
+	critical_particles = /particles/overheat_smoke
 	pixel_x = -16
 	pixel_y = -16
 	//module stored inside the platform.
@@ -67,13 +70,9 @@
 	var/fire_cycle = 0
 	//earliest time the next volley can begin.
 	var/next_volley = 0
-	//zero while healthy; otherwise the next step in the critical repair sequence.
-	var/repair_step = 0
-	var/static/list/repair_tools = list(TOOL_SCREWDRIVER, TOOL_WIRECUTTER, "cable coil", TOOL_WELDER, TOOL_SCREWDRIVER)
-	var/obj/effect/abstract/particle_holder/smoke_holder
 
 /obj/machinery/fob/equipment/platform/Destroy()
-	QDEL_NULL(smoke_holder)
+	GLOB.fob_platforms -= src
 	QDEL_NULL(installed)
 	return ..()
 
@@ -81,73 +80,9 @@
 	. = ..()
 	if(installed)
 		. += installed.ammo_status()
-	if(repair_step)
-		. += span_warning("Critical damage! An engineer must use a [repair_tools[repair_step]] next (step [repair_step]/[length(repair_tools)]).")
-
-/obj/machinery/fob/equipment/platform/obj_destruction(damage_amount, damage_type, damage_flag, mob/living/blame_mob)
-	SHOULD_CALL_PARENT(FALSE)
-	machine_stat |= BROKEN
-	repair_step = 1
-	smoke_holder = new(src, /particles/overheat_smoke)
-	playsound(src, destroy_sound, 35, TRUE)
-	refresh_grid()
-
-/obj/machinery/fob/equipment/platform/needs_welder_repair(mob/user)
-	return !repair_step && ..()
-
-/obj/machinery/fob/equipment/platform/welder_act(mob/living/user, obj/item/tool)
-	if(!repair_step)
-		return ..()
-	return repair_platform(user, tool)
-
-/obj/machinery/fob/equipment/platform/screwdriver_act(mob/living/user, obj/item/tool)
-	return repair_platform(user, tool)
-
-/obj/machinery/fob/equipment/platform/wirecutter_act(mob/living/user, obj/item/tool)
-	return repair_platform(user, tool)
-
-/obj/machinery/fob/equipment/platform/attackby(obj/item/tool, mob/living/user, params)
-	if(istype(tool, /obj/item/stack/cable_coil))
-		return repair_platform(user, tool)
-	return ..()
-
-/obj/machinery/fob/equipment/platform/proc/repair_platform(mob/living/user, obj/item/tool)
-	if(!repair_step)
-		return FALSE
-	if(user.skills.getRating(SKILL_ENGINEER) < SKILL_ENGINEER_ENGI)
-		balloon_alert(user, "requires engineering training")
-		return TRUE
-	var/step = repair_step
-	var/is_cable = istype(tool, /obj/item/stack/cable_coil)
-	var/tool_used = is_cable ? "cable coil" : tool.tool_behaviour
-	if(tool_used != repair_tools[step])
-		balloon_alert(user, "use a [repair_tools[step]] next")
-		return TRUE
-	var/fuel = tool_used == TOOL_WELDER ? 1 : 0
-	if(!tool.tool_start_check(user, fuel))
-		return TRUE
-	balloon_alert(user, "repairing ([step]/[length(repair_tools)])...")
-	if(!tool.use_tool(src, user, 3 SECONDS, fuel, 25, CALLBACK(src, PROC_REF(at_repair_step), step), BUSY_ICON_BUILD) || step != repair_step)
-		return TRUE
-	if(is_cable && !tool.use(1))
-		return TRUE
-	if(step < length(repair_tools))
-		repair_step++
-		balloon_alert(user, "use a [repair_tools[repair_step]] next")
-		return TRUE
-	repair_step = 0
-	machine_stat &= ~BROKEN
-	repair_damage(max_integrity, user)
-	QDEL_NULL(smoke_holder)
-	refresh_grid()
-	balloon_alert_to_viewers("platform repaired")
-	return TRUE
-
-/obj/machinery/fob/equipment/platform/proc/at_repair_step(step)
-	return repair_step == step
 
 /obj/machinery/fob/equipment/platform/can_toggle_deployment()
-	return !repair_step && !installed && ..()
+	return !installed && ..()
 
 /obj/machinery/fob/equipment/platform/wrench_act(mob/living/user, obj/item/tool)
 	if(repair_step)
@@ -180,6 +115,10 @@
 
 /obj/machinery/fob/equipment/platform/refresh_grid()
 	. = ..()
+	if(anchored && isturf(loc))
+		GLOB.fob_platforms |= src
+	else
+		GLOB.fob_platforms -= src
 	if(grid_powered && installed)
 		start_processing()
 	else
