@@ -29,9 +29,9 @@
 
 /obj/item/armor_module/storage/uniform/white_vest
 	name = "white webbing vest"
-	desc = "A clean white Nylon vest with large pockets for general equipment"
+	desc = "A clean white Nylon vest with large pockets specially designed for medical supplies"
 	icon_state = "vest_white"
-	storage_type = /datum/storage/internal/vest
+	storage_type = /datum/storage/internal/white_vest
 
 /obj/item/armor_module/storage/uniform/surgery_webbing
 	name = "surgical webbing"

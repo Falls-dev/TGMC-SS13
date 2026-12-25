@@ -27519,6 +27519,7 @@
 	pixel_y = -15
 	},
 /obj/effect/ai_node,
+/obj/item/tool/tattoo_machine,
 /turf/open/floor/plating/plating_catwalk/dark,
 /area/mainship/living/cafeteria)
 "pLD" = (
@@ -34690,6 +34691,7 @@
 	pixel_y = 10
 	},
 /obj/structure/sink/bathroom,
+/obj/item/tool/tattoo_machine,
 /turf/open/floor/plating/plating_catwalk/dark,
 /area/mainship/living/cafeteria)
 "tZk" = (
