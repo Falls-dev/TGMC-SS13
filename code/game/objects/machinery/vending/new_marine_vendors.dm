@@ -360,7 +360,7 @@
 	icon_vend = "medic-vend"
 	icon_deny = "medic-deny"
 	vendor_role = /datum/job/terragov/squad/corpsman
-	req_access = list(ACCESS_MARINE_MEDPREP)
+	req_one_access = list(ACCESS_MARINE_MEDPREP, ACCESS_MARINE_MEDBAY)
 
 /obj/machinery/marine_selector/gear/medic/is_shipside_doctor(mob/living/carbon/human/user)
 	return vendor_role == /datum/job/terragov/squad/corpsman && ishuman(user) && (istype(user.job, /datum/job/terragov/medical/medicalofficer) || istype(user.job, /datum/job/terragov/medical/professor))
