@@ -296,7 +296,7 @@
 	name = "high-capacity laser battery"
 	icon_state = "laser_battery"
 	desc = "A high-capacity laser battery used to power laser beam weapons. Moving this will require some sort of lifter."
-	travelling_time = 1 SECONDS
+	travelling_time = 0.5 SECONDS
 	ammo_count = 300
 	max_ammo_count = 300
 	ammo_used_per_firing = 50
@@ -334,8 +334,9 @@
 
 ///takes the top lazertarget on the stack and fires the lazer at it
 /obj/structure/ship_ammo/cas/laser_battery/proc/process_lazer(list/lazertargets)
-	laser_burn(lazertargets[1])
-	lazertargets -= lazertargets[1]
+	for(var/i in 1 to min(2, length(lazertargets)))
+		laser_burn(lazertargets[1])
+		lazertargets.Cut(1, 2)
 	if(length(lazertargets))
 		INVOKE_NEXT_TICK(src, PROC_REF(process_lazer), lazertargets)
 
