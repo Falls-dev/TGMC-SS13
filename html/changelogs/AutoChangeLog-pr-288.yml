@@ -1,0 +1,4 @@
+author: "SanecMan"
+delete-after: True
+changes:
+  - rscdel: "Откат белой разгрузки к прежнему состоянию"
