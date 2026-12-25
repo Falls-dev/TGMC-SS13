@@ -1,10 +1,10 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "aI" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "aW" = (
 /obj/structure/rack,
@@ -17,20 +17,17 @@
 /area/lv624/ground/caves/central1)
 "bb" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "bt" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "bD" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "cc" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -39,7 +36,7 @@
 /area/lv624/ground/caves/central2)
 "cl" = (
 /obj/effect/landmark/corpsespawner/security,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "cP" = (
 /obj/structure/rack/nometal,
@@ -49,7 +46,7 @@
 /area/lv624/ground/caves/central2)
 "dj" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "ed" = (
 /obj/effect/decal/cleanable/dirt,
@@ -57,7 +54,7 @@
 /area/lv624/ground/caves/central2)
 "el" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "eq" = (
 /obj/item/stack/sheet/metal/small_stack,
@@ -90,7 +87,7 @@
 /area/lv624/ground/caves/rock)
 "gk" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "gA" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/body,
@@ -126,25 +123,25 @@
 "iL" = (
 /obj/effect/landmark/corpsespawner/security,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "iV" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "iW" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "jf" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "jx" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "jB" = (
 /obj/effect/turf_decal/tile/full/black,
@@ -155,27 +152,26 @@
 /area/lv624/ground/caves/rock)
 "kO" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "lx" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "ly" = (
 /obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "mi" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "mx" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "mR" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "os" = (
 /obj/effect/decal/cleanable/dirt,
@@ -186,14 +182,14 @@
 "pD" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "pV" = (
 /turf/open/floor/dark2,
 /area/lv624/ground/caves/central2)
 "qd" = (
 /obj/effect/spawner/random/weaponry/ammo/machinegun,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "qz" = (
 /obj/effect/decal/cleanable/dirt,
@@ -291,24 +287,18 @@
 /area/lv624/ground/caves/central2)
 "xJ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central3)
 "yj" = (
 /turf/open/floor/tile/dark,
 /area/lv624/ground/caves/central1)
 "yy" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 4
-	},
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 8
-	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "yA" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "za" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -324,8 +314,7 @@
 /area/lv624/ground/caves/central1)
 "zx" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "zA" = (
 /obj/structure/rack,
@@ -342,7 +331,7 @@
 	},
 /area/lv624/ground/caves/central1)
 "zB" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central3)
 "zM" = (
 /obj/structure/table/reinforced,
@@ -358,17 +347,15 @@
 /area/lv624/ground/caves/central1)
 "Ao" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "Au" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/caves/central2)
 "AF" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "Bi" = (
 /obj/effect/turf_decal/tile/full/black,
@@ -377,7 +364,7 @@
 /area/lv624/ground/caves/central2)
 "By" = (
 /obj/effect/spawner/random/weaponry/ammo,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "BJ" = (
 /obj/item/stack/sheet/metal/small_stack,
@@ -394,9 +381,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt/cement,
 /area/lv624/ground/caves/central2)
 "Cp" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "Dd" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/up,
@@ -409,14 +394,10 @@
 /turf/open/floor/dark2,
 /area/lv624/ground/caves/central2)
 "Dq" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 8
-	},
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "Dr" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/caves/central2)
 "DE" = (
@@ -431,7 +412,7 @@
 /area/lv624/ground/caves/central2)
 "EZ" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central3)
 "Fb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -452,11 +433,11 @@
 /area/lv624/ground/caves/central2)
 "GP" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "Hb" = (
 /obj/effect/spawner/random/weaponry/gun/sidearms,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "Ho" = (
 /obj/structure/rack,
@@ -473,7 +454,7 @@
 /area/lv624/ground/caves/central2)
 "HN" = (
 /obj/effect/spawner/random/weaponry/gun/rifles,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "IL" = (
 /obj/item/ammo_casing/bullet,
@@ -487,11 +468,7 @@
 /turf/open/floor/dark2,
 /area/lv624/ground/caves/central2)
 "Js" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 4
-	},
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "Ko" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/limb,
@@ -499,12 +476,11 @@
 /area/lv624/ground/caves/central2)
 "KG" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "KP" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "KZ" = (
 /obj/structure/reagent_dispensers/wallmounted/peppertank{
@@ -541,11 +517,11 @@
 /turf/open/floor/plating,
 /area/lv624/ground/caves/central2)
 "MM" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/lv624/ground/caves/rock)
 "MN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "MX" = (
 /obj/effect/decal/cleanable/blood/splatter/animated,
@@ -555,12 +531,11 @@
 /area/lv624/ground/caves/central2)
 "OX" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "Pl" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "PF" = (
 /obj/structure/rack,
@@ -571,7 +546,7 @@
 /area/lv624/ground/caves/central1)
 "PN" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "Qi" = (
 /obj/structure/rack,
@@ -581,9 +556,7 @@
 	},
 /area/lv624/ground/caves/central1)
 "Qn" = (
-/turf/open/ground/coast/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/caves/central2)
 "QR" = (
 /obj/structure/table/reinforced,
@@ -592,7 +565,7 @@
 /area/lv624/ground/caves/central2)
 "Rd" = (
 /obj/effect/spawner/random/machinery/machine_frame,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "Re" = (
 /obj/structure/rack,
@@ -642,12 +615,12 @@
 /area/lv624/ground/caves/central2)
 "TZ" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "Uc" = (
 /obj/effect/landmark/corpsespawner/security,
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "Ui" = (
 /turf/open/floor,
@@ -671,13 +644,7 @@
 /turf/open/floor/dark2,
 /area/lv624/ground/caves/central2)
 "Vq" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 4
-	},
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "VA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -686,16 +653,16 @@
 /area/lv624/ground/caves/central2)
 "VH" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central2)
 "VS" = (
 /obj/effect/landmark/fog_blocker,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "WA" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "WL" = (
 /obj/structure/window_frame/colony,
@@ -709,21 +676,13 @@
 /turf/open/floor/dark2,
 /area/lv624/ground/caves/central2)
 "Xb" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "Xv" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 8
-	},
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 4
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "XE" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "Yg" = (
 /obj/machinery/photocopier,
@@ -743,10 +702,7 @@
 	},
 /area/lv624/ground/caves/central1)
 "YP" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 "Zo" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -761,9 +717,7 @@
 /area/lv624/ground/caves/central2)
 "Zu" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/lv624/ground/caves/central2)
 
 (1,1,1) = {"

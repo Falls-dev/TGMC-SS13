@@ -610,7 +610,7 @@
 /obj/effect/turf_decal/tile/corsatcorner/white{
 	dir = 4
 	},
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "oY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -965,7 +965,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "yS" = (
 /obj/effect/turf_decal/tile/full/black,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "yX" = (
 /obj/structure/table/wood,
@@ -1045,7 +1045,7 @@
 /turf/open/floor/tile/bar,
 /area/oscar_outpost/village/abandonedbase)
 "AT" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "AU" = (
 /obj/effect/turf_decal/tile/corsatstraight/white{
@@ -1105,7 +1105,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "CH" = (
 /obj/machinery/light{
@@ -1506,7 +1506,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "LE" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "LG" = (
 /obj/effect/spawner/random/misc/structure/chair_or_metal/east,
@@ -1853,7 +1853,7 @@
 /turf/open/floor/tile/bar,
 /area/oscar_outpost/village/abandonedbase)
 "Tp" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/oscar_outpost/outside/rock)
 "TJ" = (
 /obj/item/trash/chips,
@@ -2051,7 +2051,7 @@
 /turf/open/floor/tile/bar,
 /area/oscar_outpost/village/abandonedbase)
 "Xn" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "Xp" = (
 /obj/effect/turf_decal/tile/corsatstraight/white{

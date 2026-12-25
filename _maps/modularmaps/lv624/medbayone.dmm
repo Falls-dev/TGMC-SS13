@@ -288,7 +288,7 @@
 /area/lv624/lazarus/medbay)
 "yy" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/medbay)
 "yD" = (
 /obj/machinery/light{
@@ -385,9 +385,7 @@
 /area/lv624/lazarus/medbay)
 "GU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/medbay)
 "HP" = (
 /obj/structure/table,

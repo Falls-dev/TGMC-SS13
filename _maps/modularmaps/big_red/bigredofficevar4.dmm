@@ -185,7 +185,7 @@
 /area/bigredv2/outside/office_complex)
 "gP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "gW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -386,7 +386,7 @@
 /area/bigredv2/outside/office_complex)
 "pe" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "pf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -398,7 +398,7 @@
 	},
 /area/bigredv2/outside/office_complex)
 "px" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "pA" = (
 /obj/structure/table,
@@ -411,7 +411,7 @@
 /turf/open/floor/tile/white,
 /area/bigredv2/outside/office_complex)
 "pO" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "pV" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -551,7 +551,7 @@
 	id = "Office Complex 1";
 	name = "\improper Office Complex Shutters"
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/office_complex)
 "um" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -643,9 +643,7 @@
 /turf/open/floor/grimy,
 /area/bigredv2/outside/office_complex)
 "xY" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "ya" = (
 /obj/effect/landmark/weed_node,
@@ -653,7 +651,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "yd" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "ye" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -806,7 +804,7 @@
 /area/bigredv2/outside/office_complex)
 "DD" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "DV" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -927,7 +925,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "GM" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "Hu" = (
 /obj/structure/cable,
@@ -1011,7 +1009,7 @@
 /turf/open/floor/tile/red/redtaupecorner,
 /area/bigredv2/outside/office_complex)
 "Kx" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "Lv" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -1110,7 +1108,7 @@
 /area/bigredv2/outside/office_complex)
 "Ph" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Pz" = (
 /obj/effect/decal/cleanable/blood/gibs,
@@ -1275,9 +1273,7 @@
 /turf/open/floor/tile/white,
 /area/bigredv2/outside/office_complex)
 "Vh" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "Vk" = (
 /obj/structure/table,

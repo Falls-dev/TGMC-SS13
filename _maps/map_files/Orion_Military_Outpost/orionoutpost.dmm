@@ -33,11 +33,11 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/ground/outposts)
 "ao" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "ap" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostnw)
 "aq" = (
 /obj/structure/prop/mainship/hangar_stencil,
@@ -136,7 +136,7 @@
 /area/orion_outpost/ground/outpostnw)
 "aH" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "aJ" = (
 /obj/structure/cable,
@@ -145,7 +145,7 @@
 /area/orion_outpost/ground/outpostsw)
 "aM" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "aN" = (
 /obj/effect/landmark/weed_node,
@@ -154,11 +154,11 @@
 	},
 /area/orion_outpost/ground/outpostcent)
 "aP" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/river/riverside_north)
 "aR" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "aT" = (
 /obj/machinery/vending/snack,
@@ -166,10 +166,10 @@
 /area/orion_outpost/surface/building/breakroom)
 "aU" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "aV" = (
 /obj/structure/cargo_container/hd{
@@ -186,13 +186,13 @@
 /area/orion_outpost/ground/outpostnw)
 "aX" = (
 /obj/structure/barricade/solid,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "aY" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outpostnw)
 "aZ" = (
 /obj/structure/cable,
@@ -230,7 +230,7 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "be" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "bf" = (
 /obj/structure/cable,
@@ -243,7 +243,7 @@
 /area/orion_outpost/ground/outpostcent)
 "bg" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "bh" = (
 /obj/structure/cable,
@@ -326,7 +326,7 @@
 /area/orion_outpost/surface/building/nebuilding)
 "bA" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "bB" = (
 /obj/structure/prop/mainship/mapping_computer,
@@ -351,14 +351,14 @@
 /area/orion_outpost/surface/building/medbay)
 "bF" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "bG" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "bH" = (
 /obj/machinery/computer3,
@@ -393,7 +393,7 @@
 /area/orion_outpost/surface/building/administration)
 "bN" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "bO" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -410,7 +410,7 @@
 /area/orion_outpost/surface/building/medbay)
 "bR" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "bS" = (
 /obj/effect/landmark/weed_node,
@@ -467,7 +467,7 @@
 /area/orion_outpost/surface/building/atc)
 "cb" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "cc" = (
 /obj/structure/prop/mainship/mission_planning_system,
@@ -480,12 +480,12 @@
 /turf/closed/shuttle/dropship_regular/top_corner/alt,
 /area/orion_outpost/ground/underground/caveS)
 "cg" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "ch" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/surface/landing_pad_external)
 "ci" = (
 /turf/open/floor/mainship/green/corner{
@@ -532,7 +532,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/ground/outpostw)
 "cr" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "cs" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -555,7 +555,7 @@
 /area/orion_outpost/surface/building/prep)
 "cy" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "cz" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -580,8 +580,8 @@
 	},
 /area/orion_outpost/ground/outpostcent)
 "cF" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveE)
 "cG" = (
 /obj/effect/landmark/weed_node,
@@ -603,7 +603,7 @@
 "cM" = (
 /obj/effect/landmark/excavation_site_spawner,
 /obj/machinery/grill,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "cN" = (
 /obj/structure/prop/vehicle/crawler/crawler_red,
@@ -628,7 +628,7 @@
 /area/orion_outpost/ground/outpostcent)
 "cR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "cT" = (
 /obj/structure/desertdam/decals/road/line{
@@ -638,7 +638,7 @@
 /area/orion_outpost/ground/outpostse)
 "cU" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "cV" = (
 /obj/effect/landmark/miner_phoron,
@@ -652,7 +652,7 @@
 /area/orion_outpost/surface/building/administration)
 "cY" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "cZ" = (
 /obj/item/mortal_shell/howitzer/incendiary,
@@ -669,23 +669,23 @@
 /area/orion_outpost/surface/building/cargo)
 "db" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "dc" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "dd" = (
 /obj/machinery/status_display,
 /turf/closed/wall/mainship/gray,
 /area/orion_outpost/surface/building/tadpolepad)
 "de" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "df" = (
 /turf/closed/shuttle/dropship_regular/interior_wall{
@@ -711,21 +711,21 @@
 /obj/structure/bed/chair{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "dj" = (
 /obj/structure/bed/chair,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "dl" = (
 /obj/structure/barricade/folding,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "dm" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "dn" = (
 /obj/effect/ai_node,
@@ -738,7 +738,7 @@
 "dq" = (
 /obj/effect/turf_decal/riverdecal,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "dr" = (
 /obj/item/paper,
@@ -754,10 +754,10 @@
 /area/orion_outpost/ground/outpostcent)
 "dv" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "dw" = (
 /obj/effect/landmark/weed_node,
@@ -768,10 +768,10 @@
 /area/orion_outpost/ground/outpostw)
 "dx" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "dy" = (
 /obj/structure/table/mainship,
@@ -792,7 +792,7 @@
 	},
 /area/orion_outpost/surface/building/engineering)
 "dA" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "dC" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
@@ -806,7 +806,7 @@
 /area/orion_outpost/surface/building/atc)
 "dF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "dG" = (
 /obj/structure/cable,
@@ -858,12 +858,12 @@
 	},
 /area/orion_outpost/surface/building/administration)
 "dS" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "dT" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "dU" = (
 /obj/effect/landmark/weed_node,
@@ -876,9 +876,9 @@
 	},
 /area/orion_outpost/surface/building/prep)
 "dW" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "dX" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -918,10 +918,10 @@
 /area/orion_outpost/surface/building/monitor)
 "ef" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "eg" = (
 /obj/effect/landmark/corpsespawner/marine,
@@ -974,7 +974,7 @@
 /obj/structure/bed/chair{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "es" = (
 /obj/structure/table/mainship,
@@ -987,7 +987,7 @@
 /area/orion_outpost/surface/building/armory)
 "ev" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "ew" = (
 /obj/effect/landmark/weed_node,
@@ -1009,16 +1009,16 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "ey" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "ez" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "eA" = (
 /obj/machinery/photocopier,
@@ -1051,7 +1051,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/command)
 "eG" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/surface/building/atc)
 "eH" = (
 /obj/machinery/light{
@@ -1169,11 +1169,11 @@
 /area/orion_outpost/surface/building/prep)
 "fd" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "fe" = (
 /obj/structure/bed/chair{
@@ -1197,9 +1197,9 @@
 /turf/open/floor/mainship/blue,
 /area/orion_outpost/surface/building/administration)
 "fi" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "fj" = (
 /obj/machinery/landinglight/lz1,
@@ -1207,7 +1207,7 @@
 /area/orion_outpost/surface/landing_pad_external)
 "fk" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "fm" = (
 /obj/structure/cable,
@@ -1237,9 +1237,9 @@
 	},
 /area/orion_outpost/surface/building/vehicledepot)
 "fs" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "ft" = (
 /turf/open/floor/plating,
@@ -1409,7 +1409,7 @@
 	},
 /area/orion_outpost/surface/building/administration)
 "gi" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outposte)
 "gk" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/normalweighted,
@@ -1504,14 +1504,14 @@
 /area/orion_outpost/ground/outpostcent)
 "gG" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "gH" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "gI" = (
 /turf/open/floor/mech_bay_recharge_floor,
@@ -1530,10 +1530,10 @@
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "gL" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostse)
 "gM" = (
 /turf/open/floor/plating/ground/concrete/lines,
@@ -1607,7 +1607,7 @@
 /obj/structure/bed/chair{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "hj" = (
 /obj/item/newspaper,
@@ -1645,7 +1645,7 @@
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "hs" = (
 /obj/structure/bed/chair/office/dark,
@@ -1684,17 +1684,17 @@
 /area/orion_outpost/surface/building/command)
 "hz" = (
 /obj/structure/barricade/solid,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "hB" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "hC" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "hE" = (
 /obj/machinery/computer/intel_computer,
@@ -1736,16 +1736,16 @@
 "hO" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "hP" = (
 /turf/open/floor/plating/ground/concrete/lines,
 /area/orion_outpost/ground/outpostse)
 "hQ" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "hS" = (
 /obj/machinery/light{
@@ -1770,10 +1770,10 @@
 /area/orion_outpost/surface/building/brig)
 "hV" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "hW" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "hX" = (
 /turf/open/floor/plating/ground/concrete,
@@ -1859,7 +1859,7 @@
 /area/orion_outpost/surface/building/dorms)
 "iq" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "ir" = (
 /obj/structure/prop/brokenvendor/brokenuniformvendor,
@@ -1922,11 +1922,11 @@
 "iF" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "iI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "iJ" = (
 /obj/structure/table/mainship,
@@ -1957,9 +1957,9 @@
 	},
 /area/orion_outpost/ground/outpostcent)
 "iP" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "iQ" = (
 /obj/effect/turf_decal/warning_stripes/medical,
@@ -1978,10 +1978,10 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "iV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "iW" = (
 /obj/structure/bedsheetbin,
@@ -2054,11 +2054,11 @@
 /obj/structure/stairs/seamless/platform_vert{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "jl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "jm" = (
 /obj/structure/prop/mainship/sensor_computer2,
@@ -2076,7 +2076,7 @@
 /turf/open/floor/mainship/orange/full,
 /area/orion_outpost/surface/building/cargo)
 "jp" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "jq" = (
 /obj/structure/sink,
@@ -2104,7 +2104,7 @@
 /area/orion_outpost/surface/building/canteen)
 "jv" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "jw" = (
 /obj/effect/landmark/weed_node,
@@ -2112,10 +2112,10 @@
 /area/orion_outpost/ground/outpostcent)
 "jx" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "jy" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -2139,11 +2139,11 @@
 /area/orion_outpost/ground/outposts)
 "jD" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "jE" = (
 /obj/structure/platform{
@@ -2165,10 +2165,10 @@
 /area/orion_outpost/surface/building/administration)
 "jI" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "jJ" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -2182,7 +2182,7 @@
 /area/orion_outpost/surface/building/brig)
 "jL" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outposte)
 "jM" = (
 /obj/effect/ai_node,
@@ -2199,10 +2199,10 @@
 /area/orion_outpost/surface/building/engineering)
 "jP" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "jQ" = (
 /obj/machinery/light{
@@ -2239,10 +2239,10 @@
 /area/orion_outpost/ground/outposte)
 "jW" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "jX" = (
 /obj/structure/toilet{
@@ -2255,8 +2255,8 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/orion_outpost/surface/building/breakroom)
 "jY" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "jZ" = (
 /turf/open/floor/plating/ground/concrete/lines,
@@ -2323,7 +2323,7 @@
 /area/orion_outpost/surface/building/nebuilding)
 "kr" = (
 /obj/effect/landmark/corpsespawner/marine,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "ks" = (
 /obj/structure/cargo_container/hd,
@@ -2355,14 +2355,14 @@
 /area/orion_outpost/ground/outposte)
 "kz" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "kA" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "kB" = (
 /obj/item/ammo_casing/bullet,
@@ -2385,7 +2385,7 @@
 "kF" = (
 /obj/effect/turf_decal/riverdecal,
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outposte)
 "kH" = (
 /obj/machinery/atmospherics/components/unary/cryo_cell,
@@ -2418,14 +2418,14 @@
 /area/orion_outpost/ground/underground/caveS)
 "kO" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "kP" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/river/riverside_north)
 "kQ" = (
 /obj/structure/table/mainship,
@@ -2440,7 +2440,7 @@
 /obj/structure/table/mainship,
 /obj/item/trash/cheesie,
 /obj/effect/spawner/random/misc/cigarettes,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "kT" = (
 /obj/structure/stairs/seamless/platform_vert{
@@ -2467,8 +2467,8 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/ground/outpostw)
 "kY" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "kZ" = (
 /obj/structure/cable,
@@ -2526,10 +2526,10 @@
 /area/orion_outpost/surface/building/administration)
 "lo" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "lp" = (
 /turf/open/floor/mainship/orange{
@@ -2537,7 +2537,7 @@
 	},
 /area/orion_outpost/surface/building/cargo)
 "lq" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outposts)
 "lr" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -2580,7 +2580,7 @@
 /area/orion_outpost/surface/building/atc)
 "ly" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "lz" = (
 /obj/structure/bed/chair,
@@ -2626,17 +2626,17 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/breakroom)
 "lK" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "lL" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "lM" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "lN" = (
 /obj/structure/bed/chair/office/dark{
@@ -2648,11 +2648,11 @@
 	},
 /area/orion_outpost/surface/building/command)
 "lO" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outposte)
 "lP" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "lQ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic/noglass{
@@ -2678,7 +2678,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/prep)
 "lW" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "lY" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass,
@@ -2697,7 +2697,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/ground/outpostw)
 "mc" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/river/riverside_south)
 "md" = (
 /obj/machinery/iv_drip,
@@ -2715,11 +2715,11 @@
 /area/orion_outpost/surface/building/brig)
 "mf" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "mh" = (
 /turf/open/floor/plating/ground/concrete,
@@ -2736,10 +2736,10 @@
 /area/orion_outpost/surface/building/cargo)
 "mn" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "mo" = (
 /turf/open/floor/mainship/blue{
@@ -2760,7 +2760,7 @@
 /area/orion_outpost/ground/outpostcent)
 "mr" = (
 /obj/item/stack/rods,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "ms" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -2785,7 +2785,7 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "mx" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "my" = (
 /obj/structure/cargo_container/hd{
@@ -2795,10 +2795,10 @@
 /area/orion_outpost/surface/building/cargo)
 "mz" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "mA" = (
 /obj/effect/landmark/sensor_tower,
@@ -2838,14 +2838,14 @@
 /area/orion_outpost/surface/building/nebuilding)
 "mJ" = (
 /obj/structure/stairs/seamless/platform_vert,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "mK" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "mL" = (
 /obj/structure/closet/crate/trashcart,
@@ -2874,7 +2874,7 @@
 /turf/open/floor/mainship/green/corner,
 /area/orion_outpost/surface/building/prep)
 "mR" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveS)
 "mS" = (
 /obj/machinery/light{
@@ -2891,8 +2891,8 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/command)
 "mV" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "mW" = (
 /turf/closed/shuttle/dropship_regular/backwall,
@@ -2952,7 +2952,7 @@
 /area/orion_outpost/surface/building/prep)
 "nf" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "ng" = (
 /turf/closed/wall/mainship/gray,
@@ -2990,10 +2990,10 @@
 /area/orion_outpost/surface/building/prep)
 "nm" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "nn" = (
 /turf/open/floor/mainship/orange,
@@ -3019,15 +3019,15 @@
 /area/orion_outpost/surface/building/engineering)
 "nr" = (
 /obj/structure/barricade/folding,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "ns" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "nt" = (
 /turf/open/floor/mainship/red,
@@ -3093,7 +3093,7 @@
 /area/orion_outpost/ground/outpostnw)
 "nG" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "nJ" = (
 /obj/item/ammo_magazine/tank/ltb_cannon,
@@ -3124,7 +3124,7 @@
 /area/orion_outpost/surface/building/cargo)
 "nQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "nR" = (
 /turf/open/floor/mainship/red{
@@ -3154,9 +3154,9 @@
 	},
 /area/orion_outpost/ground/outposte)
 "nW" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "nX" = (
 /turf/open/floor/mainship/red{
@@ -3209,7 +3209,7 @@
 "ol" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/spawner/random/weaponry/gun/rifles,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "om" = (
 /obj/effect/landmark/corpsespawner/bridgeofficer,
@@ -3223,7 +3223,7 @@
 /area/orion_outpost/ground/outpostse)
 "op" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "or" = (
 /obj/effect/decal/cleanable/blood,
@@ -3231,10 +3231,10 @@
 /area/orion_outpost/ground/outposte)
 "os" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "ot" = (
 /obj/structure/cable,
@@ -3298,7 +3298,7 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "oE" = (
 /obj/machinery/grill,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "oG" = (
 /turf/open/floor/mainship/terragov/north{
@@ -3382,7 +3382,7 @@
 /area/orion_outpost/ground/outpostw)
 "pa" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostn)
 "pb" = (
 /obj/machinery/door/poddoor/mainship/open,
@@ -3459,10 +3459,10 @@
 "ps" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/shuttle/shuttle_control/dropship,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "pt" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/storage/testroom)
 "pu" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
@@ -3672,11 +3672,11 @@
 /area/orion_outpost/surface/building/cargo)
 "qk" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "ql" = (
 /obj/item/tool/wrench,
@@ -3724,10 +3724,10 @@
 /area/orion_outpost/ground/outpostsw)
 "qw" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "qx" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/normalweighted,
@@ -3784,10 +3784,10 @@
 /area/orion_outpost/surface/building/administration)
 "qJ" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "qK" = (
 /obj/structure/closet/secure_closet/security,
@@ -3808,11 +3808,11 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/surface/landing_pad2_external)
 "qO" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/surface/landing_pad2_external)
 "qP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "qQ" = (
 /obj/machinery/shower{
@@ -3824,7 +3824,7 @@
 "qR" = (
 /obj/effect/turf_decal/riverdecal,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "qT" = (
 /turf/open/floor/mainship/mono,
@@ -3837,7 +3837,7 @@
 /area/orion_outpost/surface/building/prep)
 "qV" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "qX" = (
 /obj/structure/cargo_container/wy{
@@ -3873,9 +3873,9 @@
 	},
 /area/orion_outpost/ground/outposte)
 "rd" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "re" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -3885,10 +3885,10 @@
 /area/orion_outpost/ground/outpostcent)
 "rg" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "rj" = (
 /turf/open/floor/mainship/terragov/north{
@@ -3905,17 +3905,17 @@
 /obj/structure/stairs/seamless/platform_vert{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "ro" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "rp" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostnw)
 "rq" = (
 /obj/machinery/processor,
@@ -3935,7 +3935,7 @@
 	},
 /area/orion_outpost/surface/building/engineering)
 "rt" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "ru" = (
 /obj/structure/table/mainship,
@@ -3969,7 +3969,7 @@
 /area/orion_outpost/ground/outpostcent)
 "rz" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/river/riverside_south)
 "rA" = (
 /obj/structure/prop/brokenvendor/brokenmarinemedvendor,
@@ -3985,11 +3985,11 @@
 /area/orion_outpost/surface/building/dorms)
 "rD" = (
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "rE" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "rF" = (
 /obj/structure/largecrate/random/case/double,
@@ -4116,7 +4116,7 @@
 /area/orion_outpost/surface/building/ammodepot)
 "sf" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "sg" = (
 /obj/machinery/light{
@@ -4151,7 +4151,7 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "sl" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveN)
 "sm" = (
 /obj/structure/cable,
@@ -4188,7 +4188,7 @@
 /area/orion_outpost/surface/building/command)
 "st" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "su" = (
 /turf/open/floor/plating/ground/concrete/lines,
@@ -4204,7 +4204,7 @@
 	},
 /area/orion_outpost/surface/landing_pad2_external)
 "sx" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveE)
 "sy" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -4213,10 +4213,10 @@
 /area/orion_outpost/surface/building/cargo)
 "sz" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "sA" = (
 /obj/effect/landmark/weed_node,
@@ -4233,8 +4233,8 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/brig)
 "sD" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "sE" = (
 /obj/machinery/vending/cola,
@@ -4242,10 +4242,10 @@
 /area/orion_outpost/surface/building/administration)
 "sF" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "sG" = (
 /turf/open/floor/mainship/terragov/north{
@@ -4307,7 +4307,7 @@
 /area/orion_outpost/surface/building/engineering)
 "sR" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "sS" = (
 /obj/effect/turf_decal/warning_stripes/engineer,
@@ -4323,15 +4323,15 @@
 /area/orion_outpost/ground/underground/caveS)
 "sU" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "sV" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/surface/building/atc)
 "sW" = (
 /obj/effect/landmark/corpsespawner/marine,
@@ -4356,7 +4356,7 @@
 "tb" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "tc" = (
 /obj/effect/decal/cleanable/blood,
@@ -4376,9 +4376,9 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/ground/outpostse)
 "tf" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "tg" = (
 /turf/open/floor/mainship/red{
@@ -4428,7 +4428,7 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "tr" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "tt" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/normalweighted,
@@ -4456,7 +4456,7 @@
 /area/orion_outpost/surface/building/bunker)
 "tB" = (
 /obj/machinery/washing_machine,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "tC" = (
 /obj/item/alienjar,
@@ -4465,9 +4465,9 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "tD" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "tE" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -4478,12 +4478,12 @@
 	},
 /area/orion_outpost/ground/outpostw)
 "tF" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "tG" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "tH" = (
 /obj/structure/window/framed/mainship/gray,
@@ -4520,15 +4520,15 @@
 	},
 /area/orion_outpost/ground/outposts)
 "tT" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "tV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "tW" = (
 /obj/structure/platform,
@@ -4554,11 +4554,11 @@
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "ua" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveE)
 "ub" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "uc" = (
 /obj/machinery/cic_maptable,
@@ -4576,11 +4576,11 @@
 /area/orion_outpost/surface/building/medbay)
 "ug" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "uh" = (
 /turf/open/floor/mainship/orange{
@@ -4611,10 +4611,10 @@
 /area/orion_outpost/surface/building/nebuilding)
 "um" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "un" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "uo" = (
 /obj/effect/landmark/corpsespawner/pmc,
@@ -4622,7 +4622,7 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "up" = (
 /obj/structure/closet/crate/science,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "ur" = (
 /turf/open/floor/mainship/sterile/dark,
@@ -4652,8 +4652,8 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/cargo)
 "uA" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "uB" = (
 /obj/structure/nuke_disk_candidate,
@@ -4712,9 +4712,9 @@
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "uQ" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "uR" = (
 /obj/structure/cable,
@@ -4723,9 +4723,9 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "uS" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "uT" = (
 /obj/structure/cable,
@@ -4741,8 +4741,8 @@
 /turf/open/floor/mainship/red,
 /area/orion_outpost/surface/building/brig)
 "uX" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "uZ" = (
 /obj/structure/closet/secure_closet/medical3,
@@ -4758,11 +4758,11 @@
 	},
 /area/orion_outpost/ground/outpostnw)
 "vc" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "ve" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "vf" = (
 /obj/structure/bed/chair/sofa/corsat/verticalsouth,
@@ -4785,7 +4785,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/surface/landing_pad2_external)
 "vj" = (
 /obj/structure/cable,
@@ -4806,10 +4806,10 @@
 /area/orion_outpost/surface/building/administration)
 "vm" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "vn" = (
 /obj/structure/cable,
@@ -4908,12 +4908,12 @@
 /area/orion_outpost/surface/building/breakroom)
 "vH" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostcent)
 "vI" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "vJ" = (
 /obj/item/ammo_casing/bullet,
@@ -4921,9 +4921,9 @@
 /area/orion_outpost/ground/outpostsw)
 "vK" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "vL" = (
 /obj/machinery/camera/autoname/lz_camera,
@@ -4948,20 +4948,20 @@
 /turf/open/floor/mainship/orange,
 /area/orion_outpost/ground/underground/caveS)
 "vT" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "vV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "vW" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "vX" = (
 /obj/effect/landmark/sensor_tower,
@@ -4995,7 +4995,7 @@
 /area/orion_outpost/surface/building/cargo)
 "wf" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "wg" = (
 /obj/structure/prop/brokenvendor/brokenspecialistvendor/engineer,
@@ -5038,8 +5038,8 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/ground/outposts)
 "wo" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "wp" = (
 /obj/structure/table/mainship,
@@ -5048,20 +5048,20 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "wq" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "wr" = (
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/atc)
 "ws" = (
 /obj/item/stack/rods,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "wt" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostsw)
 "wv" = (
 /turf/open/floor/mainship/blue/corner{
@@ -5088,15 +5088,15 @@
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "wA" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "wD" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "wE" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "wF" = (
 /obj/structure/window/framed/mainship/gray,
@@ -5140,17 +5140,17 @@
 /area/orion_outpost/ground/outpostcent)
 "wP" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "wR" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "wS" = (
 /obj/structure/cable,
@@ -5170,11 +5170,11 @@
 /area/orion_outpost/surface/building/canteen)
 "wV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "wW" = (
 /obj/structure/prop/brokenvendor/brokenspecialistvendor/engineer,
@@ -5186,16 +5186,16 @@
 /obj/structure/barricade/solid{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "wZ" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "xa" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "xb" = (
 /obj/item/mortal_shell/howitzer/he,
@@ -5209,7 +5209,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "xi" = (
 /obj/structure/closet/secure_closet/personal,
@@ -5253,7 +5253,7 @@
 /area/orion_outpost/surface/building/prep)
 "xp" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "xr" = (
 /obj/machinery/landinglight/lz2{
@@ -5283,8 +5283,8 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/ground/outpostsw)
 "xD" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "xE" = (
 /obj/machinery/light{
@@ -5301,12 +5301,12 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostsw)
 "xI" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/drained,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "xJ" = (
 /obj/item/storage/toolbox/mechanical,
@@ -5342,7 +5342,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/administration)
 "xS" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveE)
 "xT" = (
 /obj/structure/cable,
@@ -5431,7 +5431,7 @@
 /area/orion_outpost/ground/outpostcent)
 "yi" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "yj" = (
 /obj/effect/landmark/weed_node,
@@ -5450,7 +5450,7 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "ym" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "yn" = (
 /obj/structure/bed/chair/office/dark{
@@ -5485,9 +5485,9 @@
 /turf/closed/wall/mainship/gray,
 /area/orion_outpost/surface/building/administration)
 "yt" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "yu" = (
 /obj/item/ammo_casing/bullet,
@@ -5504,7 +5504,7 @@
 "yw" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostw)
 "yy" = (
 /obj/structure/prop/vehicle/truck{
@@ -5519,7 +5519,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/tadpolepad)
 "yA" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/building/engineering)
 "yC" = (
 /obj/structure/window/framed/mainship/gray,
@@ -5563,7 +5563,7 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "yO" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "yP" = (
 /obj/structure/prop/mainship/sensor_computer1,
@@ -5644,11 +5644,11 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/engineering)
 "ze" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/underground/caveE)
 "zf" = (
 /obj/machinery/telecomms/relay/preset/telecomms/ground,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/storage/testroom)
 "zh" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -5656,23 +5656,23 @@
 	},
 /area/orion_outpost/surface/landing_pad_2)
 "zi" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "zj" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "zk" = (
 /obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "zl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "zm" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "zn" = (
 /obj/structure/cable,
@@ -5685,11 +5685,11 @@
 /area/orion_outpost/ground/outpostcent)
 "zo" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "zq" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "zu" = (
 /obj/structure/bed/chair{
@@ -5746,7 +5746,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/vehicledepot)
 "zI" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "zJ" = (
 /obj/item/ammo_casing/bullet,
@@ -5758,7 +5758,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/surface/building/vehicledepot)
 "zL" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outpostse)
 "zM" = (
 /obj/structure/prop/mainship/sensor_computer2,
@@ -5839,7 +5839,7 @@
 /area/orion_outpost/surface/building/cargo)
 "Af" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "Ag" = (
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
@@ -5855,7 +5855,7 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "Aj" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "Al" = (
 /obj/effect/ai_node,
@@ -5878,7 +5878,7 @@
 "Aq" = (
 /obj/effect/turf_decal/riverdecal,
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "Ar" = (
 /obj/effect/landmark/weed_node,
@@ -5924,13 +5924,13 @@
 /area/orion_outpost/surface/building/administration)
 "Az" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "AA" = (
 /obj/effect/spawner/random/weaponry/gun/rifles,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "AC" = (
 /obj/effect/landmark/weed_node,
@@ -5990,21 +5990,21 @@
 	},
 /area/orion_outpost/ground/outpostsw)
 "AQ" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "AR" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "AT" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "AW" = (
 /obj/structure/cable,
@@ -6019,7 +6019,7 @@
 "AZ" = (
 /obj/effect/landmark/corpsespawner/pmc,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "Ba" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -6060,7 +6060,7 @@
 /area/orion_outpost/surface/building/administration)
 "Bj" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "Bl" = (
 /obj/effect/decal/cleanable/blood,
@@ -6073,11 +6073,11 @@
 /area/orion_outpost/ground/outpostw)
 "Bn" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/building/engineering)
 "Bo" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/surface/landing_pad2_external)
 "Bp" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -6158,7 +6158,7 @@
 /area/orion_outpost/ground/outpostnw)
 "BH" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveS)
 "BJ" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -6192,7 +6192,7 @@
 /area/orion_outpost/ground/underground/caveS)
 "BO" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostsw)
 "BP" = (
 /obj/structure/cable,
@@ -6218,7 +6218,7 @@
 /obj/structure/stairs/seamless/platform_vert{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "BV" = (
 /obj/structure/cable,
@@ -6230,9 +6230,9 @@
 /turf/open/floor/mech_bay_recharge_floor,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "BX" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "BY" = (
 /obj/structure/cable,
@@ -6250,7 +6250,7 @@
 /area/orion_outpost/surface/landing_pad_external)
 "Cc" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "Cd" = (
 /obj/structure/table/mainship,
@@ -6284,7 +6284,7 @@
 /area/orion_outpost/ground/outpostsw)
 "Ci" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostsw)
 "Cj" = (
 /obj/structure/stairs/seamless,
@@ -6318,9 +6318,9 @@
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "Co" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Cp" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
@@ -6354,10 +6354,10 @@
 /area/orion_outpost/ground/outpostse)
 "Cx" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Cy" = (
 /obj/effect/landmark/weed_node,
@@ -6408,7 +6408,7 @@
 /area/orion_outpost/ground/outpostnw)
 "CF" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "CH" = (
 /obj/structure/prop/vehicle/van{
@@ -6434,7 +6434,7 @@
 "CK" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "CM" = (
 /obj/structure/window{
@@ -6508,7 +6508,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "Dg" = (
 /turf/closed/shuttle/dropship_regular/backhatch{
@@ -6525,10 +6525,10 @@
 /area/orion_outpost/ground/outpostw)
 "Dl" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "Dm" = (
 /obj/structure/bed/chair/office/dark{
@@ -6573,10 +6573,10 @@
 /area/orion_outpost/surface/building/vehicledepot)
 "Du" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Dv" = (
 /obj/effect/ai_node,
@@ -6592,7 +6592,7 @@
 /area/orion_outpost/surface/building/armory)
 "Dx" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostw)
 "DB" = (
 /obj/structure/toilet{
@@ -6612,7 +6612,7 @@
 /area/orion_outpost/surface/building/armory)
 "DF" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "DH" = (
 /obj/structure/stairs/seamless/platform_vert{
@@ -6649,7 +6649,7 @@
 /area/orion_outpost/ground/outposts)
 "DN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "DO" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -6685,10 +6685,10 @@
 "DT" = (
 /obj/effect/turf_decal/riverdecal,
 /obj/item/stack/rods,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "DU" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "DV" = (
 /obj/structure/table/mainship,
@@ -6722,7 +6722,7 @@
 /area/orion_outpost/surface/building/cargo)
 "Ed" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "Ee" = (
 /obj/machinery/light{
@@ -6733,10 +6733,10 @@
 /area/orion_outpost/surface/building/barracks)
 "Ef" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "Eg" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
@@ -6771,7 +6771,7 @@
 /area/orion_outpost/surface/building/atc)
 "En" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "Eo" = (
 /turf/open/floor/mainship/mono,
@@ -6825,7 +6825,7 @@
 /turf/open/shuttle/brig,
 /area/orion_outpost/ground/underground/caveS)
 "EB" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "ED" = (
 /obj/structure/table/mainship,
@@ -6846,14 +6846,14 @@
 /area/orion_outpost/surface/building/cargo)
 "EG" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "EH" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "EI" = (
 /obj/machinery/light,
@@ -6868,12 +6868,12 @@
 /obj/structure/barricade/solid{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "EL" = (
 /obj/effect/ai_node,
 /obj/structure/barricade/folding,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "EM" = (
 /turf/open/floor/mainship/red{
@@ -6900,7 +6900,7 @@
 /obj/structure/barricade/folding{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "ER" = (
 /turf/open/floor/mainship/sterile/side,
@@ -6927,7 +6927,7 @@
 "EV" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "EW" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
@@ -6974,7 +6974,7 @@
 	},
 /area/orion_outpost/surface/building/prep)
 "Fg" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "Fj" = (
 /turf/open/floor/plating/ground/concrete,
@@ -6984,7 +6984,7 @@
 /turf/open/floor/plating/ground/concrete/lines,
 /area/orion_outpost/surface/building/prep)
 "Fl" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "Fm" = (
 /turf/closed/wall/mainship/gray,
@@ -6994,9 +6994,9 @@
 /area/orion_outpost/surface/building/brig)
 "Fq" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "Fr" = (
 /turf/open/floor/mainship/blue/corner{
@@ -7060,11 +7060,11 @@
 /area/orion_outpost/ground/outposte)
 "FF" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "FG" = (
 /obj/machinery/light{
@@ -7121,10 +7121,10 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "FW" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "FY" = (
 /turf/open/floor/mainship/mono,
@@ -7145,7 +7145,7 @@
 /area/orion_outpost/surface/building/canteen)
 "Gd" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "Ge" = (
 /obj/effect/turf_decal/warning_stripes/leader,
@@ -7165,14 +7165,14 @@
 /area/orion_outpost/surface/building/dorms)
 "Gk" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "Gl" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "Gm" = (
 /obj/structure/largecrate/random/case/double,
@@ -7186,17 +7186,17 @@
 /area/orion_outpost/surface/building/nebuilding)
 "Gp" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Gq" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "Gr" = (
 /obj/item/ammo_magazine/tank/ltb_cannon,
@@ -7204,11 +7204,11 @@
 /turf/open/floor/mainship/black/full,
 /area/orion_outpost/surface/building/ammodepot)
 "Gs" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/surface/landing_pad_external)
 "Gw" = (
 /obj/structure/prop/vehicle/crawler/crawler_fuel,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Gx" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -7267,7 +7267,7 @@
 /area/orion_outpost/surface/building/cargo)
 "GI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "GJ" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -7283,21 +7283,21 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/administration)
 "GN" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "GO" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "GP" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "GQ" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -7314,11 +7314,11 @@
 /area/orion_outpost/surface/building/breakroom)
 "GT" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "GU" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "GW" = (
 /obj/machinery/light{
@@ -7330,10 +7330,10 @@
 /area/orion_outpost/surface/building/prep)
 "GX" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "GY" = (
 /obj/machinery/light{
@@ -7358,11 +7358,11 @@
 /area/orion_outpost/surface/building/command)
 "Hb" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Hc" = (
 /turf/open/floor/mainship/mono,
@@ -7382,10 +7382,10 @@
 /area/orion_outpost/ground/outpostsw)
 "Hh" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "Hi" = (
 /obj/structure/bed/chair{
@@ -7419,7 +7419,7 @@
 /area/orion_outpost/ground/underground/caveS)
 "Hp" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "Hr" = (
 /obj/machinery/light,
@@ -7446,10 +7446,10 @@
 /area/orion_outpost/surface/building/cargo)
 "Hw" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "Hx" = (
 /obj/machinery/light{
@@ -7468,7 +7468,7 @@
 /area/orion_outpost/surface/building/command)
 "Hz" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "HB" = (
 /obj/docking_port/mobile/marine_dropship/minidropship,
@@ -7550,8 +7550,8 @@
 /area/orion_outpost/surface/building/canteen)
 "HY" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/ground/outpostcent)
@@ -7573,7 +7573,7 @@
 /area/orion_outpost/surface/building/atc)
 "Ic" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveS)
 "Id" = (
 /turf/open/floor/mainship/blue{
@@ -7615,7 +7615,7 @@
 /obj/structure/barricade/folding{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "Im" = (
 /obj/structure/platform{
@@ -7651,11 +7651,11 @@
 "Is" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "It" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "Iv" = (
 /obj/effect/landmark/weed_node,
@@ -7697,7 +7697,7 @@
 /area/orion_outpost/surface/building/administration)
 "IG" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostcent)
 "IH" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -7706,7 +7706,7 @@
 /area/orion_outpost/surface/landing_pad_2)
 "IJ" = (
 /obj/item/stack/rods,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "IK" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -7746,8 +7746,8 @@
 	},
 /area/orion_outpost/surface/building/cargo)
 "IQ" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "IS" = (
 /obj/machinery/photocopier,
@@ -7801,7 +7801,7 @@
 /area/orion_outpost/surface/building/engineering)
 "Jb" = (
 /obj/machinery/light,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/building/prep)
 "Jc" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/normalweighted,
@@ -7913,13 +7913,13 @@
 /area/orion_outpost/surface/landing_pad_external)
 "JB" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "JC" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "JD" = (
 /turf/open/floor/mainship/orange{
@@ -7950,11 +7950,11 @@
 /area/orion_outpost/surface/building/administration)
 "JI" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "JJ" = (
 /turf/open/floor/mainship/mono,
@@ -8003,7 +8003,7 @@
 /area/orion_outpost/ground/outpostse)
 "JS" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "JT" = (
 /obj/effect/ai_node,
@@ -8021,7 +8021,7 @@
 /area/orion_outpost/surface/building/cargo)
 "JW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "JX" = (
 /turf/open/floor/mainship/orange,
@@ -8088,9 +8088,9 @@
 /turf/open/floor/podhatch/floor,
 /area/orion_outpost/ground/underground/caveS)
 "Kn" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "Ko" = (
 /obj/effect/ai_node,
@@ -8100,7 +8100,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/surface/landing_pad2_external)
 "Kq" = (
 /turf/closed/wall/mainship/gray,
@@ -8134,8 +8134,8 @@
 	},
 /area/orion_outpost/surface/building/medbay)
 "Kx" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "Ky" = (
 /turf/open/floor/mainship/mono,
@@ -8222,7 +8222,7 @@
 "KQ" = (
 /obj/machinery/light,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/building/prep)
 "KR" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -8233,7 +8233,7 @@
 /area/orion_outpost/ground/outposte)
 "KS" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostnw)
 "KU" = (
 /turf/open/floor/mainship/orange{
@@ -8242,7 +8242,7 @@
 /area/orion_outpost/ground/underground/caveS)
 "KV" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/core,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "KW" = (
 /obj/structure/bed/chair/sofa/corsat/verticalsouth,
@@ -8264,7 +8264,7 @@
 /turf/open/floor/plating/ground/concrete/lines,
 /area/orion_outpost/ground/outpostnw)
 "Lb" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "Lc" = (
 /obj/structure/prop/mainship/sensor_computer1,
@@ -8307,7 +8307,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/prep)
 "Lk" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "Ll" = (
 /obj/machinery/light{
@@ -8389,11 +8389,11 @@
 /area/orion_outpost/ground/outpostcent)
 "Lz" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "LA" = (
 /obj/effect/ai_node,
@@ -8461,7 +8461,7 @@
 /area/orion_outpost/surface/building/command)
 "LQ" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "LR" = (
 /obj/structure/window/framed/mainship/gray,
@@ -8480,7 +8480,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/ground/outposts)
 "LV" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostn)
 "LY" = (
 /obj/structure/platform{
@@ -8489,7 +8489,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/ground/outpostsw)
 "LZ" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/underground/caveN)
 "Ma" = (
 /obj/structure/bed/chair/office/dark{
@@ -8506,7 +8506,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/cargo)
 "Mf" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostw)
 "Mg" = (
 /obj/structure/desertdam/decals/road{
@@ -8516,7 +8516,7 @@
 /area/orion_outpost/ground/outpostw)
 "Mh" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostw)
 "Mi" = (
 /obj/machinery/computer3/laptop,
@@ -8525,7 +8525,7 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "Mj" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "Mk" = (
 /turf/closed/wall/mainship/gray,
@@ -8567,9 +8567,9 @@
 /turf/open/floor/plating/ground/concrete,
 /area/orion_outpost/ground/outpostw)
 "Mt" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "Mu" = (
 /obj/machinery/light{
@@ -8630,8 +8630,8 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/orion_outpost/surface/building/canteen)
 "MH" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "MI" = (
 /obj/structure/flora/pottedplant/nine,
@@ -8660,7 +8660,7 @@
 	},
 /area/orion_outpost/ground/outpostw)
 "MN" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "MO" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -8687,8 +8687,8 @@
 	},
 /area/orion_outpost/surface/building/vehicledepot)
 "MS" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "MT" = (
 /obj/effect/ai_node,
@@ -8714,11 +8714,11 @@
 "MY" = (
 /obj/effect/ai_node,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/river/riverside_south)
 "MZ" = (
 /obj/machinery/button/door/open_only/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "Na" = (
 /obj/effect/decal/cleanable/blood,
@@ -8818,10 +8818,10 @@
 /area/orion_outpost/surface/landing_pad2_external)
 "Nv" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "Nw" = (
 /obj/structure/window/framed/mainship/gray,
@@ -8862,9 +8862,9 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "NE" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "NF" = (
 /obj/machinery/light{
@@ -8910,7 +8910,7 @@
 /area/orion_outpost/surface/building/medbay)
 "NP" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "NQ" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
@@ -8918,11 +8918,11 @@
 /area/orion_outpost/surface/building/canteen)
 "NR" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "NS" = (
 /turf/open/floor/wood,
@@ -8964,8 +8964,8 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/nebuilding)
 "Oa" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "Ob" = (
 /obj/structure/bed/chair,
@@ -9110,7 +9110,7 @@
 /area/orion_outpost/ground/outpostse)
 "OG" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostnw)
 "OH" = (
 /obj/structure/table/mainship,
@@ -9135,7 +9135,7 @@
 /area/orion_outpost/surface/landing_pad)
 "OL" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "OM" = (
 /turf/open/floor/mainship/blue,
@@ -9158,8 +9158,8 @@
 	},
 /area/orion_outpost/surface/building/vehicledepot)
 "OQ" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "OR" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -9174,10 +9174,10 @@
 /area/orion_outpost/surface/building/breakroom)
 "OV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "OW" = (
 /obj/structure/bed/chair{
@@ -9192,14 +9192,14 @@
 "OY" = (
 /obj/item/weapon/brick,
 /obj/effect/decal/cleanable/blood/gibs/xeno,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "OZ" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "Pa" = (
 /obj/effect/landmark/weed_node,
@@ -9212,7 +9212,7 @@
 /area/orion_outpost/surface/building/cargo)
 "Pc" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostse)
 "Pe" = (
 /obj/structure/cable,
@@ -9240,9 +9240,9 @@
 	},
 /area/orion_outpost/ground/outpostnw)
 "Pi" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "Pj" = (
 /turf/open/floor/mainship/orange/corner{
@@ -9261,7 +9261,7 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "Pm" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "Pn" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -9269,17 +9269,17 @@
 /area/orion_outpost/ground/outpostcent)
 "Po" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "Pq" = (
 /turf/open/liquid/water/river,
 /area/orion_outpost/ground/river/riverside_south)
 "Pr" = (
 /obj/structure/stairs/seamless/platform_vert,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Ps" = (
 /obj/structure/cable,
@@ -9304,13 +9304,13 @@
 /area/orion_outpost/surface/building/administration)
 "Px" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "Py" = (
 /obj/structure/stairs/seamless/platform_vert{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Pz" = (
 /obj/effect/landmark/weed_node,
@@ -9338,10 +9338,10 @@
 /area/orion_outpost/surface/building/armory)
 "PF" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "PG" = (
 /obj/structure/bed/chair/office/dark{
@@ -9354,10 +9354,10 @@
 /obj/structure/barricade/solid{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "PI" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "PJ" = (
 /obj/structure/cable,
@@ -9396,12 +9396,12 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/armory)
 "PS" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveN)
 "PT" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/drained,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "PV" = (
 /obj/effect/ai_node,
@@ -9445,7 +9445,7 @@
 /area/orion_outpost/surface/building/bunker)
 "Qg" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outposts)
 "Qh" = (
 /turf/open/floor/mainship/blue{
@@ -9490,7 +9490,7 @@
 	},
 /area/orion_outpost/ground/outpostnw)
 "Qp" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Qq" = (
 /obj/effect/landmark/weed_node,
@@ -9507,11 +9507,11 @@
 /area/orion_outpost/surface/building/cargo)
 "Qs" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "Qt" = (
 /obj/structure/bed/chair{
@@ -9548,14 +9548,14 @@
 /area/orion_outpost/surface/building/administration)
 "Qz" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "QB" = (
 /turf/closed/wall/mainship/gray,
 /area/orion_outpost/surface/building/prep)
 "QE" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "QF" = (
 /obj/structure/platform{
@@ -9579,7 +9579,7 @@
 "QK" = (
 /obj/effect/turf_decal/riverdecal,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "QN" = (
 /obj/structure/bed/chair{
@@ -9603,7 +9603,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/surface/building/barracks)
 "QU" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outposts)
 "QV" = (
 /obj/structure/largecrate/random/barrel/blue,
@@ -9642,10 +9642,10 @@
 /area/orion_outpost/surface/building/armory)
 "Rd" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "Re" = (
 /obj/structure/closet/secure_closet/guncabinet/riot_control,
@@ -9655,11 +9655,11 @@
 /area/orion_outpost/surface/building/armory)
 "Rf" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "Rg" = (
 /obj/effect/landmark/weed_node,
@@ -9692,8 +9692,8 @@
 /area/orion_outpost/surface/building/dorms)
 "Rm" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 9
@@ -9719,7 +9719,7 @@
 	},
 /area/orion_outpost/surface/building/atc)
 "Rs" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outpostn)
 "Rt" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -9728,9 +9728,9 @@
 /area/orion_outpost/ground/outpostcent)
 "Ru" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposts)
 "Rv" = (
 /obj/structure/monorail{
@@ -9761,8 +9761,8 @@
 	},
 /area/orion_outpost/surface/building/engineering)
 "RA" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostw)
 "RB" = (
 /obj/structure/prop/mainship/mapping_computer,
@@ -9797,7 +9797,7 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "RJ" = (
 /obj/machinery/button/door/open_only/landing_zone,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "RO" = (
 /obj/structure/bed/chair/sofa/corsat/verticalsouth,
@@ -9807,7 +9807,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/nebuilding)
 "RQ" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outpostw)
 "RT" = (
 /obj/structure/window{
@@ -9852,7 +9852,7 @@
 /area/orion_outpost/surface/building/prep)
 "Se" = (
 /obj/effect/landmark/corpsespawner/scientist,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "Sf" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -9875,14 +9875,14 @@
 /area/orion_outpost/ground/outpostw)
 "Sj" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "Sk" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "Sl" = (
 /obj/machinery/light{
@@ -9906,7 +9906,7 @@
 /area/orion_outpost/ground/outpostcent)
 "Sp" = (
 /obj/structure/prop/vehicle/crawler,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "Sq" = (
 /obj/effect/landmark/corpsespawner/marine,
@@ -9918,7 +9918,7 @@
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "Ss" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "St" = (
 /obj/structure/cable,
@@ -9938,10 +9938,10 @@
 /area/orion_outpost/ground/outposts)
 "Sx" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "Sy" = (
 /turf/open/floor/mainship/mono,
@@ -9983,7 +9983,7 @@
 "SF" = (
 /obj/structure/table/mainship,
 /obj/machinery/computer/shuttle/shuttle_control/dropship,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "SG" = (
 /obj/effect/ai_node,
@@ -10053,14 +10053,14 @@
 /turf/open/floor/prison,
 /area/orion_outpost/surface/building/engineering)
 "SV" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "SW" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "SY" = (
 /obj/structure/cable,
@@ -10082,7 +10082,7 @@
 	},
 /area/orion_outpost/ground/outpostse)
 "Tc" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostcent)
 "Td" = (
 /obj/item/bedsheet/red,
@@ -10130,19 +10130,19 @@
 	},
 /area/orion_outpost/surface/building/engineering)
 "Tm" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "To" = (
 /turf/closed/shuttle/dropship_regular/interior_corner,
 /area/orion_outpost/ground/underground/caveS)
 "Tp" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostnw)
 "Tq" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostn)
 "Tr" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -10164,9 +10164,9 @@
 /area/orion_outpost/ground/outpostsw)
 "Tu" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/underground/caveS)
 "Tv" = (
 /obj/machinery/door/airlock/multi_tile/mainship/comdoor/free_access,
@@ -10249,7 +10249,7 @@
 /area/orion_outpost/surface/building/command)
 "TM" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "TP" = (
 /obj/structure/cable,
@@ -10261,7 +10261,7 @@
 "TQ" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "TR" = (
 /obj/effect/landmark/weed_node,
@@ -10281,15 +10281,15 @@
 "TV" = (
 /obj/effect/landmark/corpsespawner/scientist,
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "TX" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "TY" = (
 /obj/item/clothing/under/marine,
@@ -10314,7 +10314,7 @@
 /area/orion_outpost/surface/building/barracks)
 "Ue" = (
 /obj/item/trash/chips,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Uf" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass,
@@ -10340,11 +10340,11 @@
 /area/orion_outpost/ground/outpostsw)
 "Um" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "Un" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostnw)
 "Up" = (
 /obj/machinery/optable,
@@ -10452,7 +10452,7 @@
 /turf/open/floor/plating,
 /area/orion_outpost/surface/landing_pad)
 "UR" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad_external)
 "US" = (
 /obj/effect/spawner/random/weaponry/gun/rifles,
@@ -10467,7 +10467,7 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/nebuilding)
 "UU" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostse)
 "UY" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -10550,7 +10550,7 @@
 /area/orion_outpost/surface/landing_pad)
 "Vl" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Vm" = (
 /obj/structure/cable,
@@ -10582,10 +10582,10 @@
 /area/orion_outpost/surface/building/engineering)
 "Vr" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "Vs" = (
 /turf/open/floor/mainship/green{
@@ -10623,7 +10623,7 @@
 /area/orion_outpost/surface/building/dorms)
 "Vz" = (
 /obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostse)
 "VA" = (
 /obj/structure/cable,
@@ -10631,7 +10631,7 @@
 /area/orion_outpost/surface/building/barracks)
 "VB" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveN)
 "VC" = (
 /obj/machinery/light{
@@ -10714,9 +10714,9 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/administration)
 "VW" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "VX" = (
 /turf/closed/shuttle/dropship_regular/backhatch,
@@ -10746,11 +10746,11 @@
 /area/orion_outpost/surface/building/barracks)
 "Wf" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "Wg" = (
 /obj/structure/rack,
@@ -10760,11 +10760,11 @@
 /area/orion_outpost/surface/building/engineering)
 "Wh" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "Wi" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "Wj" = (
 /turf/open/floor/mainship/orange{
@@ -10773,7 +10773,7 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "Wk" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/underground/caveN/garbledradio)
 "Wl" = (
 /obj/structure/bed/chair/office/dark{
@@ -10804,10 +10804,10 @@
 /area/orion_outpost/surface/building/nebuilding)
 "Ws" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Wt" = (
 /turf/open/floor/mainship/green{
@@ -10847,11 +10847,11 @@
 /area/orion_outpost/surface/building/administration)
 "WA" = (
 /obj/machinery/light,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/building/engineering)
 "WB" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/surface/landing_pad2_external)
 "WC" = (
 /obj/structure/cable,
@@ -10870,9 +10870,9 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/vehicledepot)
 "WG" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "WI" = (
 /obj/structure/cable,
@@ -10888,8 +10888,8 @@
 /turf/open/floor/wood,
 /area/orion_outpost/surface/building/barracks)
 "WL" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "WM" = (
 /turf/open/floor/plating/ground/concrete/edge,
@@ -10899,14 +10899,14 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/administration)
 "WO" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/surface/landing_pad2_external)
 "WQ" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outpostnw)
 "WR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "WS" = (
 /turf/open/floor/mainship/red{
@@ -10922,9 +10922,9 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/cargo)
 "WV" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "WW" = (
 /obj/structure/cable,
@@ -10952,10 +10952,10 @@
 /area/orion_outpost/ground/outpostse)
 "Xd" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "Xf" = (
 /obj/structure/bed/chair,
@@ -11004,11 +11004,11 @@
 /area/orion_outpost/surface/building/bunker)
 "Xq" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outpostsw)
 "Xr" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE/garbledradio)
 "Xs" = (
 /obj/structure/bed/chair{
@@ -11041,22 +11041,22 @@
 /turf/open/floor/mainship/mono,
 /area/orion_outpost/surface/building/vehicledepot)
 "Xy" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "Xz" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostnw)
 "XA" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostcent)
 "XB" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostn)
 "XC" = (
 /obj/machinery/colony_floodlight_switch{
@@ -11114,7 +11114,7 @@
 /area/orion_outpost/ground/outpostsw)
 "XO" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS/garbledradio)
 "XP" = (
 /obj/item/ammo_casing/bullet,
@@ -11169,7 +11169,7 @@
 	},
 /area/orion_outpost/surface/building/cargo)
 "Yb" = (
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "Yc" = (
 /obj/structure/prop/brokenvendor/brokenuniformvendor,
@@ -11178,9 +11178,9 @@
 	},
 /area/orion_outpost/surface/building/prep)
 "Yd" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "Yf" = (
 /obj/effect/landmark/weed_node,
@@ -11257,8 +11257,8 @@
 /turf/open/floor/mainship/sterile/white,
 /area/orion_outpost/surface/building/dorms)
 "Yt" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposts)
 "Yu" = (
 /obj/machinery/status_display{
@@ -11293,15 +11293,15 @@
 /area/orion_outpost/surface/building/tadpolepad)
 "Yz" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostsw)
 "YA" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "YC" = (
 /turf/open/floor/mainship/terragov/north,
@@ -11318,25 +11318,25 @@
 /area/orion_outpost/surface/building/command)
 "YJ" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "YK" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "YL" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveE)
 "YM" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostse)
 "YO" = (
 /obj/effect/landmark/corpsespawner/marine,
@@ -11349,7 +11349,7 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/orion_outpost/ground/outposts)
 "YQ" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outpostw)
 "YR" = (
 /obj/machinery/computer/telecomms/server,
@@ -11359,21 +11359,21 @@
 /area/orion_outpost/surface/building/atc)
 "YS" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostw)
 "YU" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/outposte)
 "YV" = (
 /turf/closed/shuttle/dropship_regular/cockpit_window,
 /area/orion_outpost/ground/underground/caveS)
 "YX" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/outpostsw)
 "YY" = (
 /obj/effect/landmark/weed_node,
@@ -11448,7 +11448,7 @@
 /turf/open/floor/wood,
 /area/orion_outpost/surface/building/barracks)
 "Zm" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/orion_outpost/ground/underground/caveS)
 "Zn" = (
 /obj/structure/sink{
@@ -11517,10 +11517,10 @@
 /area/orion_outpost/surface/landing_pad_external)
 "ZB" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "ZC" = (
 /obj/structure/prop/vehicle/crawler/crawler_blue,
@@ -11528,24 +11528,24 @@
 /area/orion_outpost/ground/outpostnw)
 "ZD" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostcent)
 "ZE" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/mainship/red,
 /area/orion_outpost/surface/building/brig)
 "ZF" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outposte)
 "ZG" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/orion_outpost/ground/outposte)
 "ZH" = (
 /obj/machinery/door/airlock/mainship/security,
@@ -11570,18 +11570,18 @@
 /area/orion_outpost/ground/outpostse)
 "ZP" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch/grassyellow,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/orion_outpost/ground/outpostsw)
 "ZQ" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/orion_outpost/ground/underground/caveS)
 "ZR" = (
 /obj/structure/cable,

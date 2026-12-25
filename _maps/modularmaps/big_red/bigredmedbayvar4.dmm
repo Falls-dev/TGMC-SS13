@@ -221,7 +221,7 @@
 /area/bigredv2/outside/medical)
 "gL" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "gS" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -920,7 +920,7 @@
 /turf/open/floor/tile/white,
 /area/bigredv2/outside/medical)
 "yX" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "zu" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -1192,7 +1192,7 @@
 /area/bigredv2/outside/medical)
 "GJ" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "GY" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -1726,7 +1726,7 @@
 /area/bigredv2/outside/medical)
 "Uq" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Uv" = (
 /turf/open/floor/tile/green/whitegreencorner{
@@ -1762,7 +1762,7 @@
 "We" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Wn" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{

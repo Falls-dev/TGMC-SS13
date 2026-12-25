@@ -1,16 +1,15 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ac" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/gibs/robot,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "af" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/structure/platform_decoration{
 	dir = 5
 	},
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "ao" = (
 /obj/structure/platform{
 	dir = 1
@@ -21,23 +20,20 @@
 /obj/effect/turf_decal/siding{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "as" = (
 /obj/effect/decal/cleanable/vomit,
 /turf/open/floor/wood,
 /area/deathmatch)
 "aD" = (
 /obj/structure/inflatable/wall,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "aH" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "bb" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access{
 	dir = 1;
@@ -51,23 +47,23 @@
 /area/deathmatch)
 "bl" = (
 /obj/structure/largecrate/random/barrel/blue,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "bp" = (
 /obj/structure/inflatable/popped,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "bw" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/decal/remains/human,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bx" = (
-/obj/structure/flora/ausbushes/palebush,
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "by" = (
 /obj/structure/inflatable/wall,
 /turf/open/floor/wood,
@@ -79,13 +75,12 @@
 /area/deathmatch)
 "bG" = (
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "bH" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "bN" = (
 /obj/structure/stairs/edge{
 	dir = 4
@@ -103,76 +98,71 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ca" = (
 /obj/effect/spawner/random/engineering/ore_box,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ce" = (
-/turf/closed/wall/desert,
+/turf/closed/wall/mainship/gray,
 /area/deathmatch)
 "ck" = (
 /obj/structure/cargo_container/green{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "cl" = (
 /obj/structure/cargo_container/green{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "cm" = (
 /obj/effect/decal/remains/human,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "cx" = (
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "cA" = (
 /obj/structure/largecrate/random/barrel/yellow,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "cQ" = (
 /obj/structure/cargo_container/hd{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "cW" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "db" = (
 /turf/open/floor/industrial,
 /area/deathmatch)
 "dl" = (
-/obj/structure/flora/ausbushes/pointybush,
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ds" = (
 /obj/structure/largecrate/guns/merc,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dt" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/wood,
 /area/deathmatch)
 "dx" = (
 /obj/structure/platform,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dz" = (
 /obj/structure/platform{
 	dir = 8
@@ -188,13 +178,12 @@
 /obj/structure/platform_decoration{
 	dir = 10
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "dB" = (
 /obj/structure/inflatable/wall,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dG" = (
 /turf/closed/wall/wood,
 /area/deathmatch)
@@ -216,22 +205,21 @@
 /area/deathmatch)
 "dQ" = (
 /obj/structure/cargo_container/gorg,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dR" = (
 /obj/structure/cargo_container/gorg{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dS" = (
 /obj/effect/turf_decal/warning_stripes/thin,
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/edge{
@@ -251,18 +239,17 @@
 /area/deathmatch)
 "dY" = (
 /obj/structure/largecrate/random/barrel/white,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "dZ" = (
 /obj/structure/fence,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ec" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ee" = (
 /obj/structure/largecrate/random/case/double,
 /turf/open/floor/wood,
@@ -273,25 +260,25 @@
 /area/deathmatch)
 "ei" = (
 /obj/machinery/floodlight/landing/hq,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ek" = (
 /obj/structure/cargo_container/ch_red{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "el" = (
 /obj/effect/decal/cleanable/rune,
 /obj/item/explosive/plastique,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "em" = (
 /obj/structure/cargo_container/horizontal{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eo" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access{
 	dir = 2;
@@ -303,56 +290,55 @@
 /obj/structure/cargo_container/ch_red{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "es" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "et" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eu" = (
 /obj/structure/cargo_container/horizontal{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ex" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ey" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eA" = (
 /obj/machinery/floodlight/landing/hq,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eB" = (
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eC" = (
 /obj/structure/cargo_container/horizontal,
 /obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eG" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eI" = (
 /obj/structure/largecrate/random/barrel/yellow,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eK" = (
 /obj/structure/largecrate/random/barrel/yellow,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eM" = (
 /obj/structure/window/framed/wood,
 /turf/open/floor/wood,
@@ -367,36 +353,36 @@
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eW" = (
 /obj/vehicle/train/cargo/trolley,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eY" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "eZ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "fa" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "fb" = (
 /obj/structure/fence,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "fc" = (
 /obj/vehicle/train/cargo/engine{
 	dir = 2
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "fd" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
@@ -407,16 +393,16 @@
 /area/deathmatch)
 "fe" = (
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ff" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "fg" = (
 /obj/effect/spawner/random/engineering/ore_box,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "fs" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/edge{
@@ -435,20 +421,18 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "fI" = (
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "fL" = (
 /obj/effect/landmark/deathmatch,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "gl" = (
 /obj/structure/cargo_container/red{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "gv" = (
 /obj/structure/largecrate/random/case,
 /obj/machinery/light,
@@ -460,47 +444,41 @@
 /turf/open/floor/industrial,
 /area/deathmatch)
 "gI" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "gN" = (
 /obj/structure/largecrate/guns/merc,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "gO" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "gR" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "hp" = (
 /obj/structure/table/wood/gambling,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /turf/open/floor/wood,
 /area/deathmatch)
 "ht" = (
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "hG" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "hH" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "hN" = (
 /obj/item/storage/bible,
 /obj/structure/table/wood,
@@ -520,12 +498,8 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "iq" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "iB" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /obj/structure/platform{
@@ -535,9 +509,8 @@
 /area/deathmatch)
 "iS" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "iW" = (
 /obj/structure/window/framed/mainship/hull,
 /obj/structure/window/framed/wood,
@@ -545,40 +518,38 @@
 /area/deathmatch)
 "je" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "jj" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/decal/cleanable/blood/gibs/robot,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "jp" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "jG" = (
 /obj/effect/spawner/random/misc/plushie/nospawnninetyfive,
 /turf/open/floor/wood,
 /area/deathmatch)
 "kb" = (
 /obj/structure/cargo_container/hd,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "kB" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "kI" = (
 /obj/structure/largecrate/guns/merc,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "kJ" = (
 /turf/open/floor/wood/broken,
 /area/deathmatch)
@@ -592,8 +563,8 @@
 "lc" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
 /obj/structure/platform,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "lW" = (
 /obj/structure/window/framed/mainship/hull,
 /obj/structure/window/framed/wood,
@@ -604,7 +575,7 @@
 	dir = 6
 	},
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "mv" = (
 /obj/structure/platform{
 	dir = 10
@@ -613,16 +584,15 @@
 /area/deathmatch)
 "mG" = (
 /obj/effect/landmark/deathmatch,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "mL" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "mR" = (
 /obj/structure/table/wood/gambling,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
@@ -633,35 +603,34 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "mX" = (
 /obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ng" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ni" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "nq" = (
 /obj/effect/decal/remains/human,
 /obj/structure/platform,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "nu" = (
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "nB" = (
 /obj/structure/table/wood,
 /obj/structure/largecrate/random/case/small,
@@ -670,50 +639,46 @@
 "nL" = (
 /obj/structure/prop/mainship/toolboxforacause2020,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "ob" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/wood,
 /area/deathmatch)
 "oc" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
-/obj/effect/turf_decal/sandytile,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "oi" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ow" = (
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "oN" = (
 /obj/structure/cargo_container/hd{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "oP" = (
 /obj/structure/platform_decoration{
 	dir = 10
 	},
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "oW" = (
 /obj/structure/largecrate/random/barrel/yellow,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "pj" = (
-/turf/closed/wall/desert/invincible,
+/turf/closed/wall/mainship/gray/outer,
 /area/deathmatch)
 "pn" = (
 /obj/structure/inflatable/popped,
@@ -724,24 +689,21 @@
 /obj/structure/cargo_container/red{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "pD" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor/industrial,
 /area/deathmatch)
 "pG" = (
 /obj/structure/barricade/wood,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "pN" = (
 /obj/structure/barricade/wood,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "pU" = (
 /obj/structure/platform{
 	dir = 9
@@ -763,14 +725,13 @@
 	dir = 9
 	},
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "qu" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "qV" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/wood/broken,
@@ -780,22 +741,21 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "rK" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/grime,
 /area/deathmatch)
 "rM" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/decal/remains/human,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "rP" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "sa" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
@@ -816,9 +776,8 @@
 	dir = 8
 	},
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "sO" = (
 /obj/structure/platform{
 	dir = 6
@@ -837,8 +796,8 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "th" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
@@ -849,22 +808,20 @@
 /area/deathmatch)
 "tq" = (
 /obj/structure/inflatable/wall,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "tr" = (
 /turf/open/floor/wood,
 /area/deathmatch)
 "tw" = (
 /obj/structure/platform,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "tJ" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "tS" = (
 /obj/structure/largecrate/random/secure,
 /obj/effect/decal/cleanable/cobweb2,
@@ -878,14 +835,13 @@
 /area/deathmatch)
 "uy" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/warning_stripes/thin,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "uC" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "uE" = (
 /obj/structure/largecrate/random/case/double,
 /obj/machinery/light{
@@ -904,9 +860,9 @@
 /turf/open/floor/tile/dark,
 /area/deathmatch)
 "uX" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "va" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/edge,
@@ -914,14 +870,12 @@
 /area/deathmatch)
 "vg" = (
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "vJ" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "vM" = (
 /obj/structure/table/wood/gambling,
 /obj/item/toy/plush/snake,
@@ -952,19 +906,18 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "xj" = (
 /obj/effect/ai_node,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "xl" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "xH" = (
 /obj/structure/table/wood/gambling,
 /obj/item/toy/plush/farwa,
@@ -978,8 +931,8 @@
 /area/deathmatch)
 "xL" = (
 /obj/structure/largecrate/random/case/double,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "xM" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
@@ -995,8 +948,8 @@
 /area/deathmatch)
 "yk" = (
 /obj/structure/largecrate/guns/merc,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "yE" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/seamless/edge{
@@ -1005,22 +958,20 @@
 /turf/open/floor/tile/dark,
 /area/deathmatch)
 "yG" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/gibs/xeno,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "yV" = (
 /obj/structure/largecrate/guns/merc,
 /turf/open/floor/wood,
 /area/deathmatch)
 "zq" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "zx" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "zB" = (
 /obj/structure/platform,
 /turf/open/floor/wood,
@@ -1032,9 +983,8 @@
 /area/deathmatch)
 "zE" = (
 /obj/effect/ai_node,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "zK" = (
 /obj/structure/window/framed/mainship/requisitions,
 /obj/structure/window/framed/wood,
@@ -1043,33 +993,30 @@
 "zO" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Ax" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "AJ" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Bs" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "BF" = (
 /obj/structure/largecrate/guns/merc,
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "BO" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "BP" = (
 /obj/structure/platform{
 	dir = 1
@@ -1088,13 +1035,12 @@
 /obj/structure/platform_decoration{
 	dir = 6
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Da" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Dx" = (
 /obj/structure/largecrate/random/barrel/yellow,
 /obj/effect/decal/cleanable/cobweb2,
@@ -1112,9 +1058,8 @@
 /area/deathmatch)
 "DT" = (
 /obj/structure/platform_decoration,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Ee" = (
 /obj/structure/table/wood,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
@@ -1127,8 +1072,8 @@
 /area/deathmatch)
 "EZ" = (
 /obj/structure/prop/mainship/valmoric,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Fa" = (
 /obj/structure/bed,
 /obj/item/bedsheet/brown,
@@ -1158,17 +1103,16 @@
 /area/deathmatch)
 "FU" = (
 /obj/effect/landmark/deathmatch,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "FX" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ga" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/structure/platform{
@@ -1177,19 +1121,17 @@
 /turf/open/floor/wood/broken,
 /area/deathmatch)
 "Gb" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Gr" = (
 /obj/structure/largecrate/random/secure,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "GT" = (
 /obj/structure/inflatable/wall,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Hx" = (
 /obj/structure/toilet{
 	dir = 8
@@ -1211,18 +1153,14 @@
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "IF" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 8
-	},
-/obj/effect/turf_decal/sandytile,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "IG" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
@@ -1240,8 +1178,8 @@
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "IZ" = (
 /obj/effect/forcefield{
 	desc = "You can't get in. Heh.";
@@ -1253,9 +1191,8 @@
 /obj/structure/cargo_container/red{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Jl" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/wood,
@@ -1275,7 +1212,7 @@
 	dir = 5
 	},
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "Kr" = (
 /obj/effect/ai_node,
 /turf/open/floor/wood/broken,
@@ -1285,50 +1222,43 @@
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "KO" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "KS" = (
 /obj/structure/platform_decoration,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "KV" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "KZ" = (
 /obj/effect/turf_decal/siding{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor{
-	color = "#888888"
-	},
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Lg" = (
 /obj/effect/decal/remains/human,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Li" = (
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/bush,
 /obj/structure/platform,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Lp" = (
 /obj/effect/spawner/random/engineering/ore_box,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "LG" = (
 /obj/structure/table/wood,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
@@ -1350,18 +1280,16 @@
 /area/deathmatch)
 "LY" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "LZ" = (
 /obj/structure/inflatable/popped,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Mm" = (
 /obj/machinery/light{
 	dir = 1
@@ -1374,27 +1302,22 @@
 /area/deathmatch)
 "Ms" = (
 /obj/effect/landmark/deathmatch,
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "MF" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
 /turf/open/floor/wood,
 /area/deathmatch)
 "Nc" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Nd" = (
 /obj/structure/cargo_container/green{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "NA" = (
 /obj/item/reagent_containers/food/snacks/grown/poppy{
 	pixel_x = 4;
@@ -1402,8 +1325,8 @@
 	},
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
 /obj/structure/platform,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "NF" = (
 /obj/effect/spawner/random/engineering/ore_box,
 /turf/open/floor/wood,
@@ -1416,8 +1339,8 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "NJ" = (
 /obj/structure/inflatable/popped,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
@@ -1430,8 +1353,8 @@
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Oa" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
@@ -1457,13 +1380,12 @@
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "OA" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "OS" = (
 /obj/structure/prop/mainship/ship_memorial{
 	desc = "A ship memorial dedicated to the triumphs of the TGMC and the fallen marines of this ship. On the left there are grand tales of victory etched into the slab. On the right there is a list of famous marines who have fallen in combat serving the TGMC. There seems to be an etch of three spikes on the free space below."
@@ -1485,10 +1407,8 @@
 /turf/open/floor/tile/dark,
 /area/deathmatch)
 "PP" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/sandytile,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "PT" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
 /turf/open/floor/wood,
@@ -1508,10 +1428,10 @@
 /turf/open/floor/tile/dark,
 /area/deathmatch)
 "QQ" = (
-/obj/structure/flora/ausbushes/stalkybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/decal/remains/human,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ry" = (
 /obj/structure/prop/mainship/ship_memorial,
 /turf/open/floor/plating/mainship,
@@ -1519,9 +1439,8 @@
 "RO" = (
 /obj/effect/landmark/deathmatch,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "RP" = (
 /obj/structure/table/wood,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
@@ -1537,8 +1456,8 @@
 "RZ" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Si" = (
 /obj/structure/table/wood/gambling,
 /obj/item/toy/plush/lizard,
@@ -1546,8 +1465,8 @@
 /area/deathmatch)
 "Sq" = (
 /obj/structure/closet/coffin,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "SW" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
@@ -1574,19 +1493,17 @@
 /area/deathmatch)
 "Tx" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "TM" = (
-/obj/effect/turf_decal/sandytile,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "TP" = (
-/turf/closed/mineral/smooth/desertdamrockwall,
-/area/deathmatch)
+/turf/closed/mineral/smooth/bluefrostwall,
+/area/deathmatch/outdoors)
 "TX" = (
 /obj/structure/platform{
 	dir = 4
@@ -1594,10 +1511,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "Us" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ut" = (
 /obj/effect/landmark/deathmatch,
 /obj/structure/platform{
@@ -1617,12 +1534,11 @@
 /area/deathmatch)
 "UN" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "UU" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "UV" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/wood/broken,
@@ -1641,35 +1557,33 @@
 /obj/vehicle/train/cargo/engine{
 	dir = 2
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Vw" = (
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "VE" = (
 /obj/structure/cargo_container/ch_red{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "VL" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "VT" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Wf" = (
 /obj/item/toy/beach_ball,
 /obj/structure/platform_decoration{
 	dir = 9
 	},
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "WV" = (
 /obj/structure/largecrate/random/barrel/yellow,
 /turf/open/floor/wood/broken,
@@ -1681,24 +1595,20 @@
 /area/deathmatch)
 "Xl" = (
 /obj/vehicle/train/cargo/trolley,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt_desert,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "Xn" = (
 /obj/effect/spawner/random/engineering/ore_box,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Xz" = (
 /obj/effect/ai_node,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "YO" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "YP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/seamless{
@@ -1711,8 +1621,8 @@
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Zd" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
@@ -1728,12 +1638,11 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "Zp" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/seamless/edge{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "Zs" = (
 /obj/structure/largecrate/random/barrel/yellow,
 /obj/machinery/light{
@@ -1753,8 +1662,8 @@
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
-/area/deathmatch)
+/turf/open/floor/plating/icefloor,
+/area/deathmatch/outdoors)
 "ZL" = (
 /obj/structure/platform,
 /turf/open/floor/wood/broken,

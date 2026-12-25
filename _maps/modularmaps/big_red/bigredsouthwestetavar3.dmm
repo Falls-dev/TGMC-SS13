@@ -2,31 +2,27 @@
 "ak" = (
 /obj/structure/closet/crate/secure,
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "aS" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "aW" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "cb" = (
 /obj/effect/spawner/random/misc/structure/broken_reinforced_window/colonyspawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "cg" = (
-/obj/effect/turf_decal/sandedge/corner2,
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "cQ" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
 	},
@@ -45,21 +41,21 @@
 /obj/structure/bed/chair{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "fr" = (
-/obj/effect/turf_decal/sandedge/corner,
-/turf/open/ground/jungle/clear,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "gk" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "gp" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "gD" = (
 /turf/open/floor/tile/darkgreen/darkgreen2{
@@ -68,14 +64,13 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "gG" = (
 /obj/structure/xenoautopsy/tank/broken,
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "gP" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "hf" = (
 /turf/open/floor/tile/darkgreen/darkgreen2{
@@ -83,9 +78,6 @@
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "hJ" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "hY" = (
@@ -95,11 +87,8 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "iw" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 8
-	},
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "iN" = (
 /turf/closed/wall/r_wall,
@@ -132,34 +121,25 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "kv" = (
 /obj/machinery/computer/security,
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 4
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "kW" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "lH" = (
 /obj/effect/landmark/fog_blocker,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "lQ" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/tile/dark/red2/corner,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "nN" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "ob" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -173,21 +153,18 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "og" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "op" = (
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rock)
 "ow" = (
 /obj/structure/bed/chair{
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "oG" = (
 /obj/effect/landmark/weed_node,
@@ -207,23 +184,18 @@
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "qZ" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/table/flipped,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "rt" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/tile/dark/red2{
 	dir = 4
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "rB" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
 	},
-/turf/open/ground/jungle/clear,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "rV" = (
 /turf/open/floor/tile/dark/red2{
@@ -236,7 +208,7 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "si" = (
 /obj/effect/landmark/corpsespawner/security,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "sx" = (
 /turf/open/floor/tile/darkgreen/darkgreen2{
@@ -256,32 +228,28 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "tn" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/jungle/clear,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "tF" = (
 /obj/effect/decal/cleanable/blood/gibs,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "tW" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "um" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "uu" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "uI" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "uV" = (
 /obj/structure/closet/toolcloset,
@@ -290,32 +258,27 @@
 "ve" = (
 /obj/item/tool/pen,
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "vI" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "vV" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "wj" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "wO" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "xc" = (
 /obj/structure/table,
 /obj/effect/spawner/random/engineering/technology_scanner,
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 4
 	},
@@ -324,7 +287,7 @@
 /obj/structure/bed/chair{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "xw" = (
 /turf/open/floor/tile/dark/red2{
@@ -333,17 +296,15 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "xD" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "xT" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "yX" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/corpsespawner/security,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "zh" = (
 /obj/machinery/light{
@@ -355,49 +316,44 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "zy" = (
 /obj/structure/xenoautopsy/jar_shelf,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "zH" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
 	dir = 4;
 	on = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Ai" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "BJ" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "BZ" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 4
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
 	},
-/turf/open/ground/jungle/clear,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Ck" = (
 /obj/structure/table,
 /obj/item/alienjar,
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 4
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 4
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "CG" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/item/shard,
 /obj/effect/landmark/corpsespawner/security,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "CR" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Dm" = (
 /turf/open/floor/tile/dark/red2/corner{
@@ -411,8 +367,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "DS" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "DY" = (
 /turf/open/floor/tile/dark/red2,
@@ -426,16 +381,15 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "EZ" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "Fp" = (
 /obj/structure/xenoautopsy/tank,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "GM" = (
 /obj/effect/spawner/random/engineering/technology_scanner,
 /obj/item/xenos_claw,
-/obj/effect/turf_decal/sandedge,
 /obj/structure/table/flipped,
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
@@ -446,39 +400,35 @@
 /turf/open/floor/tile/darkgreen/darkgreen2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Ii" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rock)
 "Jk" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "JD" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "JN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "JW" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Kh" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Kp" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "Kr" = (
 /obj/structure/bed/chair{
 	dir = 4
-	},
-/obj/effect/turf_decal/sandedge{
-	dir = 1
 	},
 /turf/open/floor/tile/dark/red2{
 	dir = 4
@@ -487,11 +437,11 @@
 "Kt" = (
 /obj/item/shard,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "KJ" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rock)
 "KK" = (
 /obj/structure/cable,
@@ -502,10 +452,7 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "KR" = (
 /obj/effect/landmark/xeno_resin_door,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Ly" = (
 /obj/effect/landmark/weed_node,
@@ -514,55 +461,48 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "LP" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "LZ" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "MY" = (
 /obj/item/stack/sheet/metal,
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Nb" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "NK" = (
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "NL" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "NO" = (
 /obj/structure/table,
 /obj/item/paper,
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/tile/dark/red2/corner,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Od" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Oh" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "Op" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Ot" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Oz" = (
 /obj/structure/closet/l3closet/scientist,
@@ -571,20 +511,17 @@
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "PE" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/space)
 "Qm" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
 	},
-/turf/open/ground/jungle/clear,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Qx" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "QU" = (
 /obj/structure/closet/firecloset,
@@ -603,7 +540,9 @@
 	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "RE" = (
-/turf/open/ground/jungle/clear,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Sc" = (
 /obj/effect/spawner/random/misc/structure/broken_reinforced_window/colonyspawn,
@@ -617,17 +556,15 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Sq" = (
-/obj/effect/turf_decal/sandedge/corner2,
-/turf/open/ground/jungle/clear,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "St" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/tile/dark/red2,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Tw" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
 /obj/effect/spawner/random/engineering/technology_scanner,
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/nanotrasen_lab/inside)
@@ -638,11 +575,11 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "TC" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "TK" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "TN" = (
 /obj/structure/xenoautopsy/tank/broken,
@@ -652,7 +589,7 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "TT" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "UT" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -666,14 +603,13 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Vq" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "VI" = (
 /obj/structure/bed/chair{
 	dir = 4
 	},
 /obj/effect/landmark/excavation_site_spawner,
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/tile/dark/red2{
 	dir = 4
 	},
@@ -687,7 +623,7 @@
 	dir = 4
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "Yp" = (
 /obj/structure/closet/l3closet/scientist,
@@ -705,26 +641,20 @@
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "YN" = (
 /obj/effect/spawner/random/misc/structure/broken_reinforced_window/colonyspawn,
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /obj/item/shard,
 /obj/item/shard,
 /turf/open/floor/plating,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "YO" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "Zo" = (
 /obj/effect/spawner/random/misc/structure/broken_reinforced_window/colonyspawn,
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/nanotrasen_lab/inside)
 "ZD" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
 	},

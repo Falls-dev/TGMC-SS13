@@ -1,9 +1,9 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ai" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "aj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/remains/human,
@@ -25,8 +25,8 @@
 /area/deathmatch)
 "bd" = (
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bf" = (
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /turf/open/floor/grime,
@@ -36,10 +36,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "cT" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "dd" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
 /turf/open/floor/wood,
@@ -64,10 +64,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "dZ" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "es" = (
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
 /turf/open/floor/grime,
@@ -95,17 +95,19 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "fy" = (
-/turf/open/ground/jungle/impenetrable,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
+/area/deathmatch/outdoors)
 "fK" = (
 /obj/effect/decal/cleanable/vomit,
 /turf/open/floor/wood,
 /area/deathmatch)
 "fW" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "fZ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/remains/human,
@@ -116,10 +118,10 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "ga" = (
-/obj/structure/flora/ausbushes/sunnybush,
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "gy" = (
 /obj/effect/decal/cleanable/vomit,
 /obj/machinery/light,
@@ -132,10 +134,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "hj" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "hx" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/riverdecal/edge,
@@ -154,10 +156,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "ij" = (
-/obj/structure/flora/ausbushes/pointybush,
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "jf" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
@@ -202,13 +204,13 @@
 /obj/structure/platform_decoration{
 	dir = 10
 	},
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "kk" = (
-/obj/structure/flora/tree/jungle/small,
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/tree/pine,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "kn" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/chair/wood/wings,
@@ -269,19 +271,19 @@
 /turf/open/floor/wood/broken,
 /area/deathmatch)
 "ol" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "oq" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "oD" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "oU" = (
 /obj/structure/platform_decoration{
 	dir = 6
@@ -311,12 +313,12 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform{
 	dir = 1
 	},
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "pS" = (
 /obj/structure/bed/chair/wood/wings,
 /turf/open/floor/grime,
@@ -328,16 +330,16 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "pZ" = (
-/obj/structure/flora/ausbushes/palebush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "qu" = (
 /obj/structure/platform_decoration{
 	dir = 9
 	},
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "qG" = (
 /obj/structure/platform{
 	dir = 5
@@ -360,9 +362,9 @@
 /turf/open/floor/wood/broken,
 /area/deathmatch)
 "rE" = (
-/obj/structure/flora/ausbushes/pointybush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "sb" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/liquid_fuel,
@@ -379,27 +381,27 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "sR" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "tq" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/wood,
 /area/deathmatch)
 "tr" = (
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "tG" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "tN" = (
 /obj/structure/platform_decoration{
 	dir = 5
 	},
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ur" = (
 /obj/structure/table/wood/gambling,
 /obj/structure/largecrate/random/case/small,
@@ -412,15 +414,15 @@
 /turf/closed/wall/wood,
 /area/deathmatch)
 "uS" = (
-/obj/structure/flora/ausbushes/ywflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "uX" = (
 /obj/vehicle/train/cargo/trolley,
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "va" = (
 /obj/structure/sink{
 	dir = 8
@@ -454,8 +456,8 @@
 /area/deathmatch)
 "wb" = (
 /obj/machinery/floodlight/landing/hq,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "we" = (
 /obj/structure/platform{
 	dir = 5
@@ -480,9 +482,9 @@
 /turf/open/floor/grime,
 /area/deathmatch)
 "xL" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "xO" = (
 /obj/structure/window/framed/mainship/hull,
 /obj/structure/window/framed/wood,
@@ -493,10 +495,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "yl" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "yo" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno,
 /obj/effect/landmark/deathmatch,
@@ -532,10 +534,10 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "zf" = (
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "zt" = (
 /obj/structure/inflatable/wall,
 /turf/open/floor/wood,
@@ -606,9 +608,9 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "BC" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "BK" = (
 /turf/open/floor/wood,
 /area/deathmatch)
@@ -619,10 +621,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "BY" = (
-/obj/structure/flora/ausbushes/palebush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Cb" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb,
@@ -645,8 +647,8 @@
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ds" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/remains/xeno,
@@ -706,8 +708,8 @@
 /turf/open/floor/wood/broken,
 /area/deathmatch)
 "Gl" = (
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Go" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/riverdecal/edge{
@@ -739,10 +741,10 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/deathmatch)
 "Hg" = (
-/obj/structure/flora/ausbushes/grassybush,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Hm" = (
 /obj/effect/decal/remains/human,
 /obj/structure/closet/cabinet,
@@ -758,15 +760,15 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "HH" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "HP" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ip" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/riverdecal/edge,
@@ -811,10 +813,10 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "Jx" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "JF" = (
 /obj/item/reagent_containers/food/snacks/grown/poppy{
 	pixel_x = 4;
@@ -838,9 +840,9 @@
 /turf/open/floor/grime,
 /area/deathmatch)
 "KR" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "LG" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/seamless{
@@ -861,10 +863,10 @@
 /turf/open/floor/grime,
 /area/deathmatch)
 "Ne" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Nn" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 8
@@ -886,13 +888,13 @@
 /obj/vehicle/train/cargo/engine{
 	dir = 2
 	},
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ny" = (
-/obj/structure/flora/ausbushes/ywflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ND" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/gibs/xeno,
@@ -972,9 +974,9 @@
 /turf/open/floor/mainship/mono,
 /area/deathmatch)
 "Qm" = (
-/obj/structure/flora/ausbushes/sunnybush,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "QL" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/riverdecal/edge{
@@ -1011,9 +1013,9 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/deathmatch)
 "SO" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "SW" = (
 /obj/effect/decal/cleanable/cobweb2,
 /obj/effect/spawner/random/engineering/ore_box,
@@ -1050,10 +1052,10 @@
 /turf/open/floor/tile/dark,
 /area/deathmatch)
 "Tw" = (
-/obj/structure/flora/tree/jungle,
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/tree/pine,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Tz" = (
 /obj/structure/closet/cabinet,
 /obj/effect/spawner/random/misc/plushie/nospawnninetyfive,
@@ -1099,32 +1101,32 @@
 /turf/open/floor/grime,
 /area/deathmatch)
 "Vz" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "VE" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "VZ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/riverdecal,
 /turf/open/floor/plating/plating_catwalk,
 /area/deathmatch)
 "Wj" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/bush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Wk" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/wood/broken,
 /area/deathmatch)
 "Ws" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "WK" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/vomit,
@@ -1156,10 +1158,10 @@
 /turf/open/floor/wood,
 /area/deathmatch)
 "XJ" = (
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
-/turf/open/floor/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "XY" = (
 /obj/effect/decal/remains/xeno,
 /turf/open/floor/wood,

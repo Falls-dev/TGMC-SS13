@@ -1,10 +1,9 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aD" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "aM" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "aO" = (
@@ -15,22 +14,22 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "aW" = (
 /obj/docking_port/stationary/crashmode,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "bb" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "bc" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "br" = (
 /obj/structure/window/reinforced{
@@ -44,10 +43,9 @@
 /area/bigredv2/caves/rustedpreparea)
 "bs" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "bA" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "bZ" = (
@@ -57,38 +55,29 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "cj" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "cl" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "cr" = (
 /obj/effect/spawner/random/misc/trash,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "cJ" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "cS" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/tile/damaged/panel,
 /area/bigredv2/caves/rustedpreparea)
 "da" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/spawner/random/misc/trash,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -99,11 +88,11 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "dr" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "dD" = (
 /obj/effect/decal/cleanable/dirt,
@@ -111,10 +100,9 @@
 /area/bigredv2/caves/southeast)
 "dI" = (
 /obj/effect/spawner/random/weaponry/gun/shotgun,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "eu" = (
-/obj/effect/turf_decal/sandedge/corner2,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -130,7 +118,7 @@
 /area/bigredv2/caves/rustedpreparea)
 "eM" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "fn" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -140,13 +128,10 @@
 	dir = 4
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "fo" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "fp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -158,9 +143,6 @@
 /turf/open/floor/wood,
 /area/bigredv2/caves/southeast)
 "fw" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/mainship/orange,
 /area/bigredv2/caves/rustedpreparea)
 "fz" = (
@@ -170,10 +152,9 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "fH" = (
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "fW" = (
@@ -183,14 +164,13 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandedge/corner2,
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "gi" = (
 /obj/machinery/door/firedoor/mainship,
 /obj/effect/spawner/random/weaponry/ammo,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "gn" = (
 /obj/structure/window/reinforced{
@@ -207,26 +187,21 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "gH" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "gN" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "gO" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "ha" = (
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "hl" = (
 /obj/item/stack/sheet/metal,
@@ -247,9 +222,6 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -260,27 +232,23 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandedge,
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "hI" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "hM" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/east)
 "hR" = (
 /obj/item/stack/sheet/metal,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "hW" = (
 /obj/item/paper/clockresearch1,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "ip" = (
 /obj/item/shard,
@@ -300,8 +268,7 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "iQ" = (
-/obj/effect/turf_decal/sandedge,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "iW" = (
 /obj/structure/window/reinforced{
@@ -315,29 +282,17 @@
 /area/bigredv2/caves/rustedpreparea)
 "jg" = (
 /obj/item/stack/sheet/metal,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "jh" = (
 /obj/structure/window_frame/mainship,
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "ji" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "jq" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "jr" = (
@@ -356,18 +311,17 @@
 /area/space)
 "ke" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "kD" = (
 /obj/machinery/door/airlock/mainship/command/cic,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "lS" = (
 /obj/structure/prop/brokenvendor/brokenspecialistvendor/sg,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "lZ" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/red{
 	dir = 8
 	},
@@ -380,21 +334,15 @@
 	dir = 4
 	},
 /obj/structure/prop/brokenvendor/brokenuniformvendor,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "ms" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/southeast)
 "mB" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/southeast)
 "mU" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 8
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -402,16 +350,12 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "na" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/plating/mainship,
 /area/bigredv2/caves/southeast)
 "no" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/effect/spawner/random/weaponry/gun/sidearms,
 /obj/effect/spawner/random/weaponry/ammo/sidearm,
 /turf/open/floor/mainship/floor,
@@ -423,42 +367,32 @@
 /area/bigredv2/caves/rustedpreparea)
 "ns" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "nF" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "nW" = (
 /obj/structure/girder,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "oh" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "oo" = (
 /obj/structure/table/mainship,
 /obj/effect/spawner/random/weaponry/ammo/shotgun,
 /obj/effect/spawner/random/engineering/tool,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "oq" = (
 /obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/effect/turf_decal/sandedge{
 	dir = 4
 	},
 /turf/open/floor/mainship/cargo,
 /area/bigredv2/caves/rustedpreparea)
 "os" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/orange,
 /area/bigredv2/caves/rustedpreparea)
 "ox" = (
@@ -467,15 +401,9 @@
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
 "oB" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "oC" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "oD" = (
@@ -496,19 +424,15 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/spawner/random/weaponry/ammo/shotgun,
 /turf/open/floor/mainship/cargo,
 /area/bigredv2/caves/rustedpreparea)
 "pi" = (
-/obj/effect/turf_decal/sandedge/corner2,
 /turf/open/floor/plating/mainship,
 /area/bigredv2/caves/southeast)
 "pq" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "ps" = (
 /turf/open/floor/plating/mainship/striped{
@@ -518,7 +442,7 @@
 "pz" = (
 /obj/structure/window_frame/mainship,
 /obj/machinery/door/poddoor/shutters/mainship,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "pE" = (
 /obj/structure/table/mainship,
@@ -533,12 +457,10 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "qa" = (
-/obj/effect/turf_decal/sandedge,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "qb" = (
 /turf/open/floor/plating/plating_catwalk,
@@ -547,12 +469,9 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "qg" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "qF" = (
@@ -561,7 +480,7 @@
 /area/bigredv2/caves/rustedpreparea)
 "qG" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "qH" = (
 /obj/structure/table/mainship,
@@ -571,74 +490,58 @@
 /turf/open/floor/plating/mainship,
 /area/bigredv2/caves/southeast)
 "qV" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "re" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "rh" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 6
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "rF" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "rT" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "rZ" = (
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast/garbledradio)
 "sk" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "sp" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 4
-	},
 /obj/structure/prop/brokenvendor/surplusclothes,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "sq" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "sB" = (
 /obj/structure/prop/brokenvendor/brokenspecialistvendor/sg,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "sM" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "sN" = (
 /obj/item/tool/analyzer/plant_analyzer,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "tc" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
 "tk" = (
@@ -652,32 +555,26 @@
 /area/bigredv2/caves/rustedpreparea)
 "tH" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "uv" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast)
 "uy" = (
 /obj/effect/spawner/random/clothing/general,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "uz" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/space)
 "uE" = (
 /obj/machinery/door/firedoor/mainship,
 /obj/structure/window_frame/mainship,
 /obj/machinery/door/poddoor/shutters/mainship,
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "uK" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -688,58 +585,38 @@
 "vb" = (
 /obj/effect/ai_node,
 /obj/item/stack/cable_coil/cut,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "ve" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "vm" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast/garbledradio)
 "vz" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /obj/item/ammo_casing,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "wd" = (
 /obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /turf/open/floor/mainship/red{
 	dir = 1
 	},
 /area/bigredv2/caves/rustedpreparea)
 "wu" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "wD" = (
 /obj/effect/spawner/random/engineering/toolbox,
 /obj/effect/spawner/random/weaponry/ammo/shotgun,
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "wF" = (
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandedge/corner2,
 /turf/open/floor/mainship/cargo,
 /area/bigredv2/caves/rustedpreparea)
 "wL" = (
@@ -749,9 +626,6 @@
 /turf/open/floor/mainship,
 /area/bigredv2/caves/rustedpreparea)
 "xB" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/item/stack/sheet/metal,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -759,12 +633,9 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "xL" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 4
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "xM" = (
@@ -774,14 +645,10 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "xW" = (
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/southeast)
 "xY" = (
@@ -791,9 +658,6 @@
 	},
 /area/bigredv2/caves/rustedpreparea)
 "yr" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/cargo,
 /area/bigredv2/caves/rustedpreparea)
 "yt" = (
@@ -814,11 +678,11 @@
 	dir = 8
 	},
 /obj/structure/prop/brokenvendor/brokenuniformvendor,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "yO" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "yP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -826,15 +690,14 @@
 /area/bigredv2/caves/rustedpreparea)
 "yU" = (
 /obj/effect/landmark/corpsespawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "zj" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "zm" = (
-/obj/effect/turf_decal/sandedge/corner2,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "zy" = (
@@ -846,7 +709,7 @@
 /area/bigredv2/caves/rock)
 "zC" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Al" = (
 /obj/structure/prop/brokenvendor/brokenmarinemedvendor,
@@ -865,15 +728,9 @@
 /turf/closed/wall/mainship,
 /area/bigredv2/caves/southeast)
 "AV" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Bl" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "BL" = (
@@ -893,9 +750,6 @@
 /area/bigredv2/caves/rock)
 "Cd" = (
 /obj/item/paper,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "Ci" = (
@@ -924,7 +778,7 @@
 	dir = 1;
 	on = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "CW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -934,33 +788,20 @@
 /area/bigredv2/caves/southeast)
 "CZ" = (
 /obj/machinery/firealarm,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Dt" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Dv" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Dw" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/orange,
 /area/bigredv2/caves/rustedpreparea)
 "Dx" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 4
-	},
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -969,9 +810,8 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "DK" = (
-/obj/effect/turf_decal/sandedge,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "DS" = (
 /obj/structure/window/reinforced{
@@ -980,9 +820,6 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -990,13 +827,9 @@
 /obj/structure/target_stake,
 /obj/item/target,
 /obj/item/clothing/suit/storage/faction/militia,
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/plating/mainship,
 /area/bigredv2/caves/southeast)
 "DV" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Ef" = (
@@ -1005,7 +838,6 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Eg" = (
-/obj/effect/turf_decal/sandedge/corner,
 /obj/structure/prop/brokenvendor/brokenuniformvendor/specialist,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -1016,36 +848,30 @@
 "El" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Eq" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast)
 "EB" = (
 /obj/structure/prop/brokenvendor/surplusclothes,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "EF" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "EH" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "EQ" = (
 /obj/structure/table/mainship,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "EV" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "EY" = (
 /obj/machinery/disposal,
@@ -1056,20 +882,16 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/cargo,
 /area/bigredv2/caves/rustedpreparea)
 "Fg" = (
 /obj/structure/window/framed/mainship,
 /obj/machinery/door/firedoor/mainship,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/machinery/door/poddoor/shutters/mainship,
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
 "Fq" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "FB" = (
 /obj/structure/disposalpipe/segment/corner{
@@ -1081,21 +903,15 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "FP" = (
 /turf/closed/wall/mainship,
 /area/bigredv2/caves/rustedpreparea)
 "FX" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 4
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "FZ" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /turf/open/floor/mainship/red{
 	dir = 1
 	},
@@ -1104,21 +920,17 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "GH" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "GJ" = (
 /obj/structure/rack/nometal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "GO" = (
 /obj/structure/window/reinforced{
 	dir = 4
 	},
 /obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/turf_decal/sandedge{
 	dir = 8
 	},
 /obj/structure/prop/brokenvendor/brokenuniformvendor,
@@ -1138,16 +950,13 @@
 /area/bigredv2/caves/southeast)
 "Hj" = (
 /obj/effect/decal/cleanable/blood/gibs,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/structure/girder/displaced,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Hm" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Hq" = (
 /obj/item/shard,
@@ -1155,9 +964,6 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast)
 "HB" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/southeast)
@@ -1166,10 +972,9 @@
 /obj/machinery/door/window/right{
 	dir = 1
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/southeast)
 "HK" = (
-/obj/effect/turf_decal/sandedge/corner2,
 /obj/item/stack/sheet/metal,
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
@@ -1178,20 +983,17 @@
 /area/bigredv2/caves/rustedpreparea)
 "HZ" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Ic" = (
 /obj/item/ammo_casing,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Iz" = (
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast)
 "IM" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast)
 "IO" = (
@@ -1200,7 +1002,7 @@
 "Ji" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Jl" = (
 /obj/structure/prop/brokenvendor/brokenspecialistvendor/leader,
@@ -1208,12 +1010,9 @@
 /area/bigredv2/caves/rustedpreparea)
 "Jr" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "JF" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /obj/item/shard,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
@@ -1229,25 +1028,19 @@
 "JU" = (
 /obj/structure/table/mainship,
 /obj/effect/spawner/random/clothing/general,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Kg" = (
 /obj/machinery/door/firedoor/mainship,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "KU" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "KX" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 8
-	},
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Lf" = (
@@ -1256,23 +1049,16 @@
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
 "Lq" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "Ls" = (
 /obj/docking_port/stationary/crashmode,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Lv" = (
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "Lz" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /obj/item/shard,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
@@ -1284,7 +1070,7 @@
 	dir = 8
 	},
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "LI" = (
 /obj/structure/girder,
@@ -1293,7 +1079,7 @@
 "LL" = (
 /obj/effect/ai_node,
 /obj/effect/spawner/random/clothing/general,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Mp" = (
 /obj/structure/window_frame/mainship,
@@ -1311,15 +1097,12 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "MO" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "MQ" = (
 /obj/effect/spawner/random/misc/trash,
@@ -1327,36 +1110,30 @@
 /area/bigredv2/caves/rustedpreparea)
 "Nd" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Nt" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Nv" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Ny" = (
 /turf/open/floor/plating,
 /area/bigredv2/caves/southeast)
 "Od" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Oh" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "Or" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Os" = (
@@ -1364,26 +1141,20 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "OD" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/ai_node,
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "OG" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "OR" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/southeast)
 "OZ" = (
 /obj/machinery/door/airlock/mainship/command/cic,
 /obj/effect/mapping_helpers/airlock/locked,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Pt" = (
 /obj/structure/window/reinforced{
@@ -1398,57 +1169,47 @@
 /area/bigredv2/caves/rustedpreparea)
 "PX" = (
 /obj/structure/prop/brokenvendor/brokenspecialistvendor/corpsman,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Qc" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/rustedpreparea)
 "Qf" = (
 /obj/item/stack/sheet/metal,
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Qn" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/bigredv2/caves/rock)
 "Qz" = (
 /obj/effect/landmark/miner_platinum,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "QH" = (
 /obj/docking_port/stationary/crashmode,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "QQ" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "Rd" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/ai_node,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Re" = (
 /obj/effect/landmark/corpsespawner/engineer,
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Rh" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/plating/mainship/striped{
 	dir = 8
 	},
 /area/bigredv2/caves/southeast)
 "Ri" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Rq" = (
 /obj/structure/target_stake,
@@ -1458,25 +1219,19 @@
 /area/bigredv2/caves/southeast)
 "RA" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "RG" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "RH" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "RJ" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "RK" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "RM" = (
@@ -1485,7 +1240,6 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/southeast)
 "Sf" = (
-/obj/effect/turf_decal/sandedge/corner,
 /obj/effect/ai_node,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
@@ -1497,36 +1251,32 @@
 "SA" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "SD" = (
 /obj/structure/prop/brokenvendor/engivend,
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
 "SM" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "ST" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Tn" = (
 /obj/machinery/door/firedoor/mainship,
 /obj/structure/window_frame/mainship,
 /obj/machinery/door/poddoor/shutters/mainship,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "TC" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "TF" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /obj/item/shard,
 /turf/open/floor/mainship/red{
 	dir = 9
@@ -1534,14 +1284,13 @@
 /area/bigredv2/caves/rustedpreparea)
 "TL" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "TX" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Uo" = (
-/obj/effect/turf_decal/sandedge/corner,
 /turf/open/floor/mainship/orange,
 /area/bigredv2/caves/rustedpreparea)
 "Uq" = (
@@ -1558,32 +1307,27 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/effect/turf_decal/sandedge,
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "UO" = (
 /obj/structure/prop/brokenvendor/brokenuniformvendor/specialist,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "UP" = (
 /turf/open/floor/plating/mainship,
 /area/bigredv2/caves/southeast)
 "UR" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Vi" = (
 /obj/structure/girder,
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/rustedpreparea)
 "Vl" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Vv" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/plating,
 /area/bigredv2/caves/rustedpreparea)
 "VI" = (
@@ -1592,18 +1336,13 @@
 /turf/open/floor/mainship,
 /area/bigredv2/caves/rustedpreparea)
 "VL" = (
-/obj/effect/turf_decal/sandedge/corner2,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "VT" = (
 /obj/structure/prop/brokenvendor/brokenweaponsrack,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "VU" = (
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/plating/mainship/striped{
 	dir = 4
 	},
@@ -1615,17 +1354,16 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandedge,
 /obj/structure/girder,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "Wu" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "Wv" = (
 /obj/machinery/power/apc/drained,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Ww" = (
 /obj/item/stack/sheet/metal,
@@ -1638,32 +1376,26 @@
 /area/bigredv2/caves/rustedpreparea)
 "Xd" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Xi" = (
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Xo" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/mainship/floor,
 /area/bigredv2/caves/southeast)
 "Xp" = (
 /obj/item/stack/cable_coil/cut,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "XP" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 1
-	},
 /obj/structure/prop/brokenvendor/surplusarmor,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "XR" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "XS" = (
 /obj/item/shard,
@@ -1671,7 +1403,7 @@
 /area/bigredv2/caves/southeast)
 "Ym" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Yt" = (
 /obj/item/shard,
@@ -1679,11 +1411,11 @@
 /area/bigredv2/caves/southeast)
 "Yu" = (
 /obj/effect/spawner/random/engineering/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Yz" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "YD" = (
 /obj/structure/prop/brokenvendor/brokenuniformvendor/specialist,
@@ -1696,10 +1428,10 @@
 "Zo" = (
 /obj/structure/table/mainship,
 /obj/effect/spawner/random/engineering/tool,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Zq" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rustedpreparea)
 "Zv" = (
 /obj/effect/spawner/random/machinery/machine_frame,
@@ -1717,15 +1449,12 @@
 /turf/open/floor/wood,
 /area/bigredv2/caves/southeast)
 "ZK" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/rustedpreparea)
 "ZV" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 
 (1,1,1) = {"

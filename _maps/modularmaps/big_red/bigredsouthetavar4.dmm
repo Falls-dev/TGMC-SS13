@@ -6,7 +6,7 @@
 /area/bigredv2/caves/south)
 "ac" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "ad" = (
 /obj/effect/decal/cleanable/dirt,
@@ -26,7 +26,7 @@
 	},
 /area/bigredv2/caves/south)
 "ah" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/space)
 "ai" = (
 /obj/structure/rack,
@@ -45,9 +45,6 @@
 /turf/open/floor/tile/dark/yellow2/corner,
 /area/bigredv2/caves/south)
 "al" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
 	},
@@ -65,9 +62,6 @@
 "ao" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	dir = 2
-	},
-/obj/effect/turf_decal/sandedge{
-	dir = 8
 	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
@@ -94,7 +88,7 @@
 "aw" = (
 /obj/effect/landmark/corpsespawner/colonist,
 /obj/effect/decal/cleanable/blood/oil,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "ax" = (
 /obj/effect/decal/cleanable/dirt,
@@ -110,7 +104,7 @@
 /turf/closed/wall/r_wall/unmeltable,
 /area/bigredv2/caves/south)
 "aA" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "aB" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -119,9 +113,6 @@
 /area/bigredv2/caves/south)
 "aD" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
 	},
@@ -130,17 +121,17 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "aF" = (
 /turf/open/floor/tile/dark/red2/corner,
 /area/bigredv2/caves/south)
 "aI" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "aJ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "aK" = (
 /turf/open/floor/tile/dark/yellow2/corner,
@@ -158,7 +149,7 @@
 /area/bigredv2/caves/south)
 "aO" = (
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "aP" = (
 /obj/effect/landmark/fog_blocker,
@@ -177,9 +168,6 @@
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	dir = 2
 	},
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/tile/dark/red2/corner{
 	dir = 8
 	},
@@ -193,7 +181,7 @@
 /area/bigredv2/caves/south)
 "JO" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 
 (1,1,1) = {"

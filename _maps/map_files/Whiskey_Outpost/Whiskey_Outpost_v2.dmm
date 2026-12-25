@@ -9,7 +9,9 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 5
 	},
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/whiskey_outpost/outside/south)
 "ac" = (
@@ -41,26 +43,20 @@
 /turf/open/floor/rcircuit,
 /area/whiskey_outpost)
 "ah" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "ai" = (
-/turf/open/ground/coast{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "al" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "an" = (
 /obj/structure/bed/chair{
 	dir = 8
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "ap" = (
 /obj/machinery/iv_drip,
@@ -111,8 +107,8 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "av" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/ground/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "aw" = (
 /obj/machinery/floodlight/outpost,
@@ -176,29 +172,29 @@
 	},
 /area/whiskey_outpost)
 "aF" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "aI" = (
 /obj/machinery/loadout_vendor,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost)
 "aK" = (
 /turf/open/floor/mainship,
 /area/whiskey_outpost)
 "aL" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "aM" = (
 /obj/effect/landmark/start/job/squadmarine,
 /turf/open/floor/mainship/sterile/dark,
 /area/whiskey_outpost)
 "aN" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "aO" = (
 /obj/structure/sign/poster,
@@ -330,8 +326,12 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/jungle,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "by" = (
 /obj/structure/closet/crate,
@@ -414,31 +414,33 @@
 	pixel_y = 11
 	},
 /obj/item/storage/box/crate/sentry,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "bI" = (
-/obj/structure/flora/jungle/vines,
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "bR" = (
 /obj/effect/decal/cleanable/blood/writing,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/jungle,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "bS" = (
 /obj/structure/largecrate/random/barrel/yellow,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "bU" = (
 /obj/structure/closet/secure_closet/staff_officer,
 /turf/open/floor/wood,
 /area/whiskey_outpost)
 "bX" = (
-/turf/open/ground/coast/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "bZ" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -482,8 +484,7 @@
 /turf/open/floor,
 /area/whiskey_outpost)
 "cm" = (
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "cn" = (
 /obj/structure/cable,
@@ -528,7 +529,7 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/whiskey=1000);
 	name = "Whiskey Keg"
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "cD" = (
 /obj/structure/largecrate/supply/supplies/mre,
@@ -538,7 +539,7 @@
 /obj/machinery/landinglight/lz1{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "cF" = (
 /obj/structure/closet/crate,
@@ -558,13 +559,13 @@
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "cJ" = (
 /obj/machinery/landinglight/lz1{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "cK" = (
 /obj/structure/rack,
@@ -666,7 +667,7 @@
 /area/whiskey_outpost)
 "da" = (
 /obj/structure/largecrate/supply/supplies/plasteel,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "dc" = (
 /obj/structure/closet/crate/explosives/whiskeyoutposttwo,
@@ -679,7 +680,9 @@
 /area/whiskey_outpost)
 "di" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/ground/jungle/impenetrable/nobush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "dk" = (
 /obj/structure/bed/chair{
@@ -730,7 +733,7 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "dx" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/whiskey_outpost/outside/rock)
 "dy" = (
 /obj/machinery/vending/coffee,
@@ -787,8 +790,7 @@
 	pixel_y = 32
 	},
 /obj/structure/largecrate/supply/explosives/mines,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "dQ" = (
 /obj/structure/largecrate/supply/ammo/smg90,
@@ -796,7 +798,9 @@
 /area/whiskey_outpost)
 "dS" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/east)
 "dU" = (
 /obj/machinery/light/small{
@@ -805,9 +809,7 @@
 /turf/open/floor/wood,
 /area/whiskey_outpost)
 "dV" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "dX" = (
 /obj/machinery/telecomms/relay/preset/telecomms/ground,
@@ -832,9 +834,7 @@
 /turf/open/floor/tile/yellow,
 /area/whiskey_outpost)
 "ea" = (
-/turf/open/ground/coast/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "ec" = (
 /obj/machinery/vending/engineering,
@@ -856,8 +856,7 @@
 /area/whiskey_outpost)
 "ef" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "eh" = (
 /obj/structure/cable,
@@ -875,14 +874,10 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "ek" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "el" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "em" = (
 /obj/structure/bed/chair/office/light{
@@ -892,7 +887,9 @@
 /area/whiskey_outpost)
 "ep" = (
 /obj/effect/landmark/fog_blocker,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "eq" = (
 /obj/machinery/door_control/unmeltable{
@@ -907,7 +904,7 @@
 /area/whiskey_outpost/outside/south)
 "ev" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "eA" = (
 /obj/machinery/light{
@@ -917,7 +914,7 @@
 /area/whiskey_outpost)
 "eB" = (
 /obj/item/storage/box/crate/sentry,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "eC" = (
 /obj/structure/filingcabinet,
@@ -925,7 +922,7 @@
 /area/whiskey_outpost)
 "eD" = (
 /obj/item/weapon/gun/standard_minigun/nest,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "eE" = (
 /obj/machinery/marine_selector/clothes/engi,
@@ -935,10 +932,7 @@
 	},
 /area/whiskey_outpost)
 "eG" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "eH" = (
 /obj/structure/window/reinforced{
@@ -948,13 +942,9 @@
 /area/whiskey_outpost)
 "eJ" = (
 /obj/effect/decal/cleanable/blood/writing,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "eM" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 1
-	},
 /obj/structure/platform{
 	dir = 4
 	},
@@ -973,7 +963,9 @@
 /area/whiskey_outpost)
 "eS" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "eV" = (
 /obj/machinery/door/airlock/mainship/marine/requisitions{
@@ -982,7 +974,7 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "eY" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "fa" = (
 /turf/closed/shuttle/dropship1/enginetwo{
@@ -1012,24 +1004,18 @@
 /area/whiskey_outpost)
 "fh" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "fj" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "fk" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "fn" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "fp" = (
 /obj/machinery/light{
@@ -1039,7 +1025,7 @@
 /area/whiskey_outpost)
 "fq" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "fr" = (
 /obj/machinery/light/small{
@@ -1104,7 +1090,7 @@
 /obj/structure/platform_decoration{
 	dir = 6
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "fG" = (
 /obj/machinery/vending/cargo_supply,
@@ -1115,7 +1101,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "fI" = (
 /obj/structure/closet/secure_closet/medical3,
@@ -1161,7 +1147,7 @@
 /area/whiskey_outpost)
 "fO" = (
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost)
 "fP" = (
 /obj/structure/table/mainship,
@@ -1190,10 +1176,7 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "fS" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "fU" = (
 /obj/machinery/vending/uniform_supply,
@@ -1224,7 +1207,7 @@
 /area/whiskey_outpost)
 "fX" = (
 /obj/structure/largecrate/supply/weapons/sentries,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "gb" = (
 /obj/structure/largecrate/supply/explosives/mines,
@@ -1287,12 +1270,12 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "go" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "gp" = (
 /obj/structure/window/reinforced,
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "gq" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -1301,7 +1284,9 @@
 /area/whiskey_outpost)
 "gr" = (
 /obj/effect/spawner/random/engineering/technology_scanner,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "gs" = (
 /obj/machinery/optable,
@@ -1314,7 +1299,7 @@
 /area/whiskey_outpost)
 "gx" = (
 /obj/structure/dropship_piece/one/engine/lefttop,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "gy" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -1330,14 +1315,10 @@
 /turf/closed/wall/r_wall,
 /area/whiskey_outpost)
 "gC" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "gD" = (
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "gF" = (
 /turf/open/floor/plating,
@@ -1369,7 +1350,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "gO" = (
 /obj/structure/largecrate/supply/supplies/sandbags,
@@ -1439,10 +1420,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "hk" = (
 /obj/item/storage/box/beakers{
@@ -1458,24 +1436,21 @@
 	},
 /area/whiskey_outpost)
 "hm" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "ho" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "hp" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/plating/asteroidfloor,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "hq" = (
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/west)
 "hs" = (
 /obj/structure/largecrate/supply/explosives/mines,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "hu" = (
 /obj/item/weapon/gun/hsg102/hsg_nest{
@@ -1493,15 +1468,10 @@
 /turf/open/floor/prison/plate,
 /area/whiskey_outpost)
 "hy" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "hz" = (
-/turf/open/ground/coast{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "hA" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -1515,11 +1485,11 @@
 /area/whiskey_outpost)
 "hN" = (
 /obj/structure/largecrate/supply/supplies/tables_racks,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "hO" = (
 /obj/structure/largecrate/supply/supplies/sandbags,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "hR" = (
 /obj/structure/bed,
@@ -1532,7 +1502,7 @@
 "hT" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "hX" = (
 /obj/structure/rack,
@@ -1541,12 +1511,10 @@
 /obj/item/mortal_shell/incendiary,
 /obj/item/mortal_shell/incendiary,
 /obj/item/mortal_shell/incendiary,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "ia" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "ib" = (
 /obj/structure/bed,
@@ -1586,15 +1554,15 @@
 /area/whiskey_outpost)
 "ij" = (
 /obj/machinery/light,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "il" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "im" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "in" = (
 /obj/item/storage/firstaid/adv{
@@ -1621,7 +1589,7 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "it" = (
 /obj/structure/platform{
@@ -1632,8 +1600,12 @@
 	},
 /area/whiskey_outpost/outside/north)
 "iu" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/jungle,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "iv" = (
 /obj/item/weapon/gun/standard_minigun/nest,
@@ -1655,7 +1627,7 @@
 /obj/structure/platform_decoration{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "iA" = (
 /obj/machinery/computer/crew,
@@ -1663,14 +1635,11 @@
 /area/whiskey_outpost)
 "iC" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "iD" = (
 /obj/effect/landmark/start/job/squadmarine,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "iE" = (
 /obj/machinery/vending/MarineMed/Blood,
@@ -1708,7 +1677,7 @@
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	name = "\improper Recreation Area"
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "iP" = (
 /obj/structure/barricade/sandbags{
@@ -1761,13 +1730,13 @@
 /area/whiskey_outpost)
 "jb" = (
 /obj/machinery/vending/uniform_supply,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "je" = (
 /obj/structure/platform_decoration{
 	dir = 9
 	},
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "jh" = (
 /obj/machinery/conveyor{
@@ -1837,12 +1806,11 @@
 /area/whiskey_outpost)
 "ju" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "jx" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "jy" = (
 /obj/structure/barricade/solid{
@@ -1852,11 +1820,13 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "jz" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "jA" = (
 /obj/machinery/conveyor{
@@ -1890,32 +1860,21 @@
 /turf/open/floor/tile/dark,
 /area/whiskey_outpost)
 "jI" = (
-/turf/open/ground/grass/beach{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "jJ" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "jK" = (
 /obj/structure/dropship_piece/one/corner/middleleft,
 /obj/structure/dropship_piece/one/corner/rearleft,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "jL" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "jM" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "jN" = (
 /obj/item/storage/firstaid/regular,
@@ -1964,7 +1923,7 @@
 /area/whiskey_outpost)
 "jX" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "kb" = (
 /obj/machinery/door/airlock/mainship/medical/glass/chemistry{
@@ -1982,10 +1941,7 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "ke" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "kf" = (
 /obj/structure/barricade/sandbags{
@@ -1995,13 +1951,11 @@
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost)
 "kg" = (
-/turf/open/ground/grass/beach{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "ki" = (
 /obj/structure/flora/stump,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "kj" = (
 /obj/structure/barricade/solid{
@@ -2010,7 +1964,7 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "kk" = (
 /turf/open/floor/plating/warning{
@@ -2018,11 +1972,10 @@
 	},
 /area/whiskey_outpost)
 "kl" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "kn" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "kp" = (
 /obj/machinery/conveyor{
@@ -2067,11 +2020,11 @@
 /obj/machinery/line_nexter{
 	dir = 2
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "ku" = (
 /obj/structure/largecrate/supply/supplies/flares,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "kv" = (
 /obj/item/storage/box/masks,
@@ -2129,7 +2082,7 @@
 /obj/machinery/floodlight{
 	anchored = 0
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "kL" = (
 /turf/open/floor/plating/warning,
@@ -2138,7 +2091,7 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "kN" = (
 /turf/open/floor/plating/warning{
@@ -2156,7 +2109,7 @@
 /area/whiskey_outpost)
 "kP" = (
 /obj/structure/dropship_piece/one/cockpit/right,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "kS" = (
 /obj/machinery/light{
@@ -2167,10 +2120,7 @@
 	},
 /area/whiskey_outpost)
 "kT" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "kV" = (
 /obj/item/healthanalyzer,
@@ -2207,16 +2157,14 @@
 /area/whiskey_outpost/outside/east)
 "kZ" = (
 /obj/structure/platform_decoration,
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "la" = (
 /obj/structure/window/reinforced{
 	dir = 1
 	},
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "lb" = (
 /obj/structure/bed,
@@ -2242,11 +2190,11 @@
 /area/whiskey_outpost)
 "le" = (
 /obj/effect/landmark/dropship_start_location,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lj" = (
 /obj/structure/largecrate/mule,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "lk" = (
 /obj/structure/barricade/folding,
@@ -2263,23 +2211,20 @@
 /area/whiskey_outpost)
 "lo" = (
 /obj/structure/dropship_piece/one/weapon/rightright,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "lp" = (
 /obj/structure/barricade/folding,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "lq" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "lr" = (
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "lz" = (
 /obj/machinery/door/airlock/mainship/security/free_access{
@@ -2308,7 +2253,7 @@
 /obj/structure/barricade/sandbags{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lG" = (
 /obj/effect/ai_node,
@@ -2328,7 +2273,7 @@
 /obj/item/mortal_shell/he,
 /obj/item/mortal_shell/he,
 /obj/item/mortal_shell/he,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lK" = (
 /obj/structure/rack,
@@ -2337,7 +2282,7 @@
 /obj/item/mortal_shell/flare,
 /obj/item/mortal_shell/flare,
 /obj/item/mortal_shell/flare,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lL" = (
 /turf/closed/shuttle/dropship1/finright{
@@ -2351,20 +2296,17 @@
 	},
 /area/whiskey_outpost/outside/north)
 "lO" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "lP" = (
 /obj/item/mortar_kit,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lR" = (
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lS" = (
 /obj/structure/catwalk,
@@ -2374,11 +2316,10 @@
 "lT" = (
 /obj/structure/barricade/solid,
 /obj/structure/platform,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "lU" = (
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "lV" = (
 /obj/item/stack/sheet/metal,
@@ -2396,17 +2337,14 @@
 /obj/item/mortal_shell/smoke,
 /obj/item/mortal_shell/smoke,
 /obj/item/mortal_shell/smoke,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "lX" = (
 /obj/machinery/computer/autodoc_console,
 /turf/open/floor/mainship/sterile,
 /area/whiskey_outpost)
 "lZ" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "ma" = (
 /obj/structure/barricade/sandbags{
@@ -2424,7 +2362,9 @@
 /area/whiskey_outpost)
 "mb" = (
 /obj/effect/ai_node,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "md" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -2459,11 +2399,11 @@
 /area/whiskey_outpost)
 "mm" = (
 /obj/structure/largecrate/random/barrel/white,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "mp" = (
 /obj/structure/dropship_piece/one/rearwing/rightrbottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "mq" = (
 /obj/machinery/bodyscanner,
@@ -2480,7 +2420,7 @@
 /area/whiskey_outpost/outside/east)
 "mA" = (
 /obj/structure/dropship_piece/one/wing/right/top,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "mB" = (
 /obj/item/storage/firstaid/adv,
@@ -2496,7 +2436,7 @@
 /area/whiskey_outpost/outside/south)
 "mD" = (
 /obj/structure/dropship_piece/one/wing/left/bottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "mE" = (
 /obj/structure/bed,
@@ -2506,10 +2446,7 @@
 /turf/open/floor/wood,
 /area/whiskey_outpost)
 "mG" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "mI" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -2521,7 +2458,7 @@
 /obj/structure/rack,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "mO" = (
 /obj/machinery/marine_selector/gear/smartgun,
@@ -2536,7 +2473,7 @@
 /obj/structure/barricade/sandbags{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "mR" = (
 /turf/closed/shuttle/dropship1/finright{
@@ -2570,7 +2507,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "mX" = (
 /turf/closed/shuttle/dropship1/finright{
@@ -2582,14 +2519,14 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "na" = (
 /obj/machinery/light{
 	dir = 4
 	},
 /obj/structure/bed/roller,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nc" = (
 /obj/structure/platform{
@@ -2598,13 +2535,11 @@
 /turf/closed/wall,
 /area/whiskey_outpost)
 "nd" = (
-/turf/open/ground/grass/beach/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "nh" = (
 /obj/item/storage/box/crate/sentry,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "nj" = (
 /obj/machinery/vending/uniform_supply,
@@ -2612,17 +2547,14 @@
 /area/whiskey_outpost)
 "no" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "nq" = (
 /turf/closed/shuttle/dropship1/finright,
 /area/whiskey_outpost/outside/east)
 "nr" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "ns" = (
 /obj/structure/largecrate/supply/weapons/flamers,
@@ -2635,8 +2567,7 @@
 	},
 /area/whiskey_outpost)
 "nz" = (
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "nA" = (
 /obj/machinery/marine_selector/clothes/smartgun,
@@ -2647,7 +2578,7 @@
 /area/whiskey_outpost)
 "nD" = (
 /obj/structure/bed/roller,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nE" = (
 /obj/machinery/marine_selector/clothes,
@@ -2658,24 +2589,24 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nG" = (
 /obj/structure/window/reinforced{
 	dir = 4
 	},
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nH" = (
 /obj/structure/bed/roller,
 /obj/structure/sign/safety/medical{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nJ" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/north)
 "nK" = (
@@ -2684,7 +2615,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nL" = (
 /turf/open/floor/plating/dmg3,
@@ -2695,7 +2626,7 @@
 	dir = 8
 	},
 /obj/structure/window/reinforced,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nN" = (
 /obj/structure/window/reinforced{
@@ -2706,7 +2637,7 @@
 	dir = 1
 	},
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "nO" = (
 /obj/machinery/marine_selector/clothes/engi,
@@ -2726,7 +2657,7 @@
 /area/whiskey_outpost)
 "nR" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "nS" = (
 /turf/open/floor/plating/dmg1,
@@ -2759,7 +2690,7 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "nZ" = (
 /turf/open/shuttle/dropship/floor,
@@ -2775,49 +2706,44 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "oc" = (
 /obj/structure/platform_decoration{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "od" = (
 /obj/machinery/floodlight/outpost,
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "oe" = (
 /obj/machinery/landinglight/lz1{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "of" = (
 /obj/structure/largecrate/supply/floodlights,
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "om" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "on" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "op" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "oq" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "os" = (
 /obj/machinery/light{
@@ -2841,8 +2767,8 @@
 	},
 /area/whiskey_outpost)
 "ou" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "ov" = (
 /obj/structure/barricade/solid{
@@ -2858,7 +2784,7 @@
 /area/whiskey_outpost)
 "oy" = (
 /obj/structure/largecrate/supply/floodlights,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "oA" = (
 /obj/structure/barricade/solid,
@@ -2880,7 +2806,7 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "oC" = (
 /obj/machinery/vending/dinnerware,
@@ -2890,10 +2816,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "oE" = (
 /turf/closed/wall/r_wall,
@@ -2921,7 +2844,7 @@
 	},
 /area/whiskey_outpost)
 "oL" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/rock)
 "oN" = (
 /turf/open/floor/plating/warning,
@@ -2933,8 +2856,12 @@
 /area/whiskey_outpost/outside/south)
 "oP" = (
 /obj/effect/landmark/fog_blocker,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/jungle,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "oQ" = (
 /obj/machinery/light{
@@ -2970,12 +2897,12 @@
 /area/whiskey_outpost)
 "oY" = (
 /obj/structure/largecrate/supply/weapons/hpr,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "oZ" = (
 /obj/structure/barricade/sandbags,
 /obj/structure/largecrate/supply/explosives/mines,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "pa" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -2984,14 +2911,12 @@
 /turf/open/floor/mainship,
 /area/whiskey_outpost)
 "pe" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/grass,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "pg" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/ground/coast{
-	dir = 6
-	},
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "pi" = (
 /turf/closed/wall/wood,
@@ -3002,7 +2927,7 @@
 /area/whiskey_outpost/outside/north)
 "pm" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "po" = (
 /obj/machinery/vending/tool,
@@ -3015,7 +2940,7 @@
 /obj/item/mortal_shell/plasmaloss,
 /obj/item/mortal_shell/plasmaloss,
 /obj/item/mortal_shell/plasmaloss,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "pq" = (
 /obj/structure/barricade/solid,
@@ -3028,7 +2953,7 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/whiskey_outpost)
 "ps" = (
-/turf/open/ground/grass/beach,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "pt" = (
 /obj/structure/stairs/seamless{
@@ -3045,19 +2970,17 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "pz" = (
 /turf/open/floor/plating/asteroidwarning,
 /area/whiskey_outpost)
 "pA" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "pC" = (
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "pD" = (
 /obj/machinery/light{
@@ -3067,7 +2990,7 @@
 /area/whiskey_outpost)
 "pE" = (
 /obj/structure/platform_decoration,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "pF" = (
 /obj/machinery/fabricator/junk,
@@ -3107,8 +3030,8 @@
 /turf/open/floor/wood,
 /area/whiskey_outpost/outside/north)
 "pR" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "pS" = (
 /obj/structure/stairs/seamless/platform{
@@ -3118,7 +3041,7 @@
 /area/whiskey_outpost)
 "pT" = (
 /obj/structure/closet/crate/mortar_ammo,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "pU" = (
 /obj/machinery/light,
@@ -3133,38 +3056,30 @@
 /obj/item/weapon/gun/launcher/rocket/m57a4/xmas,
 /obj/item/weapon/gun/launcher/rocket/m57a4/xmas,
 /obj/item/weapon/gun/launcher/rocket/m57a4/xmas,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "pV" = (
 /obj/structure/largecrate/supply/weapons/shotgun,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "pW" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "pX" = (
 /obj/structure/platform_decoration{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "pY" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "qa" = (
 /obj/structure/xenoautopsy/tank/hugger,
 /turf/open/floor/wood,
 /area/whiskey_outpost/outside/north)
 "qb" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "qd" = (
 /obj/structure/barricade/solid{
@@ -3181,14 +3096,10 @@
 	},
 /area/whiskey_outpost)
 "qe" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "qf" = (
-/turf/open/ground/coast{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "qh" = (
 /obj/structure/reagent_dispensers/fueltank,
@@ -3198,25 +3109,25 @@
 	pixel_y = 7
 	},
 /obj/item/reagent_containers/jerrycan,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qi" = (
 /obj/machinery/light,
 /obj/vehicle/ridden/motorbike{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qk" = (
 /obj/vehicle/ridden/motorbike{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "ql" = (
 /obj/machinery/light,
 /obj/structure/largecrate/supply/floodlights,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qn" = (
 /obj/machinery/light{
@@ -3243,7 +3154,7 @@
 /obj/item/weapon/gun/launcher/rocket,
 /obj/item/weapon/gun/launcher/rocket,
 /obj/item/weapon/gun/launcher/rocket,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qo" = (
 /obj/machinery/light{
@@ -3270,30 +3181,28 @@
 /obj/item/weapon/gun/launcher/rocket,
 /obj/item/weapon/gun/launcher/rocket,
 /obj/item/weapon/gun/launcher/rocket,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qp" = (
 /obj/structure/closet/secure_closet/engineering_welding,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qq" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "qr" = (
-/obj/effect/turf_decal/grassdecal,
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "qt" = (
 /obj/effect/landmark/start/job/squadsmartgunner,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qu" = (
 /obj/structure/closet/secure_closet/engineering_electrical,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qw" = (
 /obj/structure/table/wood,
@@ -3317,23 +3226,23 @@
 /obj/machinery/landinglight/lz1{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qy" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "qz" = (
 /obj/structure/platform_decoration{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "qA" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	name = "\improper Canteen"
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qB" = (
 /turf/closed/shuttle/dropship1/edge/alt,
@@ -3369,7 +3278,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qT" = (
 /obj/structure/barricade/sandbags{
@@ -3386,14 +3295,11 @@
 	},
 /area/whiskey_outpost)
 "qU" = (
-/obj/effect/turf_decal/lvsanddecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "qW" = (
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "qX" = (
 /obj/machinery/cryopod/right,
@@ -3407,7 +3313,7 @@
 /area/whiskey_outpost)
 "qZ" = (
 /obj/structure/barricade/solid,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "rb" = (
 /obj/structure/closet/walllocker/hydrant,
@@ -3425,11 +3331,10 @@
 	dir = 8
 	},
 /obj/structure/largecrate/supply/explosives/mines,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "re" = (
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "rf" = (
 /obj/machinery/light{
@@ -3438,7 +3343,7 @@
 /obj/machinery/floodlight{
 	anchored = 0
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "rg" = (
 /obj/machinery/vending/tool,
@@ -3446,11 +3351,12 @@
 /area/whiskey_outpost)
 "rh" = (
 /obj/effect/ai_node,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/east)
 "ri" = (
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "rj" = (
 /obj/machinery/vending/engivend,
@@ -3520,13 +3426,10 @@
 	dir = 1
 	},
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "rx" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "ry" = (
 /obj/item/weapon/gun/standard_minigun/nest,
@@ -3541,28 +3444,24 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "rE" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "rG" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "rH" = (
 /obj/structure/closet/crate/explosives/whiskeyoutpost,
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "rN" = (
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "rO" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "rP" = (
 /obj/structure/barricade/solid,
@@ -3570,16 +3469,11 @@
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost/outside/west)
 "sa" = (
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "sd" = (
 /obj/effect/landmark/fog_blocker,
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "sf" = (
 /obj/structure/table/mainship,
@@ -3587,8 +3481,10 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "sh" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "sj" = (
 /obj/structure/barricade/sandbags{
@@ -3621,7 +3517,7 @@
 /area/whiskey_outpost)
 "so" = (
 /obj/machinery/landinglight/lz1,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "sp" = (
 /turf/open/floor/tile/yellow{
@@ -3630,7 +3526,7 @@
 /area/whiskey_outpost)
 "ss" = (
 /obj/effect/decal/remains/xeno,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "sv" = (
 /obj/machinery/computer/body_scanconsole,
@@ -3662,40 +3558,35 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/whiskey_outpost)
 "sA" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "sB" = (
 /obj/structure/stairs/edge,
 /turf/open/floor/tile/dark,
 /area/whiskey_outpost)
 "sD" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "sF" = (
 /obj/effect/ai_node,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "sI" = (
 /turf/closed/wall,
 /area/whiskey_outpost/outside/north)
 "sJ" = (
-/obj/structure/flora/jungle/planttop1,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "sM" = (
 /obj/item/ammo_casing,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "sP" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "sQ" = (
 /obj/structure/window/reinforced,
@@ -3705,11 +3596,10 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "sR" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "sT" = (
 /obj/structure/bed,
@@ -3724,18 +3614,14 @@
 /area/whiskey_outpost/outside/east)
 "sW" = (
 /obj/item/storage/box/explosive_mines,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "sZ" = (
 /obj/effect/decal/cleanable/blood/writing,
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "tc" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "tg" = (
 /obj/structure/barricade/sandbags{
@@ -3758,10 +3644,7 @@
 /area/whiskey_outpost)
 "tk" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "tm" = (
 /obj/structure/largecrate/supply/ammo/smg90,
@@ -3770,7 +3653,7 @@
 /area/whiskey_outpost)
 "tq" = (
 /obj/effect/spawner/random/misc/trash,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "tt" = (
 /obj/structure/closet/crate,
@@ -3787,7 +3670,9 @@
 /area/whiskey_outpost/outside/south)
 "ty" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "tz" = (
 /obj/effect/spawner/random/engineering/cable,
@@ -3797,32 +3682,31 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "tB" = (
 /obj/structure/rack,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "tC" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "tD" = (
-/obj/structure/flora/jungle/plantbot1,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "tE" = (
 /obj/effect/spawner/random/weaponry/melee,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "tK" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "tL" = (
 /obj/structure/bed,
@@ -3837,7 +3721,7 @@
 /area/whiskey_outpost)
 "tM" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "tN" = (
 /obj/item/storage/toolbox/electrical,
@@ -3846,10 +3730,7 @@
 /turf/open/floor,
 /area/whiskey_outpost)
 "tO" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "tP" = (
 /obj/structure/closet/crate,
@@ -3865,19 +3746,17 @@
 /obj/structure/platform_decoration{
 	dir = 1
 	},
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "ua" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "ub" = (
 /obj/machinery/light{
 	dir = 1
 	},
 /obj/effect/landmark/start/job/squadcorpsman,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "uc" = (
 /obj/machinery/computer/camera_advanced/overwatch,
@@ -3911,7 +3790,7 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "um" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "uo" = (
 /obj/effect/spawner/random/misc/cigarettes,
@@ -3921,7 +3800,9 @@
 /area/whiskey_outpost)
 "uq" = (
 /obj/structure/dropship_piece/one/rearwing/leftbottom,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "ur" = (
 /turf/closed/shuttle/dropship1/enginetwo{
@@ -3932,10 +3813,7 @@
 /turf/closed/shuttle/dropship1/cornersalt,
 /area/whiskey_outpost/outside/east)
 "uv" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "uw" = (
 /obj/item/storage/bible{
@@ -3957,10 +3835,7 @@
 /area/whiskey_outpost)
 "uI" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "uJ" = (
 /obj/structure/closet/crate,
@@ -4058,11 +3933,13 @@
 /obj/structure/platform_decoration{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "vd" = (
 /obj/structure/lattice,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "ve" = (
 /obj/item/storage/toolbox/mechanical,
@@ -4078,20 +3955,14 @@
 /area/whiskey_outpost)
 "vg" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "vh" = (
 /obj/item/weapon/gun/hsg102/hsg_nest,
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost/outside/east)
 "vi" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "vo" = (
 /turf/open/floor/plating,
@@ -4102,16 +3973,14 @@
 /area/whiskey_outpost/outside/west)
 "vr" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/whiskey_outpost/outside/rock)
 "vs" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "vv" = (
 /obj/effect/forcefield,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "vx" = (
 /obj/effect/ai_node,
@@ -4125,10 +3994,7 @@
 /area/whiskey_outpost)
 "vA" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "vH" = (
 /obj/effect/spawner/random/misc/cigarettes,
@@ -4178,9 +4044,7 @@
 /turf/open/floor/marking/bot,
 /area/whiskey_outpost)
 "vR" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "vU" = (
 /obj/structure/closet/crate,
@@ -4244,11 +4108,10 @@
 /area/whiskey_outpost/outside/north)
 "vZ" = (
 /obj/effect/landmark/fog_blocker,
-/obj/structure/flora/jungle/vines,
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "wc" = (
 /obj/structure/window/reinforced{
@@ -4270,20 +4133,18 @@
 /area/whiskey_outpost/outside/north)
 "wp" = (
 /obj/structure/dropship_piece/one/rearwing/rightbottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "ws" = (
 /obj/item/weapon/gun/energy/lasgun/lasrifle/heavy_laser,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "wt" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/east)
 "ww" = (
 /obj/effect/landmark/start/job/squadleader,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "wx" = (
 /obj/structure/bed,
@@ -4308,27 +4169,27 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "wE" = (
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "wH" = (
 /obj/item/stack/barbed_wire/full,
 /obj/item/stack/barbed_wire/full,
 /obj/item/stack/barbed_wire/full,
 /obj/item/stack/barbed_wire/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "wI" = (
-/obj/structure/flora/jungle/planttop1,
-/turf/open/ground/jungle,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "wL" = (
 /obj/item/storage/box/crate/sentry,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "wM" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/whiskey_outpost/outside/west)
 "wN" = (
 /obj/structure/barricade/solid,
@@ -4342,7 +4203,9 @@
 /area/whiskey_outpost)
 "wP" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "wR" = (
 /turf/closed/shuttle/dropship1/wall{
@@ -4351,16 +4214,15 @@
 /area/whiskey_outpost/outside/south)
 "wT" = (
 /obj/item/storage/box/crate/sentry,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "xd" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "xi" = (
 /obj/machinery/marine_selector/clothes,
@@ -4376,9 +4238,7 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "xn" = (
-/turf/open/ground/grass/beach/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "xo" = (
 /obj/machinery/light,
@@ -4430,10 +4290,7 @@
 /area/whiskey_outpost)
 "xA" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "xD" = (
 /obj/structure/barricade/sandbags{
@@ -4471,8 +4328,12 @@
 /area/whiskey_outpost)
 "xJ" = (
 /obj/structure/window_frame/colony,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/jungle,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "xK" = (
 /obj/structure/rack,
@@ -4484,22 +4345,21 @@
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "xM" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/asteroidfloor,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "xN" = (
 /obj/effect/landmark/fog_blocker,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "xO" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "xQ" = (
 /turf/open/floor/plating/warning{
@@ -4517,24 +4377,19 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/north)
 "xY" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "xZ" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "yb" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "yd" = (
 /obj/structure/cargo_container/red{
@@ -4553,9 +4408,7 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/north)
 "yi" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "yj" = (
 /turf/open/floor/mainship/sterile/dark,
@@ -4563,16 +4416,13 @@
 "yk" = (
 /obj/effect/ai_node,
 /obj/item/storage/box/m94,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "ym" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 10
 	},
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "yo" = (
 /obj/structure/largecrate/supply/weapons/smg90,
@@ -4587,25 +4437,23 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/north)
 "yv" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/south)
 "yw" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "yx" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "yz" = (
 /obj/effect/spawner/random/medical/organ,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "yF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "yG" = (
 /obj/structure/largecrate/supply/ammo/shotgun,
@@ -4615,10 +4463,7 @@
 /area/whiskey_outpost/outside/north)
 "yK" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "yN" = (
 /obj/structure/rack,
@@ -4631,18 +4476,18 @@
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "yP" = (
 /turf/closed/shuttle/dropship1/finleft,
 /area/whiskey_outpost/outside/east)
 "yQ" = (
 /obj/structure/barricade/sandbags,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "yT" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "yY" = (
 /obj/item/clothing/suit/storage/marine/smartgunner,
@@ -4662,7 +4507,7 @@
 /area/whiskey_outpost)
 "zb" = (
 /obj/structure/barricade/sandbags,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "zc" = (
 /obj/structure/girder,
@@ -4679,40 +4524,33 @@
 "zi" = (
 /obj/machinery/marine_selector/clothes,
 /obj/structure/window/reinforced,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "zj" = (
 /obj/machinery/light{
 	dir = 1
 	},
 /obj/structure/largecrate/random/barrel,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "zk" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "zl" = (
 /obj/item/stack/barbed_wire/full,
-/obj/effect/turf_decal/lvsanddecal/full,
 /obj/item/stack/barbed_wire/full,
 /obj/item/stack/barbed_wire/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "zo" = (
 /obj/machinery/light{
 	dir = 1
 	},
 /obj/structure/largecrate/supply/explosives/mines,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "zq" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "zt" = (
 /turf/closed/shuttle/dropship1/aisle{
@@ -4738,13 +4576,12 @@
 "zy" = (
 /obj/effect/spawner/gibspawner/human,
 /obj/effect/spawner/random/medical/organ,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "zD" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "zF" = (
 /obj/structure/sign/greencross/star{
@@ -4755,7 +4592,7 @@
 /obj/item/stack/razorwire/full,
 /obj/item/stack/razorwire/full,
 /obj/item/stack/razorwire/full,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "zG" = (
 /obj/item/weapon/gun/hsg102/hsg_nest,
@@ -4796,10 +4633,7 @@
 /area/whiskey_outpost)
 "Aa" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Ab" = (
 /obj/structure/window/reinforced,
@@ -4807,7 +4641,7 @@
 	dir = 8
 	},
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Ac" = (
 /turf/closed/shuttle/dropship1/enginethree{
@@ -4820,19 +4654,16 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Ag" = (
 /obj/item/lightstick/red/anchored,
 /obj/structure/largecrate/supply/supplies/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Aj" = (
 /obj/effect/landmark/fog_blocker,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Am" = (
 /obj/item/quikdeploy/cade/plasteel,
@@ -4855,14 +4686,11 @@
 /obj/item/quikdeploy/cade/plasteel,
 /obj/item/quikdeploy/cade/plasteel,
 /obj/item/quikdeploy/cade/plasteel,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Ao" = (
 /obj/effect/landmark/fog_blocker,
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Aq" = (
 /obj/item/roller,
@@ -4888,7 +4716,7 @@
 /obj/item/quikdeploy/cade/plasteel,
 /obj/item/quikdeploy/cade/plasteel,
 /obj/item/quikdeploy/cade/plasteel,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Au" = (
 /obj/structure/largecrate/supply/supplies/metal,
@@ -4896,7 +4724,7 @@
 /area/whiskey_outpost/outside/north)
 "Av" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Aw" = (
 /obj/structure/cargo_container{
@@ -4936,14 +4764,11 @@
 /area/whiskey_outpost/outside/north)
 "AF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "AI" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "AJ" = (
 /turf/open/floor/plating/warning{
@@ -4957,10 +4782,7 @@
 /turf/open/floor/tile/damaged/five,
 /area/whiskey_outpost/outside/south)
 "AO" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "AQ" = (
 /obj/structure/platform_decoration{
@@ -4969,10 +4791,10 @@
 /obj/structure/barricade/sandbags{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "AR" = (
-/obj/structure/flora/ausbushes/stalkybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/west)
@@ -4986,8 +4808,10 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/whiskey_outpost)
 "Bc" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/south)
 "Bd" = (
 /obj/structure/platform_decoration{
@@ -4996,31 +4820,26 @@
 /obj/structure/barricade/sandbags{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "Be" = (
 /obj/structure/catwalk,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Bg" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
 /turf/open/floor/plating/asteroidwarning{
 	dir = 4
 	},
 /area/whiskey_outpost/outside/east)
 "Bh" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "Bl" = (
 /obj/effect/spawner/random_set/shotgun,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "Bm" = (
-/turf/open/ground/coast/corner,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "Bo" = (
 /obj/structure/cargo_container/green{
@@ -5029,14 +4848,13 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/north)
 "Bp" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Bq" = (
 /obj/effect/ai_node,
-/turf/open/ground/jungle/impenetrable/nobush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Br" = (
 /obj/effect/ai_node,
@@ -5050,16 +4868,13 @@
 	resistance_flags = 3
 	},
 /obj/effect/forcefield,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Bt" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Bz" = (
 /obj/item/storage/firstaid/adv,
@@ -5081,7 +4896,9 @@
 /area/whiskey_outpost/outside/south)
 "BB" = (
 /obj/effect/spawner/gibspawner/human,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "BH" = (
 /obj/structure/cargo_container/green{
@@ -5105,7 +4922,7 @@
 /obj/structure/barricade/sandbags{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "BP" = (
 /obj/structure/barricade/sandbags{
@@ -5122,12 +4939,12 @@
 	},
 /area/whiskey_outpost)
 "BQ" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/ground/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "BR" = (
 /obj/item/storage/toolbox/mechanical,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "BU" = (
 /obj/structure/barricade/sandbags,
@@ -5139,17 +4956,16 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "BW" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "BX" = (
 /obj/structure/barricade/sandbags{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "BY" = (
 /turf/open/floor/plating/dmg2,
@@ -5171,9 +4987,7 @@
 	},
 /area/whiskey_outpost)
 "Cl" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "Cn" = (
 /obj/structure/rack,
@@ -5186,10 +5000,12 @@
 /area/whiskey_outpost)
 "Co" = (
 /obj/effect/spawner/random/weaponry/gun,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "Cp" = (
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/north)
 "Cq" = (
 /obj/structure/barricade/sandbags{
@@ -5198,7 +5014,7 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "Cr" = (
 /obj/structure/closet/secure_closet/guncabinet/incendiary,
@@ -5213,39 +5029,31 @@
 /turf/open/floor/prison/plate,
 /area/whiskey_outpost)
 "Cx" = (
-/turf/open/ground/grass/beach{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "Cz" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "CA" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/jungle,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/north)
 "CI" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "CK" = (
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "CM" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/ground/coast/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "CR" = (
 /obj/structure/barricade/sandbags{
@@ -5287,21 +5095,20 @@
 	},
 /area/whiskey_outpost)
 "CV" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "CY" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/ground/jungle,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "CZ" = (
 /obj/machinery/light{
 	dir = 4
 	},
 /obj/structure/largecrate/supply/supplies/metal,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "De" = (
 /obj/item/storage/belt/lifesaver/full,
@@ -5326,7 +5133,7 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "Dh" = (
 /obj/structure/rack,
@@ -5335,19 +5142,14 @@
 /obj/item/ammo_magazine/heavy_isg/he,
 /obj/item/ammo_magazine/heavy_isg/he,
 /obj/item/ammo_magazine/heavy_isg/he,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Di" = (
 /obj/structure/largecrate/supply/supplies/metal,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Dk" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Dl" = (
 /obj/item/storage/box/syringes,
@@ -5372,8 +5174,10 @@
 	},
 /area/whiskey_outpost)
 "Dz" = (
-/obj/structure/flora/jungle/plantbot1,
-/turf/open/ground/jungle,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "DC" = (
 /turf/closed/shuttle/dropship1/edge/alt,
@@ -5395,16 +5199,16 @@
 /turf/open/shuttle/dropship/floor,
 /area/whiskey_outpost/outside/south)
 "DQ" = (
-/turf/open/ground/coast/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "DR" = (
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "DS" = (
 /obj/structure/fence,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "DV" = (
 /obj/structure/barricade/folding{
@@ -5417,7 +5221,7 @@
 /area/whiskey_outpost)
 "DX" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "DZ" = (
 /obj/structure/barricade/solid,
@@ -5426,7 +5230,9 @@
 /area/whiskey_outpost)
 "Ea" = (
 /obj/effect/spawner/random/weaponry/melee,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Eb" = (
 /obj/effect/ai_node,
@@ -5438,20 +5244,16 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/whiskey_outpost)
 "Ee" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Ef" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Ei" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "El" = (
 /obj/structure/table/mainship,
@@ -5462,27 +5264,23 @@
 /turf/open/floor/tile/dark,
 /area/whiskey_outpost)
 "Em" = (
-/obj/effect/turf_decal/grassdecal/corner,
 /obj/structure/window_frame/colony,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Eo" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/east)
 "Eq" = (
 /obj/item/weapon/gun/hsg102/hsg_nest,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Er" = (
 /obj/item/binoculars/tactical,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "Ev" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Ew" = (
 /obj/structure/table/wood,
@@ -5490,9 +5288,7 @@
 /turf/open/floor/wood,
 /area/whiskey_outpost)
 "ED" = (
-/turf/open/ground/coast{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "EI" = (
 /obj/structure/barricade/sandbags{
@@ -5513,11 +5309,11 @@
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /obj/item/ammo_magazine/hsg102/hsg_nest,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "EN" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "EO" = (
 /obj/item/storage/box/m94/cas,
@@ -5526,7 +5322,7 @@
 /area/whiskey_outpost/outside/west)
 "EQ" = (
 /obj/item/weapon/gun/heavy_isg,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "ER" = (
 /obj/structure/barricade/sandbags{
@@ -5542,15 +5338,11 @@
 /area/whiskey_outpost)
 "EV" = (
 /obj/machinery/floodlight/outpost,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "Fe" = (
 /obj/effect/landmark/fog_blocker,
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Fh" = (
 /obj/structure/girder/displaced,
@@ -5558,7 +5350,7 @@
 /area/whiskey_outpost/outside/west)
 "Fi" = (
 /obj/structure/largecrate/supply/explosives/grenades,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Fj" = (
 /obj/structure/barricade/folding{
@@ -5583,22 +5375,19 @@
 	},
 /area/whiskey_outpost/outside/south)
 "Fs" = (
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/east)
 "Ft" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "Fu" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "Fx" = (
 /obj/machinery/floodlight/outpost,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Fy" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5606,7 +5395,7 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/north)
 "Fz" = (
-/turf/open/ground/grass/beach/corner,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "FA" = (
 /obj/structure/barricade/folding,
@@ -5614,7 +5403,7 @@
 /area/whiskey_outpost)
 "FD" = (
 /obj/structure/largecrate/supply/weapons/smg90,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "FE" = (
 /obj/machinery/light,
@@ -5638,11 +5427,13 @@
 /area/whiskey_outpost)
 "FK" = (
 /obj/structure/dropship_piece/one/engine/rightbottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "FM" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/north)
 "FR" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -5666,31 +5457,27 @@
 /area/whiskey_outpost)
 "Gc" = (
 /obj/effect/decal/cleanable/blood/writing,
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Gj" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Gl" = (
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Gn" = (
 /obj/effect/spawner/gibspawner/human,
 /obj/effect/spawner/random/weaponry/melee,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Gp" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "Gx" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
 /obj/structure/platform{
 	dir = 8
 	},
@@ -5705,13 +5492,11 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "Gz" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/south)
 "GC" = (
-/turf/open/ground/coast/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "GE" = (
 /obj/effect/landmark/start/job/squadmarine,
@@ -5726,13 +5511,11 @@
 /obj/structure/rack,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "GI" = (
 /obj/structure/lattice,
-/turf/open/ground/coast{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "GP" = (
 /obj/structure/bed/chair{
@@ -5742,41 +5525,36 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "GQ" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "GR" = (
 /obj/structure/platform_decoration,
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "GS" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "GV" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "GZ" = (
 /obj/item/weapon/gun/sentry/premade,
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "Ha" = (
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "Hg" = (
 /obj/item/quikdeploy/cade,
@@ -5799,19 +5577,18 @@
 /obj/item/quikdeploy/cade,
 /obj/item/quikdeploy/cade,
 /obj/item/quikdeploy/cade,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Hi" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Hm" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Hp" = (
 /obj/structure/largecrate/supply/weapons/ar18,
@@ -5820,19 +5597,20 @@
 	},
 /area/whiskey_outpost)
 "Hq" = (
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Hr" = (
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Hw" = (
-/turf/open/ground/coast/corner,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Hz" = (
 /obj/structure/barricade/sandbags,
 /obj/effect/landmark/start/job/squadengineer,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "HA" = (
 /obj/structure/bed/chair/office/light{
@@ -5847,7 +5625,9 @@
 /area/whiskey_outpost)
 "HF" = (
 /obj/structure/barricade/sandbags,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/north)
 "HK" = (
 /obj/item/storage/toolbox/mechanical,
@@ -5855,23 +5635,22 @@
 /area/whiskey_outpost/outside/west)
 "HM" = (
 /obj/effect/spawner/gibspawner/human,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "HN" = (
 /obj/structure/barricade/sandbags,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "HO" = (
 /obj/effect/decal/cleanable/blood/writing,
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "HS" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "HT" = (
 /obj/structure/barricade/sandbags{
@@ -5880,15 +5659,15 @@
 /obj/structure/barricade/sandbags{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "HW" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "HY" = (
 /obj/structure/barricade/sandbags,
 /obj/effect/landmark/start/job/squadmarine,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Ia" = (
 /obj/effect/landmark/start/job/squadmarine,
@@ -5896,7 +5675,7 @@
 /area/whiskey_outpost/outside/west)
 "Ib" = (
 /obj/structure/largecrate/supply/weapons/ar18,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Ic" = (
 /obj/structure/barricade/solid{
@@ -5906,18 +5685,18 @@
 /obj/structure/platform{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Id" = (
 /obj/item/frame/rack,
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "Ie" = (
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/south)
 "Ij" = (
 /obj/item/storage/toolbox/mechanical,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Il" = (
 /obj/structure/barricade/sandbags{
@@ -5926,72 +5705,71 @@
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost/outside/west)
 "Im" = (
-/turf/open/ground/jungle/impenetrable/nobush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "In" = (
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "Io" = (
 /obj/item/shard,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Iq" = (
 /turf/open/floor/prison/plate,
 /area/whiskey_outpost)
 "Iu" = (
-/obj/effect/turf_decal/grassdecal,
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "Iv" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Iw" = (
 /turf/open/floor/tile/damaged/panel,
 /area/whiskey_outpost/outside/south)
 "Ix" = (
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Iy" = (
-/turf/open/ground/coast{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "IB" = (
-/obj/structure/flora/ausbushes/stalkybush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/west)
 "ID" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "IE" = (
 /obj/effect/decal/cleanable/blood/writing,
 /obj/effect/landmark/fog_blocker,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "IF" = (
-/obj/structure/flora/jungle/vines,
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "IK" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "IW" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/west)
 "IZ" = (
@@ -6007,7 +5785,7 @@
 	},
 /area/whiskey_outpost)
 "Jb" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/east)
 "Je" = (
@@ -6015,7 +5793,7 @@
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/east)
 "Jf" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Jg" = (
 /obj/structure/bed,
@@ -6031,9 +5809,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/whiskey_outpost)
 "Ji" = (
-/turf/open/ground/coast{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Jj" = (
 /obj/structure/barricade/sandbags{
@@ -6042,18 +5818,18 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Jm" = (
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Jo" = (
 /obj/structure/barricade/sandbags,
 /obj/effect/landmark/start/job/squadleader,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Jq" = (
 /obj/structure/barricade/sandbags{
@@ -6062,12 +5838,10 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Jt" = (
-/turf/open/ground/coast{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Jv" = (
 /obj/machinery/reagentgrinder,
@@ -6101,11 +5875,13 @@
 	pixel_x = 6;
 	pixel_y = 10
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "JG" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/ground/jungle,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "JI" = (
 /obj/item/roller,
@@ -6123,19 +5899,13 @@
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost/outside/east)
 "JP" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "JQ" = (
 /obj/structure/barricade/solid,
-/obj/effect/turf_decal/lvsanddecal/full,
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost/outside/east)
 "JR" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
 /obj/structure/platform{
 	dir = 8
 	},
@@ -6151,11 +5921,11 @@
 /turf/open/floor/prison,
 /area/whiskey_outpost)
 "JT" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/west)
 "JX" = (
-/obj/structure/flora/ausbushes/stalkybush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/north)
 "JY" = (
@@ -6169,27 +5939,24 @@
 	},
 /area/whiskey_outpost)
 "Kl" = (
-/obj/structure/flora/ausbushes/stalkybush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/east)
 "Kn" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Kp" = (
-/turf/open/ground/coast/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Kr" = (
-/turf/open/ground/coast/corner2,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Kv" = (
 /obj/effect/landmark/fog_blocker,
-/obj/structure/flora/jungle/planttop1,
-/turf/open/ground/jungle,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Kw" = (
 /obj/structure/window/reinforced{
@@ -6200,18 +5967,16 @@
 	},
 /area/whiskey_outpost)
 "Kx" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Kz" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "KA" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "KD" = (
 /obj/effect/landmark/start/job/shiptech,
@@ -6229,7 +5994,9 @@
 	dir = 4
 	},
 /obj/effect/landmark/fog_blocker,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "KG" = (
 /obj/effect/spawner/random/misc/paperbin,
@@ -6251,38 +6018,30 @@
 	},
 /area/whiskey_outpost)
 "KL" = (
-/turf/open/ground/coast/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "KN" = (
 /obj/structure/fence,
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "KO" = (
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "KQ" = (
 /obj/structure/platform{
 	dir = 5
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "KR" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "KS" = (
-/turf/open/ground/grass/beach,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "KT" = (
-/turf/open/ground/grass/beach/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "KW" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -6297,25 +6056,25 @@
 /area/whiskey_outpost)
 "KZ" = (
 /obj/item/storage/box/m94,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Lc" = (
 /obj/item/weapon/gun/heavy_isg{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Le" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Lg" = (
 /obj/effect/landmark/start/job/squadspecialist,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Lh" = (
 /obj/item/reagent_containers/food/snacks/worm,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Lk" = (
 /obj/structure/girder/displaced,
@@ -6323,75 +6082,74 @@
 /area/whiskey_outpost/outside/south)
 "Ln" = (
 /obj/effect/landmark/start/job/squadcorpsman,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Lq" = (
 /obj/machinery/door/airlock/dropship_hatch/left,
 /turf/open/shuttle/dropship/floor,
 /area/whiskey_outpost/outside/east)
 "Lr" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/jungle,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "Ls" = (
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Lt" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Lv" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Lz" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "LA" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "LE" = (
 /turf/open/floor/plating/dmg2,
 /area/whiskey_outpost/outside/south)
 "LG" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "LH" = (
 /obj/item/storage/box/explosive_mines,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "LK" = (
 /obj/structure/largecrate/supply/supplies/metal,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "LM" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "LO" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "LQ" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "LT" = (
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "LW" = (
 /obj/effect/decal/cleanable/blood/writing,
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "LX" = (
 /obj/machinery/fabricator/junk,
@@ -6402,7 +6160,7 @@
 "LY" = (
 /obj/structure/dropship_piece/one/engine/lefttop,
 /obj/structure/dropship_piece/one/engine/lefttop,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Mb" = (
 /obj/effect/ai_node,
@@ -6418,18 +6176,14 @@
 	},
 /area/whiskey_outpost)
 "Mg" = (
-/turf/open/ground/coast/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Mh" = (
-/turf/open/ground/grass/beach{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "Mk" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/grass,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Ml" = (
 /obj/structure/barricade/solid{
@@ -6453,14 +6207,11 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Mq" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Ms" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -6470,16 +6221,20 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "Mt" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Mu" = (
 /obj/item/storage/box/crate/sentry,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/east)
 "My" = (
 /obj/effect/ai_node,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "ME" = (
 /obj/structure/platform{
@@ -6491,7 +6246,7 @@
 /area/whiskey_outpost/outside/west)
 "MF" = (
 /obj/item/weapon/gun/energy/lasgun/lasrifle/heavy_laser,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "MI" = (
 /turf/closed/shuttle/dropship1/wall{
@@ -6500,14 +6255,10 @@
 /area/whiskey_outpost/outside/south)
 "MJ" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "MN" = (
-/obj/effect/turf_decal/grassdecal/corner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "MO" = (
 /obj/item/weapon/gun/sentry/premade,
@@ -6554,10 +6305,10 @@
 /area/whiskey_outpost)
 "MZ" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Na" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "Nb" = (
 /obj/effect/landmark/start/job/squadmarine,
@@ -6566,14 +6317,11 @@
 	},
 /area/whiskey_outpost)
 "Nc" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Ne" = (
-/turf/open/ground/coast,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Nf" = (
 /obj/structure/grille/broken,
@@ -6581,24 +6329,25 @@
 /area/whiskey_outpost)
 "Nk" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Nl" = (
 /obj/structure/barricade/sandbags,
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "No" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "Np" = (
 /obj/structure/window_frame/colony,
 /obj/item/shard,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Nq" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -6637,25 +6386,21 @@
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "NC" = (
 /turf/closed/wall/r_wall,
 /area/whiskey_outpost/outside/east)
 "NG" = (
 /obj/structure/barricade/sandbags,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "NH" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "NJ" = (
-/obj/effect/turf_decal/grassdecal/corner,
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "NK" = (
 /turf/closed/shuttle/dropship1/wall{
@@ -6664,17 +6409,19 @@
 /area/whiskey_outpost/outside/south)
 "NN" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "NP" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 10
 	},
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "NQ" = (
 /obj/item/storage/box/explosive_mines/large,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "NR" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -6687,11 +6434,10 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "NW" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/whiskey_outpost/outside/rock)
 "NX" = (
-/obj/effect/turf_decal/grassdecal/corner2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "NY" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -6700,7 +6446,7 @@
 /area/whiskey_outpost)
 "Ob" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Og" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -6713,59 +6459,52 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "Oh" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Ok" = (
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "Ol" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/north)
 "On" = (
 /obj/structure/girder/displaced,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Oo" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "Or" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "Ot" = (
 /obj/machinery/marine_selector/clothes,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost)
 "Ow" = (
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/south)
 "Oz" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/east)
 "OA" = (
 /obj/item/storage/box/explosive_mines/large,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "OB" = (
 /obj/structure/barricade/sandbags{
 	dir = 4
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "OC" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/east)
 "OF" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -6784,11 +6523,10 @@
 	},
 /area/whiskey_outpost)
 "OK" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "OO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6804,10 +6542,10 @@
 /area/whiskey_outpost)
 "OQ" = (
 /obj/item/weapon/gun/sentry/premade,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "OR" = (
-/turf/open/floor/plating/ground/dirtgrassborder,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "OS" = (
 /obj/item/weapon/gun/sentry/premade,
@@ -6825,7 +6563,9 @@
 /area/whiskey_outpost/outside/south)
 "Ph" = (
 /obj/structure/dropship_piece/one/rearwing/leftllbottom,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Pi" = (
 /obj/structure/barricade/solid,
@@ -6835,7 +6575,7 @@
 /area/whiskey_outpost/outside/east)
 "Pk" = (
 /obj/structure/dropship_piece/one/weapon/rightleft,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Pm" = (
 /obj/structure/bed/chair{
@@ -6850,8 +6590,10 @@
 	},
 /area/whiskey_outpost/outside/south)
 "Pt" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "Pv" = (
 /turf/open/floor/plating,
@@ -6871,52 +6613,55 @@
 /area/whiskey_outpost)
 "PC" = (
 /obj/structure/window_frame/colony,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "PH" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "PI" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "PN" = (
 /obj/structure/dropship_piece/one/rearwing/rightrrbottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "PQ" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/jungle,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "PR" = (
 /obj/item/storage/box/explosive_mines,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "PV" = (
 /obj/structure/catwalk,
 /obj/effect/turf_decal/riverdecal/edge{
 	dir = 1
 	},
-/turf/open/ground/grass/beach,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "PW" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/east)
 "PX" = (
 /obj/effect/landmark/fog_blocker,
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Qk" = (
-/turf/open/ground/coast{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Qm" = (
 /obj/structure/sign/safety/medical_supplies,
@@ -6926,7 +6671,7 @@
 /obj/structure/barricade/folding{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Qq" = (
 /obj/machinery/light{
@@ -6935,18 +6680,17 @@
 /turf/open/floor/plating/platebot,
 /area/whiskey_outpost)
 "Qu" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Qv" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/east)
 "Qz" = (
 /obj/item/storage/box/m94,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "QC" = (
 /obj/structure/rack,
@@ -6955,7 +6699,7 @@
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "QF" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -6982,7 +6726,7 @@
 /area/whiskey_outpost/outside/south)
 "QW" = (
 /obj/effect/landmark/start/job/squadmarine,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "QX" = (
 /obj/structure/barricade/solid,
@@ -6993,29 +6737,30 @@
 /turf/open/floor/plating/warning,
 /area/whiskey_outpost/outside/west)
 "Rc" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/jungle,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/east)
 "Rf" = (
 /turf/closed/wall/r_wall,
 /area/whiskey_outpost/outside/south)
 "Rg" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/rack,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
 /obj/item/cell/lasgun/heavy_laser,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "Rj" = (
 /obj/effect/landmark/start/job/squadengineer,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Rl" = (
 /obj/structure/barricade/folding,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Rn" = (
 /turf/open/floor/tile/yellow{
@@ -7023,15 +6768,15 @@
 	},
 /area/whiskey_outpost)
 "Ry" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "RD" = (
 /obj/structure/dropship_piece/one/front/left,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "RE" = (
 /obj/structure/dropship_piece/one/front,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "RF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7046,7 +6791,7 @@
 /area/whiskey_outpost)
 "RN" = (
 /obj/structure/dropship_piece/one/front/right,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "RO" = (
 /obj/item/storage/pill_bottle/alkysine,
@@ -7066,7 +6811,7 @@
 /area/whiskey_outpost)
 "RP" = (
 /obj/structure/dropship_piece/one/weapon/leftright,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "RQ" = (
 /obj/machinery/door/window/right{
@@ -7076,29 +6821,26 @@
 /area/whiskey_outpost)
 "RR" = (
 /obj/structure/girder,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "RS" = (
 /obj/effect/landmark/start/job/squadmarine,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "RT" = (
-/obj/structure/flora/jungle/vines,
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "RU" = (
-/obj/structure/flora/ausbushes/stalkybush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/south)
 "RV" = (
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "RW" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -7109,10 +6851,7 @@
 /area/whiskey_outpost)
 "RX" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "RY" = (
 /turf/closed/shuttle/dropship1/aisle,
@@ -7125,12 +6864,10 @@
 "Sd" = (
 /obj/effect/landmark/start/job/squadmarine,
 /obj/structure/bed/roller,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Sf" = (
-/turf/open/ground/grass/beach{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "Sh" = (
 /obj/item/storage/box/crate/sentry,
@@ -7154,17 +6891,15 @@
 	},
 /area/whiskey_outpost)
 "Sk" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/ground/grass/beach,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "Sm" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "Sn" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/north)
 "So" = (
 /turf/closed/shuttle/dropship1/edge{
@@ -7172,33 +6907,28 @@
 	},
 /area/whiskey_outpost/outside/east)
 "St" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Su" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/east)
 "Sw" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Sz" = (
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "SC" = (
 /obj/structure/barricade/sandbags{
 	dir = 4
 	},
 /obj/effect/landmark/start/job/squadengineer,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "SD" = (
 /obj/structure/dropship_piece/one/cockpit/left,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "SF" = (
 /turf/closed/shuttle/dropship1/window,
@@ -7208,14 +6938,14 @@
 /obj/machinery/landinglight/lz1{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "SI" = (
 /obj/effect/landmark/start/job/squadcorpsman,
 /obj/machinery/landinglight/lz1{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "SL" = (
 /obj/vehicle/unmanned/heavy,
@@ -7223,9 +6953,7 @@
 /turf/open/floor/prison/marked,
 /area/whiskey_outpost)
 "SR" = (
-/turf/open/ground/coast{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "SS" = (
 /turf/closed/shuttle/dropship1/cornersalt{
@@ -7234,33 +6962,32 @@
 /area/whiskey_outpost/outside/east)
 "SU" = (
 /obj/structure/dropship_piece/one/rearwing/lefttop,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "SW" = (
 /obj/structure/sign/prop1,
-/turf/open/ground/jungle/impenetrable/nobush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Ta" = (
 /obj/machinery/computer/security/dropship/one,
 /turf/open/floor/plating/dmg3,
 /area/whiskey_outpost/outside/east)
 "Tc" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Te" = (
 /obj/machinery/floodlight/outpost,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Tf" = (
 /obj/effect/decal/cleanable/blood,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Tg" = (
-/obj/effect/turf_decal/lvsanddecal{
-	dir = 1
-	},
 /obj/structure/platform{
 	dir = 8
 	},
@@ -7269,7 +6996,7 @@
 	},
 /area/whiskey_outpost/outside/east)
 "Th" = (
-/turf/open/ground/coast,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "Tm" = (
 /obj/structure/barricade/sandbags{
@@ -7299,63 +7026,59 @@
 	},
 /area/whiskey_outpost/outside/east)
 "Ty" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "TA" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "TE" = (
 /obj/effect/landmark/fog_blocker,
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/whiskey_outpost/outside/rock)
 "TG" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "TH" = (
 /obj/structure/dropship_piece/one/rearwing/righttop,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "TJ" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "TM" = (
 /obj/effect/ai_node,
 /turf/open/liquid/water/river,
 /area/whiskey_outpost/outside/south)
 "TN" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "TP" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/north)
 "TQ" = (
 /obj/structure/girder,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "TT" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "TU" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "TW" = (
 /obj/machinery/vending/snack,
@@ -7384,66 +7107,65 @@
 /turf/open/shuttle/dropship/three,
 /area/whiskey_outpost/outside/south)
 "Ue" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
-	},
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Uf" = (
 /obj/effect/decal/remains/xeno,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Uh" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 4
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Uj" = (
 /obj/structure/rack,
 /obj/item/ammo_magazine/heavy_minigun,
 /obj/item/ammo_magazine/heavy_minigun,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Ul" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "Ur" = (
 /obj/item/roller,
 /turf/open/floor/mainship/sterile/dark,
 /area/whiskey_outpost)
 "Ut" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall/r_wall,
 /area/whiskey_outpost/outside/south)
 "Uu" = (
 /obj/structure/dropship_piece/one/weapon/leftleft,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Uy" = (
-/turf/open/ground/grass/beach{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "UB" = (
 /turf/closed/shuttle/dropship1/interiorwindow,
 /area/whiskey_outpost/outside/east)
 "UG" = (
 /obj/structure/dropship_piece/one/rearwing/leftlbottom,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "UJ" = (
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "UK" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "UL" = (
 /obj/structure/bed/chair/dropship/pilot{
@@ -7458,22 +7180,19 @@
 /area/whiskey_outpost/outside/east)
 "UX" = (
 /obj/item/storage/box/m94,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Va" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/whiskey_outpost/outside/south)
 "Ve" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "Vf" = (
-/turf/open/ground/coast/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Vg" = (
 /obj/item/quikdeploy/cade/plasteel,
@@ -7482,7 +7201,7 @@
 /obj/item/quikdeploy/cade/plasteel,
 /obj/item/quikdeploy/cade/plasteel,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "Vh" = (
 /obj/structure/barricade/sandbags{
@@ -7502,8 +7221,7 @@
 /area/whiskey_outpost)
 "Vj" = (
 /obj/effect/landmark/start/job/squadmarine,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "Vl" = (
 /obj/item/tool/lighter/random,
@@ -7516,21 +7234,16 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/whiskey_outpost)
 "Vm" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Vt" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Vw" = (
 /obj/structure/dropship_piece/one/corner/middleright,
 /obj/structure/dropship_piece/one/corner/middleright,
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Vy" = (
 /obj/item/defibrillator,
@@ -7550,11 +7263,10 @@
 	},
 /area/whiskey_outpost)
 "VC" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "VI" = (
 /obj/structure/barricade/solid,
@@ -7562,45 +7274,36 @@
 /area/whiskey_outpost/outside/east)
 "VJ" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "VM" = (
-/turf/open/ground/coast{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/north)
 "VN" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/grassdecal{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "VQ" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/jungle,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "VS" = (
-/obj/structure/flora/ausbushes/leafybush,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "VW" = (
 /obj/effect/turf_decal/riverdecal,
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "VX" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "VY" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Wb" = (
 /obj/effect/decal/cleanable/blood/writing{
@@ -7610,11 +7313,11 @@
 /area/whiskey_outpost/outside/south)
 "Wd" = (
 /obj/structure/dropship_piece/one/wing/right/bottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Wf" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Wm" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -7627,7 +7330,9 @@
 /area/whiskey_outpost)
 "Wx" = (
 /obj/effect/landmark/start/job/squadmarine,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "WA" = (
 /obj/machinery/light{
@@ -7637,7 +7342,7 @@
 	dir = 1
 	},
 /obj/machinery/vending/weapon,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "WI" = (
 /obj/structure/bed,
@@ -7648,7 +7353,7 @@
 	},
 /area/whiskey_outpost)
 "WL" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/east)
 "WM" = (
 /obj/structure/platform{
@@ -7664,17 +7369,11 @@
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "WO" = (
-/obj/effect/turf_decal/grassdecal/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "WS" = (
 /obj/item/lightstick/red/anchored,
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/west)
 "WU" = (
 /turf/closed/shuttle/dropship1/cornersalt2,
@@ -7685,12 +7384,13 @@
 /area/whiskey_outpost/outside/south)
 "WW" = (
 /obj/structure/fence,
-/turf/open/ground/jungle/impenetrable/nobush,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "WZ" = (
 /obj/structure/barricade/folding,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "Xd" = (
 /turf/closed/shuttle/dropship1/edge,
@@ -7709,7 +7409,9 @@
 /area/whiskey_outpost/outside/east)
 "Xm" = (
 /obj/item/storage/box/m94,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/west)
 "Xs" = (
 /obj/item/storage/box/crate/sentry,
@@ -7731,25 +7433,25 @@
 /obj/structure/barricade/sandbags{
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Xx" = (
 /obj/effect/decal/cleanable/blood/writing,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "XA" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "XF" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "XG" = (
 /obj/structure/dropship_piece/one/engine/righttop,
 /obj/structure/dropship_piece/one/engine/righttop,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "XH" = (
 /obj/structure/bed/stool,
@@ -7759,15 +7461,10 @@
 /area/whiskey_outpost)
 "XJ" = (
 /obj/structure/dropship_piece/one/engine/righttop,
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/south)
 "XN" = (
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/obj/effect/turf_decal/lvsanddecal/full,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "XP" = (
 /obj/structure/table/mainship,
@@ -7775,12 +7472,11 @@
 /area/whiskey_outpost)
 "XV" = (
 /obj/effect/spawner/random/weaponry/gun,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/north)
 "XW" = (
 /obj/structure/dropship_piece/one/wing/left/top,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "XX" = (
 /turf/closed/shuttle/dropship1/enginefour,
@@ -7801,7 +7497,9 @@
 /turf/open/floor/tile/damaged/panel,
 /area/whiskey_outpost/outside/east)
 "Yb" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/whiskey_outpost/outside/south)
 "Yg" = (
@@ -7809,7 +7507,7 @@
 	dir = 1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "Yh" = (
 /obj/structure/closet/crate/secure/ammo,
@@ -7831,7 +7529,7 @@
 /obj/item/storage/box/visual/magazine/compact/lasrifle/marine/full,
 /obj/item/storage/box/visual/magazine/compact/lasrifle/full,
 /obj/item/storage/box/visual/magazine/compact/sr127/full,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Yi" = (
 /turf/closed/wall,
@@ -7842,26 +7540,24 @@
 /area/whiskey_outpost)
 "Yq" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/south)
 "Ys" = (
 /obj/item/lightstick/red/anchored,
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/ground/jungle,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/whiskey_outpost/outside/south)
 "Yt" = (
 /turf/open/shuttle/dropship/five,
 /area/whiskey_outpost/outside/east)
 "Yy" = (
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/west)
 "YA" = (
 /obj/item/storage/box/crate/sentry,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "YC" = (
 /obj/effect/landmark/start/job/synthetic,
@@ -7875,46 +7571,44 @@
 /area/whiskey_outpost)
 "YF" = (
 /obj/structure/lattice,
-/turf/open/ground/coast,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "YH" = (
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "YJ" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "YL" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/whiskey_outpost/outside/south)
 "YN" = (
 /obj/structure/dropship_piece/one/engine/leftbottom,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "YR" = (
 /obj/effect/ai_node,
 /obj/machinery/landinglight/lz1{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "YW" = (
 /obj/structure/window/framed/colony/reinforced,
 /turf/open/floor/plating,
 /area/whiskey_outpost)
 "YY" = (
-/turf/open/ground/coast{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Zb" = (
 /obj/structure/platform{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "Zd" = (
 /obj/machinery/light{
@@ -7930,13 +7624,10 @@
 	},
 /area/whiskey_outpost)
 "Zi" = (
-/obj/effect/turf_decal/grassdecal{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Zj" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Zq" = (
 /obj/structure/table/mainship,
@@ -7957,22 +7648,17 @@
 	pixel_x = -5
 	},
 /obj/item/toy/deck/kotahi,
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/whiskey_outpost/outside/west)
 "Zt" = (
-/turf/open/ground/coast/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/whiskey_outpost/outside/east)
 "Zu" = (
 /obj/structure/dropship_piece/one/corner/rearright,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "Zw" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "Zy" = (
 /obj/structure/bed/chair/office/dark{
@@ -7982,20 +7668,17 @@
 /area/whiskey_outpost)
 "Zz" = (
 /obj/effect/landmark/fog_blocker,
-/obj/structure/flora/jungle/vines,
-/obj/effect/turf_decal/grassdecal,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "ZC" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/east)
 "ZD" = (
-/obj/effect/turf_decal/grassdecal/corner2{
-	dir = 4
-	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "ZG" = (
 /turf/closed/shuttle/dropship1/cornersalt{
@@ -8004,18 +7687,18 @@
 /area/whiskey_outpost/outside/east)
 "ZH" = (
 /obj/item/lightstick/red/anchored,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "ZN" = (
 /obj/structure/largecrate/supply/explosives/mines,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost/outside/west)
 "ZP" = (
 /obj/machinery/light{
 	dir = 4
 	},
 /obj/structure/largecrate/lisa,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/whiskey_outpost)
 "ZS" = (
 /turf/closed/shuttle/dropship1/finleft{
@@ -8028,12 +7711,12 @@
 	},
 /area/whiskey_outpost/outside/east)
 "ZV" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/south)
 "ZW" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/whiskey_outpost/outside/east)
 "ZX" = (
 /turf/open/shuttle/dropship/three,

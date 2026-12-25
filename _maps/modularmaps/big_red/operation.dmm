@@ -434,7 +434,7 @@
 	},
 /area/bigredv2/outside/admin_building)
 "sA" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "sE" = (
 /obj/machinery/computer/intel_computer,
@@ -857,7 +857,9 @@
 /obj/structure/window/reinforced/windowstake{
 	dir = 1
 	},
-/turf/open/ground/jungle/clear,
+/turf/open/floor/plating/ground/snow/layer2{
+	allow_construction = 0
+	},
 /area/bigredv2/outside/admin_building)
 "Ft" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
