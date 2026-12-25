@@ -883,11 +883,27 @@
 	start_time = world.time
 	B.reflective_active = TRUE
 	ADD_TRAIT(B, TRAIT_REFLECTIVE_SHIELD, TRAIT_REFLECTIVESHIELD)
+	RegisterSignals(B, list(COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE), PROC_REF(on_disabled))
+	RegisterSignal(B, COMSIG_MOB_STAT_CHANGED, PROC_REF(on_stat_changed))
 	B.stop_pulling()
 	B.update_icons()
 	to_chat(B, span_xenowarning("We lock our stance, focusing on incoming frontal attacks!"))
 	reflect_timer_id = addtimer(CALLBACK(src, PROC_REF(deactivate)), 6 SECONDS, TIMER_STOPPABLE)
 	succeed_activate()
+
+/datum/action/ability/xeno_action/reflective_shield/proc/on_disabled(datum/source, amount)
+	SIGNAL_HANDLER
+	if(amount > 0)
+		deactivate()
+
+/datum/action/ability/xeno_action/reflective_shield/proc/on_stat_changed(datum/source, old_stat, new_stat)
+	SIGNAL_HANDLER
+	if(new_stat != CONSCIOUS)
+		deactivate()
+
+/datum/action/ability/xeno_action/reflective_shield/remove_action(mob/living/carbon/xenomorph/X)
+	deactivate()
+	return ..()
 
 /datum/action/ability/xeno_action/reflective_shield/proc/deactivate()
 	if(!active)
@@ -899,6 +915,7 @@
 	var/mob/living/carbon/xenomorph/warrior/bulwark/B = xeno_owner
 	if(!B)
 		return
+	UnregisterSignal(B, list(COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_MOB_STAT_CHANGED))
 	B.reflective_active = FALSE
 	REMOVE_TRAIT(B, TRAIT_REFLECTIVE_SHIELD, TRAIT_REFLECTIVESHIELD)
 	B.update_icons()

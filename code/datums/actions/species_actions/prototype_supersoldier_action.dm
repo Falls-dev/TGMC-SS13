@@ -164,7 +164,7 @@ GLOBAL_LIST_INIT(stim_type_lookup, init_stims())
 		stims += new typepath
 	for(var/datum/stim/stim AS in stims)
 		if(!stim.can_cast(owner, src))
-			return
+			continue // skip this one, the rest of the cocktail still goes in
 		playsound(owner.loc, 'sound/machines/hiss.ogg', 30, TRUE)
 		say_holder.say(stim.cast_say, forced=TRUE)
 		if(!do_after(owner, stim.cast_delay, extra_checks=CALLBACK(stim, TYPE_PROC_REF(/datum/stim, can_cast), owner, src)))
@@ -352,11 +352,11 @@ GLOBAL_LIST_INIT(stim_type_lookup, init_stims())
 	stim_flags = STIM_ALLOW_DUPE
 
 /datum/stim/stamina_regen/finish_cast(mob/living/owner)
-	owner.add_stamina_regen_modifier(name, 3*STAMINA_SKILL_REGEN_MOD) //equates 3 levels of stam skill
+	owner.add_stamina_regen_modifier("[name] [REF(src)]", 3*STAMINA_SKILL_REGEN_MOD) //equates 3 levels of stam skill, keyed per dose so they stack
 	return ..()
 
 /datum/stim/stamina_regen/end_effects(mob/living/owner)
-	owner.remove_stamina_regen_modifier(name)
+	owner.remove_stamina_regen_modifier("[name] [REF(src)]")
 	return ..()
 
 /datum/stim/skills
