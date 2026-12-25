@@ -532,20 +532,36 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
-"em" = (
-/turf/open/floor/mainship,
-/area/shuttle/canterbury)
+"dR" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/corner{
+	dir = 1
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "fL" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/glass/beaker/bluespace,
 /obj/item/reagent_containers/glass/beaker/bluespace,
 /turf/open/floor/mainship/sterile/dark,
 /area/shuttle/canterbury/medical)
+"fV" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/medical)
 "gv" = (
 /obj/structure/barricade/folding,
 /obj/effect/mapping_helpers/barricade/wired,
 /turf/open/floor/mainship/stripesquare,
 /area/shuttle/canterbury)
+"gU" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/medical)
 "hc" = (
 /obj/structure/barricade/folding{
 	dir = 4;
@@ -555,6 +571,15 @@
 /obj/effect/mapping_helpers/barricade/wired,
 /turf/open/floor/mainship/stripesquare,
 /area/shuttle/canterbury)
+"hn" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/corner{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "iy" = (
 /obj/structure/bed/chair/dropship/passenger,
 /obj/effect/landmark/start/job/crash/squadcorpsman,
@@ -588,6 +613,10 @@
 /obj/machinery/vending/medical,
 /turf/open/floor/mainship/sterile/dark,
 /area/shuttle/canterbury/medical)
+"lG" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "lX" = (
 /obj/structure/cable,
 /obj/effect/attach_point/crew_weapon/dropship1,
@@ -661,6 +690,16 @@
 	dir = 1
 	},
 /area/shuttle/canterbury)
+"oP" = (
+/obj/structure/window/framed/mainship/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red/cap,
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
+"ps" = (
+/obj/structure/window/framed/mainship/hull/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury/cic)
 "pT" = (
 /obj/effect/turf_decal/warning_stripes/box/arrow{
 	dir = 4
@@ -705,6 +744,21 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"rm" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/medical)
+"rn" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 6
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "su" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 1
@@ -716,6 +770,12 @@
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/mainship/cargo,
 /area/shuttle/canterbury)
+"sW" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 10
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "te" = (
 /obj/machinery/cryopod{
 	dir = 8
@@ -797,6 +857,29 @@
 /obj/machinery/vending/nanomed,
 /turf/open/floor/mainship/sterile,
 /area/shuttle/canterbury/medical)
+"wc" = (
+/obj/machinery/power/apc/mainship{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/structure/bed/chair/dropship/passenger{
+	dir = 1
+	},
+/obj/effect/landmark/start/job/crash/medicalofficer,
+/obj/structure/prop/holidays/string_lights/green_and_red/cap{
+	dir = 1
+	},
+/turf/open/floor/mainship/sterile,
+/area/shuttle/canterbury/medical)
+"wn" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/corner{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
 "ww" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 1
@@ -826,6 +909,16 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"zh" = (
+/obj/structure/window/framed/mainship/hull/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury/cic)
 "zk" = (
 /obj/machinery/air_alarm,
 /turf/open/floor/mainship/blue{
@@ -852,6 +945,15 @@
 /obj/item/ammo_magazine/hsg102/hsg_nest,
 /turf/open/floor/mainship/cargo,
 /area/shuttle/canterbury)
+"AU" = (
+/obj/structure/window/framed/mainship/white/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile,
+/area/shuttle/canterbury/medical)
+"By" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/corner,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "BZ" = (
 /obj/structure/window/reinforced{
 	dir = 8
@@ -874,6 +976,15 @@
 /obj/effect/turf_decal/warning_stripes/robot,
 /turf/open/floor/mainship/red/full,
 /area/shuttle/canterbury)
+"EX" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
 "Fl" = (
 /obj/machinery/loadout_vendor/crash,
 /turf/open/floor/mainship/mono,
@@ -895,6 +1006,14 @@
 "GE" = (
 /obj/machinery/loadout_vendor/crash,
 /turf/open/floor/mainship,
+/area/shuttle/canterbury)
+"GG" = (
+/obj/structure/flora/tree/pine/xmas/presents,
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
+"JI" = (
+/obj/item/a_gift/free,
+/turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
 "JM" = (
 /obj/machinery/marine_selector/gear/smartgun,
@@ -945,6 +1064,13 @@
 /obj/machinery/marine_selector/gear/marine,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"Ny" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/corner,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "Oj" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/mainship/mono,
@@ -979,6 +1105,18 @@
 /obj/machinery/marine_selector/clothes/robo,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"Qw" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/obj/structure/prop/holidays/stocking,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
+"QF" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/corner,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
 "Rd" = (
 /obj/structure/bed/chair/dropship/passenger,
 /obj/effect/landmark/start/job/crash/squadleader,
@@ -1007,6 +1145,16 @@
 	dir = 10
 	},
 /area/shuttle/canterbury/cic)
+"Sn" = (
+/obj/structure/window/framed/mainship/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
 "SA" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 8
@@ -1027,6 +1175,12 @@
 /obj/structure/cable,
 /obj/machinery/power/terminal,
 /turf/open/floor/mainship/tcomms,
+/area/shuttle/canterbury)
+"TR" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 6
+	},
+/turf/closed/wall/mainship/outer/canterbury,
 /area/shuttle/canterbury)
 "TS" = (
 /obj/machinery/vending/tool,
@@ -1084,6 +1238,14 @@
 /obj/machinery/cryopod,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"Vq" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/cap,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
+"VM" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
 "Wb" = (
 /obj/machinery/vending/nanomed,
 /turf/open/floor/mainship/red/full,
@@ -1128,6 +1290,15 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"XP" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
 "Yn" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 4
@@ -1140,6 +1311,16 @@
 /obj/effect/landmark/start/job/crash/squadcorpsman,
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"YU" = (
+/obj/structure/window/framed/mainship/white/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury/medical)
 "Zn" = (
 /obj/effect/turf_decal/warning_stripes,
 /obj/structure/window/reinforced{
@@ -1155,6 +1336,15 @@
 	},
 /turf/open/floor/mainship/mono,
 /area/shuttle/canterbury)
+"ZD" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/wall/mainship/white/canterbury,
+/area/shuttle/canterbury/medical)
 
 (1,1,1) = {"
 Uo
@@ -1163,31 +1353,31 @@ Uo
 Uo
 Uo
 Uo
-ab
-ab
-ab
-ab
+XP
+XP
+XP
+Vq
 Uo
 Uo
 Uo
 Uo
-ab
-ab
-ab
-ab
-ap
-ap
-ap
-ap
-ap
-ap
-ap
-ap
-ap
-ap
-ap
-ap
-ab
+EX
+XP
+XP
+XP
+rm
+rm
+rm
+rm
+rm
+rm
+rm
+rm
+rm
+rm
+rm
+rm
+Vq
 "}
 (2,1,1) = {"
 Uo
@@ -1196,30 +1386,30 @@ Uo
 Uo
 Uo
 Uo
-al
+lG
 Mj
 Kk
-ab
+VM
 bU
 bU
 bU
 bU
-ab
+VM
 aS
 bj
 bk
-ap
+gU
 av
 aq
 ay
 aq
 ay
-az
+AU
 aU
 vF
 Xf
 bc
-ap
+gU
 ag
 "}
 (3,1,1) = {"
@@ -1229,85 +1419,85 @@ Uo
 Uo
 Uo
 Uo
-al
+lG
 Ui
 Xp
-ab
+VM
 bi
 pY
 pY
 pY
-ab
+VM
 aS
 TE
 bl
-ap
+gU
 aw
 aq
 aB
 aq
 aB
-az
+AU
 aV
 aA
 aA
 bd
-ap
+gU
 ah
 "}
 (4,1,1) = {"
 Uo
 Uo
 Uo
-al
-ad
-ad
-al
+Ny
+zh
+zh
+lG
 UE
 as
-ab
+VM
 CA
 an
 ac
 su
-ab
+VM
 bq
 mM
 oj
-ap
+gU
 av
 aq
 aC
 aq
 aH
-az
+AU
 aW
 aA
 fL
 be
-ap
+gU
 ah
 "}
 (5,1,1) = {"
 Uo
 Uo
-al
-al
+By
+rn
 zk
 bL
-al
+lG
 Rd
 aG
-ab
+Qw
 iy
 an
 ac
 tP
-ab
+VM
 br
 mM
 bm
-ap
+gU
 vY
 aq
 aD
@@ -1318,53 +1508,53 @@ aA
 aA
 aA
 aA
-ap
+gU
 ah
 "}
 (6,1,1) = {"
 Uo
 Uo
-ad
+ps
 Ub
 bs
 bM
-al
+lG
 AS
 as
-ab
+Qw
 YN
 an
 ac
 Tm
-ab
-ab
-ar
+wn
+EX
+oP
 bn
-ap
+gU
 ax
 aq
 aq
 aN
 aR
-az
+AU
 aJ
 lu
 aY
 JN
-ap
+gU
 ai
 "}
 (7,1,1) = {"
 Uo
 Uo
-ad
+ps
 am
 uu
 bN
-al
+lG
 FZ
 as
-ab
+Qw
 uZ
 an
 ac
@@ -1376,34 +1566,34 @@ Ot
 ap
 aK
 aq
-bo
-at
-au
-at
-at
-at
-at
-ap
-ap
-ab
+wc
+ZD
+YU
+ZD
+ZD
+ZD
+ZD
+fV
+fV
+Vq
 "}
 (8,1,1) = {"
 Uo
 Uo
-ad
+ps
 ae
 MY
 bS
-al
+lG
 qh
 aZ
-ab
+VM
 Wk
 an
 ac
 ac
 ac
-ac
+JI
 ac
 as
 Oj
@@ -1423,11 +1613,11 @@ Uo
 (9,1,1) = {"
 Uo
 Uo
-ad
+ps
 af
 bK
 Ul
-ad
+ps
 ac
 as
 ki
@@ -1436,8 +1626,8 @@ an
 pT
 ac
 ac
-ac
-ac
+GG
+JI
 as
 ac
 ac
@@ -1456,7 +1646,7 @@ Uo
 (10,1,1) = {"
 Uo
 Uo
-ad
+ps
 bH
 MY
 ao
@@ -1489,11 +1679,11 @@ Uo
 (11,1,1) = {"
 Uo
 Uo
-ad
+ps
 bI
 OS
 bP
-ad
+ps
 ac
 ac
 zy
@@ -1502,7 +1692,7 @@ an
 ds
 ac
 ac
-ac
+JI
 ac
 an
 ac
@@ -1522,14 +1712,14 @@ Uo
 (12,1,1) = {"
 Uo
 Uo
-ad
+ps
 bJ
 MY
 bQ
-al
+lG
 Zn
 ac
-ab
+VM
 Wl
 an
 ac
@@ -1555,56 +1745,56 @@ Uo
 (13,1,1) = {"
 Uo
 Uo
-ad
+ps
 Si
 Uw
 bR
-al
+lG
 JX
 ac
-ab
+Qw
 ms
 an
 ac
 Tm
-ab
+VM
 oa
 mi
 ow
-ab
-ab
-ar
-ar
-ab
+QF
+XP
+Sn
+Sn
+Vq
 bA
 bp
-ab
-ar
-ar
-ab
-ab
-ab
+XP
+Sn
+Sn
+XP
+XP
+Vq
 "}
 (14,1,1) = {"
 Uo
 Uo
-ad
+ps
 jo
 MY
 bO
-al
+lG
 BZ
 bh
-ab
+Qw
 uZ
 an
 ac
 ww
-ab
+VM
 bt
 bx
 ul
-ab
+VM
 Qg
 LA
 bG
@@ -1615,29 +1805,29 @@ yp
 bG
 UO
 aO
-ab
+VM
 ag
 "}
 (15,1,1) = {"
 Uo
 Uo
-al
-al
+dR
+sW
 Uw
 bT
-al
+lG
 aF
 jq
-ab
+Qw
 qM
 an
 ac
 OL
-ab
+VM
 PW
 up
 ow
-ab
+VM
 cf
 DF
 bA
@@ -1648,31 +1838,31 @@ bA
 bA
 DF
 wz
-ab
+VM
 ah
 "}
 (16,1,1) = {"
 Uo
 Uo
 Uo
-al
-ad
-ad
-al
+hn
+zh
+zh
+lG
 UP
 ac
-ab
+VM
 CA
 an
 ac
 su
-ab
+VM
 bu
 by
 ow
-ab
+VM
 Wb
-em
+bA
 bg
 aX
 bA
@@ -1681,7 +1871,7 @@ aX
 bg
 Re
 aT
-ab
+VM
 ah
 "}
 (17,1,1) = {"
@@ -1691,19 +1881,19 @@ Uo
 Uo
 Uo
 Uo
-al
+lG
 vW
 cR
-ab
+VM
 bC
 hc
 hc
 hc
-ab
+VM
 bv
 tX
 ul
-ab
+VM
 zv
 DF
 bA
@@ -1714,7 +1904,7 @@ bA
 bA
 DF
 Ns
-ab
+VM
 ah
 "}
 (18,1,1) = {"
@@ -1724,19 +1914,19 @@ Uo
 Uo
 Uo
 Uo
-al
+lG
 te
 te
-ab
+VM
 bV
 bV
 bV
 bV
-ab
+VM
 JM
 bz
 ow
-ab
+VM
 Qg
 DI
 bG
@@ -1747,7 +1937,7 @@ Fl
 aM
 UO
 aO
-ab
+VM
 ai
 "}
 (19,1,1) = {"
@@ -1757,29 +1947,29 @@ Uo
 Uo
 Uo
 Uo
-ab
-ab
-ab
-ab
+EX
+EX
+EX
+TR
 Uo
 Uo
 Uo
 Uo
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
-ab
+XP
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+EX
+Vq
 "}

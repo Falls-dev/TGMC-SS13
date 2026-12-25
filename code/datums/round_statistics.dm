@@ -115,3 +115,7 @@ GLOBAL_DATUM_INIT(round_statistics, /datum/round_statistics, new)
 	var/psypoints_from_hivemind = 0
 	var/psypoints_from_generator = 0
 	var/runner_items_stolen = 0
+	var/number_of_chert = 0
+	var/presents_stolen = 0
+	var/presents_delivered = 0
+	var/dedmoroz_presents_delivered = 0

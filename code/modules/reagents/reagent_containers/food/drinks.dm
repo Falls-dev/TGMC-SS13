@@ -261,3 +261,8 @@
 	volume = 30
 	center_of_mass = list("x"=15, "y"=13)
 	list_reagents = list(/datum/reagent/consumable/tea = 30)
+
+/obj/item/reagent_containers/food/drinks/milk/xmas
+	list_reagents = list(/datum/reagent/consumable/milk = 40, /datum/reagent/consumable/ethanol/eggnog = 10)
+	icon_state = "milkxmas"
+

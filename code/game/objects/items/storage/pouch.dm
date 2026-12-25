@@ -606,6 +606,18 @@
 		/obj/item/reagent_containers/hypospray,
 	))
 
+/obj/item/storage/pouch/dedmorozpouch
+	name = "Ded Moroz storage pouch"
+	desc = "A pouch bulging with all sorts of goodies for Ded Moroz to ingest while handing out beatings to naughty boys and girls."
+	icon_state = "medkit"
+	w_class = WEIGHT_CLASS_BULKY
+
+	storage_type = /datum/storage/pouch/dedmorozpouch
+
+/obj/item/storage/pouch/dedmorozpouch/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_DED_MOROZ)
+
 /obj/item/storage/pouch/medkit/firstaid
 	desc = "Standard marine first-aid pouch. Contains basic pills, splints, and a stabilizing injector."
 
@@ -891,6 +903,12 @@
 /obj/item/storage/pouch/construction/equippedengineer/PopulateContents()
 	new /obj/item/stack/sandbags_empty/half (src)
 	new /obj/item/stack/sheet/metal/large_stack (src)
+	new /obj/item/stack/sheet/plasteel/medium_stack (src)
+
+/obj/item/storage/pouch/construction/equippedengineer/snowman/Initialize(mapload)
+	. = ..()
+	new /obj/item/stack/sandbags_empty/half (src)
+	new /obj/item/stack/sheet/metal/small_stack (src)
 	new /obj/item/stack/sheet/plasteel/medium_stack (src)
 
 /obj/item/storage/pouch/construction/som
