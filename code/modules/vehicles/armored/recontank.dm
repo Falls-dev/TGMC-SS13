@@ -29,7 +29,11 @@
 	)
 
 /obj/vehicle/sealed/armored/multitile/lvrt/enter_locations(atom/movable/entering_thing)
-	return list(get_step(src, REVERSE_DIR(dir)))
+	var/rear_dir = REVERSE_DIR(dir)
+	var/turf/entry_turf = get_step(src, rear_dir)
+	while(entry_turf && (entry_turf in hitbox.locs))
+		entry_turf = get_step(entry_turf, rear_dir)
+	return list(entry_turf)
 
 /obj/vehicle/sealed/armored/multitile/lvrt/Initialize(mapload)
 	. = ..()
