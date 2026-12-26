@@ -205,7 +205,7 @@
 			/obj/item/storage/pouch/surgery = -1,
 			/obj/item/armor_module/storage/uniform/surgery_webbing = -1,
 			/obj/item/reagent_containers/spray/surgery = -1,
-			/obj/item/tool/soap = 6,
+			/obj/item/tool/soap = -1,
 			/obj/item/tool/surgery/scalpel/manager = -1,
 			/obj/item/tool/surgery/hemostat = -1,
 			/obj/item/tool/surgery/retractor = -1,
