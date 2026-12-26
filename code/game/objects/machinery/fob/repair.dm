@@ -25,7 +25,7 @@
 	QDEL_NULL(critical_effect)
 	return ..()
 
-/// Match barricade condition descriptions for FOB machinery and electric fences.
+/// condition descriptions for FOB machinery and electric fences.
 /proc/fob_integrity_description(obj/device)
 	switch((device.obj_integrity / device.max_integrity) * 100)
 		if(75 to INFINITY)
