@@ -460,7 +460,7 @@
 	default_ammo = /datum/ammo/bullet/smart_minigun
 	current_rounds = 1000
 	max_rounds = 1000
-	caliber = CALIBER_10X26_CASELESS
+	caliber = CALIBER_SG85
 	item_map_variant_flags = null
 
 //"External magazine" for the wheelchair-mounted minigun

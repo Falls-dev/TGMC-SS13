@@ -777,6 +777,7 @@
 		/obj/item/stack/nanopaste,
 		/obj/item/tweezers,
 		/obj/item/tweezers_advanced,
+		/obj/item/tool/soap,
 	))
 
 /obj/item/storage/pouch/surgery/PopulateContents()
@@ -790,6 +791,12 @@
 	new /obj/item/tool/surgery/bonesetter(src)
 	new /obj/item/tool/surgery/FixOVein(src)
 	new /obj/item/tool/surgery/suture(src)
+	var/soap_type
+	if(prob(1))
+		soap_type = /obj/item/tool/soap/syndie
+	else
+		soap_type = pick(/obj/item/tool/soap, /obj/item/tool/soap/nanotrasen, /obj/item/tool/soap/deluxe)
+	new soap_type(src)
 
 /obj/item/storage/pouch/document
 	name = "document pouch"

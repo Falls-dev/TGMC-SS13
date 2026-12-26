@@ -506,12 +506,23 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 
 /obj/item/radio/headset/mainship/marine
 	keyslot = /obj/item/encryptionkey/general
+	var/squad_channel
+	var/squad_radio_freq
+
+/obj/item/radio/headset/mainship/marine/recalculateChannels()
+	. = ..()
+	if(squad_channel)
+		channels -= squad_channel
+		channels = list("[squad_channel]" = TRUE) + channels
+		secure_radio_connections[squad_channel] = add_radio(src, squad_radio_freq)
 
 /obj/item/radio/headset/mainship/marine/Initialize(mapload, datum/squad/squad, rank)
 	if(squad)
 		icon_state = "headset_marine_[lowertext(squad.name)]"
 		var/dat = "marine [lowertext(squad.name)]"
-		frequency = squad.radio_freq
+		frequency = FREQ_COMMON
+		squad_channel = squad.name
+		squad_radio_freq = squad.radio_freq
 		if(ispath(rank, /datum/job/terragov/squad/leader))
 			dat += " leader"
 			keyslot2 = /obj/item/encryptionkey/squadlead
@@ -524,12 +535,24 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 			dat += " corpsman"
 			keyslot2 = /obj/item/encryptionkey/med
 		name = dat + " radio headset"
+	else if(istype(src, /obj/item/radio/headset/mainship/marine/delta))
+		squad_channel = RADIO_CHANNEL_DELTA
+		squad_radio_freq = FREQ_DELTA
+	else if(istype(src, /obj/item/radio/headset/mainship/marine/charlie))
+		squad_channel = RADIO_CHANNEL_CHARLIE
+		squad_radio_freq = FREQ_CHARLIE
+	else if(istype(src, /obj/item/radio/headset/mainship/marine/bravo))
+		squad_channel = RADIO_CHANNEL_BRAVO
+		squad_radio_freq = FREQ_BRAVO
+	else if(istype(src, /obj/item/radio/headset/mainship/marine/alpha))
+		squad_channel = RADIO_CHANNEL_ALPHA
+		squad_radio_freq = FREQ_ALPHA
 	return ..()
 
 /obj/item/radio/headset/mainship/marine/alpha
 	name = "marine alpha radio headset"
 	icon_state = "headset_marine_alpha"
-	frequency = FREQ_ALPHA //default frequency is alpha squad channel, not FREQ_COMMON
+	frequency = FREQ_COMMON
 	minimap_type = /datum/action/minimap/marine
 
 
@@ -553,7 +576,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 /obj/item/radio/headset/mainship/marine/bravo
 	name = "marine bravo radio headset"
 	icon_state = "headset_marine_bravo"
-	frequency = FREQ_BRAVO
+	frequency = FREQ_COMMON
 	minimap_type = /datum/action/minimap/marine
 
 
@@ -577,7 +600,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 /obj/item/radio/headset/mainship/marine/charlie
 	name = "marine charlie radio headset"
 	icon_state = "headset_marine_charlie"
-	frequency = FREQ_CHARLIE
+	frequency = FREQ_COMMON
 	minimap_type = /datum/action/minimap/marine
 
 
@@ -602,7 +625,7 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 /obj/item/radio/headset/mainship/marine/delta
 	name = "marine delta radio headset"
 	icon_state = "headset_marine_delta"
-	frequency = FREQ_DELTA
+	frequency = FREQ_COMMON
 	minimap_type = /datum/action/minimap/marine
 
 

@@ -134,7 +134,7 @@
 		new_squaddie.equip_to_slot_or_del(headset, SLOT_EARS)
 
 	if(istype(headset))
-		headset.set_frequency(radio_freq)
+		headset.set_frequency(FREQ_COMMON)
 		headset.recalculateChannels()
 		headset.add_minimap()
 		headset.set_squad_camera_network(src)
