@@ -1,3 +1,34 @@
+/client/verb/toggle_human_speech_sounds()
+	set category = "Preferences.Sound"
+	set name = "Toggle Human Speech Sounds"
+	set desc = "Toggles hearing human speech voice effects."
+
+	prefs.hear_human_speech = !prefs.hear_human_speech
+	prefs.save_preferences()
+	to_chat(src, span_notice("Human speech sounds are now [prefs.hear_human_speech ? "enabled" : "disabled"]."))
+
+/client/verb/set_human_speech_volume()
+	set category = "Preferences.Sound"
+	set name = "Set Human Speech Volume"
+
+	var/new_volume = input(src, "Set the volume of human speech sounds (0-100).", "Human Speech Volume", prefs.volume_human_voice) as null|num
+	if(isnull(new_volume))
+		return
+	prefs.volume_human_voice = clamp(round(new_volume), 0, 100)
+	prefs.save_preferences()
+	to_chat(src, span_notice("Human speech volume set to [prefs.volume_human_voice]%."))
+
+/client/verb/set_xeno_speech_volume()
+	set category = "Preferences.Sound"
+	set name = "Set Xenomorph Speech Volume"
+
+	var/new_volume = input(src, "Set the volume of xenomorph speech sounds (0-100).", "Xenomorph Speech Volume", prefs.volume_xeno_voice) as null|num
+	if(isnull(new_volume))
+		return
+	prefs.volume_xeno_voice = clamp(round(new_volume), 0, 100)
+	prefs.save_preferences()
+	to_chat(src, span_notice("Xenomorph speech volume set to [prefs.volume_xeno_voice]%."))
+
 /client/verb/toggle_statistics()
 	set category = "Preferences.Chat"
 	set name = "Toggle Statistics"

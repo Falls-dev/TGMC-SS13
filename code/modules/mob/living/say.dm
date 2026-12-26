@@ -229,6 +229,17 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		eavesrendered = compose_message(src, message_language, eavesdropping, null, spans, message_mode)
 
 	var/rendered = compose_message(src, message_language, message_raw, null, spans, message_mode)
+	var/human_voice_volume = client?.prefs ? client.prefs.volume_human_voice : 70
+	var/sound/human_voice_sound
+	if(ishuman(src))
+		var/speech_ending = copytext(message_raw, length(message_raw))
+		var/voice_gender = gender == FEMALE ? "female" : "male"
+		if(speech_ending == "!")
+			human_voice_sound = sound("sound/voice/human/human_[voice_gender]_speak_exclaim.ogg")
+		else if(speech_ending == "?")
+			human_voice_sound = sound("sound/voice/human/human_[voice_gender]_speak_ask.ogg")
+		else
+			human_voice_sound = sound("sound/voice/human/human_[voice_gender]_speak.ogg")
 	for(var/atom/movable/listening_movable as anything in listening)
 		if(!listening_movable)
 			stack_trace("somehow theres a null returned from get_hearers_in_view() in send_speech!")
@@ -237,6 +248,10 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			listening_movable.Hear(eavesrendered, src, message_language, eavesdropping, null, spans, message_mode)
 		else
 			listening_movable.Hear(rendered, src, message_language, message_raw, null, spans, message_mode)
+		if(human_voice_sound && human_voice_volume > 0 && ismob(listening_movable))
+			var/mob/listening_mob = listening_movable
+			if(listening_mob.client?.prefs?.hear_human_speech)
+				listening_mob.playsound_local(src_turf, human_voice_sound, human_voice_volume, TRUE, sound_to_use = human_voice_sound)
 
 	//speech bubble
 	var/list/speech_bubble_recipients = list()
