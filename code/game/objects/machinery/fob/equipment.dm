@@ -84,11 +84,19 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 	if(grid_powered)
 		GLOB.fob_sensors |= src
 	else
-		GLOB.fob_sensors -= src
+		stop_tracking()
 
 /obj/machinery/fob/equipment/sensor/Destroy()
-	GLOB.fob_sensors -= src
+	stop_tracking()
 	return ..()
+
+/obj/machinery/fob/equipment/sensor/proc/stop_tracking()
+	if(!(src in GLOB.fob_sensors))
+		return
+	GLOB.fob_sensors -= src
+	for(var/obj/machinery/fob/equipment/platform/launcher AS in GLOB.fob_platforms)
+		if(length(launcher.rocket_locks))
+			launcher.clear_rocket_locks(untracked_only = TRUE)
 
 /obj/machinery/fob/equipment/sensor/wrench_act(mob/living/user, obj/item/tool)
 	fold()
@@ -168,7 +176,7 @@ GLOBAL_LIST_EMPTY(fob_sensors)
 
 /obj/structure/fence/fob/examine(mob/user)
 	. = ..()
-	. += "Integrity: [obj_integrity]/[max_integrity]."
+	. += fob_integrity_description(src)
 	if(electrified)
 		. += span_warning("The fence is live. Striking it will shock and stagger you.")
 

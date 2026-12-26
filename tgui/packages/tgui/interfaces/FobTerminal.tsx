@@ -29,8 +29,9 @@ type Generator = Equipment & {
     | 'Corrupted'
     | 'Destroyed';
   repair: string | null;
-  mode: 'Full' | 'Standby' | 'Cooling' | null;
+  mode: 'Full' | 'Standby' | null;
   timer: string | null;
+  cooldown: string | null;
 };
 
 type Platform = Equipment & {
@@ -203,6 +204,9 @@ const GeneratorRow = ({ generator }: { generator: Generator }) => {
         </Stack.Item>
       </Stack>
       <Box color="label">{location}</Box>
+      {generator.cooldown && (
+        <Box color="average">Full power cooldown: {generator.cooldown}</Box>
+      )}
       {generator.repair && <Box color="average">{generator.repair}</Box>}
     </Box>
   );

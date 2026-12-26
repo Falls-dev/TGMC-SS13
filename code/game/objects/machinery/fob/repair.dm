@@ -25,6 +25,25 @@
 	QDEL_NULL(critical_effect)
 	return ..()
 
+/// Match barricade condition descriptions for FOB machinery and electric fences.
+/proc/fob_integrity_description(obj/device)
+	switch((device.obj_integrity / device.max_integrity) * 100)
+		if(75 to INFINITY)
+			return span_info("It appears to be in good shape.")
+		if(50 to 75)
+			return span_warning("It's slightly damaged, but still very functional.")
+		if(25 to 50)
+			return span_warning("It's quite beat up, but it's holding together.")
+		else
+			return span_warning("It's crumbling apart, just a few more blows will tear it apart.")
+
+/obj/machinery/fob/examine(mob/user)
+	. = ..()
+	if(repair_step)
+		. += span_warning("Critical damage! [repair_hint()]")
+	else if(!(resistance_flags & INDESTRUCTIBLE))
+		. += fob_integrity_description(src)
+
 /obj/machinery/fob/obj_destruction(damage_amount, damage_type, damage_flag, mob/living/blame_mob)
 	SHOULD_CALL_PARENT(FALSE)
 	if(!critical_particles)

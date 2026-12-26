@@ -70,9 +70,12 @@ GLOBAL_LIST_EMPTY(fob_platforms)
 	var/fire_cycle = 0
 	//earliest time the next volley can begin.
 	var/next_volley = 0
+	/// Each in-flight rocket has a unique laser marker mapped to its target.
+	var/list/rocket_locks
 
 /obj/machinery/fob/equipment/platform/Destroy()
 	GLOB.fob_platforms -= src
+	clear_rocket_locks()
 	QDEL_NULL(installed)
 	return ..()
 
@@ -123,6 +126,7 @@ GLOBAL_LIST_EMPTY(fob_platforms)
 		start_processing()
 	else
 		fire_cycle++
+		clear_rocket_locks()
 		stop_processing()
 
 /obj/machinery/fob/equipment/platform/update_icon_state()
@@ -166,12 +170,9 @@ GLOBAL_LIST_EMPTY(fob_platforms)
 			var/mob/living/carbon/xenomorph/target = pick_n_take(tracked)
 			installed.spend_round()
 			new /obj/effect/overlay/temp/fob_rocket(loc, FOB_ROCKET_FLIGHT_TIME, installed.capacity - installed.rounds)
-			var/obj/effect/overlay/blinking_laser/marker = new
-			target.vis_contents += marker
-			QDEL_IN(marker, FOB_ROCKET_FLIGHT_TIME)
+			lock_rocket(target)
 			to_chat(target, span_danger("A rocket has locked onto us! Break contact with the grid sensors!"))
 			target.balloon_alert(target, "rocket lock!")
-			addtimer(CALLBACK(src, PROC_REF(rocket_impact), target, fire_cycle), FOB_ROCKET_FLIGHT_TIME)
 		return
 	var/list/visible = list()
 	for(var/mob/living/carbon/xenomorph/target AS in cheap_get_xenos_near(src, 7))
@@ -184,13 +185,40 @@ GLOBAL_LIST_EMPTY(fob_platforms)
 	for(var/index in 1 to min(4, installed.rounds))
 		addtimer(CALLBACK(src, PROC_REF(sentry_shot), chosen, fire_cycle), index * 0.2 SECONDS)
 
-/obj/machinery/fob/equipment/platform/proc/rocket_impact(mob/living/carbon/xenomorph/target, cycle)
-	if(cycle != fire_cycle || !valid_target(target))
-		return
+/obj/machinery/fob/equipment/platform/proc/lock_rocket(mob/living/carbon/xenomorph/target)
+	var/obj/effect/overlay/blinking_laser/marker = new
+	target.vis_contents += marker
+	LAZYSET(rocket_locks, marker, target)
+	addtimer(CALLBACK(src, PROC_REF(rocket_impact), marker), FOB_ROCKET_FLIGHT_TIME)
+
+/obj/machinery/fob/equipment/platform/proc/is_tracked(mob/living/carbon/xenomorph/target)
+	if(!valid_target(target))
+		return FALSE
 	for(var/obj/machinery/fob/equipment/sensor/sensor AS in GLOB.fob_sensors)
 		if(sensor.z == z && line_of_sight(sensor, target))
-			cell_explosion(get_turf(target), 199, 199)
-			return
+			return TRUE
+	return FALSE
+
+/obj/machinery/fob/equipment/platform/proc/remove_rocket_lock(obj/effect/overlay/blinking_laser/marker)
+	var/mob/living/carbon/xenomorph/target = rocket_locks[marker]
+	if(!QDELETED(target))
+		target.vis_contents -= marker
+	LAZYREMOVE(rocket_locks, marker)
+	qdel(marker)
+
+/obj/machinery/fob/equipment/platform/proc/clear_rocket_locks(untracked_only = FALSE)
+	for(var/obj/effect/overlay/blinking_laser/marker AS in rocket_locks)
+		if(!untracked_only || !is_tracked(rocket_locks[marker]))
+			remove_rocket_lock(marker)
+
+/obj/machinery/fob/equipment/platform/proc/rocket_impact(obj/effect/overlay/blinking_laser/marker)
+	// A replacement sensor cannot revive a rocket that already lost its lock.
+	if(QDELETED(marker))
+		return
+	var/mob/living/carbon/xenomorph/target = rocket_locks[marker]
+	remove_rocket_lock(marker)
+	if(is_tracked(target))
+		cell_explosion(get_turf(target), 199, 199)
 
 /obj/machinery/fob/equipment/platform/proc/sentry_shot(mob/living/carbon/xenomorph/target, cycle)
 	if(cycle != fire_cycle || !valid_target(target) || !line_of_sight(src, target))
