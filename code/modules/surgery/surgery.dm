@@ -146,7 +146,7 @@ GLOBAL_LIST_INIT(surgery_steps, init_surgery())
 		E.germ_level += 100
 
 
-/proc/do_surgery(mob/living/carbon/M, mob/living/user, obj/item/tool)
+/proc/do_surgery(mob/living/carbon/M, mob/living/user, obj/item/tool, datum/limb/selected_limb)
 	if(!istype(M))
 		return FALSE
 	if(user.a_intent == INTENT_HARM) //Check for Hippocratic Oath
@@ -154,7 +154,7 @@ GLOBAL_LIST_INIT(surgery_steps, init_surgery())
 	if(user.do_actions) //already doing an action
 		return TRUE
 
-	var/datum/limb/affected = user.client.prefs.toggles_gameplay & RADIAL_MEDICAL ? radial_medical(M, user) : M.get_limb(user.zone_selected)
+	var/datum/limb/affected = selected_limb ? selected_limb : (user.client.prefs.toggles_gameplay & RADIAL_MEDICAL ? radial_medical(M, user) : M.get_limb(user.zone_selected))
 	for(var/datum/surgery_step/surgery_step AS in GLOB.surgery_steps)
 		//Check if tool is right or close enough, and the target mob valid, and if this step is possible
 		if(!surgery_step.tool_quality(tool) || !surgery_step.is_valid_target(M))

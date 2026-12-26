@@ -279,7 +279,28 @@ SUBSYSTEM_DEF(job)
 
 	job.after_spawn(new_character, player, joined_late) // note: this happens before new_character has a key!
 
+	grant_emergency_command_access(new_character, player, joined_late)
 	return new_character
+
+/// Grant ship access to squad leaders and department heads if senior command is absent.
+/datum/controller/subsystem/job/proc/grant_emergency_command_access(mob/living/carbon/human/character, mob/new_player/player, joined_late)
+	if(!ishuman(character) || character.faction != FACTION_TERRAGOV || !character.wear_id)
+		return
+	var/datum/job/job = character.job
+	if(!istype(job, /datum/job/terragov/squad/leader) && !istype(job, /datum/job/terragov/requisitions/officer) && !istype(job, /datum/job/terragov/medical/professor) && !istype(job, /datum/job/terragov/command/transportofficer))
+		return
+	var/list/senior_roles = list(/datum/job/terragov/command/captain, /datum/job/terragov/command/fieldcommander, /datum/job/terragov/command/staffofficer)
+	if(joined_late)
+		for(var/mob/living/carbon/human/commander AS in GLOB.alive_human_list)
+			if(commander.faction == FACTION_TERRAGOV && commander.client && (commander.job?.type in senior_roles))
+				return
+	else
+		for(var/role in senior_roles)
+			var/datum/job/command_job = GetJobType(role)
+			if(command_job?.current_positions)
+				return
+	character.wear_id.access |= ALL_MARINE_ACCESS
+	to_chat(player, span_boldnotice("Старший командный состав отсутствует. Вам предоставлен необходимый доступ для выполнения командных обязанностей в экстренной ситуации."))
 
 
 /datum/controller/subsystem/job/proc/PopcapReached()

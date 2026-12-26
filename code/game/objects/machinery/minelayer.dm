@@ -13,6 +13,10 @@
 	. = ..()
 	AddComponent(/datum/component/deployable_item, /obj/machinery/deployable/minelayer, 1 SECONDS, 1 SECONDS)
 
+/obj/item/minelayer/examine(mob/user)
+	. = ..()
+	. += span_info("[src] currently has [stored_mines] stored mines.")
+
 /obj/machinery/deployable/minelayer
 	anchored = TRUE
 	density = TRUE
@@ -28,6 +32,12 @@
 	var/cooldown = 0.6 SECONDS
 	///stored iff signal
 	var/iff_signal
+
+/obj/machinery/deployable/minelayer/Initialize(mapload, obj/item/minelayer/_internal_item, mob/deployer)
+	. = ..()
+	if(_internal_item)
+		stored_amount = _internal_item.stored_mines
+		_internal_item.stored_mines = 0
 
 /obj/machinery/deployable/minelayer/attack_hand(mob/living/user)
 	. = ..()
@@ -66,7 +76,7 @@
 	. = ..()
 	if(.)
 		return
-	if(istype(I, /obj/item/explosive/mine) && stored_amount <= max_amount)
+	if(istype(I, /obj/item/explosive/mine) && stored_amount < max_amount)
 		stored_amount++
 		qdel(I)
 		return
@@ -77,10 +87,11 @@
 			stored_amount++
 			qdel(content)
 
-/obj/machinery/deployable/minelayer/disassemble(mob/user)
-	for(var/i = 1 to stored_amount)
-		new /obj/item/explosive/mine(loc)
-	stored_amount = 0
+/obj/machinery/deployable/minelayer/post_disassemble(mob/user)
+	var/obj/item/minelayer/kit = get_internal_item()
+	if(kit)
+		kit.stored_mines = stored_amount
+		stored_amount = 0
 	return ..()
 
 /obj/machinery/deployable/minelayer/examine(mob/user)
