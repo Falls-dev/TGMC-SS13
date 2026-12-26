@@ -20,14 +20,14 @@
 	hotkey_keys = list("Y")
 	name = RADIO_CHANNEL
 	channel = RADIO_CHANNEL
-	full_name = "Common Radio (:h)"
+	full_name = "Common Radio (;)"
 	keybind_signal = COMSIG_KB_CLIENT_RADIO_DOWN
 
 /datum/keybinding/client/communication/squad_radio
 	hotkey_keys = list("Unbound")
 	name = SQUAD_RADIO_CHANNEL
 	channel = SQUAD_RADIO_CHANNEL
-	full_name = "Squad Radio (;)"
+	full_name = "Squad Radio (:h)"
 	keybind_signal = COMSIG_KB_CLIENT_SQUAD_RADIO_DOWN
 
 /datum/keybinding/client/communication/radio_requisitions

@@ -36,10 +36,10 @@
 			client.mob.say_verb(entry)
 			return TRUE
 		if(RADIO_CHANNEL)
-			client.mob.say_verb(MODE_TOKEN_DEPARTMENT + entry)
+			client.mob.say_verb(RADIO_KEY_COMMON + entry)
 			return TRUE
 		if(SQUAD_RADIO_CHANNEL)
-			client.mob.say_verb(RADIO_KEY_COMMON + entry)
+			client.mob.say_verb(MODE_TOKEN_DEPARTMENT + entry)
 			return TRUE
 		if(RADIO_CHANNEL_REQUISITIONS)
 			client.mob.say_verb(RADIO_TOKEN_REQUISITIONS + entry)
