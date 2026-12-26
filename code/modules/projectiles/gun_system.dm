@@ -1771,6 +1771,8 @@
 
 /obj/item/weapon/gun/proc/apply_gun_modifiers(atom/movable/projectile/projectile_to_fire, atom/target, firer)
 	projectile_to_fire.shot_from = src
+	if(gun_user && HAS_TRAIT(gun_user, TRAIT_ON_WATCHTOWER))
+		projectile_to_fire.projectile_behavior_flags |= PROJECTILE_ELEVATED
 	projectile_to_fire.damage *= damage_mult
 	projectile_to_fire.sundering *= damage_mult
 	projectile_to_fire.damage_falloff *= max(0, damage_falloff_mult)

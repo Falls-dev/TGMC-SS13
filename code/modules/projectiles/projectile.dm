@@ -618,6 +618,8 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		return !(ammo.ammo_behavior_flags & AMMO_PASS_THROUGH_TURF)
 
 	for(var/atom/movable/thing_to_hit in turf_to_scan)
+		if((projectile_behavior_flags & PROJECTILE_ELEVATED) && ismob(thing_to_hit) && thing_to_hit != original_target && !HAS_TRAIT(thing_to_hit, TRAIT_ON_WATCHTOWER))
+			continue
 		if(!PROJECTILE_HIT_CHECK(thing_to_hit, src, cardinal_move, FALSE, hit_atoms))
 			continue
 
