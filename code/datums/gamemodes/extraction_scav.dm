@@ -44,8 +44,8 @@
 	/// For one location.
 	var/scav_limit = 10
 
-/datum/game_mode/extraction/proc/spawn_scav(turf/site)
-	var/list/squad = spawn_npc_squad(site, list(/datum/job/som/ert/raid_scav), /datum/ai_behavior/human/raid_patrol/scav)
+/datum/game_mode/extraction/proc/spawn_scav(turf/site, role = /datum/job/som/ert/raid_scav)
+	var/list/squad = spawn_npc_squad(site, list(role), /datum/ai_behavior/human/raid_patrol/scav)
 	var/mob/living/carbon/human/scav = squad[1]
 	scav.gender = MALE //so are the names
 	scav.regenerate_icons()

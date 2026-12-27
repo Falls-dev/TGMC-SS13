@@ -29,6 +29,14 @@
 		/obj/item/reagent_containers/hypospray/autoinjector/combat = 20,
 		/obj/item/clothing/head/welding/advanced/tagilla = 250,
 		/obj/item/weapon/twohanded/sledgehammer = 80,
+		/obj/item/weapon/gun/rifle/mpi_km/black = 180,
+		/obj/item/weapon/gun/rifle/som = 220,
+		/obj/item/ammo_magazine/rifle/som/ap = 25,
+		/obj/item/weapon/gun/rifle/icc_sharpshooter = 250,
+		/obj/item/ammo_magazine/rifle/icc_sharpshooter = 25,
+		/obj/item/weapon/gun/smg/m25/elite = 200,
+		/obj/item/ammo_magazine/smg/m25/ap = 20,
+		/obj/item/weapon/gun/shotgun/som/burst = 230,
 	)
 	var/list/stock = list(
 		/obj/item/weapon/gun/pistol/m1911 = 40,
@@ -129,6 +137,8 @@
 	var/list/cache_pools
 	var/list/loot_rarity = list()
 	var/list/patrols = list()
+	/// Level of the location where it is night, the others have daylight.
+	var/night_z
 	var/wave_interval = 5 MINUTES
 	var/next_wave
 	var/loot_interval = 15 MINUTES
@@ -164,7 +174,7 @@
 
 /datum/game_mode/extraction/announce()
 	to_chat(world, span_round_header("The current maps are - [SSmapping.ground_map_names()]!"))
-	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Оружие, патроны, медицину и задания дают торговцы на борту, у каждого своё. Выбором локации и высадкой заведует интендант. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На каждой локации бродят Дикие и Сварщик: первых можно обобрать, второго не подпускайте к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
+	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Оружие, патроны, медицину и задания дают торговцы на борту, у каждого своё. Выбором локации и высадкой заведует интендант. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На обеих локациях бродят Дикие. На Big Red не подпускайте к себе Сварщика, на LV-624 правит Барон со свитой. Один раз за операцию на карту упадёт груз с редким оружием, о месте сообщат всем. Сейчас ночь на [SSmapping.z_list[night_z].name]: возьмите фонарь, но помните, что с ним вас видно издалека. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
 
 /datum/game_mode/extraction/pre_setup()
 	var/list/spawns = GLOB.spawns_by_job[/datum/job/raider]
@@ -201,6 +211,8 @@
 	// Raiders deploy directly and never trigger a dropship landing at either LZ.
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_OPEN_TIMED_SHUTTERS_CRASH)
 	convert_furniture()
+	var/datum/raid_location/dark = pick(locations)
+	night_z = dark.z
 	for(var/datum/raid_location/location AS in shuffle(locations)) //the captain is on the first one
 		populate(location)
 
@@ -225,6 +237,8 @@
 		location.patrol_sites -= site
 		sites -= site
 	beacons += exits
+	if(location.z != night_z)
+		location.daylight()
 
 	var/list/weather = SSweather.eligible_zlevels["[location.z]"]
 	weather?.Remove(/datum/weather/ash_storm/sand) //kills everyone outdoors, the harmless sandfall stays
@@ -232,7 +246,10 @@
 	location.patrol_limit = clamp(12 + round(length(GLOB.ready_players) / 6), 12, 20)
 	for(var/i in 1 to min(location.patrol_limit, length(sites)))
 		spawn_patrol(pick_n_take(sites))
-	spawn_bruiser(pick_n_take(sites))
+	if(location.name == "LV624")
+		spawn_chief(pick_n_take(sites))
+	else
+		spawn_bruiser(pick_n_take(sites))
 	for(var/i in 1 to min(scav_limit, length(sites)))
 		spawn_scav(pick_n_take(sites))
 	for(var/i in 1 to min(length(sites), 60 + round(1.5 * length(GLOB.ready_players))))
@@ -257,6 +274,7 @@
 	if(isnull(next_wave))
 		next_wave = SSticker.round_start_time + wave_interval
 		next_loot = SSticker.round_start_time + loot_interval
+		next_airdrop = SSticker.round_start_time + rand(12, 20) MINUTES
 	if(round_finished)
 		return
 	for(var/datum/raid_squad/squad AS in squads)
@@ -265,6 +283,8 @@
 	if(world.time >= next_loot)
 		next_loot = world.time + loot_interval
 		refresh_loot()
+	if(next_airdrop && world.time >= next_airdrop)
+		call_airdrop()
 	if(world.time < next_wave)
 		return
 	next_wave = world.time + wave_interval
@@ -428,7 +448,7 @@
 			hide_quest_items(raider, account)
 			QDEL_NULL(account.report)
 			account.report = new(raider, src)
-			to_chat(raider, span_boldnotice("Deployed at [location.name], [get_area(site)]. Check Status for the nearest extraction beacon."))
+			to_chat(raider, span_boldnotice("Deployed at [location.name], [get_area(site)]. Check Status for the nearest extraction beacon.[location.z == night_z ? " It is night here, guards only notice you up close or in the light." : ""]"))
 		return
 	for(var/mob/raider AS in team)
 		to_chat(raider, span_warning("No clear landing site. Try again shortly."))
@@ -447,6 +467,8 @@
 	var/obj/item/recovery = account.recovery
 	items += "Recover: [initial(recovery.name)]"
 	items += quest_status(source, account)
+	if(airdrop_site)
+		items += "Сброс груза: [airdrop_status()][airdrop_site.z == source.z ? ", [get_dist(source, airdrop_site)] tiles [dir2text(get_dir(source, airdrop_site))]" : ""]"
 	var/atom/destination = nearest(source, is_ground_level(source.z) ? beacons : traders)
 	if(destination)
 		items += "[destination.name]: [get_dist(source, destination)] tiles [dir2text(get_dir(source, destination))] ([get_area(destination)])"
@@ -518,8 +540,17 @@
 			return TRUE
 	return FALSE
 
+/// At night guards only notice what is close or lit, so a flashlight gives raiders away.
+/datum/ai_behavior/human/raid_patrol/proc/can_spot(atom/target)
+	var/datum/game_mode/extraction/raid = SSticker.mode
+	if(!istype(raid) || raid.night_z != mob_parent.z || get_dist(mob_parent, target) <= 5)
+		return TRUE
+	var/turf/site = get_turf(target)
+	return site.get_lumcount() + site.dynamic_lumcount > 0.2
+
 /datum/ai_behavior/human/raid_patrol/process()
-	if(!combat_target && !should_hold() && !raider_near())
+	//those sent somewhere sleep only once they are there
+	if(!combat_target && (!goal_node || get_dist(mob_parent, goal_node) <= 8) && !should_hold() && !raider_near())
 		if(!asleep)
 			asleep = TRUE
 			deltimer(anti_stuck_timer)
@@ -542,7 +573,9 @@
 	return FALSE
 
 /datum/ai_behavior/human/raid_patrol/look_for_new_state(atom/next_target)
-	. = ..()
+	if(next_target && !can_spot(next_target)) //shortcut: only checks the nearest enemy, look at them all if lit raiders behind a hidden one matter
+		next_target = null
+	. = ..(next_target)
 	if(current_action == ESCORTING_ATOM && !escorted_atom && !combat_target && !interact_target && !should_hold())
 		look_for_next_node()
 

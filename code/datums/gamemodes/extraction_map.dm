@@ -16,6 +16,12 @@ GLOBAL_DATUM_INIT(raid_map, /datum/raid_map, new)
 	src.name = name
 	src.z = z
 
+/// Lights everything under the open sky. Without it these maps are dark.
+/datum/raid_location/proc/daylight()
+	for(var/area/zone AS in GLOB.areas)
+		if(zone.ceiling <= CEILING_GLASS && !isspacearea(zone) && length(zone.get_turfs_by_zlevel(z)))
+			zone.set_base_lighting(name == "LV624" ? "#f0f5dc" : "#ffd9b8", 190)
+
 /datum/raid_location/proc/picture()
 	if(!picture)
 		var/datum/hud_displays/minimap = SSminimaps.minimaps_by_z["[z]"]
@@ -71,7 +77,7 @@ GLOBAL_DATUM_INIT(raid_map, /datum/raid_map, new)
 	var/datum/game_mode/extraction/raid = SSticker.mode
 	var/list/locations = list()
 	for(var/datum/raid_location/location AS in raid.locations)
-		locations += list(list("name" = location.name, "picture" = location.picture()))
+		locations += list(list("name" = location.name, "picture" = location.picture(), "night" = location.z == raid.night_z))
 	return list("locations" = locations)
 
 /datum/raid_map/ui_data(mob/user)
@@ -80,6 +86,7 @@ GLOBAL_DATUM_INIT(raid_map, /datum/raid_map, new)
 	return list(
 		"selected" = raid.locations.Find(raid.chosen_location(user.ckey)),
 		"time" = raid.game_end_countdown(),
+		"airdrop" = raid.airdrop_status(),
 		"squad" = raid.squad_data(user),
 		"can_choose" = !squad || squad.members[1] == user.ckey,
 	)

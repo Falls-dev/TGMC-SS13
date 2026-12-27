@@ -125,6 +125,8 @@
 		kind = "captain"
 	else if(istype(victim.job, /datum/job/som/ert/raid_bruiser))
 		kind = "boss"
+	else if(istype(victim.job, /datum/job/som/ert/raid_chief))
+		kind = "chief"
 	count_quest_kill(killer, account, kind)
 	if(is_scav)
 		return

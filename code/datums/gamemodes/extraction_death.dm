@@ -26,7 +26,7 @@
 	var/crew
 	if(istype(fighter.job, /datum/job/raider))
 		crew = fighter.job.comm_title
-	else if(istype(fighter.job, /datum/job/som/ert/raid_bruiser))
+	else if(istype(fighter.job, /datum/job/som/ert/raid_bruiser) || istype(fighter.job, /datum/job/som/ert/raid_chief))
 		crew = "босс"
 	else if(istype(fighter.job, /datum/job/som/ert/raid_scav))
 		crew = "Дикий"

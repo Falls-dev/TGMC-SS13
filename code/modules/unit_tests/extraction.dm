@@ -10,7 +10,7 @@
 		TEST_ASSERT(!length(container.contents), "[container_type] must stay empty until it is searched.")
 		container.salvage_chance = 100
 		container.fill(raid)
-		TEST_ASSERT(length(container.contents) > container.min_products && length(container.contents) <= container.max_products + 1, "Wrong amount of loot in [container_type].")
+		TEST_ASSERT(length(container.contents) > container.min_products && (length(container.contents) <= container.max_products + 1 || istype(container, /obj/structure/raid_container/airdrop)), "Wrong amount of loot in [container_type].")
 		var/obj/item/loot = container.contents[1]
 		for(var/obj/item/item in container)
 			TEST_ASSERT(raid.salvage[item], "[item] from [container_type] cannot be sold.")
@@ -84,6 +84,66 @@
 	for(var/i in 1 to 8)
 		boss.apply_damage(100, BRUTE, BODY_ZONE_CHEST, updating_health = TRUE)
 	TEST_ASSERT_EQUAL(boss.stat, DEAD, "The boss dies instead of falling into crit.")
+
+/datum/unit_test/extraction_chief/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/mob/living/carbon/human/chief = raid.spawn_chief(run_loc_floor_bottom_left)
+	allocated += chief
+	TEST_ASSERT((chief in raid.patrols) && raid.salvage[chief.wear_suit] && raid.salvage[chief.r_hand], "The chief counts for contracts and wears loot.")
+	TEST_ASSERT_EQUAL(length(chief.back.contents), 6, "The chief carries loot and ammunition.")
+	TEST_ASSERT_EQUAL(length(raid.scavs), 3, "The chief has three guards.")
+	var/list/guards = raid.scavs.Copy()
+	allocated += guards
+	for(var/mob/living/carbon/human/guard AS in guards)
+		var/datum/component/ai_controller/controller = guard.GetComponent(/datum/component/ai_controller)
+		TEST_ASSERT(isgun(guard.r_hand) && controller.ai_behavior.escorted_atom == chief, "Guards are armed and follow the chief.")
+	chief.death()
+	for(var/mob/living/carbon/human/guard AS in guards)
+		var/datum/component/ai_controller/controller = guard.GetComponent(/datum/component/ai_controller)
+		TEST_ASSERT(!controller.ai_behavior.escorted_atom, "Guards do not follow a corpse.")
+
+/datum/unit_test/extraction_airdrop/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/mob/living/carbon/human/scav = raid.spawn_scav(run_loc_floor_bottom_left)
+	allocated += scav
+	var/datum/component/ai_controller/controller = scav.GetComponent(/datum/component/ai_controller)
+	var/obj/effect/ai_node/node = allocate(/obj/effect/ai_node)
+	raid.patrols += scav
+	raid.send_guards(node)
+	TEST_ASSERT_EQUAL(controller.ai_behavior.goal_node, node, "Patrols go to the drop.")
+	raid.airdrop_site = run_loc_floor_bottom_left
+	var/obj/structure/raid_container/airdrop/crate = allocate(/obj/structure/raid_container/airdrop)
+	crate.fill(raid)
+	var/guns = 0
+	for(var/product in crate.weapons)
+		var/obj/item/gun = locate(product) in crate
+		if(gun)
+			guns++
+			TEST_ASSERT(raid.salvage[gun] && (locate(crate.weapons[product]) in crate), "Weapons are worth points and come with ammunition.")
+	TEST_ASSERT_EQUAL(guns, 2, "The drop holds two rare weapons.")
+	TEST_ASSERT(!raid.airdrop_site && !controller.ai_behavior.goal_node, "An opened crate is no longer announced or guarded.")
+
+/datum/unit_test/extraction_night/Run()
+	var/datum/game_mode/old_mode = SSticker.mode
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/mob/living/carbon/human/scav = raid.spawn_scav(run_loc_floor_bottom_left)
+	allocated += scav
+	var/datum/component/ai_controller/controller = scav.GetComponent(/datum/component/ai_controller)
+	var/datum/ai_behavior/human/raid_patrol/behavior = controller.ai_behavior
+	var/turf/far = locate(scav.x + 6, scav.y, scav.z)
+	var/turf/near = locate(scav.x + 4, scav.y, scav.z)
+	var/dark = far.get_lumcount() + far.dynamic_lumcount <= 0.2
+	SSticker.mode = raid
+	var/day = behavior.can_spot(far)
+	raid.night_z = scav.z
+	var/night_near = behavior.can_spot(near)
+	var/night_far = behavior.can_spot(far)
+	far.dynamic_lumcount += 1
+	var/night_lit = behavior.can_spot(far)
+	far.dynamic_lumcount -= 1
+	SSticker.mode = old_mode
+	TEST_ASSERT(day && night_near && night_lit, "Guards see by day, up close and in the light.")
+	TEST_ASSERT_EQUAL(night_far, !dark, "Darkness hides raiders.")
 
 /datum/unit_test/extraction_scav/Run()
 	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)

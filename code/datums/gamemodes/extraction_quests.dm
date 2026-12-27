@@ -6,6 +6,7 @@ GLOBAL_LIST_INIT(raid_quests, list(
 		new /datum/raid_quest/quartermaster/parcel,
 		new /datum/raid_quest/quartermaster/looters,
 		new /datum/raid_quest/quartermaster/archive,
+		new /datum/raid_quest/quartermaster/chief,
 	),
 	"medic" = list(
 		new /datum/raid_quest/medic/injectors,
@@ -59,7 +60,7 @@ GLOBAL_LIST_EMPTY(raid_containers)
 	var/goods_amount = 0
 	/// Enemies to eliminate.
 	var/kills = 0
-	/// Which enemies count: "captain", "scav" or "boss". Patrol troops and rival raiders if null.
+	/// Which enemies count: "captain", "scav", "boss" or "chief". Patrol troops and rival raiders if null.
 	var/target
 	/// Types of guns the killer must hold, any weapon if null.
 	var/list/weapons
@@ -72,7 +73,7 @@ GLOBAL_LIST_EMPTY(raid_containers)
 
 /// Text of the elimination goal.
 /datum/raid_quest/proc/kill_goal()
-	var/static/list/targets = list("captain" = "капитан патруля", "scav" = "Дикие", "boss" = "Сварщик")
+	var/static/list/targets = list("captain" = "капитан патруля", "scav" = "Дикие", "boss" = "Сварщик", "chief" = "Барон")
 	return "[targets[target] || "патрульные или чужие рейдеры"][weapon_name && " ([weapon_name])"]"
 
 /// Whether an enemy of this kind killed with this weapon counts.
@@ -115,6 +116,15 @@ GLOBAL_LIST_EMPTY(raid_containers)
 	credits = 450
 	reputation = 2
 	rewards = list(/obj/item/clothing/suit/storage/marine/icc/guard/heavy, /obj/item/clothing/head/helmet/marine/icc/guard/heavy)
+
+/datum/raid_quest/quartermaster/chief
+	name = "Передел собственности"
+	text = "На LV-624 Дикими заправляет Барон. Он считает мой склад своим. Объясни ему, кто здесь интендант. Один он не ходит, так что возьми друзей."
+	kills = 1
+	target = "chief"
+	credits = 400
+	reputation = 2
+	rewards = list(/obj/item/weapon/gun/rifle/mpi_km, /obj/item/ammo_magazine/rifle/mpi_km, /obj/item/ammo_magazine/rifle/mpi_km)
 
 /datum/raid_quest/medic
 	giver = "Доку"

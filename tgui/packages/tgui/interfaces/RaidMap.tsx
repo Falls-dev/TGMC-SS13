@@ -5,7 +5,8 @@ import { useBackend } from '../backend';
 import { Layout } from '../layouts';
 
 type Data = {
-  locations: { name: string; picture: string }[];
+  locations: { name: string; picture: string; night: BooleanLike }[];
+  airdrop: string | null;
   selected: number;
   time: string;
   can_choose: BooleanLike;
@@ -17,19 +18,21 @@ type Data = {
 
 const INFO: Record<
   string,
-  { title: string; kind: string; text: string; exits: string }
+  { title: string; kind: string; text: string; exits: string; boss: string }
 > = {
   'Big Red': {
     title: 'Big Red',
     kind: 'Шахтёрская колония',
     text: 'Марсианская пыль, длинные улицы и плотная застройка. На дорогах вас видно издалека, в зданиях бой идёт в упор.',
     exits: 'на дорогах колонии',
+    boss: 'Сварщик',
   },
   LV624: {
     title: 'LV-624',
     kind: 'Колония в джунглях',
     text: 'Густые заросли, реки и пещеры вокруг станции «Лазарь». Легко спрятаться, легко попасть в засаду. Часто идёт дождь.',
     exits: 'на тропах в джунглях',
+    boss: 'Барон со свитой',
   },
 };
 
@@ -57,11 +60,12 @@ export function RaidMap() {
       </header>
       <main>
         <div className="RaidMap__sector">
-          {locations.map(({ name, picture }, index) => (
+          {locations.map(({ name, picture, night }, index) => (
             <button
               type="button"
               key={name}
               className="RaidMap__location"
+              data-night={!!night}
               aria-pressed={selected === index + 1}
               disabled={!data.can_choose && selected !== index + 1}
               onClick={() => act('choose', { index: index + 1 })}
@@ -69,7 +73,10 @@ export function RaidMap() {
               {picture && (
                 <img src={`data:image/png;base64,${picture}`} alt="" />
               )}
-              <b>{INFO[name]?.title || name}</b>
+              <b>
+                {INFO[name]?.title || name}
+                <small>{night ? 'Ночь' : 'День'}</small>
+              </b>
             </button>
           ))}
         </div>
@@ -83,9 +90,21 @@ export function RaidMap() {
           )}
           <dl>
             <dt>Противники</dt>
-            <dd>Патрули SOM, Дикие, Сварщик</dd>
+            <dd>Патрули SOM, Дикие{info && `, ${info.boss}`}</dd>
+            <dt>Время суток</dt>
+            <dd>
+              {current?.night
+                ? 'Ночь. Нужен фонарь, но с ним вас видно издалека. В темноте враги замечают только вблизи.'
+                : 'День. Видно всех, и вас тоже.'}
+            </dd>
             <dt>Эвакуация</dt>
             <dd>Три маяка{info && ` ${info.exits}`}</dd>
+            {data.airdrop && (
+              <>
+                <dt>Сброс груза</dt>
+                <dd>{data.airdrop}</dd>
+              </>
+            )}
           </dl>
           {!!members.length && (
             <>

@@ -196,6 +196,17 @@
     white-space: nowrap;
   }
 
+  small {
+    display: block;
+    opacity: 0.75;
+    font-size: 0.6em;
+    font-weight: normal;
+  }
+
+  &[data-night='true'] img {
+    filter: grayscale(0.9) sepia(0.4) hue-rotate(170deg) brightness(0.3);
+  }
+
   &:hover:not(:disabled) img {
     filter: grayscale(0.4) sepia(0.2) brightness(0.8);
   }
