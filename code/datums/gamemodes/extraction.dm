@@ -509,6 +509,36 @@
 
 /datum/ai_behavior/human/raid_patrol
 	base_action = MOVING_TO_NODE
+	/// Frozen in place to save server time, as no raider is around to notice.
+	var/asleep = FALSE
+
+/// Whether a living player is close. The distance is well beyond any scope, so guards are up before they are seen.
+/datum/ai_behavior/human/raid_patrol/proc/raider_near()
+	for(var/mob/living/raider in GLOB.player_list)
+		var/turf/site = get_turf(raider)
+		if(raider.stat != DEAD && site?.z == mob_parent.z && get_dist(site, mob_parent) <= 30)
+			return TRUE
+	return FALSE
+
+/datum/ai_behavior/human/raid_patrol/process()
+	if(!combat_target && !should_hold() && !raider_near())
+		if(!asleep)
+			asleep = TRUE
+			deltimer(anti_stuck_timer)
+			SSadvanced_pathfinding.tile_pathfinding_to_do -= src
+		return
+	if(asleep)
+		asleep = FALSE
+		change_action(current_action) //restarts the anti-stuck timer
+		if(!registered_for_move)
+			scheduled_move()
+	return ..()
+
+/datum/ai_behavior/human/raid_patrol/scheduled_move()
+	if(asleep)
+		registered_for_move = FALSE
+		return
+	return ..()
 
 /datum/ai_behavior/human/raid_patrol/set_escort()
 	return FALSE

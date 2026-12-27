@@ -577,6 +577,27 @@
 	qdel(binoculars)
 	qdel(pouch)
 
+/datum/unit_test/extraction_ai_sleep/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/mob/living/carbon/human/scav = raid.spawn_scav(run_loc_floor_bottom_left)
+	allocated += scav
+	var/datum/component/ai_controller/controller = scav.GetComponent(/datum/component/ai_controller)
+	var/datum/ai_behavior/human/raid_patrol/behavior = controller.ai_behavior
+	behavior.process()
+	behavior.scheduled_move()
+	TEST_ASSERT(behavior.asleep && !behavior.registered_for_move, "Guards sleep without raiders.")
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	GLOB.player_list += raider
+	behavior.process()
+	var/awake = !behavior.asleep
+	raider.death()
+	behavior.combat_target = null
+	behavior.process()
+	var/asleep_again = behavior.asleep
+	GLOB.player_list -= raider
+	TEST_ASSERT(awake, "A raider wakes guards.")
+	TEST_ASSERT(asleep_again, "Dead raiders do not keep guards awake.")
+
 /datum/unit_test/belt_reload/Run()
 	var/mob/living/carbon/human/shooter = allocate(/mob/living/carbon/human)
 	shooter.set_skills(shooter.skills.setRating(firearms = SKILL_FIREARMS_DEFAULT))
