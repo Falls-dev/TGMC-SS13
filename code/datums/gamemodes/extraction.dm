@@ -288,7 +288,7 @@
 	if(world.time < next_wave)
 		return
 	next_wave = world.time + wave_interval
-	reinforce_patrols()
+	INVOKE_ASYNC(src, PROC_REF(reinforce_patrols))
 
 /datum/game_mode/extraction/proc/reinforce_patrols()
 	for(var/mob/living/guard AS in patrols + scavs)
@@ -327,6 +327,7 @@
 		else
 			spawn_scav(site)
 			new_scavs--
+		sleep(1 SECONDS) //making one takes a whole tick, a row of them is a visible stutter
 
 /datum/game_mode/extraction/proc/spawn_salvage(atom/location)
 	var/loot_type
