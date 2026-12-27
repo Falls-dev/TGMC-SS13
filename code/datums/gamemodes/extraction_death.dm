@@ -28,6 +28,8 @@
 		crew = fighter.job.comm_title
 	else if(istype(fighter.job, /datum/job/som/ert/raid_bruiser))
 		crew = "босс"
+	else if(istype(fighter.job, /datum/job/som/ert/raid_scav))
+		crew = "Дикий"
 	else if(fighter.faction == FACTION_SOM)
 		crew = "патруль SOM"
 	return list("name" = fighter.real_name || fighter.name, "crew" = crew)

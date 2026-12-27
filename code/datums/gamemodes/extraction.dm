@@ -145,7 +145,7 @@
 
 /datum/game_mode/extraction/announce()
 	to_chat(world, span_round_header("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
-	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения и высадки обратитесь к интенданту, за заданиями — к Сойке. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. По колонии бродит Сварщик: не подпускайте его к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
+	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения и высадки обратитесь к интенданту, за заданиями — к Сойке. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. По колонии бродят Дикие и Сварщик: первых можно обобрать, второго не подпускайте к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
 
 /datum/game_mode/extraction/pre_setup()
 	var/list/spawns = GLOB.spawns_by_job[/datum/job/raider]
@@ -189,6 +189,8 @@
 	for(var/i in 1 to min(patrol_limit, length(sites)))
 		spawn_patrol(pick_n_take(sites))
 	spawn_bruiser(pick_n_take(sites))
+	for(var/i in 1 to min(scav_limit, length(sites)))
+		spawn_scav(pick_n_take(sites))
 	for(var/i in 1 to min(length(sites), 60 + 3 * length(GLOB.ready_players)))
 		var/turf/site = pick_n_take(sites)
 		if(!(i % 3) || !spawn_container(site))
@@ -222,13 +224,15 @@
 	reinforce_patrols()
 
 /datum/game_mode/extraction/proc/reinforce_patrols()
-	for(var/mob/living/guard AS in patrols.Copy())
+	for(var/mob/living/guard AS in patrols + scavs)
 		if(QDELETED(guard) || guard.stat == DEAD)
 			patrols -= guard
+			scavs -= guard
 	patrol_limit = min(36, patrol_limit + 2)
-	var/remaining = min(4, patrol_limit - length(patrols))
+	var/remaining = clamp(patrol_limit - length(patrols), 0, 4)
+	var/new_scavs = clamp(scav_limit - length(scavs), 0, 3)
 	for(var/turf/site AS in shuffle(patrol_sites))
-		if(remaining <= 0)
+		if(!remaining && !new_scavs)
 			break
 		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 12)
 			continue
@@ -237,9 +241,14 @@
 			if(nearby.stat != DEAD)
 				occupied = TRUE
 				break
-		if(!occupied)
+		if(occupied)
+			continue
+		if(remaining)
 			spawn_patrol(site)
 			remaining--
+		else
+			spawn_scav(site)
+			new_scavs--
 
 /datum/game_mode/extraction/proc/spawn_salvage(atom/location)
 	var/loot_type

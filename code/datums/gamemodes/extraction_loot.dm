@@ -82,6 +82,7 @@
 	raid.find_quest_item(src, raid.get_account(user.ckey))
 	if(!length(contents))
 		balloon_alert(user, "Пусто")
+	user.raid_corpse = null
 	storage_datum.open(user)
 	INVOKE_ASYNC(src, PROC_REF(identify_items), user)
 

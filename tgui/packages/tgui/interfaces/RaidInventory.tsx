@@ -23,13 +23,17 @@ type Container = {
   unseen: number;
 };
 
-type Data = {
+type Body = {
   name: string;
   doll: string;
-  active_hand: string;
   slots: Record<string, Item>;
   containers: Record<string, Container>;
+};
+
+type Data = Body & {
+  active_hand: string;
   loot: Container | null;
+  corpse: (Body & { crew?: string | null }) | null;
   ground: Item[];
   quick: { key: string | null; item: Item | null }[];
 };
@@ -74,9 +78,8 @@ const GEAR = [
   'gloves',
   'shoes',
   's_store',
-  'r_hand',
-  'l_hand',
 ];
+const HANDS = ['r_hand', 'l_hand'];
 
 // Containers built into clothes only get a row when they exist.
 const CLOTHES = ['suit', 'uniform', 'head', 'shoes', 's_store'];
@@ -131,25 +134,28 @@ function ItemButton(props: { item: Item; grab: Grab; spans?: boolean }) {
   );
 }
 
-function Slot(props: { id: string; grab: Grab }) {
+/** Slots of a searched body only give items away. */
+function Slot(props: { id: string; grab: Grab; corpse?: Body }) {
   const { act, data } = useBackend<Data>();
-  const { id, grab } = props;
-  const item = data.slots[id];
+  const { id, grab, corpse } = props;
+  const item = (corpse || data).slots[id];
   return (
     <div
       className={`RaidInventory__slot RaidInventory__slot--${id}`}
-      data-drop={id}
-      data-active={data.active_hand === id || undefined}
+      data-drop={corpse ? undefined : id}
+      data-active={(!corpse && data.active_hand === id) || undefined}
     >
       <em>{SLOT_NAMES[id]}</em>
       {item ? (
         <ItemButton item={item} grab={grab} />
       ) : (
-        <button
-          type="button"
-          aria-label={SLOT_NAMES[id]}
-          onClick={() => act('slot', { slot: id })}
-        />
+        !corpse && (
+          <button
+            type="button"
+            aria-label={SLOT_NAMES[id]}
+            onClick={() => act('slot', { slot: id })}
+          />
+        )
       )}
     </div>
   );
@@ -184,11 +190,18 @@ function Cells(props: {
   );
 }
 
-function ContainerGrid(props: { container: Container; grab: Grab }) {
-  const { container, grab } = props;
+function ContainerGrid(props: {
+  container: Container;
+  grab: Grab;
+  corpse?: boolean;
+}) {
+  const { container, grab, corpse } = props;
   const { ref, name, open, slotted, used, capacity, items, unseen } = container;
   return (
-    <div className="RaidInventory__container" data-drop={ref}>
+    <div
+      className="RaidInventory__container"
+      data-drop={corpse ? undefined : ref}
+    >
       <h3>
         {name}{' '}
         {!!open && (
@@ -208,8 +221,49 @@ function ContainerGrid(props: { container: Container; grab: Grab }) {
           grab={grab}
         />
       ) : (
-        <p>Закрыто. Нажмите на предмет, чтобы открыть.</p>
+        <p>
+          {corpse
+            ? 'Заперто. Заберите предмет целиком.'
+            : 'Закрыто. Нажмите на предмет, чтобы открыть.'}
+        </p>
       )}
+    </div>
+  );
+}
+
+function Corpse(props: { grab: Grab }) {
+  const { act, data } = useBackend<Data>();
+  const { grab } = props;
+  const { corpse } = data;
+  if (!corpse) {
+    return null;
+  }
+  const { name, crew, doll, slots, containers } = corpse;
+  return (
+    <div className="RaidInventory__corpse">
+      <h2>
+        {name} {crew && <small>{crew}</small>}
+        <button type="button" onClick={() => act('close_corpse')}>
+          Закончить обыск
+        </button>
+      </h2>
+      <div className="RaidInventory__doll">
+        <img src={`data:image/png;base64,${doll}`} alt="" />
+        {GEAR.map((id) => (
+          <Slot key={id} id={id} grab={grab} corpse={corpse} />
+        ))}
+      </div>
+      {CLOTHES.filter((id) => containers[id]).map((id) => (
+        <ContainerGrid key={id} container={containers[id]} grab={grab} corpse />
+      ))}
+      {BAGS.filter((id) => slots[id]).map((id) => (
+        <div key={id} className="RaidInventory__bag">
+          <Slot id={id} grab={grab} corpse={corpse} />
+          {containers[id] && (
+            <ContainerGrid container={containers[id]} grab={grab} corpse />
+          )}
+        </div>
+      ))}
     </div>
   );
 }
@@ -241,7 +295,7 @@ function QuickSlots() {
 
 export function RaidInventory() {
   const { act, data } = useBackend<Data>();
-  const { containers, loot, ground } = data;
+  const { containers, loot, corpse, ground } = data;
   const [drag, setDrag] = useState<Drag | null>(null);
   const dragRef = useRef<Drag | null>(null);
   const actRef = useRef(act);
@@ -359,12 +413,12 @@ export function RaidInventory() {
           Закрыть <small>Tab</small>
         </button>
       </header>
-      <main>
+      <main data-corpse={!!corpse || undefined}>
         <section className="RaidInventory__gear">
           <h2>{data.name}</h2>
           <div className="RaidInventory__doll">
             <img src={`data:image/png;base64,${data.doll}`} alt="" />
-            {GEAR.map((id) => (
+            {[...GEAR, ...HANDS].map((id) => (
               <Slot key={id} id={id} grab={grab} />
             ))}
           </div>
@@ -390,7 +444,7 @@ export function RaidInventory() {
           )}
         </section>
         <section>
-          <h2>Добыча</h2>
+          {corpse ? <Corpse grab={grab} /> : <h2>Добыча</h2>}
           {loot && (
             <>
               <ContainerGrid container={loot} grab={grab} />

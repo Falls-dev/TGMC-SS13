@@ -103,13 +103,16 @@
 	if(!ishuman(killer) || !raider_keys[killer] || !is_ground_level(victim.z) || victim.faction == killer.faction)
 		return
 	var/is_patrol = (victim in patrols)
-	if(!is_patrol && (!raider_keys[victim] || raider_keys[victim] == raider_keys[killer]))
+	var/is_scav = (victim in scavs)
+	if(!is_patrol && !is_scav && (!raider_keys[victim] || raider_keys[victim] == raider_keys[killer]))
 		return
 	var/datum/extraction_account/account = accounts[raider_keys[killer]]
 	if(!account)
 		return
-	count_quest_kill(killer, account, victim == officer)
 	account.report?.kills += list(account.report.describe(victim))
+	if(is_scav)
+		return
+	count_quest_kill(killer, account, victim == officer)
 	if(!advance_contract(account, is_patrol, victim == officer))
 		return
 	to_chat(killer, span_boldnotice("Contract: [account.kills]/[account.kill_goal]. [account.kills == account.kill_goal ? "Claim your reward aboard the Petrel." : ""]"))

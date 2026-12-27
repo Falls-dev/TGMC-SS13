@@ -69,6 +69,9 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 /datum/raid_inventory/ui_close(mob/user)
 	. = ..()
 	user?.active_storage?.close(user)
+	var/mob/living/carbon/human/looter = user
+	if(istype(looter))
+		looter.raid_corpse = null
 
 /// Worn containers, storage datum to the worn item it belongs to.
 /datum/raid_inventory/proc/worn_storages(mob/living/carbon/human/user)
@@ -93,6 +96,8 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 /datum/raid_inventory/proc/is_open(datum/storage/storage, mob/user)
 	if(user.active_storage == storage)
 		return TRUE
+	if(corpse_of(storage))
+		return !istype(storage, /datum/storage/lockbox) && !istype(storage.parent, /obj/item/storage/secure)
 	var/static/list/opened_by_hand = typecacheof(list(
 		/datum/storage/backpack/duffelbag,
 		/datum/storage/backpack/dispenser,
@@ -103,10 +108,18 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	))
 	return !opened_by_hand[storage.type] && !istype(storage.parent, /obj/item/storage/secure)
 
-/// Items of a lootable container that are not identified yet.
+/// Items of a lootable container or a body's bag that are not identified yet.
 /datum/raid_inventory/proc/unseen_items(datum/storage/storage)
 	var/obj/structure/raid_container/container = storage.parent
-	return istype(container) ? container.unseen : null
+	if(istype(container))
+		return container.unseen
+	var/list/hidden = corpse_of(storage)?.raid_unseen
+	if(!length(hidden))
+		return
+	. = list()
+	for(var/obj/item/item in storage.parent)
+		if(REF(item) in hidden)
+			. += item
 
 /// Loose items within reach.
 /datum/raid_inventory/proc/ground_items(mob/living/carbon/human/user)
@@ -123,9 +136,11 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	var/obj/item/item = locate(ref)
 	if(!istype(item))
 		return
-	if(item.loc == user)
+	var/mob/living/carbon/human/corpse = looted_corpse(user)
+	if(item.loc == user || (corpse && item.loc == corpse))
+		var/mob/living/carbon/human/wearer = item.loc
 		for(var/key in slots)
-			if(user.get_item_by_slot(slots[key]) == item)
+			if(wearer.get_item_by_slot(slots[key]) == item)
 				return item
 		return
 	if(isturf(item.loc))
@@ -133,7 +148,7 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	var/datum/storage/storage = item.loc?.storage_datum
 	if(!storage || !(item.item_flags & IN_STORAGE) || !is_open(storage, user) || (item in unseen_items(storage)))
 		return
-	if((storage in worn_storages(user)) || (storage == user.active_storage && user.CanReach(storage.parent)))
+	if((storage in worn_storages(user)) || (storage == user.active_storage && user.CanReach(storage.parent)) || (corpse && (storage in worn_storages(corpse))))
 		return item
 
 /// Moves an item to a slot key, a container reference or "ground".
@@ -174,6 +189,11 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	if(item.item_flags & IN_STORAGE)
 		if(!item.loc.storage_datum.remove_from_storage(item, user.loc, user) || item.loc != user.loc)
 			return
+	else if(ishuman(item.loc) && item.loc != user)
+		var/mob/living/carbon/human/corpse = item.loc
+		if(!corpse.dropItemToGround(item))
+			to_chat(user, span_warning("[item] не снять."))
+			return
 	if(item.loc == user)
 		if(destination == "ground")
 			user.dropItemToGround(item)
@@ -207,6 +227,9 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 /datum/raid_inventory/proc/click_item(mob/living/carbon/human/user, ref, list/params)
 	var/obj/item/item = find_item(user, ref)
 	if(!item)
+		return
+	if(!params["shift"] && (item.loc == looted_corpse(user) || (item.loc.storage_datum && corpse_of(item.loc.storage_datum))))
+		take_from_corpse(user, item)
 		return
 	var/list/modifiers = list()
 	for(var/modifier in list("shift", "ctrl", "alt", "right"))
@@ -285,22 +308,34 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	if(user.raid_doll_key != key)
 		var/mutable_appearance/body = new(user.appearance)
 		body.dir = SOUTH
+		body.transform = matrix() //upright, also when dead
 		user.raid_doll = icon2base64(getFlatIcon(body))
 		user.raid_doll_key = key
 	return user.raid_doll
 
-/datum/raid_inventory/ui_data(mob/living/carbon/human/user)
+/// Everything a mob wears, as seen by user.
+/datum/raid_inventory/proc/gear_data(mob/living/carbon/human/wearer, mob/user)
 	var/list/slot_items = list()
 	for(var/key in slots)
-		var/obj/item/item = user.get_item_by_slot(slots[key])
+		var/obj/item/item = wearer.get_item_by_slot(slots[key])
 		if(item)
 			slot_items[key] = item_data(item)
-	var/list/storages = worn_storages(user)
+	var/list/storages = worn_storages(wearer)
 	var/list/containers = list()
 	for(var/datum/storage/storage AS in storages)
 		for(var/key in slots)
-			if(user.get_item_by_slot(slots[key]) == storages[storage])
+			if(wearer.get_item_by_slot(slots[key]) == storages[storage])
 				containers[key] = storage_data(storage, user)
+	return list(
+		"name" = wearer.real_name,
+		"doll" = draw_doll(wearer),
+		"slots" = slot_items,
+		"containers" = containers,
+	)
+
+/datum/raid_inventory/ui_data(mob/living/carbon/human/user)
+	. = gear_data(user, user)
+	var/list/containers = .["containers"]
 	var/obj/item/storage/raid_secure/secure = locate() in user
 	if(secure)
 		containers["secure"] = storage_data(secure.storage_datum, user)
@@ -312,16 +347,11 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	for(var/i in 1 to length(keys))
 		var/obj/item/item = quick_item(user, i)
 		quick += list(list("key" = keys[i], "item" = item && item_data(item)))
-	return list(
-		"quick" = quick,
-		"name" = user.real_name,
-		"doll" = draw_doll(user),
-		"active_hand" = user.hand ? "l_hand" : "r_hand",
-		"slots" = slot_items,
-		"containers" = containers,
-		"loot" = (user.active_storage && !(user.active_storage in storages) && user.CanReach(user.active_storage.parent)) ? storage_data(user.active_storage, user) : null,
-		"ground" = ground,
-	)
+	.["quick"] = quick
+	.["active_hand"] = user.hand ? "l_hand" : "r_hand"
+	.["loot"] = (user.active_storage && !(user.active_storage in worn_storages(user)) && user.CanReach(user.active_storage.parent)) ? storage_data(user.active_storage, user) : null
+	.["corpse"] = corpse_data(user)
+	.["ground"] = ground
 
 /datum/raid_inventory/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -332,6 +362,10 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 			ui.close()
 		if("close_loot")
 			ui.user.active_storage?.close(ui.user)
+			return TRUE
+		if("close_corpse")
+			var/mob/living/carbon/human/looter = ui.user
+			looter.raid_corpse = null
 			return TRUE
 		if("bind")
 			bind_quick_slot(ui.user, params["ref"], params["slot"])

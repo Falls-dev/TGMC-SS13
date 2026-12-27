@@ -85,6 +85,53 @@
 		boss.apply_damage(100, BRUTE, BODY_ZONE_CHEST, updating_health = TRUE)
 	TEST_ASSERT_EQUAL(boss.stat, DEAD, "The boss dies instead of falling into crit.")
 
+/datum/unit_test/extraction_scav/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/list/untested = list(/obj/item/weapon/gun/pistol/m1911, /obj/item/weapon/gun/shotgun/pump/bolt, /obj/item/weapon/gun/smg/uzi)
+	for(var/i in 1 to 100)
+		if(i > 12 && !length(untested))
+			break
+		var/mob/living/carbon/human/scav = raid.spawn_scav(run_loc_floor_bottom_left)
+		allocated += scav
+		TEST_ASSERT(scav.w_uniform && scav.shoes && istype(scav.r_hand, /obj/item/weapon), "A scav is dressed and armed.")
+		var/sellable = 0
+		var/magazines = 0
+		for(var/obj/item/item in scav.back)
+			sellable += !!raid.salvage[item]
+			magazines += istype(item, /obj/item/ammo_magazine)
+		TEST_ASSERT(sellable >= 1, "A scav carries something worth selling.")
+		TEST_ASSERT_EQUAL(magazines, isgun(scav.r_hand) ? 3 : 0, "Only armed scavs carry ammunition, for [scav.r_hand].")
+		var/obj/item/weapon/gun/gun = scav.r_hand
+		if(!(gun.type in untested))
+			continue
+		untested -= gun.type
+		var/datum/component/ai_controller/controller = scav.GetComponent(/datum/component/ai_controller)
+		var/datum/ai_behavior/human/behavior = controller.ai_behavior
+		behavior.gun = gun
+		if(gun.reciever_flags & AMMO_RECIEVER_MAGAZINES)
+			var/obj/item/ammo_magazine/loaded = gun.chamber_items[1]
+			loaded.current_rounds = 0
+		else
+			gun.chamber_items.Cut()
+		QDEL_NULL(gun.in_chamber)
+		gun.rounds = 0
+		behavior.reload_gun()
+		TEST_ASSERT(gun.rounds > 0, "A scav must be able to reload [gun].")
+	TEST_ASSERT(!length(untested), "Every scav gun should turn up.")
+	TEST_ASSERT(length(raid.scavs) >= 12 && !length(raid.patrols), "Scavs are not patrols.")
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	raid.raider_keys[raider] = "scav hunter"
+	var/datum/extraction_account/account = raid.get_account("scav hunter")
+	account.combat = "mixed"
+	account.report = new(raider, raid)
+	var/mob/living/carbon/human/victim = raid.scavs[1]
+	victim.faction = FACTION_SOM
+	raid.recent_shooters[victim] = list(raider, world.time)
+	raid.contract_death(victim)
+	TEST_ASSERT_EQUAL(account.kills, 0, "Scavs do not count for contracts.")
+	if(is_ground_level(victim.z)) //elsewhere kills are ignored
+		TEST_ASSERT(length(account.report.kills) == 1 && account.report.kills[1]["crew"] == "Дикий", "The death screen lists the scav.")
+
 /datum/unit_test/extraction_health/Run()
 	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
 	var/atom/movable/screen/healths/raid/doll = allocate(/atom/movable/screen/healths/raid)
@@ -353,6 +400,46 @@
 	wrench.forceMove(get_step(get_step(raider, NORTHEAST), NORTHEAST))
 	inventory.move_item(raider, REF(wrench), "l_hand")
 	TEST_ASSERT(!raider.l_hand, "Items out of reach cannot be taken.")
+
+/datum/unit_test/extraction_corpse/Run()
+	var/datum/raid_inventory/inventory = GLOB.raid_inventory
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human)
+	var/obj/item/storage/backpack/satchel/pack = allocate(/obj/item/storage/backpack/satchel)
+	var/obj/item/clothing/head/beanie/hat = allocate(/obj/item/clothing/head/beanie)
+	var/obj/item/tool/wrench/wrench = allocate(/obj/item/tool/wrench)
+	victim.equip_to_slot_if_possible(pack, SLOT_BACK)
+	victim.equip_to_slot_if_possible(hat, SLOT_HEAD)
+	pack.storage_datum.handle_item_insertion(wrench, TRUE)
+	TEST_ASSERT(!inventory.loot_corpse(raider, victim), "The living are not looted.")
+	raider.raid_corpse = WEAKREF(victim)
+	inventory.move_item(raider, REF(hat), "head")
+	TEST_ASSERT_EQUAL(victim.head, hat, "Nothing can be taken from the living.")
+	victim.death()
+	TEST_ASSERT(!inventory.loot_corpse(raider, victim), "Other modes keep the strip menu.")
+	raider.hud_used = allocate(/datum/hud, raider)
+	raider.hud_used.gear_shown = FALSE
+	TEST_ASSERT(inventory.loot_corpse(raider, victim), "The dead are looted.")
+	var/list/bag = inventory.corpse_data(raider)["containers"]["back"]
+	TEST_ASSERT(bag["unseen"] == 1 && !length(bag["items"]), "Bags start unidentified.")
+	inventory.move_item(raider, REF(wrench), "l_hand")
+	TEST_ASSERT_EQUAL(wrench.loc, pack, "Unidentified items cannot be taken.")
+	sleep(1.5 SECONDS)
+	raider.next_move = 0
+	inventory.move_item(raider, REF(wrench), "l_hand")
+	TEST_ASSERT_EQUAL(raider.l_hand, wrench, "Take an identified item.")
+	raider.next_move = 0
+	inventory.move_item(raider, REF(hat), "head")
+	TEST_ASSERT(raider.head == hat && !victim.head, "Put on what the dead wore.")
+	raider.next_move = 0
+	inventory.click_item(raider, REF(pack), list())
+	TEST_ASSERT(raider.r_hand == pack && !victim.back, "A click takes an item in hand.")
+	victim.equip_to_slot_if_possible(pack, SLOT_BACK)
+	victim.forceMove(get_step(get_step(raider, NORTHEAST), NORTHEAST))
+	raider.next_move = 0
+	inventory.move_item(raider, REF(pack), "back")
+	TEST_ASSERT(!raider.back && !inventory.corpse_data(raider), "Bodies out of reach cannot be looted.")
+	raider.hud_used = null
 
 /datum/unit_test/extraction_quick_slots/Run()
 	var/datum/raid_inventory/inventory = GLOB.raid_inventory

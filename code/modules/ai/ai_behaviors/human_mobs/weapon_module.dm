@@ -335,6 +335,8 @@
 			if(!gun.reload(handful_mag, mob_parent))
 				break
 	else
+		if(length(gun.chamber_items)) //the spent magazine of guns without auto eject
+			gun.unload()
 		gun.reload(new_ammo, mob_parent)
 
 	if(gun.reciever_flags & AMMO_RECIEVER_TOGGLES_OPEN)
