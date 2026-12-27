@@ -282,7 +282,7 @@
 		squad.redraw()
 	if(world.time >= next_loot)
 		next_loot = world.time + loot_interval
-		refresh_loot()
+		INVOKE_ASYNC(src, PROC_REF(refresh_loot))
 	if(next_airdrop && world.time >= next_airdrop)
 		call_airdrop()
 	if(world.time < next_wave)

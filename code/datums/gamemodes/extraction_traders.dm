@@ -16,6 +16,8 @@
 	var/list/wares
 	/// Icon states drawn over the body and their icon files.
 	var/list/looks = list()
+	/// Base64 picture for the trade window, drawn once.
+	var/portrait
 
 /obj/structure/raid_trader/Initialize(mapload)
 	. = ..()
@@ -176,8 +178,9 @@
 		ui.open()
 
 /obj/structure/raid_trader/ui_static_data(mob/user)
+	portrait ||= icon2base64(getFlatIcon(src, SOUTH))
 	return list(
-		"portrait" = icon2base64(getFlatIcon(src, SOUTH)),
+		"portrait" = portrait,
 		"name" = name,
 		"role" = role,
 		"farewell" = farewell,

@@ -278,6 +278,7 @@
 	raid.process()
 	TEST_ASSERT(container.searched && !QDELETED(old_loot), "A container with a quest item must stay as it is.")
 	TEST_ASSERT_EQUAL(raid.next_loot, world.time + 15 MINUTES, "Schedule the next refresh.")
+	sleep(5) //the refresh may spread over several ticks
 	var/obj/item/loose = locate() in site
 	TEST_ASSERT(raid.salvage[loose], "Loose salvage must return.")
 	qdel(papers)

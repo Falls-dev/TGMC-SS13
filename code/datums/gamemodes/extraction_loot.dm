@@ -133,9 +133,11 @@
 /datum/game_mode/extraction/proc/refresh_loot()
 	for(var/obj/structure/raid_container/container AS in GLOB.raid_containers)
 		container.restock()
+		CHECK_TICK
 	for(var/turf/site AS in salvage_sites)
 		if(!is_blocked_turf(site) && !(locate(/obj/item) in site))
 			spawn_salvage(site)
+		CHECK_TICK
 
 /obj/structure/raid_container/weapons
 	name = "оружейный ящик"
@@ -187,12 +189,13 @@
 
 /// Random trader product of the given types, better tiers are rarer.
 /datum/game_mode/extraction/proc/pick_product(list/theme, min_tier = 1)
-	var/list/allowed = typecacheof(theme)
 	for(var/tier in max(min_tier, pick(60; 1, 30; 2, 10; 3)) to 1 step -1)
 		var/list/options = list()
 		for(var/product in cache_pools[tier])
-			if(allowed[product])
-				options += product
+			for(var/kind in theme)
+				if(ispath(product, kind))
+					options += product
+					break
 		if(length(options))
 			return pick(options)
 

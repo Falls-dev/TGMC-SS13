@@ -57,10 +57,16 @@
 /// Keys of the quick slots in the player's settings.
 /datum/raid_inventory/proc/quick_keys(client/player)
 	. = new /list(RAID_QUICK_SLOTS)
-	for(var/key in player?.prefs.key_bindings)
+	var/static/list/slot_by_bind
+	if(!slot_by_bind)
+		slot_by_bind = list()
 		for(var/i in 1 to RAID_QUICK_SLOTS)
-			if(!.[i] && ("quick_slot_[i]" in player.prefs.key_bindings[key]))
-				.[i] = key
+			slot_by_bind["quick_slot_[i]"] = i
+	for(var/key in player?.prefs.key_bindings)
+		for(var/bind in player.prefs.key_bindings[key])
+			var/slot = slot_by_bind[bind]
+			if(slot)
+				.[slot] ||= key
 
 /// Binds an item, or frees the slot if it already holds this item.
 /datum/raid_inventory/proc/bind_quick_slot(mob/living/carbon/human/user, ref, slot)

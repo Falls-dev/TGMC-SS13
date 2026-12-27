@@ -424,6 +424,8 @@ GLOBAL_LIST_EMPTY(raid_containers)
 /datum/raid_progress/proc/carried_goods(mob/living/user, datum/game_mode/extraction/raid)
 	. = list()
 	var/datum/raid_quest/quest = current_quest()
+	if(!quest.goods)
+		return
 	for(var/obj/item/found in user.GetAllContents())
 		if(length(.) >= quest.goods_amount)
 			break
