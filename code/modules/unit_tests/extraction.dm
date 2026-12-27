@@ -348,62 +348,146 @@
 		raid.advance_contract(restored, i % 2, FALSE)
 	TEST_ASSERT(raid.claim_combat(restored), "Both rival players and patrols count.")
 
+/// Every product has exactly one trader, who also sells the ammunition for their guns.
+/datum/unit_test/extraction_traders/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/list/traders = list()
+	for(var/trader_type in subtypesof(/obj/structure/raid_trader))
+		var/obj/structure/raid_trader/trader = allocate(trader_type)
+		traders += trader
+		TEST_ASSERT(length(GLOB.raid_quests[trader.id]) >= 4, "[trader.name] needs quests.")
+		var/list/tiers = list()
+		for(var/look in trader.looks)
+			TEST_ASSERT(icon_exists(trader.looks[look], look), "[trader.name] has no icon [look].")
+		for(var/product in raid.stock)
+			if(!trader.wares[product])
+				continue
+			tiers |= raid.product_tier(product)
+			if(!ispath(product, /obj/item/weapon/gun) || ispath(product, /obj/item/weapon/gun/grenade_launcher))
+				continue
+			var/obj/item/weapon/gun/gun = allocate(product)
+			var/has_ammo = FALSE
+			for(var/ammo in raid.stock)
+				if(trader.wares[ammo] && raid.product_tier(ammo) <= raid.product_tier(product) && ((ammo in gun.allowed_ammo_types) || (ispath(product, /obj/item/weapon/gun/shotgun/pump/bolt) ? ammo == /obj/item/ammo_magazine/rifle/bolt : (ispath(product, /obj/item/weapon/gun/shotgun) && ispath(ammo, /obj/item/ammo_magazine/shotgun)))))
+					has_ammo = TRUE
+					break
+			TEST_ASSERT(has_ammo, "[trader.name] sells [product] without ammunition.")
+		TEST_ASSERT(1 in tiers, "[trader.name] has nothing for beginners.")
+	TEST_ASSERT_EQUAL(length(GLOB.raid_quests), length(traders), "Every quest line needs a trader.")
+	for(var/product in raid.stock)
+		var/sellers = 0
+		for(var/obj/structure/raid_trader/trader AS in traders)
+			sellers += !!trader.wares[product]
+		TEST_ASSERT_EQUAL(sellers, 1, "Wrong number of traders sell [product].")
+
 /datum/unit_test/extraction_quests/Run()
 	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
 	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/thief = allocate(/mob/living/carbon/human)
 	var/datum/extraction_account/account = raid.get_account("raider")
 	var/save_path = "data/raid_quest_test_[world.realtime].sav"
+	fdel(save_path) //a failed run leaves it behind
 	account.load_account(save_path)
-	for(var/datum/raid_quest/quest AS in GLOB.raid_quests)
-		TEST_ASSERT(quest.name && quest.text && (quest.item || quest.kills), "[quest.type] needs a name, a text and a goal.")
-		TEST_ASSERT(!quest.item || quest.container, "[quest.type] must hide its item somewhere.")
-		var/credits = account.credits
-		var/obj/structure/raid_container/container = allocate(quest.container || /obj/structure/raid_container)
-		account.quest_site = null
-		TEST_ASSERT(!raid.complete_quest(raider, account), "A quest must be accepted first.")
-		raid.count_quest_kill(raider, account, TRUE)
-		TEST_ASSERT_EQUAL(account.quest_kills, 0, "Only accepted quests count eliminations.")
-		TEST_ASSERT(raid.accept_quest(account) && !raid.accept_quest(account), "Accept a quest once.")
-		if(quest.captain)
-			raid.count_quest_kill(raider, account, FALSE)
-			TEST_ASSERT_EQUAL(account.quest_kills, 0, "Only captains count.")
-		for(var/i in 1 to quest.kills + 1)
-			raid.count_quest_kill(raider, account, TRUE)
-		TEST_ASSERT_EQUAL(account.quest_kills, quest.kills, "Eliminations stop at the goal.")
-		if(quest.item)
-			TEST_ASSERT(!raid.complete_quest(raider, account), "The quest item is required.")
-			account.quest_site = container
-			raid.find_quest_item(container, raid.get_account("other"))
-			TEST_ASSERT(!length(container.contents), "Other players must not find the item.")
-			raid.find_quest_item(container, account)
-			raid.find_quest_item(container, account)
-			TEST_ASSERT_EQUAL(length(container.contents), 1, "The item must be found once.")
-			var/obj/item/loot = account.quest_item
-			TEST_ASSERT(istype(loot, quest.item) && (loot in container.unseen), "The item must be searched for like other loot.")
-			TEST_ASSERT(!raid.stash_entry(loot) && !raid.offer_price(raider, loot), "Quest items cannot be stashed or sold.")
-			thief.put_in_hands(loot)
-			TEST_ASSERT(!raid.complete_quest(raider, account), "The item must be brought in person.")
-			thief.dropItemToGround(loot)
-			raider.put_in_hands(loot)
-			raid.hide_quest_item(raider, account)
-			TEST_ASSERT(!account.quest_site && account.quest_item == loot, "A carried item must not be hidden again.")
-		TEST_ASSERT(raid.complete_quest(raider, account), "Complete [quest.name].")
-		TEST_ASSERT(!account.quest_item && !raid.complete_quest(raider, account), "A quest pays once and takes its item.")
-		TEST_ASSERT_EQUAL(account.credits, credits + quest.credits, "Pay the listed reward.")
-		var/turf/spot = raider.loc
-		for(var/reward in quest.rewards)
-			var/obj/item/given = locate(reward) in spot.GetAllContents()
-			TEST_ASSERT(given, "Missing reward [reward].")
-			qdel(given)
-		raider.drop_all_held_items()
-	TEST_ASSERT(!account.current_quest() && !raid.accept_quest(account), "No quests may be left.")
+	raid.accept_quest(account, "medic") //a second quest must not get in the way
+	for(var/trader in GLOB.raid_quests)
+		var/datum/raid_progress/progress = account.quests[trader]
+		progress.active = FALSE
+		for(var/datum/raid_quest/quest AS in GLOB.raid_quests[trader])
+			TEST_ASSERT(quest.name && quest.text && quest.giver && (quest.item || quest.kills || quest.goods), "[quest.type] needs a name, a text, a giver and a goal.")
+			TEST_ASSERT(!quest.item || quest.container, "[quest.type] must hide its item somewhere.")
+			TEST_ASSERT(!quest.item || icon_exists(initial(quest.item.icon), initial(quest.item.icon_state)), "[quest.item] has no icon.")
+			TEST_ASSERT(!quest.goods == !quest.goods_amount, "[quest.type] needs an amount of goods.")
+			var/credits = account.credits
+			var/obj/structure/raid_container/container = allocate(quest.container || /obj/structure/raid_container)
+			progress.site = null
+			var/obj/item/weapon/weapon
+			if(quest.weapons)
+				raid.count_quest_kill(raider, account, quest.target)
+				var/list/guns = subtypesof(quest.weapons[1])
+				weapon = allocate(guns[1])
+				raider.put_in_active_hand(weapon)
+			TEST_ASSERT(!raid.complete_quest(raider, account, trader), "A quest must be accepted first.")
+			raid.count_quest_kill(raider, account, quest.target)
+			TEST_ASSERT_EQUAL(progress.kills, 0, "Only accepted quests count eliminations.")
+			TEST_ASSERT(raid.accept_quest(account, trader) && !raid.accept_quest(account, trader), "Accept a quest once.")
+			raid.count_quest_kill(raider, account, quest.target ? null : "scav")
+			TEST_ASSERT_EQUAL(progress.kills, 0, "Only the right enemies count.")
+			if(quest.weapons)
+				raider.temporarilyRemoveItemFromInventory(weapon, TRUE)
+				raid.count_quest_kill(raider, account, quest.target)
+				TEST_ASSERT_EQUAL(progress.kills, 0, "Only the right weapon counts.")
+				raider.put_in_active_hand(weapon)
+			for(var/i in 1 to quest.kills + 1)
+				raid.count_quest_kill(raider, account, quest.target)
+			TEST_ASSERT_EQUAL(progress.kills, quest.kills, "Eliminations stop at the goal.")
+			raider.drop_all_held_items()
+			if(quest.goods)
+				var/obj/item/storage/backpack/pack = allocate(/obj/item/storage/backpack)
+				raider.equip_to_slot_if_possible(pack, SLOT_BACK)
+				for(var/i in 1 to quest.goods_amount)
+					pack.storage_datum.handle_item_insertion(allocate(quest.goods), TRUE)
+				TEST_ASSERT(!raid.complete_quest(raider, account, trader), "Bought goods do not count.")
+				for(var/obj/item/found in pack)
+					raid.salvage[found] = 1
+				var/obj/item/spare = allocate(quest.goods)
+				raid.salvage[spare] = 1
+				pack.storage_datum.handle_item_insertion(spare, TRUE)
+				TEST_ASSERT(raid.complete_quest(raider, account, trader), "Hand over the goods.")
+				TEST_ASSERT_EQUAL(length(pack.contents), 1, "Take no more goods than needed.")
+				qdel(pack)
+			else
+				if(quest.item)
+					TEST_ASSERT(!raid.complete_quest(raider, account, trader), "The quest item is required.")
+					progress.site = container
+					raid.find_quest_items(container, raid.get_account("other"))
+					TEST_ASSERT(!length(container.contents), "Other players must not find the item.")
+					raid.find_quest_items(container, account)
+					raid.find_quest_items(container, account)
+					TEST_ASSERT_EQUAL(length(container.contents), 1, "The item must be found once.")
+					var/obj/item/loot = progress.item
+					TEST_ASSERT(istype(loot, quest.item) && (loot in container.unseen), "The item must be searched for like other loot.")
+					TEST_ASSERT(!raid.stash_entry(loot) && !raid.offer_price(raider, loot), "Quest items cannot be stashed or sold.")
+					thief.put_in_hands(loot)
+					TEST_ASSERT(!raid.complete_quest(raider, account, trader), "The item must be brought in person.")
+					thief.dropItemToGround(loot)
+					raider.put_in_hands(loot)
+					raid.hide_quest_items(raider, account)
+					TEST_ASSERT(!progress.site && progress.item == loot, "A carried item must not be hidden again.")
+				TEST_ASSERT(length(raid.quest_status(raider, account)), "Show accepted quests in the Status tab.")
+				TEST_ASSERT(raid.complete_quest(raider, account, trader), "Complete [quest.name].")
+			TEST_ASSERT(!progress.item && !raid.complete_quest(raider, account, trader), "A quest pays once and takes its item.")
+			TEST_ASSERT_EQUAL(account.credits, credits + quest.credits, "Pay the listed reward.")
+			var/turf/spot = raider.loc
+			for(var/reward in quest.rewards)
+				var/obj/item/given
+				for(var/obj/item/found in spot.GetAllContents())
+					if(found.type == reward)
+						given = found
+						break
+				TEST_ASSERT(given, "Missing reward [reward].")
+				qdel(given)
+			raider.drop_all_held_items()
+		TEST_ASSERT(!progress.current_quest() && !raid.accept_quest(account, trader), "No quests may be left.")
 	var/datum/extraction_account/restored = allocate(/datum/extraction_account)
 	restored.load_account(save_path)
 	restored.save_path = null
 	account.save_path = null
 	fdel(save_path)
-	TEST_ASSERT_EQUAL(restored.quests_done, length(GLOB.raid_quests), "Save quest progress.")
+	for(var/trader in GLOB.raid_quests)
+		var/datum/raid_progress/progress = restored.quests[trader]
+		TEST_ASSERT_EQUAL(progress.done, length(GLOB.raid_quests[trader]), "Save quest progress.")
+
+	var/savefile/old = new(save_path)
+	old["quests_done"] << 2
+	old["quest_active"] << TRUE
+	old["quest_kills"] << 1
+	old = null
+	var/datum/extraction_account/veteran = allocate(/datum/extraction_account)
+	veteran.load_account(save_path)
+	veteran.save_path = null
+	fdel(save_path)
+	var/datum/raid_progress/fixer = veteran.quests["fixer"]
+	TEST_ASSERT(fixer.done == 2 && fixer.active && fixer.kills == 1, "Older saves keep the fixer's quests.")
 
 /datum/unit_test/extraction_menu_choice/Run()
 	var/mob/new_player/player = allocate(/mob/new_player)

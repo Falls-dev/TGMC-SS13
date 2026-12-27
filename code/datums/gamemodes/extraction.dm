@@ -37,6 +37,8 @@
 		/obj/item/ammo_magazine/smg/uzi = 15,
 		/obj/item/weapon/gun/shotgun/pump/bolt = 75,
 		/obj/item/ammo_magazine/rifle/bolt = 15,
+		/obj/item/weapon/gun/revolver/standard_revolver = 50,
+		/obj/item/ammo_magazine/revolver/standard_revolver = 10,
 		/obj/item/clothing/suit/armor/vest = 35,
 		/obj/item/clothing/suit/armor/bulletproof = 100,
 		/obj/item/storage/backpack/satchel = 15,
@@ -48,18 +50,31 @@
 		/obj/item/storage/box/tgmc_mre = 10,
 		/obj/item/flashlight = 5,
 		/obj/item/storage/belt/utility/full = 30,
+		/obj/item/storage/belt/marine = 25,
+		/obj/item/storage/belt/shotgun = 25,
+		/obj/item/storage/pouch/magazine = 15,
+		/obj/item/storage/pouch/medkit = 15,
+		/obj/item/healthanalyzer = 15,
+		/obj/item/attachable/flashlight = 10,
+		/obj/item/attachable/bayonetknife = 15,
+		/obj/item/attachable/compensator = 20,
+		/obj/item/explosive/grenade/incendiary/molotov = 20,
 	)
 	var/list/tier_two = list(
 		/obj/item/weapon/gun/rifle/ar12 = 150,
 		/obj/item/ammo_magazine/rifle/ar12 = 20,
 		/obj/item/weapon/gun/rifle/ar18 = 175,
 		/obj/item/ammo_magazine/rifle/ar18 = 25,
+		/obj/item/weapon/gun/rifle/mpi_km = 160,
+		/obj/item/ammo_magazine/rifle/mpi_km = 22,
 		/obj/item/weapon/gun/shotgun/pump/standard = 125,
 		/obj/item/ammo_magazine/shotgun/buckshot = 15,
 		/obj/item/weapon/gun/pistol/p14 = 65,
 		/obj/item/ammo_magazine/pistol/p14 = 12,
 		/obj/item/weapon/gun/smg/mp19 = 120,
 		/obj/item/ammo_magazine/smg/mp19 = 18,
+		/obj/item/weapon/gun/smg/ppsh = 135,
+		/obj/item/ammo_magazine/smg/ppsh = 20,
 		/obj/item/clothing/suit/storage/marine/icc/guard = 145,
 		/obj/item/clothing/head/helmet/marine/icc/guard = 45,
 		/obj/item/reagent_containers/hypospray/autoinjector/bicaridine = 15,
@@ -70,6 +85,10 @@
 		/obj/item/attachable/verticalgrip = 25,
 		/obj/item/attachable/angledgrip = 25,
 		/obj/item/attachable/reddot = 25,
+		/obj/item/attachable/suppressor = 35,
+		/obj/item/attachable/extended_barrel = 30,
+		/obj/item/stack/medical/heal_pack/advanced/bruise_pack = 20,
+		/obj/item/stack/medical/heal_pack/advanced/burn_pack = 20,
 		/obj/item/explosive/grenade = 45,
 		/obj/item/explosive/grenade/flashbang = 25,
 		/obj/item/explosive/grenade/smokebomb = 20,
@@ -81,6 +100,9 @@
 		/obj/item/ammo_magazine/rifle/sr127 = 55,
 		/obj/item/weapon/gun/rifle/mg60 = 320,
 		/obj/item/ammo_magazine/mg60 = 60,
+		/obj/item/weapon/gun/smg/icc_pdw = 240,
+		/obj/item/ammo_magazine/smg/icc_pdw = 30,
+		/obj/item/weapon/gun/shotgun/pump/trenchgun = 230,
 		/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_rifle = 275,
 		/obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_mlaser = 350,
 		/obj/item/cell/lasgun/lasrifle = 40,
@@ -142,13 +164,13 @@
 
 /datum/game_mode/extraction/announce()
 	to_chat(world, span_round_header("The current maps are - [SSmapping.ground_map_names()]!"))
-	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения, выбора локации и высадки обратитесь к интенданту, за заданиями — к Сойке. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На каждой локации бродят Дикие и Сварщик: первых можно обобрать, второго не подпускайте к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
+	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Оружие, патроны, медицину и задания дают торговцы на борту, у каждого своё. Выбором локации и высадкой заведует интендант. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На каждой локации бродят Дикие и Сварщик: первых можно обобрать, второго не подпускайте к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
 
 /datum/game_mode/extraction/pre_setup()
 	var/list/spawns = GLOB.spawns_by_job[/datum/job/raider]
 	if(!length(spawns) || !length(GLOB.spawns_by_job[/datum/job/raider/jackal]))
 		return FALSE
-	for(var/obj/structure/raid_trader/trader in range(20, spawns[1]))
+	for(var/obj/structure/raid_trader/quartermaster/trader in range(20, spawns[1]))
 		traders += trader
 	if(!length(traders))
 		return FALSE
@@ -403,7 +425,7 @@
 			SStgui.close_user_uis(raider, GLOB.raid_map)
 			raider.forceMove(raider == user || !length(spots) ? site : pick_n_take(spots))
 			var/datum/extraction_account/account = get_account(raider.ckey)
-			hide_quest_item(raider, account)
+			hide_quest_items(raider, account)
 			QDEL_NULL(account.report)
 			account.report = new(raider, src)
 			to_chat(raider, span_boldnotice("Deployed at [location.name], [get_area(site)]. Check Status for the nearest extraction beacon."))
@@ -424,9 +446,7 @@
 	items += "[combat_objective(account)] ([account.kills]/[account.kill_goal])"
 	var/obj/item/recovery = account.recovery
 	items += "Recover: [initial(recovery.name)]"
-	var/quest = quest_status(source, account)
-	if(quest)
-		items += quest
+	items += quest_status(source, account)
 	var/atom/destination = nearest(source, is_ground_level(source.z) ? beacons : traders)
 	if(destination)
 		items += "[destination.name]: [get_dist(source, destination)] tiles [dir2text(get_dir(source, destination))] ([get_area(destination)])"
@@ -452,28 +472,6 @@
 	name = "colony records"
 	desc = "A data disk containing colony shipping manifests."
 	w_class = WEIGHT_CLASS_SMALL
-
-/obj/structure/raid_trader
-	name = "quartermaster hologram"
-	desc = "Click with an empty hand to trade, access your stash, check contracts or deploy. Hold goods in your other hand."
-	icon = 'icons/mob/human.dmi'
-	icon_state = "body_m"
-	color = "#75eaff"
-	alpha = 210
-	light_range = 2
-	light_color = "#75eaff"
-	anchored = TRUE
-	density = FALSE
-	resistance_flags = RESIST_ALL
-
-/obj/structure/raid_trader/Initialize(mapload)
-	. = ..()
-	add_overlay(image('icons/mob/clothing/uniforms/uniform_0.dmi', icon_state = "officer"))
-	add_overlay(image('icons/mob/clothing/feet.dmi', icon_state = "marine"))
-	add_overlay(image('icons/mob/clothing/headwear/head_0.dmi', icon_state = "captain"))
-
-/obj/structure/raid_trader/interact(mob/living/user)
-	ui_interact(user)
 
 /obj/structure/extraction_beacon
 	name = "extraction beacon"

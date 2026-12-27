@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Box, Button, Section, Stack, Tabs } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Icon,
+  NoticeBox,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -11,37 +20,153 @@ type Squad = {
   size: number;
 };
 
-type Data = {
-  squad: Squad;
-  credits: number;
-  rep: number;
+type Ship = {
   crew: string;
-  thresholds: number[];
-  stock: { name: string; price: number; tier: number; index: number }[];
+  squad: Squad;
   stash: {
     name: string;
-    salvage: number;
-    empty: number;
+    salvage: BooleanLike;
+    empty: BooleanLike;
     rounds?: number;
   }[];
   capacity: number;
-  occupied: number;
-  held?: string;
-  ref?: string;
-  value: number;
-  canStore: number;
+  canStore: BooleanLike;
   contract: string;
   combat: string;
   kills: number;
   goal: number;
   bounty: number;
   reward: number;
-  canDeliver: number;
+  canDeliver: BooleanLike;
 };
 
-function SquadSection() {
+type Quests = {
+  done: number;
+  total: number;
+  active: BooleanLike;
+  ready: BooleanLike;
+  quest: {
+    name: string;
+    text: string;
+    goals: { text: string; done: BooleanLike }[];
+    rewards: string[];
+    hidden: BooleanLike;
+  } | null;
+};
+
+type Data = {
+  portrait: string;
+  name: string;
+  role: string;
+  farewell: string;
+  credits: number;
+  rep: number;
+  thresholds: number[];
+  stock: { name: string; price: number; tier: number; index: number }[];
+  occupied: BooleanLike;
+  held?: string;
+  ref?: string;
+  value: number;
+  quests: Quests;
+  /** Only the quartermaster has it. */
+  ship?: Ship;
+};
+
+function Goods() {
   const { act, data } = useBackend<Data>();
-  const { members = [], guests = [], size = 0 } = data.squad || {};
+  return (
+    <>
+      {data.thresholds.map((required, i) => {
+        const items = data.stock.filter((item) => item.tier === i + 1);
+        const locked = required > data.rep;
+        return (
+          !!items.length && (
+            <Section
+              key={i}
+              title={`Уровень ${i + 1}${locked ? ` · нужна репутация ${required}` : ''}`}
+            >
+              {items.map((item) => (
+                <Stack key={item.index} align="center" mb={0.5}>
+                  <Stack.Item grow color={locked ? 'label' : 'white'}>
+                    {item.name}
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      width="9em"
+                      textAlign="center"
+                      icon={locked ? 'lock' : undefined}
+                      disabled={
+                        !!data.occupied || item.price > data.credits || locked
+                      }
+                      onClick={() => act('buy', { index: item.index })}
+                    >
+                      {item.price} кр.
+                    </Button>
+                  </Stack.Item>
+                </Stack>
+              ))}
+            </Section>
+          )
+        );
+      })}
+    </>
+  );
+}
+
+function QuestSection() {
+  const { act, data } = useBackend<Data>();
+  const { done, total, active, ready, quest } = data.quests;
+  return (
+    <Section
+      title={quest ? quest.name : 'Заданий нет'}
+      buttons={
+        quest &&
+        (active ? (
+          <Button
+            icon="check"
+            color="good"
+            disabled={!ready}
+            onClick={() => act('complete')}
+          >
+            Сдать задание
+          </Button>
+        ) : (
+          <Button icon="handshake" onClick={() => act('accept')}>
+            Взяться
+          </Button>
+        ))
+      }
+    >
+      <Box fontSize="1.15em" mb={1}>
+        {quest ? quest.text : data.farewell}
+      </Box>
+      {quest?.goals.map((goal) => (
+        <Box key={goal.text} mb={0.5} color={goal.done ? 'good' : ''}>
+          <Icon name={goal.done ? 'check-square' : 'square'} mr={1} />
+          {goal.text}
+        </Box>
+      ))}
+      {quest && (
+        <Box mt={1} color="gold">
+          Награда: {quest.rewards.join(', ')}
+        </Box>
+      )}
+      {!!active && !!quest?.hidden && (
+        <Box mt={1} color="label">
+          Место поиска появится во вкладке Status после высадки. Если потеряете
+          предмет, при следующей высадке он будет в другом месте.
+        </Box>
+      )}
+      <Box mt={1} color="label">
+        Выполнено заданий: {done} из {total}
+      </Box>
+    </Section>
+  );
+}
+
+function SquadSection({ squad }: { squad: Squad }) {
+  const { act } = useBackend();
+  const { members, guests, size } = squad;
   return (
     <Section
       title={`Отряд · ${members.length || 1}/${size}`}
@@ -90,155 +215,195 @@ function SquadSection() {
   );
 }
 
+function Contracts({ ship }: { ship: Ship }) {
+  const { act, data } = useBackend<Data>();
+  return (
+    <>
+      <Section
+        title="Контракт на добычу"
+        buttons={
+          <Button
+            icon="file-contract"
+            disabled={!ship.canDeliver}
+            onClick={() => act('deliver', { ref: data.ref })}
+          >
+            Сдать
+          </Button>
+        }
+      >
+        Найдите в рейде <b>{ship.contract}</b> и возьмите во вторую руку.
+        Награда: {ship.reward} кредитов и 1 репутация, экипаж получит очки.
+      </Section>
+      <Section
+        title={`Боевой контракт · ${ship.kills}/${ship.goal}`}
+        buttons={
+          <Button
+            icon="crosshairs"
+            disabled={ship.kills < ship.goal}
+            onClick={() => act('claim')}
+          >
+            Получить награду
+          </Button>
+        }
+      >
+        <b>{ship.combat}</b> · {ship.bounty} кредитов и 1 репутация.
+      </Section>
+    </>
+  );
+}
+
+function Stash({ ship }: { ship: Ship }) {
+  const { act, data } = useBackend<Data>();
+  return (
+    <Section>
+      {!ship.stash.length && 'Склад пуст.'}
+      {ship.stash.map((item, index) => (
+        <Stack key={index} align="center" mb={0.5}>
+          <Stack.Item grow color={item.salvage ? 'gold' : 'white'}>
+            {item.name}
+            {!!item.empty && ' (разряжено)'}
+            {typeof item.rounds === 'number' && ` (патронов: ${item.rounds})`}
+            {!!item.salvage && ' · добыча'}
+          </Stack.Item>
+          <Stack.Item>
+            <Button
+              disabled={!!data.occupied}
+              onClick={() => act('withdraw', { index: index + 1 })}
+            >
+              Забрать
+            </Button>
+          </Stack.Item>
+        </Stack>
+      ))}
+    </Section>
+  );
+}
+
 export function RaidTrader() {
   const { act, data } = useBackend<Data>();
-  const [tier, setTier] = useState(1);
-  const stash = tier === 0;
-  const required = data.thresholds?.[tier - 1] ?? 0;
-  const goods = { ref: data.ref };
-  const items = data.stash || [];
+  const [tab, setTab] = useState('goods');
+  const { quests, ship } = data;
+  if (!quests) {
+    return <Window width={640} height={690} />;
+  }
 
   return (
     <Window width={640} height={690}>
       <Window.Content scrollable>
         <Section
-          title={`${data.crew} crew`}
+          title={data.name}
           buttons={
-            <Button icon="map" color="good" onClick={() => act('deploy')}>
-              {data.squad?.ready ? 'Вы готовы к высадке' : 'К высадке'}
-            </Button>
+            !!ship && (
+              <Button icon="map" color="good" onClick={() => act('deploy')}>
+                {ship.squad.ready ? 'Вы готовы к высадке' : 'К высадке'}
+              </Button>
+            )
           }
         >
-          <Box bold color="gold" fontSize="1.25em">
-            {data.credits} credits · Reputation {data.rep}
-          </Box>
-          <Box color="label" mt={0.5}>
-            Carry only what you can risk. Stashed gear stays aboard.
-          </Box>
-        </Section>
-        <SquadSection />
-        <Section
-          title="Recovery contract"
-          buttons={
-            <Button
-              icon="file-contract"
-              disabled={!data.canDeliver}
-              onClick={() => act('deliver', goods)}
-            >
-              Deliver
-            </Button>
-          }
-        >
-          Return salvaged <b>{data.contract}</b> for {data.reward} credits and 1
-          reputation. Delivery also scores for your crew.
-        </Section>
-        <Section
-          title={`Combat contract · ${data.kills}/${data.goal}`}
-          buttons={
-            <Button
-              icon="crosshairs"
-              disabled={data.kills < data.goal}
-              onClick={() => act('claim')}
-            >
-              Claim
-            </Button>
-          }
-        >
-          <b>{data.combat}</b> · {data.bounty} credits and 1 reputation.
+          <Stack align="center">
+            <Stack.Item>
+              <img
+                src={`data:image/png;base64,${data.portrait}`}
+                alt=""
+                width={96}
+                height={96}
+                style={{ imageRendering: 'pixelated' }}
+              />
+            </Stack.Item>
+            <Stack.Item grow>
+              <Box fontSize="1.15em">{data.role}</Box>
+              <Box bold color="gold" fontSize="1.25em" mt={0.5}>
+                {data.credits} кредитов · репутация {data.rep}
+              </Box>
+              {!!ship && (
+                <Box color="label" mt={0.5}>
+                  Экипаж {ship.crew}. Берите только то, что не жалко потерять.
+                </Box>
+              )}
+            </Stack.Item>
+          </Stack>
         </Section>
         <Section
-          title="Other hand"
+          title="Вторая рука"
           buttons={
             <>
-              <Button disabled={!data.value} onClick={() => act('sell', goods)}>
-                {data.value ? `Sell for ${data.value} cr` : 'Sell'}
-              </Button>
               <Button
-                icon="box"
-                disabled={!data.canStore || items.length >= data.capacity}
-                onClick={() => act('deposit', goods)}
+                icon="coins"
+                disabled={!data.value}
+                onClick={() => act('sell', { ref: data.ref })}
               >
-                Store
+                {data.value ? `Продать за ${data.value} кр.` : 'Продать'}
               </Button>
+              {!!ship && (
+                <Button
+                  icon="box"
+                  disabled={
+                    !ship.canStore || ship.stash.length >= ship.capacity
+                  }
+                  onClick={() => act('deposit', { ref: data.ref })}
+                >
+                  На склад
+                </Button>
+              )}
             </>
           }
         >
           {data.held ||
-            'Hold an item in your inactive hand to sell or store it.'}
-          {!!data.held && !data.canStore && (
+            `Возьмите предмет во вторую руку, чтобы продать его${ship ? ' или убрать на склад' : ''}.`}
+          {!!data.held && !!ship && !ship.canStore && (
             <Box color="label">
-              Quest items cannot be stored. Check for armed explosives,
-              occupants or externally connected ammunition. Filled bags and
-              modified weapons are supported.
+              Этот предмет нельзя убрать на склад. Туда не берут предметы
+              заданий и активированную взрывчатку.
             </Box>
           )}
         </Section>
         <Tabs>
-          {data.thresholds?.map((rep, i) => (
-            <Tabs.Tab
-              key={i}
-              selected={tier === i + 1}
-              onClick={() => setTier(i + 1)}
-            >
-              Tier {i + 1}
-              {rep > data.rep ? ` (Rep ${rep})` : ''}
-            </Tabs.Tab>
-          ))}
-          <Tabs.Tab selected={stash} onClick={() => setTier(0)}>
-            Personal stash ({items.length}/{data.capacity})
+          <Tabs.Tab
+            icon="cart-shopping"
+            selected={tab === 'goods'}
+            onClick={() => setTab('goods')}
+          >
+            Товары
           </Tabs.Tab>
-        </Tabs>
-        <Section>
-          {!!data.occupied && (
-            <Box color="average" mb={1}>
-              Free your active hand to receive equipment.
-            </Box>
+          <Tabs.Tab
+            icon="scroll"
+            color={quests.ready ? 'good' : undefined}
+            selected={tab === 'quest'}
+            onClick={() => setTab('quest')}
+          >
+            Задания ({quests.done}/{quests.total})
+          </Tabs.Tab>
+          {!!ship && (
+            <>
+              <Tabs.Tab
+                icon="users"
+                selected={tab === 'raid'}
+                onClick={() => setTab('raid')}
+              >
+                Отряд и контракты
+              </Tabs.Tab>
+              <Tabs.Tab
+                icon="box"
+                selected={tab === 'stash'}
+                onClick={() => setTab('stash')}
+              >
+                Склад ({ship.stash.length}/{ship.capacity})
+              </Tabs.Tab>
+            </>
           )}
-          {stash && !items.length && 'Your stash is empty.'}
-          {stash
-            ? items.map((item, index) => (
-                <Stack key={index} align="center" mb={0.5}>
-                  <Stack.Item grow color={item.salvage ? 'gold' : 'white'}>
-                    {item.name}
-                    {!!item.empty && ' (unloaded)'}
-                    {typeof item.rounds === 'number' &&
-                      ` (${item.rounds} rounds)`}
-                    {!!item.salvage && ' · Salvage'}
-                  </Stack.Item>
-                  <Stack.Item>
-                    <Button
-                      disabled={!!data.occupied}
-                      onClick={() => act('withdraw', { index: index + 1 })}
-                    >
-                      Withdraw
-                    </Button>
-                  </Stack.Item>
-                </Stack>
-              ))
-            : data.stock
-                ?.filter((item) => item.tier === tier)
-                .map((item) => (
-                  <Stack key={item.index} align="center" mb={0.5}>
-                    <Stack.Item grow>{item.name}</Stack.Item>
-                    <Stack.Item>
-                      <Button
-                        width="9em"
-                        textAlign="center"
-                        disabled={
-                          !!data.occupied ||
-                          item.price > data.credits ||
-                          required > data.rep
-                        }
-                        onClick={() => act('buy', { index: item.index })}
-                      >
-                        {required > data.rep
-                          ? `${item.price} cr · Locked`
-                          : `Buy · ${item.price} cr`}
-                      </Button>
-                    </Stack.Item>
-                  </Stack>
-                ))}
-        </Section>
+        </Tabs>
+        {!!data.occupied && (tab === 'goods' || tab === 'stash') && (
+          <NoticeBox>Освободите активную руку, чтобы получить вещь.</NoticeBox>
+        )}
+        {tab === 'goods' && <Goods />}
+        {tab === 'quest' && <QuestSection />}
+        {!!ship && tab === 'raid' && (
+          <>
+            <SquadSection squad={ship.squad} />
+            <Contracts ship={ship} />
+          </>
+        )}
+        {!!ship && tab === 'stash' && <Stash ship={ship} />}
       </Window.Content>
     </Window>
   );

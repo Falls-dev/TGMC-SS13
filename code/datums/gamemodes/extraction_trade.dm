@@ -9,11 +9,17 @@
 	file["stash"] >> stash
 	file["secure"] >> secure_items
 	secure_items ||= list() //missing in older saves
-	file["quests_done"] >> quests_done
-	file["quest_active"] >> quest_active
-	file["quest_kills"] >> quest_kills
-	quests_done ||= 0 //missing in older saves
-	quest_kills ||= 0
+	var/list/saved
+	file["quests"] >> saved
+	if(!saved) //older saves only know the fixer
+		saved = list("fixer" = list(file["quests_done"] || 0, file["quest_active"], file["quest_kills"] || 0))
+	for(var/trader in saved)
+		var/datum/raid_progress/progress = quests[trader]
+		if(!progress)
+			continue
+		progress.done = saved[trader][1]
+		progress.active = saved[trader][2]
+		progress.kills = saved[trader][3]
 
 /datum/extraction_account/proc/save_account()
 	if(secure)
@@ -25,9 +31,11 @@
 	file["reputation"] << reputation
 	file["stash"] << stash
 	file["secure"] << secure_items
-	file["quests_done"] << quests_done
-	file["quest_active"] << quest_active
-	file["quest_kills"] << quest_kills
+	var/list/saved = list()
+	for(var/trader in quests)
+		var/datum/raid_progress/progress = quests[trader]
+		saved[trader] = list(progress.done, progress.active, progress.kills)
+	file["quests"] << saved
 
 /datum/game_mode/extraction
 	var/stash_capacity = 24
@@ -110,9 +118,16 @@
 	if(!account)
 		return
 	account.report?.kills += list(account.report.describe(victim))
+	var/kind
+	if(is_scav)
+		kind = "scav"
+	else if(victim == officer)
+		kind = "captain"
+	else if(istype(victim.job, /datum/job/som/ert/raid_bruiser))
+		kind = "boss"
+	count_quest_kill(killer, account, kind)
 	if(is_scav)
 		return
-	count_quest_kill(killer, account, victim == officer)
 	if(!advance_contract(account, is_patrol, victim == officer))
 		return
 	to_chat(killer, span_boldnotice("Contract: [account.kills]/[account.kill_goal]. [account.kills == account.kill_goal ? "Claim your reward aboard the Petrel." : ""]"))
@@ -335,98 +350,3 @@
 			gun.in_chamber = shot
 		gun.update_ammo_count()
 	return TRUE
-
-/obj/structure/raid_trader/ui_state(mob/user)
-	return GLOB.human_adjacent_state
-
-/// Whether user is a raider who can deal with this character aboard the Petrel.
-/obj/structure/proc/can_use_raid_npc(mob/living/user)
-	return istype(SSticker.mode, /datum/game_mode/extraction) && !SSticker.mode.round_finished && ishuman(user) && user.ckey && istype(user.job, /datum/job/raider) && !user.incapacitated() && !user.buckled && isturf(user.loc) && user.Adjacent(src) && is_mainship_level(user.z)
-
-/obj/structure/raid_trader/ui_interact(mob/user, datum/tgui/ui)
-	if(!can_use_raid_npc(user))
-		return
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "RaidTrader", "Petrel | Quartermaster")
-		ui.open()
-
-/obj/structure/raid_trader/ui_data(mob/living/user)
-	if(!can_use_raid_npc(user))
-		return list()
-	var/datum/game_mode/extraction/raid = SSticker.mode
-	var/datum/extraction_account/account = raid.get_account(user.ckey)
-	var/obj/item/offered = user.get_inactive_held_item()
-	var/obj/item/target = account.recovery
-	var/list/products = list()
-	for(var/obj/item/product AS in raid.stock)
-		var/tier = raid.product_tier(product)
-		var/label = raid.product_labels[product] || initial(product.name)
-		products += list(list("name" = label, "price" = raid.stock[product], "tier" = tier, "index" = length(products) + 1))
-	var/list/items = list()
-	for(var/list/entry AS in account.stash)
-		var/obj/item/product = entry["type"]
-		if(!ispath(product, /obj/item))
-			items += list(list("name" = "Unavailable equipment"))
-			continue
-		items += list(list("name" = entry["name"] || raid.product_labels[product] || initial(product.name), "salvage" = entry["salvage"], "empty" = entry["empty"], "rounds" = entry["rounds"]))
-	return list(
-		"credits" = account.credits,
-		"rep" = account.reputation,
-		"crew" = user.job.comm_title,
-		"squad" = raid.squad_data(user),
-		"stock" = products,
-		"thresholds" = raid.tier_rep,
-		"stash" = items,
-		"capacity" = raid.stash_capacity,
-		"occupied" = !!user.get_active_held_item(),
-		"held" = offered?.name,
-		"ref" = offered ? REF(offered) : null,
-		"value" = raid.offer_price(user, offered),
-		"canStore" = !!raid.stash_entry(offered),
-		"contract" = initial(target.name),
-		"combat" = raid.combat_objective(account),
-		"kills" = account.kills,
-		"goal" = account.kill_goal,
-		"bounty" = raid.combat_rewards[account.combat],
-		"reward" = raid.loot_values[target] + 50,
-		"canDeliver" = offered?.type == target && !!raid.salvage[offered],
-	)
-
-/obj/structure/raid_trader/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	. = ..()
-	var/mob/living/user = ui.user
-	if(. || !can_use_raid_npc(user))
-		return
-	var/datum/game_mode/extraction/raid = SSticker.mode
-	var/datum/extraction_account/account = raid.get_account(user.ckey)
-	var/obj/item/offered = user.get_inactive_held_item()
-	var/index = params["index"]
-	if(action in list("sell", "deliver", "deposit"))
-		if(!offered || REF(offered) != params["ref"])
-			return FALSE
-	switch(action)
-		if("claim")
-			return raid.claim_combat(account)
-		if("invite")
-			INVOKE_ASYNC(raid, TYPE_PROC_REF(/datum/game_mode/extraction, invite), user, locate(params["ref"]) in GLOB.human_mob_list)
-			return TRUE
-		if("leave")
-			account.squad?.remove(user.ckey)
-			return TRUE
-		if("deploy")
-			ui.close()
-			GLOB.raid_map.ui_interact(user)
-			return TRUE
-		if("buy")
-			if(!isnum(index) || index != round(index) || index < 1 || index > length(raid.stock) || user.get_active_held_item())
-				return FALSE
-			return raid.buy(user, account, raid.stock[index])
-		if("sell")
-			return raid.sell(user, account, offered)
-		if("deliver")
-			return raid.deliver(user, account, offered)
-		if("deposit")
-			return raid.deposit(user, account, offered)
-		if("withdraw")
-			return raid.withdraw(user, account, index)

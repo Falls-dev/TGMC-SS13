@@ -620,6 +620,7 @@
 #include "code\datums\gamemodes\extraction_ship.dm"
 #include "code\datums\gamemodes\extraction_squad.dm"
 #include "code\datums\gamemodes\extraction_trade.dm"
+#include "code\datums\gamemodes\extraction_traders.dm"
 #include "code\datums\gamemodes\extermination.dm"
 #include "code\datums\gamemodes\infestation.dm"
 #include "code\datums\gamemodes\last_stand.dm"

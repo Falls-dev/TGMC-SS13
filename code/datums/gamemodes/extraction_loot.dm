@@ -79,7 +79,7 @@
 		return
 	if(!searched)
 		fill(raid)
-	raid.find_quest_item(src, raid.get_account(user.ckey))
+	raid.find_quest_items(src, raid.get_account(user.ckey))
 	if(!length(contents))
 		balloon_alert(user, "Пусто")
 	user.raid_corpse = null
