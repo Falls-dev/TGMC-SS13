@@ -155,7 +155,16 @@
 	var/atom/movable/screen/raid_squad/row = leader.hud_used.raid_squad[2]
 	TEST_ASSERT(squad.health("squadmate1") == 100 && squad.health("squadmate2") == 0, "Health follows the body.")
 	TEST_ASSERT(findtext(row.maptext, "погиб"), "The dead are marked.")
-	raid.drop_sites += run_loc_floor_bottom_left
+	var/datum/raid_location/here = new("Here", run_loc_floor_bottom_left.z)
+	var/datum/raid_location/elsewhere = new("Elsewhere", 0)
+	here.drop_sites += run_loc_floor_bottom_left
+	raid.locations = list(elsewhere, here)
+	squad.ready += "squadmate3"
+	TEST_ASSERT(!raid.choose_location("squadmate3", 2), "Only the leader picks the location.")
+	TEST_ASSERT(!raid.choose_location("squadmate1", 3) && !raid.choose_location("squadmate1", "2"), "Refuse bad locations.")
+	TEST_ASSERT(raid.choose_location("squadmate1", 2) && !length(squad.ready), "A new location asks for readiness again.")
+	TEST_ASSERT_EQUAL(raid.chosen_location("squadmate3"), here, "The squad follows its leader.")
+	TEST_ASSERT_EQUAL(raid.chosen_location("squadmate4"), elsewhere, "Others keep their own choice.")
 	raid.beacons += allocate(/obj/structure/extraction_beacon, locate(world.maxx, world.maxy, run_loc_floor_bottom_left.z))
 	for(var/mob/living/carbon/human/raider AS in raiders)
 		raider.moveToNullspace()

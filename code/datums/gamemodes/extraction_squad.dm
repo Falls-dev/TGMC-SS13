@@ -39,6 +39,8 @@
 /// Takes a member out. A squad of one is no squad.
 /datum/raid_squad/proc/remove(key)
 	announce("[members[key]] выходит из отряда.")
+	if(key == members[1])
+		ready.Cut() //the next leader may have picked another location
 	var/mob/living/carbon/human/raider = body(key)
 	members -= key
 	bodies -= key

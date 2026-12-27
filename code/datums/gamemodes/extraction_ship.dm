@@ -27,7 +27,7 @@
 	skills_type = /datum/skills/combat_engineer
 	supervisors = "the Kestrel crew"
 	selection_color = "#86cafa"
-	job_desc = "Kestrel engineer. Recover salvage and compete with Jackal on Big Red."
+	job_desc = "Kestrel engineer. Recover salvage and compete with Jackal in the colonies."
 	html_description = "Extraction only. Repair and breach with engineering skills. Your crew scores for selling recovered salvage."
 
 /datum/job/raider/jackal
@@ -39,7 +39,7 @@
 	skills_type = /datum/skills/combat_medic
 	supervisors = "the Jackal crew"
 	selection_color = "#ffad80"
-	job_desc = "Jackal medic. Recover salvage and compete with Kestrel on Big Red."
+	job_desc = "Jackal medic. Recover salvage and compete with Kestrel in the colonies."
 	html_description = "Extraction only. Treat injuries with medical skills. Your crew scores for selling recovered salvage."
 
 /datum/outfit/job/raider
@@ -71,7 +71,7 @@
 	raid.protect_raider(raider)
 	raid.track_contract_target(raider, player.ckey)
 	raid.register_tag(raider, player.ckey)
-	to_chat(player, span_boldnotice("You belong to [comm_title]. The Petrel is neutral ground. On Big Red, fight the rival crew and patrols. Recover an enemy's dog tag after their first death for 50 credits and crew points. Click the hologram with an empty hand to trade or deploy."))
+	to_chat(player, span_boldnotice("You belong to [comm_title]. The Petrel is neutral ground. On the ground, fight the rival crew and patrols. Recover an enemy's dog tag after their first death for 50 credits and crew points. Click the hologram with an empty hand to trade, pick a location or deploy."))
 
 /obj/item/card/id/dogtag/raider
 	marine_points = list()

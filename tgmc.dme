@@ -610,6 +610,7 @@
 #include "code\datums\gamemodes\extraction_health.dm"
 #include "code\datums\gamemodes\extraction_inventory.dm"
 #include "code\datums\gamemodes\extraction_loot.dm"
+#include "code\datums\gamemodes\extraction_map.dm"
 #include "code\datums\gamemodes\extraction_menu.dm"
 #include "code\datums\gamemodes\extraction_quests.dm"
 #include "code\datums\gamemodes\extraction_quick_slots.dm"

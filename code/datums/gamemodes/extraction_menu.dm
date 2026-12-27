@@ -79,7 +79,7 @@ GLOBAL_DATUM_INIT(raid_menu, /datum/raid_menu, new)
 	return list(
 		"character" = icon2base64(get_flat_human_icon(null, job, user.client?.prefs, showDirs = list(SOUTH))),
 		"server" = CONFIG_GET(string/server_name),
-		"ground" = SSmapping.configs[GROUND_MAP].map_name,
+		"ground" = SSmapping.ground_map_names(),
 		"ship" = SSmapping.configs[SHIP_MAP].map_name,
 		"credits" = account.credits,
 		"reputation" = account.reputation,

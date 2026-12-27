@@ -148,7 +148,7 @@ GLOBAL_LIST_EMPTY(raid_containers)
 	var/list/sites = list()
 	var/list/other_sites = list()
 	for(var/obj/structure/raid_container/container AS in GLOB.raid_containers)
-		if(!is_ground_level(container.z))
+		if(container.z != user.z) //on the location they landed at
 			continue
 		var/reachable = FALSE
 		for(var/direction in GLOB.cardinals)
@@ -219,7 +219,7 @@ GLOBAL_LIST_EMPTY(raid_containers)
 
 /obj/structure/raid_fixer
 	name = "Сойка"
-	desc = "Посредница. Знает, кому на Big Red что нужно, и платит за работу. Щёлкните пустой рукой, чтобы поговорить."
+	desc = "Посредница. Знает, кому в колониях что нужно, и платит за работу. Щёлкните пустой рукой, чтобы поговорить."
 	icon = 'icons/mob/human.dmi'
 	icon_state = "body_f"
 	anchored = TRUE

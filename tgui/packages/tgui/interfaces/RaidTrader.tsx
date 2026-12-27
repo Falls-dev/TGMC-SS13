@@ -104,16 +104,8 @@ export function RaidTrader() {
         <Section
           title={`${data.crew} crew`}
           buttons={
-            <Button
-              icon="rocket"
-              color={data.squad?.ready ? 'average' : 'good'}
-              onClick={() => act('deploy')}
-            >
-              {data.squad?.ready
-                ? 'Отменить готовность'
-                : data.squad?.members.length
-                  ? 'Готов к высадке'
-                  : 'Deploy to Big Red'}
+            <Button icon="map" color="good" onClick={() => act('deploy')}>
+              {data.squad?.ready ? 'Вы готовы к высадке' : 'К высадке'}
             </Button>
           }
         >

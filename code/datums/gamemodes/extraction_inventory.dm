@@ -63,6 +63,7 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 		var/client/player = user.client
 		if(!player)
 			return
+		SStgui.close_user_uis(user, GLOB.raid_map) //both use the same browser
 		ui = new(user, src, "RaidInventory", "Инвентарь")
 		ui.open(player.tgui_windows["raid_menu"] || new /datum/tgui_window/raid_menu(player, "raid_menu"))
 

@@ -67,7 +67,7 @@
 				return "Patrol captain eliminated"
 			if(QDELETED(officer) || officer.stat == DEAD)
 				return "Eliminate the next patrol captain (awaiting reinforcements)"
-			return "Eliminate [officer.real_name] near [get_area(officer)]"
+			return "Eliminate [officer.real_name] on [SSmapping.z_list[officer.z].name], [get_area(officer)]"
 		if("patrol")
 			return "Eliminate SOM patrol troops"
 		if("mixed")
@@ -415,11 +415,8 @@
 			account.squad?.remove(user.ckey)
 			return TRUE
 		if("deploy")
-			if(account.squad)
-				account.squad.toggle_ready(user.ckey)
-				return TRUE
 			ui.close()
-			raid.deploy(user)
+			GLOB.raid_map.ui_interact(user)
 			return TRUE
 		if("buy")
 			if(!isnum(index) || index != round(index) || index < 1 || index > length(raid.stock) || user.get_active_held_item())

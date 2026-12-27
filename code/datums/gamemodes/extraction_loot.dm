@@ -227,7 +227,7 @@
 	if(!site)
 		return FALSE
 	var/container = pick(30; /obj/structure/raid_container, 15; /obj/structure/raid_container/weapons, 20; /obj/structure/raid_container/ammo, 15; /obj/structure/raid_container/medical, 20; /obj/structure/raid_container/shelf, 12; /obj/structure/raid_container/safe)
-	if((container in list(/obj/structure/raid_container/shelf, /obj/structure/raid_container/safe)) && istype(site, /turf/open/floor/asteroidfloor)) //no furniture on the road
+	if((container in list(/obj/structure/raid_container/shelf, /obj/structure/raid_container/safe)) && is_road(site)) //no furniture on the road
 		container = /obj/structure/raid_container
 	new container(site)
 	return TRUE

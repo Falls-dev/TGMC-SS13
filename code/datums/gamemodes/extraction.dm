@@ -17,7 +17,6 @@
 	var/list/accounts = list()
 	var/list/traders = list()
 	var/list/beacons = list()
-	var/list/drop_sites = list()
 	/// Only these specific objects have resale value, even if the ship supplies the same model.
 	var/list/salvage = list()
 	var/list/loot_values = list(
@@ -108,8 +107,6 @@
 	var/list/cache_pools
 	var/list/loot_rarity = list()
 	var/list/patrols = list()
-	var/list/patrol_sites = list()
-	var/patrol_limit
 	var/wave_interval = 5 MINUTES
 	var/next_wave
 	var/loot_interval = 15 MINUTES
@@ -144,8 +141,8 @@
 	return ..()
 
 /datum/game_mode/extraction/announce()
-	to_chat(world, span_round_header("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
-	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения и высадки обратитесь к интенданту, за заданиями — к Сойке. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. По колонии бродят Дикие и Сварщик: первых можно обобрать, второго не подпускайте к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
+	to_chat(world, span_round_header("The current maps are - [SSmapping.ground_map_names()]!"))
+	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения, выбора локации и высадки обратитесь к интенданту, за заданиями — к Сойке. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На каждой локации бродят Дикие и Сварщик: первых можно обобрать, второго не подпускайте к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
 
 /datum/game_mode/extraction/pre_setup()
 	var/list/spawns = GLOB.spawns_by_job[/datum/job/raider]
@@ -155,43 +152,68 @@
 		traders += trader
 	if(!length(traders))
 		return FALSE
-	// Big Red's outdoor roads are suitable for insertion and extraction. Patrols
+	// Outdoor roads are suitable for insertion and extraction. Patrols
 	// and loot can also use indoor nodes, including those in modular buildings.
-	var/list/sites = list()
+	var/list/locations_by_z = list()
+	for(var/z in SSmapping.levels_by_trait(ZTRAIT_GROUND))
+		locations_by_z["[z]"] = new /datum/raid_location(SSmapping.z_list[z].name, z)
 	for(var/obj/effect/ai_node/node in GLOB.all_nodes)
-		if(!is_ground_level(node.z) || !length(node.adjacent_nodes))
+		var/datum/raid_location/location = locations_by_z["[node.z]"]
+		if(!location || !length(node.adjacent_nodes))
 			continue
 		var/turf/site = get_turf(node)
 		if(!istype(site, /turf/open/floor) || is_blocked_turf(site))
 			continue
-		sites |= site
-		if(istype(site, /turf/open/floor/asteroidfloor))
-			drop_sites |= site
-	if(length(drop_sites) < 6 || length(sites) < 20)
-		log_world("Extraction: too few connected ground sites for deployment.")
+		location.patrol_sites |= site
+		if(is_road(site))
+			location.drop_sites |= site
+	for(var/z in locations_by_z)
+		var/datum/raid_location/location = locations_by_z[z]
+		if(length(location.drop_sites) < 6 || length(location.patrol_sites) < 20)
+			log_world("Extraction: too few connected ground sites for deployment on [location.name].")
+		else
+			locations += location
+	if(!length(locations))
 		return FALSE
 	. = ..()
 	// Raiders deploy directly and never trigger a dropship landing at either LZ.
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_OPEN_TIMED_SHUTTERS_CRASH)
-	var/list/exit_sites = shuffle(drop_sites)
-	for(var/turf/site AS in exit_sites)
-		if(length(beacons) >= 3)
-			break
-		if(length(beacons) && get_dist(site, nearest(site, beacons)) < 35)
-			continue
-		beacons += new /obj/structure/extraction_beacon(site)
-		drop_sites -= site
-		sites -= site
-
 	convert_furniture()
-	patrol_sites = sites.Copy()
-	patrol_limit = clamp(12 + round(length(GLOB.ready_players) / 3), 12, 30)
-	for(var/i in 1 to min(patrol_limit, length(sites)))
+	for(var/datum/raid_location/location AS in shuffle(locations)) //the captain is on the first one
+		populate(location)
+
+/// Whether a turf is an outdoor road or path.
+/datum/game_mode/extraction/proc/is_road(turf/site)
+	if(istype(site, /turf/open/floor/asteroidfloor))
+		return TRUE
+	var/area/zone = site.loc
+	return istype(site, /turf/open/floor/plating/ground/dirt) && zone.ceiling == CEILING_NONE
+
+/// Puts beacons, enemies and loot on a location. Raiders split between locations, so each gets half of their share.
+/datum/game_mode/extraction/proc/populate(datum/raid_location/location)
+	var/list/sites = location.patrol_sites.Copy()
+	var/list/exits = list()
+	for(var/turf/site AS in shuffle(location.drop_sites))
+		if(length(exits) >= 3)
+			break
+		if(length(exits) && get_dist(site, nearest(site, exits)) < 35)
+			continue
+		exits += new /obj/structure/extraction_beacon(site)
+		location.drop_sites -= site
+		location.patrol_sites -= site
+		sites -= site
+	beacons += exits
+
+	var/list/weather = SSweather.eligible_zlevels["[location.z]"]
+	weather?.Remove(/datum/weather/ash_storm/sand) //kills everyone outdoors, the harmless sandfall stays
+
+	location.patrol_limit = clamp(12 + round(length(GLOB.ready_players) / 6), 12, 20)
+	for(var/i in 1 to min(location.patrol_limit, length(sites)))
 		spawn_patrol(pick_n_take(sites))
 	spawn_bruiser(pick_n_take(sites))
 	for(var/i in 1 to min(scav_limit, length(sites)))
 		spawn_scav(pick_n_take(sites))
-	for(var/i in 1 to min(length(sites), 60 + 3 * length(GLOB.ready_players)))
+	for(var/i in 1 to min(length(sites), 60 + round(1.5 * length(GLOB.ready_players))))
 		var/turf/site = pick_n_take(sites)
 		if(!(i % 3) || !spawn_container(site))
 			spawn_salvage(site)
@@ -231,10 +253,21 @@
 		if(QDELETED(guard) || guard.stat == DEAD)
 			patrols -= guard
 			scavs -= guard
-	patrol_limit = min(36, patrol_limit + 2)
-	var/remaining = clamp(patrol_limit - length(patrols), 0, 4)
-	var/new_scavs = clamp(scav_limit - length(scavs), 0, 3)
-	for(var/turf/site AS in shuffle(patrol_sites))
+	for(var/datum/raid_location/location AS in shuffle(locations))
+		reinforce(location)
+
+/// How many of these mobs are on a location.
+/datum/game_mode/extraction/proc/count_on(datum/raid_location/location, list/guards)
+	. = 0
+	for(var/mob/guard AS in guards)
+		if(guard.z == location.z)
+			.++
+
+/datum/game_mode/extraction/proc/reinforce(datum/raid_location/location)
+	location.patrol_limit = min(24, location.patrol_limit + 1)
+	var/remaining = clamp(location.patrol_limit - count_on(location, patrols), 0, 3)
+	var/new_scavs = clamp(scav_limit - count_on(location, scavs), 0, 3)
+	for(var/turf/site AS in shuffle(location.patrol_sites))
 		if(!remaining && !new_scavs)
 			break
 		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 12)
@@ -348,9 +381,10 @@
 		item.desc += " Doubles forward viewing range from 7 to 14 tiles."
 	return item
 
-/// Lands user at a random quiet site with the rest of the team next to them.
+/// Lands user at a random quiet site of their location with the rest of the team next to them.
 /datum/game_mode/extraction/proc/deploy(mob/living/carbon/human/user, list/team = list(user))
-	for(var/turf/site AS in shuffle(drop_sites))
+	var/datum/raid_location/location = chosen_location(user.ckey)
+	for(var/turf/site AS in shuffle(location.drop_sites))
 		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 15)
 			continue
 		var/occupied = FALSE
@@ -366,12 +400,13 @@
 				spots += spot
 		for(var/mob/living/carbon/human/raider AS in team)
 			raider.stop_pulling()
+			SStgui.close_user_uis(raider, GLOB.raid_map)
 			raider.forceMove(raider == user || !length(spots) ? site : pick_n_take(spots))
 			var/datum/extraction_account/account = get_account(raider.ckey)
 			hide_quest_item(raider, account)
 			QDEL_NULL(account.report)
 			account.report = new(raider, src)
-			to_chat(raider, span_boldnotice("Deployed at [get_area(site)]. Check Status for the nearest extraction beacon."))
+			to_chat(raider, span_boldnotice("Deployed at [location.name], [get_area(site)]. Check Status for the nearest extraction beacon."))
 		return
 	for(var/mob/raider AS in team)
 		to_chat(raider, span_warning("No clear landing site. Try again shortly."))
@@ -494,7 +529,7 @@ ADMIN_VERB(extraction_tank, R_FUN, "Spawn tank boss", "Deploy a hostile Banteng 
 	var/datum/game_mode/extraction/raid = SSticker.mode
 	var/turf/site = get_turf(user.mob)
 	if(!istype(raid) || raid.round_finished || !site || !is_ground_level(site.z))
-		to_chat(user, span_warning("Stand on Big Red during Extraction."))
+		to_chat(user, span_warning("Stand on a ground map during Extraction."))
 		return
 	if(!QDELETED(raid.boss))
 		to_chat(user, span_warning("A tank boss is already active."))

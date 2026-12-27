@@ -39,8 +39,9 @@
 	reloading_chat = list("Ща, заряжу!", "Пусто!", "Погоди, перезаряжаюсь!")
 
 /datum/game_mode/extraction
-	/// Дикие on the map. Kept apart from patrols, so they neither count for patrol contracts nor hold back reinforcements.
+	/// Дикие on all locations. Kept apart from patrols, so they neither count for patrol contracts nor hold back reinforcements.
 	var/list/scavs = list()
+	/// For one location.
 	var/scav_limit = 10
 
 /datum/game_mode/extraction/proc/spawn_scav(turf/site)

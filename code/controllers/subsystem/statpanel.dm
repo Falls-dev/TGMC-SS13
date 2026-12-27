@@ -23,7 +23,7 @@ SUBSYSTEM_DEF(statpanels)
 	if (!resumed)
 		num_fires++
 		global_data = list(
-			"Ground Map: [length(SSmapping.configs) ? SSmapping.configs[GROUND_MAP].map_name : "Loading..."]",
+			"Ground Map: [length(SSmapping.configs) ? SSmapping.ground_map_names() : "Loading..."]",
 			"Ship Map: [length(SSmapping.configs) ? SSmapping.configs[SHIP_MAP].map_name : "Loading..."]",
 			"Game Mode: [GLOB.master_mode]",
 			"Round ID: [GLOB.round_id ? GLOB.round_id : "NULL"]",
