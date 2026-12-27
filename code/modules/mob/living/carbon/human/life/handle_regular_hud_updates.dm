@@ -93,6 +93,11 @@
 	if(!hud_used?.healths)
 		return
 
+	if(istype(hud_used.healths, /atom/movable/screen/healths/raid))
+		var/atom/movable/screen/healths/raid/doll = hud_used.healths
+		doll.show_body(src)
+		return
+
 	if(stat == DEAD)
 		hud_used.healths.icon_state = "health7"
 		return

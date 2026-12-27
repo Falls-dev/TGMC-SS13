@@ -7,14 +7,27 @@
 	file["credits"] >> credits
 	file["reputation"] >> reputation
 	file["stash"] >> stash
+	file["secure"] >> secure_items
+	secure_items ||= list() //missing in older saves
+	file["quests_done"] >> quests_done
+	file["quest_active"] >> quest_active
+	file["quest_kills"] >> quest_kills
+	quests_done ||= 0 //missing in older saves
+	quest_kills ||= 0
 
 /datum/extraction_account/proc/save_account()
+	if(secure)
+		secure_items = secure.snapshot()
 	if(!save_path)
 		return
 	var/savefile/file = new(save_path)
 	file["credits"] << credits
 	file["reputation"] << reputation
 	file["stash"] << stash
+	file["secure"] << secure_items
+	file["quests_done"] << quests_done
+	file["quest_active"] << quest_active
+	file["quest_kills"] << quest_kills
 
 /datum/game_mode/extraction
 	var/stash_capacity = 24
@@ -93,7 +106,11 @@
 	if(!is_patrol && (!raider_keys[victim] || raider_keys[victim] == raider_keys[killer]))
 		return
 	var/datum/extraction_account/account = accounts[raider_keys[killer]]
-	if(!account || !advance_contract(account, is_patrol, victim == officer))
+	if(!account)
+		return
+	count_quest_kill(killer, account, victim == officer)
+	account.report?.kills += list(account.report.describe(victim))
+	if(!advance_contract(account, is_patrol, victim == officer))
 		return
 	to_chat(killer, span_boldnotice("Contract: [account.kills]/[account.kill_goal]. [account.kills == account.kill_goal ? "Claim your reward aboard the Petrel." : ""]"))
 
@@ -133,7 +150,7 @@
 
 //record each physical item once, slot and chamber indices refer to its children.
 /datum/game_mode/extraction/proc/stash_entry(obj/item/item, depth = 0)
-	if(QDELETED(item) || depth > 12 || istype(item, /obj/item/grab) || (istype(item, /obj/item/explosive) && item.active))
+	if(QDELETED(item) || depth > 12 || istype(item, /obj/item/grab) || istype(item, /obj/item/raid_quest) || (istype(item, /obj/item/explosive) && item.active))
 		return
 	var/list/children = list()
 	var/list/entry = list("type" = item.type, "name" = item.name, "salvage" = !!salvage[item], "children" = children)
@@ -319,11 +336,12 @@
 /obj/structure/raid_trader/ui_state(mob/user)
 	return GLOB.human_adjacent_state
 
-/obj/structure/raid_trader/proc/available(mob/living/user)
+/// Whether user is a raider who can deal with this character aboard the Petrel.
+/obj/structure/proc/can_use_raid_npc(mob/living/user)
 	return istype(SSticker.mode, /datum/game_mode/extraction) && !SSticker.mode.round_finished && ishuman(user) && user.ckey && istype(user.job, /datum/job/raider) && !user.incapacitated() && !user.buckled && isturf(user.loc) && user.Adjacent(src) && is_mainship_level(user.z)
 
 /obj/structure/raid_trader/ui_interact(mob/user, datum/tgui/ui)
-	if(!available(user))
+	if(!can_use_raid_npc(user))
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -331,7 +349,7 @@
 		ui.open()
 
 /obj/structure/raid_trader/ui_data(mob/living/user)
-	if(!available(user))
+	if(!can_use_raid_npc(user))
 		return list()
 	var/datum/game_mode/extraction/raid = SSticker.mode
 	var/datum/extraction_account/account = raid.get_account(user.ckey)
@@ -374,7 +392,7 @@
 /obj/structure/raid_trader/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	var/mob/living/user = ui.user
-	if(. || !available(user))
+	if(. || !can_use_raid_npc(user))
 		return
 	var/datum/game_mode/extraction/raid = SSticker.mode
 	var/datum/extraction_account/account = raid.get_account(user.ckey)

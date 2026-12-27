@@ -28,6 +28,8 @@
 		var/command = macro_set[key]
 		winset(src, "default-[REF(key)]", "parent=default;name=[key];command=[command]")
 
+	set_raid_macro()
+
 	winset(src, null, "map.focus=true")
 
 	update_special_keybinds()

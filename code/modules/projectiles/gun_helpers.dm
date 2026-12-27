@@ -131,6 +131,63 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 		user.put_in_any_hand_if_possible(new_magazine)
 	reload(new_magazine, user)
 
+///Returns the fullest ammo in the belt that src can be loaded with.
+/obj/item/weapon/gun/proc/find_belt_ammo(obj/item/belt)
+	var/best_rounds = 0
+	//A closed gun that ejects when opened will be empty by the time it is loaded.
+	var/will_be_empty = !rounds || (CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_CLOSED) && CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_TOGGLES_OPEN_EJECTS))
+	for(var/obj/item/ammo in belt?.storage_datum ? belt.contents : null)
+		var/obj/item/ammo_magazine/magazine = isammomagazine(ammo) ? ammo : null
+		var/is_handful = magazine && CHECK_BITFIELD(magazine.magazine_flags, MAGAZINE_HANDFUL)
+		if(!(ammo.type in allowed_ammo_types) && !(is_handful && CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_HANDFULS) && magazine.caliber == caliber))
+			continue
+		if(CHECK_BITFIELD(get_magazine_features_flags(ammo), MAGAZINE_WORN))
+			continue
+		if(magazine && !is_handful && !will_be_empty && CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_HANDFULS) && !CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MULTICLIP))
+			continue
+		var/ammo_rounds = (magazine || islascell(ammo)) ? get_current_rounds(ammo) : 1
+		if(ammo_rounds > best_rounds)
+			best_rounds = ammo_rounds
+			. = ammo
+
+///Reloads src with ammo from the worn belt and nowhere else. Guns loaded by hand are filled round by round.
+/obj/item/weapon/gun/proc/reload_from_belt(mob/living/carbon/human/user)
+	if(user.incapacitated(TRUE) || user.do_actions || HAS_TRAIT(src, TRAIT_GUN_BURST_FIRING))
+		return
+	var/obj/item/ammo = find_belt_ammo(user.belt)
+	if(!ammo)
+		balloon_alert(user, "В поясе нет подходящих патронов")
+		return
+	var/uses_magazine = CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_MAGAZINES) && max_chamber_items <= 1
+	if(uses_magazine)
+		if(length(chamber_items) && get_current_rounds(chamber_items[current_chamber_position]) + (in_chamber ? rounds_per_shot : 0) >= get_current_rounds(ammo))
+			balloon_alert(user, "В поясе нет магазина полнее")
+			return
+	else if(max_chamber_items ? rounds >= max_chamber_items : in_chamber)
+		balloon_alert(user, "Уже заряжено")
+		return
+	if(user.skills.getRating(SKILL_FIREARMS) < SKILL_FIREARMS_DEFAULT)
+		to_chat(user, span_warning("You don't know how to do tactical reloads."))
+		return
+
+	var/opened = CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_CLOSED) && CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_TOGGLES_OPEN)
+	if(opened)
+		unique_gun_open(user)
+		update_ammo_count()
+		update_icon()
+	if(uses_magazine)
+		tactical_reload(ammo, user)
+	else
+		var/round_time = max(0.25 SECONDS, 0.75 SECONDS - user.skills.getRating(SKILL_FIREARMS) * 5)
+		while(max_chamber_items ? rounds < max_chamber_items : !in_chamber)
+			ammo = find_belt_ammo(user.belt)
+			if(!ammo || !do_after(user, round_time, IGNORE_USER_LOC_CHANGE, ammo) || !reload(ammo, user))
+				break
+	if(opened && !CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_CLOSED))
+		unique_gun_close(user)
+		update_ammo_count()
+		update_icon()
+
 //----------------------------------------------------------
 				//						 \\
 				// GENERIC HELPER PROCS  \\

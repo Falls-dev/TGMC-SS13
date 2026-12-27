@@ -67,7 +67,7 @@
 		return
 	raid.crews[player.ckey] = faction
 	if(player.ckey)
-		raid.get_account(player.ckey)
+		raid.give_secure(raider, raid.get_account(player.ckey))
 	raid.protect_raider(raider)
 	raid.track_contract_target(raider, player.ckey)
 	raid.register_tag(raider, player.ckey)

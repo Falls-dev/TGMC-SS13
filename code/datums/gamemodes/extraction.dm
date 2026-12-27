@@ -28,6 +28,8 @@
 		/obj/item/weapon/gun/smg/uzi = 60,
 		/obj/item/clothing/suit/armor/bulletproof = 55,
 		/obj/item/reagent_containers/hypospray/autoinjector/combat = 20,
+		/obj/item/clothing/head/welding/advanced/tagilla = 250,
+		/obj/item/weapon/twohanded/sledgehammer = 80,
 	)
 	var/list/stock = list(
 		/obj/item/weapon/gun/pistol/m1911 = 40,
@@ -110,6 +112,10 @@
 	var/patrol_limit
 	var/wave_interval = 5 MINUTES
 	var/next_wave
+	var/loot_interval = 15 MINUTES
+	var/next_loot
+	/// Turfs where loose salvage appears.
+	var/list/salvage_sites = list()
 	var/obj/vehicle/sealed/armored/multitile/raid_boss/boss
 
 /datum/game_mode/extraction/New()
@@ -139,7 +145,7 @@
 
 /datum/game_mode/extraction/announce()
 	to_chat(world, span_round_header("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
-	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения и высадки обратитесь к интенданту. Вражеские подкрепления прибывают каждые пять минут. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
+	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Для закупки снаряжения и высадки обратитесь к интенданту, за заданиями — к Сойке. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. По колонии бродит Сварщик: не подпускайте его к себе. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
 
 /datum/game_mode/extraction/pre_setup()
 	var/list/spawns = GLOB.spawns_by_job[/datum/job/raider]
@@ -177,27 +183,17 @@
 		drop_sites -= site
 		sites -= site
 
+	convert_furniture()
 	patrol_sites = sites.Copy()
 	patrol_limit = clamp(12 + round(length(GLOB.ready_players) / 3), 12, 30)
 	for(var/i in 1 to min(patrol_limit, length(sites)))
 		spawn_patrol(pick_n_take(sites))
+	spawn_bruiser(pick_n_take(sites))
 	for(var/i in 1 to min(length(sites), 60 + 3 * length(GLOB.ready_players)))
 		var/turf/site = pick_n_take(sites)
-		if(i % 3)
+		if(!(i % 3) || !spawn_container(site))
 			spawn_salvage(site)
-			continue
-		var/obj/structure/closet/crate/cache = new(site)
-		cache.name = "abandoned supply cache"
-		fill_cache(cache)
-
-/datum/game_mode/extraction/proc/fill_cache(obj/structure/closet/crate/cache)
-	// Keep contract items in circulation alongside the larger equipment pool.
-	spawn_salvage(cache)
-	var/count = rand(1, 3)
-	for(var/slot in 1 to count)
-		var/tier = pick(60; 1, 30; 2, 10; 3)
-		var/product = pick(cache_pools[tier])
-		mark_salvage(create_product(product, cache))
+			salvage_sites += site
 
 /datum/game_mode/extraction/proc/spawn_patrol(turf/site)
 	var/special = QDELETED(officer) || officer.stat == DEAD
@@ -214,7 +210,13 @@
 	. = ..()
 	if(isnull(next_wave))
 		next_wave = SSticker.round_start_time + wave_interval
-	if(round_finished || world.time < next_wave)
+		next_loot = SSticker.round_start_time + loot_interval
+	if(round_finished)
+		return
+	if(world.time >= next_loot)
+		next_loot = world.time + loot_interval
+		refresh_loot()
+	if(world.time < next_wave)
 		return
 	next_wave = world.time + wave_interval
 	reinforce_patrols()
@@ -347,6 +349,10 @@
 			continue
 		user.stop_pulling()
 		user.forceMove(site)
+		var/datum/extraction_account/account = get_account(user.ckey)
+		hide_quest_item(user, account)
+		QDEL_NULL(account.report)
+		account.report = new(user, src)
 		to_chat(user, span_boldnotice("Deployed at [get_area(site)]. Check Status for the nearest extraction beacon."))
 		return
 	to_chat(user, span_warning("No clear landing site. Try again shortly."))
@@ -364,6 +370,9 @@
 	items += "[combat_objective(account)] ([account.kills]/[account.kill_goal])"
 	var/obj/item/recovery = account.recovery
 	items += "Recover: [initial(recovery.name)]"
+	var/quest = quest_status(source, account)
+	if(quest)
+		items += quest
 	var/atom/destination = nearest(source, is_ground_level(source.z) ? beacons : traders)
 	if(destination)
 		items += "[destination.name]: [get_dist(source, destination)] tiles [dir2text(get_dir(source, destination))] ([get_area(destination)])"
@@ -440,6 +449,7 @@
 	raid.protect_raider(user)
 	var/datum/extraction_account/account = raid.get_account(user.ckey)
 	account.extractions++
+	QDEL_NULL(account.report)
 	account.save_account()
 	to_chat(user, span_boldnotice("Extraction complete. Hold salvage in your other hand and click the quartermaster to sell it."))
 

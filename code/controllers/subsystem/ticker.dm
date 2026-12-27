@@ -80,6 +80,8 @@ SUBSYSTEM_DEF(ticker)
 				You can now set up your character and select READY to join roundstart.<br>The game will start in [round(time_left / 10) || CONFIG_GET(number/lobby_countdown)] seconds."\
 			))
 			current_state = GAME_STATE_PREGAME
+			for(var/mob/new_player/lobby_player AS in GLOB.new_player_list)
+				lobby_player.open_raid_menu()
 			to_chat(world, SSpersistence.seasons_info_message())
 			fire()
 
@@ -276,8 +278,6 @@ SUBSYSTEM_DEF(ticker)
 	var/mode = trim(file2text("data/mode.txt"))
 	if(mode)
 		GLOB.master_mode = mode
-	else
-		GLOB.master_mode = "Extended"
 	log_game("Saved mode is '[GLOB.master_mode]'")
 
 

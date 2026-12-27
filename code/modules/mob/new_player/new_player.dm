@@ -38,40 +38,6 @@
 	return ..()
 
 
-/mob/new_player/proc/check_playerpolls()
-	var/output
-	if (SSdbcore.Connect())
-		var/isadmin = FALSE
-		if(client?.holder)
-			isadmin = TRUE
-		var/datum/db_query/query_get_new_polls = SSdbcore.NewQuery({"
-			SELECT id FROM [format_table_name("poll_question")]
-			WHERE (adminonly = 0 OR :isadmin = 1)
-			AND Now() BETWEEN starttime AND endtime
-			AND deleted = 0
-			AND id NOT IN (
-				SELECT pollid FROM [format_table_name("poll_vote")]
-				WHERE ckey = :ckey
-				AND deleted = 0
-			)
-			AND id NOT IN (
-				SELECT pollid FROM [format_table_name("poll_textreply")]
-				WHERE ckey = :ckey
-				AND deleted = 0
-			)
-		"}, list("isadmin" = isadmin, "ckey" = ckey))
-		if(!query_get_new_polls.Execute())
-			qdel(query_get_new_polls)
-			return
-		if(query_get_new_polls.NextRow())
-			output = TRUE
-		else
-			output = FALSE
-		qdel(query_get_new_polls)
-		if(QDELETED(src))
-			return null
-		return output
-
 /mob/new_player/get_status_tab_items()
 	. = ..()
 
@@ -182,6 +148,10 @@
 	return "\nYou will have to wait at least [SSticker.mode?.respawn_time * 0.1 / 60] minutes before being able to respawn as a marine!"
 
 /mob/new_player/proc/late_choices()
+	if(GLOB.raid_menu.is_extraction())
+		raid_selecting = TRUE
+		open_raid_menu()
+		return
 	GLOB.latejoin_menu.ui_interact(src)
 
 

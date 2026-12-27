@@ -1,0 +1,110 @@
+.RaidSafe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 10px;
+  color: #dcdac8;
+
+  p {
+    margin: 0;
+    min-height: 2.6em;
+    font-size: 1.15em;
+  }
+
+  small {
+    color: #a3a193;
+    font-size: 1em;
+  }
+
+  svg {
+    width: 270px;
+    height: 270px;
+    margin: 0 auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  line {
+    stroke: #dcdac8;
+    stroke-width: 1;
+  }
+
+  text {
+    fill: #dcdac8;
+    font-size: 13px;
+  }
+}
+
+.RaidSafe__top,
+.RaidSafe__number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.RaidSafe__number {
+  justify-content: center;
+  gap: 4px;
+
+  .Button {
+    margin: 0;
+  }
+
+  strong {
+    width: 2.5em;
+    font-size: 1.8em;
+    text-align: center;
+  }
+}
+
+.RaidSafe__rim {
+  fill: #262825;
+  stroke: #4a4a42;
+  stroke-width: 2;
+}
+
+.RaidSafe__face {
+  fill: #121312;
+}
+
+.RaidSafe__mark {
+  fill: #c8503c;
+}
+
+.RaidSafe__pointer {
+  fill: #dcdac8;
+}
+
+.RaidSafe__handle {
+  fill: #77786c;
+  transition: transform 0.4s ease-out;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.RaidSafe__tried {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  button {
+    padding: 2px 8px;
+    border: 0;
+    background: #262825;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: #3a3d37;
+    }
+  }
+}

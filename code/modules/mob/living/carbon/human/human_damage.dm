@@ -19,6 +19,8 @@
 	health = maxHealth - oxy_l - tox_l - clone_l - total_burn - total_brute
 
 	update_stat()
+	if(istype(hud_used?.healths, /atom/movable/screen/healths/raid)) //shows hits right away
+		handle_healths_hud_updates()
 	med_pain_set_perceived_health()
 	med_hud_set_health()
 	med_hud_set_status()

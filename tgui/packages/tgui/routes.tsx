@@ -56,6 +56,10 @@ export function getRoutedComponent() {
   const { suspended, config } = useBackend();
   const { kitchenSink = false } = useDebug();
 
+  // Embedded in the map, a Window would shrink and move it.
+  if (Byond.windowId === 'raid_menu' && (suspended || config?.refreshing)) {
+    return () => null;
+  }
   if (suspended) {
     return SuspendedWindow;
   }

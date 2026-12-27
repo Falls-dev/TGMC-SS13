@@ -6,6 +6,9 @@ GLOBAL_LIST_EMPTY(escape_menus)
 	set waitfor = FALSE
 	sleep(3 SECONDS)
 	escape_menu = new(src)
+	var/mob/new_player/lobby_player = mob
+	if(istype(lobby_player))
+		lobby_player.open_raid_menu()
 
 /datum/escape_menu
 	var/client/client

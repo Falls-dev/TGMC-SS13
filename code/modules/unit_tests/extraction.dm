@@ -4,18 +4,140 @@
 		var/list/pool = raid.cache_pools[raid.product_tier(product)]
 		TEST_ASSERT(product in pool, "Missing cache product: [product]")
 		TEST_ASSERT(raid.loot_values[product] > 0 && raid.loot_rarity[product], "Missing salvage data: [product]")
-	var/obj/structure/closet/crate/cache = allocate(/obj/structure/closet/crate)
-	raid.fill_cache(cache)
-	var/count = 0
-	var/equipment = 0
-	for(var/obj/item/item in cache)
-		if(!raid.salvage[item])
-			continue
-		count++
-		if(raid.stock[item.type])
-			equipment++
-	TEST_ASSERT(count >= 2 && count <= 4, "Expected two to four salvage items.")
-	TEST_ASSERT(equipment >= 1, "Each cache needs equipment.")
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	for(var/container_type in typesof(/obj/structure/raid_container))
+		var/obj/structure/raid_container/container = allocate(container_type)
+		TEST_ASSERT(!length(container.contents), "[container_type] must stay empty until it is searched.")
+		container.salvage_chance = 100
+		container.fill(raid)
+		TEST_ASSERT(length(container.contents) > container.min_products && length(container.contents) <= container.max_products + 1, "Wrong amount of loot in [container_type].")
+		var/obj/item/loot = container.contents[1]
+		for(var/obj/item/item in container)
+			TEST_ASSERT(raid.salvage[item], "[item] from [container_type] cannot be sold.")
+		TEST_ASSERT(!GLOB.raid_inventory.find_item(raider, REF(loot)), "Loot must not be reachable before the container is opened.")
+		raider.active_storage = container.storage_datum
+		raider.forceMove(get_turf(container))
+		TEST_ASSERT(!GLOB.raid_inventory.find_item(raider, REF(loot)), "Hidden loot must not be reachable.")
+		var/list/shown = GLOB.raid_inventory.storage_data(container.storage_datum, raider)
+		TEST_ASSERT(!length(shown["items"]) && shown["unseen"] == length(container.contents), "Hidden loot must not be sent to the client.")
+		container.search_time = 1
+		container.identify_items(raider)
+		TEST_ASSERT(!length(container.unseen) && !length(container.searchers), "Every item must be identified in time.")
+		TEST_ASSERT_EQUAL(GLOB.raid_inventory.find_item(raider, REF(loot)), loot, "An opened container must give its loot.")
+		raider.active_storage = null
+		qdel(container)
+
+/datum/unit_test/extraction_safe/Run()
+	var/obj/structure/raid_container/safe/safe = allocate(/obj/structure/raid_container/safe)
+	safe.combination = list(98, 40, 7)
+	TEST_ASSERT(!safe.turn_handle(null, "98") && safe.tries_left == 8, "Only numbers are accepted.")
+	safe.turn_handle(null, 28)
+	TEST_ASSERT(safe.marks[1]["turn"] == 40 && safe.tries_left == 7, "The handle must show the distance around the dial.")
+	TEST_ASSERT(!safe.turn_handle(null, 98), "The handle needs time between tries.")
+	safe.handle_cooldown = 0
+	safe.turn_handle(null, 1)
+	TEST_ASSERT(safe.solved == 1 && !length(safe.marks) && safe.tries_left == 7, "A near hit across zero sets the wheel for free.")
+	for(var/i in 1 to 7)
+		safe.handle_cooldown = 0
+		safe.turn_handle(null, 90)
+	TEST_ASSERT(!safe.tries_left && !safe.turn_handle(null, 40), "The lock must jam after the last try.")
+
+	//Follow the hints from every starting distance.
+	for(var/answer in 0 to 99)
+		safe.reset_lock()
+		safe.combination[1] = answer
+		safe.handle_cooldown = 0
+		safe.turn_handle(null, 0)
+		if(!safe.solved)
+			var/distance = (100 - safe.marks[1]["turn"]) / 2
+			for(var/guess in list(distance, 100 - distance))
+				if(!safe.solved)
+					safe.handle_cooldown = 0
+					safe.turn_handle(null, guess % 100)
+		TEST_ASSERT_EQUAL(safe.solved, 1, "Three tries must be enough for [answer].")
+
+	var/datum/game_mode/old_mode = SSticker.mode
+	SSticker.mode = allocate(/datum/game_mode/extraction)
+	safe.reset_lock()
+	for(var/number in safe.combination)
+		safe.handle_cooldown = 0
+		safe.turn_handle(null, number)
+	SSticker.mode = old_mode
+	TEST_ASSERT(safe.searched && length(safe.unseen) >= 3, "The last wheel opens the safe.")
+	TEST_ASSERT(locate(/obj/item/disk/colony_records) in safe, "Every safe holds colony records.")
+	safe.restock()
+	TEST_ASSERT(!safe.searched && !safe.solved && safe.icon_state == "safe", "A loot refresh locks the safe again.")
+
+/datum/unit_test/extraction_bruiser/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/mob/living/carbon/human/boss = raid.spawn_bruiser(run_loc_floor_bottom_left)
+	allocated += boss
+	TEST_ASSERT(istype(boss.head, /obj/item/clothing/head/welding/advanced/tagilla) && raid.salvage[boss.head], "The boss wears a mask worth selling.")
+	var/obj/item/weapon/twohanded/sledgehammer/hammer = locate() in boss
+	TEST_ASSERT(hammer && raid.salvage[hammer], "The boss carries a hammer worth selling.")
+	TEST_ASSERT_EQUAL(length(boss.back.contents), 3, "The boss carries loot.")
+	TEST_ASSERT(boss in raid.patrols, "Killing the boss counts for contracts.")
+	boss.Paralyze(5 SECONDS)
+	TEST_ASSERT(!boss.incapacitated(), "The boss cannot be stunned.")
+	boss.apply_damage(100, BRUTE, BODY_ZONE_CHEST, updating_health = TRUE)
+	TEST_ASSERT_EQUAL(boss.health, 80, "The boss shrugs off most damage.")
+	for(var/i in 1 to 8)
+		boss.apply_damage(100, BRUTE, BODY_ZONE_CHEST, updating_health = TRUE)
+	TEST_ASSERT_EQUAL(boss.stat, DEAD, "The boss dies instead of falling into crit.")
+
+/datum/unit_test/extraction_health/Run()
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	var/atom/movable/screen/healths/raid/doll = allocate(/atom/movable/screen/healths/raid)
+	var/list/states = icon_states(doll.icon)
+	doll.show_body(raider)
+	var/healthy = doll.shown
+	var/list/parts = doll.part_states(raider)
+	for(var/part in parts + list("bleed", "internal", "fracture", "pain", "poison"))
+		TEST_ASSERT(part in states, "Missing doll sprite [part].")
+	TEST_ASSERT_EQUAL(length(parts), 7, "Hands and feet must join their arm or leg.")
+	TEST_ASSERT(!length(doll.ailments(raider)), "A healthy body has no ailments.")
+	var/datum/limb/hand = raider.get_limb("l_hand")
+	hand.brute_dam = 10
+	hand.add_limb_flags(LIMB_BLEEDING|LIMB_BROKEN)
+	raider.update_health()
+	parts = doll.part_states(raider)
+	TEST_ASSERT(parts["l_arm"] < 1 && parts["l_arm"] > 0 && parts["r_arm"] == 1, "A hurt hand must colour only its arm.")
+	var/list/icons = doll.ailments(raider)
+	TEST_ASSERT(("bleed" in icons) && ("fracture" in icons) && length(icons) == 2, "Show bleeding and the fracture.")
+	doll.show_body(raider)
+	TEST_ASSERT(doll.shown != healthy && findtext(doll.maptext, "90%"), "Injuries must redraw the doll.")
+	hand.limb_status |= LIMB_DESTROYED
+	TEST_ASSERT_EQUAL(doll.part_states(raider)["l_arm"], -1, "A lost hand must blacken its arm.")
+
+/datum/unit_test/extraction_loot_refresh/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/obj/structure/raid_container/ammo/container = allocate(/obj/structure/raid_container/ammo)
+	container.fill(raid)
+	var/obj/item/old_loot = container.contents[1]
+	var/obj/item/raid_quest/papers/papers = new(container)
+	var/turf/site = get_step(run_loc_floor_bottom_left, EAST)
+	raid.salvage_sites = list(site)
+	raid.next_wave = INFINITY
+	raid.next_loot = world.time + 1 MINUTES
+	raid.process()
+	TEST_ASSERT(!(locate(/obj/item) in site), "Loot must not refresh early.")
+	raid.next_loot = world.time
+	raid.process()
+	TEST_ASSERT(container.searched && !QDELETED(old_loot), "A container with a quest item must stay as it is.")
+	TEST_ASSERT_EQUAL(raid.next_loot, world.time + 15 MINUTES, "Schedule the next refresh.")
+	var/obj/item/loose = locate() in site
+	TEST_ASSERT(raid.salvage[loose], "Loose salvage must return.")
+	qdel(papers)
+	raid.refresh_loot()
+	TEST_ASSERT(QDELETED(old_loot) && !length(container.contents) && !length(container.unseen), "Old loot must be removed.")
+	TEST_ASSERT(!container.searched && container.icon_state == "closed_ammo", "The container must close again.")
+	var/loose_items = 0
+	for(var/obj/item/item in site)
+		loose_items++
+	TEST_ASSERT_EQUAL(loose_items, 1, "Loose salvage must not pile up.")
+	container.fill(raid)
+	TEST_ASSERT(length(container.contents) && length(container.unseen) == length(container.contents), "New loot must be hidden again.")
+	qdel(loose)
 
 /datum/unit_test/extraction_trade/Run()
 	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
@@ -132,3 +254,247 @@
 		TEST_ASSERT(!raid.claim_combat(restored), "Five eliminations are required.")
 		raid.advance_contract(restored, i % 2, FALSE)
 	TEST_ASSERT(raid.claim_combat(restored), "Both rival players and patrols count.")
+
+/datum/unit_test/extraction_quests/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/thief = allocate(/mob/living/carbon/human)
+	var/datum/extraction_account/account = raid.get_account("raider")
+	var/save_path = "data/raid_quest_test_[world.realtime].sav"
+	account.load_account(save_path)
+	for(var/datum/raid_quest/quest AS in GLOB.raid_quests)
+		TEST_ASSERT(quest.name && quest.text && (quest.item || quest.kills), "[quest.type] needs a name, a text and a goal.")
+		TEST_ASSERT(!quest.item || quest.container, "[quest.type] must hide its item somewhere.")
+		var/credits = account.credits
+		var/obj/structure/raid_container/container = allocate(quest.container || /obj/structure/raid_container)
+		account.quest_site = null
+		TEST_ASSERT(!raid.complete_quest(raider, account), "A quest must be accepted first.")
+		raid.count_quest_kill(raider, account, TRUE)
+		TEST_ASSERT_EQUAL(account.quest_kills, 0, "Only accepted quests count eliminations.")
+		TEST_ASSERT(raid.accept_quest(account) && !raid.accept_quest(account), "Accept a quest once.")
+		if(quest.captain)
+			raid.count_quest_kill(raider, account, FALSE)
+			TEST_ASSERT_EQUAL(account.quest_kills, 0, "Only captains count.")
+		for(var/i in 1 to quest.kills + 1)
+			raid.count_quest_kill(raider, account, TRUE)
+		TEST_ASSERT_EQUAL(account.quest_kills, quest.kills, "Eliminations stop at the goal.")
+		if(quest.item)
+			TEST_ASSERT(!raid.complete_quest(raider, account), "The quest item is required.")
+			account.quest_site = container
+			raid.find_quest_item(container, raid.get_account("other"))
+			TEST_ASSERT(!length(container.contents), "Other players must not find the item.")
+			raid.find_quest_item(container, account)
+			raid.find_quest_item(container, account)
+			TEST_ASSERT_EQUAL(length(container.contents), 1, "The item must be found once.")
+			var/obj/item/loot = account.quest_item
+			TEST_ASSERT(istype(loot, quest.item) && (loot in container.unseen), "The item must be searched for like other loot.")
+			TEST_ASSERT(!raid.stash_entry(loot) && !raid.offer_price(raider, loot), "Quest items cannot be stashed or sold.")
+			thief.put_in_hands(loot)
+			TEST_ASSERT(!raid.complete_quest(raider, account), "The item must be brought in person.")
+			thief.dropItemToGround(loot)
+			raider.put_in_hands(loot)
+			raid.hide_quest_item(raider, account)
+			TEST_ASSERT(!account.quest_site && account.quest_item == loot, "A carried item must not be hidden again.")
+		TEST_ASSERT(raid.complete_quest(raider, account), "Complete [quest.name].")
+		TEST_ASSERT(!account.quest_item && !raid.complete_quest(raider, account), "A quest pays once and takes its item.")
+		TEST_ASSERT_EQUAL(account.credits, credits + quest.credits, "Pay the listed reward.")
+		var/turf/spot = raider.loc
+		for(var/reward in quest.rewards)
+			var/obj/item/given = locate(reward) in spot.GetAllContents()
+			TEST_ASSERT(given, "Missing reward [reward].")
+			qdel(given)
+		raider.drop_all_held_items()
+	TEST_ASSERT(!account.current_quest() && !raid.accept_quest(account), "No quests may be left.")
+	var/datum/extraction_account/restored = allocate(/datum/extraction_account)
+	restored.load_account(save_path)
+	restored.save_path = null
+	account.save_path = null
+	fdel(save_path)
+	TEST_ASSERT_EQUAL(restored.quests_done, length(GLOB.raid_quests), "Save quest progress.")
+
+/datum/unit_test/extraction_menu_choice/Run()
+	var/mob/new_player/player = allocate(/mob/new_player)
+	var/datum/job/jackal = SSjob.GetJobType(/datum/job/raider/jackal)
+	var/old_total = jackal.total_positions
+	jackal.total_positions = -1
+	player.raid_job = jackal.type
+	SSjob.unassigned = list(player)
+	SSjob.assign_players_to_occupations(JOBS_PRIORITY_HIGH, list())
+	TEST_ASSERT_EQUAL(player.assigned_role, jackal, "The crew picked in the raid menu must be assigned at round start.")
+	TEST_ASSERT(!length(SSjob.unassigned), "An assigned raider must leave the unassigned list.")
+	jackal.free_job_positions(1)
+	jackal.total_positions = old_total
+
+/datum/unit_test/extraction_inventory/Run()
+	var/datum/raid_inventory/inventory = GLOB.raid_inventory
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	var/obj/item/storage/backpack/pack = allocate(/obj/item/storage/backpack)
+	var/obj/item/tool/wrench/wrench = allocate(/obj/item/tool/wrench)
+	inventory.move_item(raider, REF(pack), "back")
+	TEST_ASSERT_EQUAL(raider.back, pack, "Equip from the ground.")
+	inventory.move_item(raider, REF(wrench), REF(pack.storage_datum))
+	TEST_ASSERT_EQUAL(wrench.loc, pack, "Store from the ground.")
+	TEST_ASSERT(length(inventory.ui_data(raider)["containers"]["back"]["items"]) == 1, "Show worn container contents.")
+	inventory.move_item(raider, REF(wrench), "l_hand")
+	TEST_ASSERT_EQUAL(raider.l_hand, wrench, "Take from a container into the left hand.")
+	inventory.move_item(raider, REF(wrench), "r_hand")
+	TEST_ASSERT(raider.r_hand == wrench && !raider.l_hand, "Swap hands without duplicating the item.")
+	inventory.move_item(raider, REF(wrench), "head")
+	TEST_ASSERT_EQUAL(raider.r_hand, wrench, "A slot that does not fit keeps the item in place.")
+	inventory.move_item(raider, REF(wrench), "back")
+	TEST_ASSERT_EQUAL(wrench.loc, pack, "Dropping on a worn container stores the item.")
+	inventory.move_item(raider, REF(pack), REF(pack.storage_datum))
+	TEST_ASSERT_EQUAL(raider.back, pack, "A container cannot go into itself.")
+	inventory.move_item(raider, REF(wrench), "ground")
+	TEST_ASSERT(isturf(wrench.loc), "Drop from a container.")
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	inventory.move_item(other, REF(pack), "l_hand")
+	TEST_ASSERT_EQUAL(raider.back, pack, "Items worn by others are out of reach.")
+	wrench.forceMove(get_step(get_step(raider, NORTHEAST), NORTHEAST))
+	inventory.move_item(raider, REF(wrench), "l_hand")
+	TEST_ASSERT(!raider.l_hand, "Items out of reach cannot be taken.")
+
+/datum/unit_test/extraction_quick_slots/Run()
+	var/datum/raid_inventory/inventory = GLOB.raid_inventory
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	var/obj/item/storage/backpack/satchel/pack = allocate(/obj/item/storage/backpack/satchel) //no access delay
+	raider.equip_to_slot_if_possible(pack, SLOT_BACK)
+	var/obj/item/tool/wrench/wrench = allocate(/obj/item/tool/wrench)
+	TEST_ASSERT(!inventory.use_quick_slot(raider, 1), "An empty slot must leave the key to its other binds.")
+	inventory.bind_quick_slot(raider, REF(wrench), 1)
+	TEST_ASSERT(!inventory.quick_item(raider, 1), "Items on the ground cannot be bound.")
+	inventory.move_item(raider, REF(wrench), "back")
+	inventory.bind_quick_slot(raider, REF(wrench), 1)
+	inventory.bind_quick_slot(raider, REF(wrench), 2)
+	TEST_ASSERT(!inventory.quick_item(raider, 1) && inventory.quick_item(raider, 2) == wrench, "An item has one slot.")
+	inventory.bind_quick_slot(raider, REF(wrench), 99)
+	inventory.bind_quick_slot(raider, REF(wrench), 2)
+	TEST_ASSERT(!inventory.quick_item(raider, 2), "Binding the same item again frees the slot.")
+	inventory.bind_quick_slot(raider, REF(wrench), 2)
+	raider.next_move = 0
+	TEST_ASSERT(inventory.use_quick_slot(raider, 2), "A filled slot takes the key over.")
+	sleep(1 SECONDS)
+	TEST_ASSERT_EQUAL(raider.get_active_held_item(), wrench, "Take the bound item in hand.")
+	TEST_ASSERT_EQUAL(inventory.quick_item(raider, 2), wrench, "The item stays bound while it is carried.")
+	raider.dropItemToGround(wrench)
+	sleep(2)
+	TEST_ASSERT(!raider.quick_slots[2], "Dropping the item frees its slot.")
+	var/obj/item/reagent_containers/hypospray/autoinjector/tricordrazine/injector = allocate(/obj/item/reagent_containers/hypospray/autoinjector/tricordrazine)
+	raider.next_move = 0
+	inventory.move_item(raider, REF(injector), "back")
+	inventory.bind_quick_slot(raider, REF(injector), 7)
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 7)
+	sleep(2 SECONDS)
+	TEST_ASSERT_EQUAL(injector.reagents.total_volume, 30, "Medicine is used with one press.")
+	TEST_ASSERT(injector.loc == pack && inventory.quick_item(raider, 7) == injector, "Medicine goes back and stays bound.")
+	injector.reagents.remove_all(15)
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 7)
+	sleep(2 SECONDS)
+	TEST_ASSERT(!raider.quick_slots[7], "Spent medicine frees its slot.")
+	var/obj/item/stack/medical/heal_pack/gauze/gauze = allocate(/obj/item/stack/medical/heal_pack/gauze)
+	raider.next_move = 0
+	inventory.move_item(raider, REF(gauze), "back")
+	inventory.bind_quick_slot(raider, REF(gauze), 1)
+	raider.get_limb(raider.zone_selected).brute_dam = 20
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 1)
+	sleep(5 SECONDS)
+	TEST_ASSERT_EQUAL(gauze.amount, 39, "Gauze treats the wound.")
+	TEST_ASSERT(gauze.loc == pack && inventory.quick_item(raider, 1) == gauze, "Gauze goes back and stays bound.")
+
+/datum/unit_test/extraction_death/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/datum/extraction_account/account = new
+	var/turf/site = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	raid.give_secure(raider, account)
+	var/datum/raid_inventory/inventory = GLOB.raid_inventory
+	var/obj/item/storage/raid_secure/secure = account.secure
+	var/obj/item/binoculars/binoculars = new(site)
+	var/obj/item/cell/high/cell = new(site)
+	var/obj/item/storage/pouch/pouch = new(site)
+	inventory.move_item(raider, REF(cell), REF(secure.storage_datum))
+	TEST_ASSERT_EQUAL(cell.loc, secure, "Store in the secure container.")
+	inventory.move_item(raider, REF(pouch), REF(secure.storage_datum))
+	TEST_ASSERT(pouch.loc != secure, "Containers do not fit into the secure container.")
+	raider.put_in_hands(binoculars)
+	account.report = new(raider, raid)
+	raider.death()
+	TEST_ASSERT(isnull(secure.loc) && cell.loc == secure, "The secure container leaves the body with its contents.")
+	var/list/result = account.report.result
+	TEST_ASSERT(length(result["kept"]) == 1 && result["value"] >= 25, "Report kept items and the value of what the raider held.")
+	raider.set_stat(CONSCIOUS)
+	TEST_ASSERT_EQUAL(secure.loc, raider, "Revival returns the secure container.")
+	raider.death()
+	var/mob/living/carbon/human/next = allocate(/mob/living/carbon/human)
+	raid.give_secure(next, account)
+	raider.set_stat(CONSCIOUS)
+	TEST_ASSERT(secure.loc == next && account.secure == secure, "The container follows the player, not the old body.")
+	account.save_account()
+	TEST_ASSERT_EQUAL(length(account.secure_items), 1, "Snapshot the contents.")
+	qdel(next)
+	TEST_ASSERT(!QDELETED(secure) && !QDELETED(cell), "Deleting the body keeps the container.")
+	qdel(secure)
+	raid.give_secure(raider, account)
+	TEST_ASSERT(account.secure != secure && (locate(/obj/item/cell/high) in account.secure), "Restore the contents from a save.")
+	qdel(account.secure)
+	qdel(account.report)
+	qdel(binoculars)
+	qdel(pouch)
+
+/datum/unit_test/belt_reload/Run()
+	var/mob/living/carbon/human/shooter = allocate(/mob/living/carbon/human)
+	shooter.set_skills(shooter.skills.setRating(firearms = SKILL_FIREARMS_DEFAULT))
+	shooter.equip_to_slot_if_possible(allocate(/obj/item/clothing/under/marine), SLOT_W_UNIFORM)
+	var/obj/item/storage/backpack/pack = allocate(/obj/item/storage/backpack)
+	shooter.equip_to_slot_if_possible(pack, SLOT_BACK)
+	var/obj/item/storage/belt/marine/belt = allocate(/obj/item/storage/belt/marine)
+	TEST_ASSERT(shooter.equip_to_slot_if_possible(belt, SLOT_BELT), "Wear the belt.")
+
+	var/obj/item/weapon/gun/rifle/ar12/rifle = allocate(/obj/item/weapon/gun/rifle/ar12)
+	shooter.put_in_active_hand(rifle)
+	rifle.unload(shooter)
+	shooter.drop_all_held_items()
+	shooter.put_in_active_hand(rifle)
+	pack.storage_datum.handle_item_insertion(allocate(/obj/item/ammo_magazine/rifle/ar12))
+	rifle.reload_from_belt(shooter)
+	TEST_ASSERT(!length(rifle.chamber_items), "Only the belt may supply ammo.")
+	var/obj/item/ammo_magazine/rifle/ar12/partial = allocate(/obj/item/ammo_magazine/rifle/ar12)
+	partial.current_rounds = 5
+	var/obj/item/ammo_magazine/rifle/ar12/full = allocate(/obj/item/ammo_magazine/rifle/ar12)
+	belt.storage_datum.handle_item_insertion(partial)
+	belt.storage_datum.handle_item_insertion(full)
+	rifle.reload_from_belt(shooter)
+	TEST_ASSERT_EQUAL(rifle.chamber_items[1], full, "Load the fullest magazine from the belt.")
+	rifle.reload_from_belt(shooter)
+	TEST_ASSERT(rifle.chamber_items[1] == full && partial.loc == belt, "Keep a magazine that is fuller than the belt has.")
+	belt.storage_datum.remove_from_storage(partial, shooter.loc)
+	shooter.drop_all_held_items()
+
+	var/obj/item/weapon/gun/shotgun/pump/t35/shotgun = allocate(/obj/item/weapon/gun/shotgun/pump/t35)
+	shooter.put_in_active_hand(shotgun)
+	shotgun.unload(shooter)
+	shotgun.unload(shooter)
+	shotgun.unload(shooter)
+	shooter.drop_all_held_items()
+	shooter.put_in_active_hand(shotgun)
+	var/before = shotgun.rounds
+	var/obj/item/ammo_magazine/handful/buckshot/shells = allocate(/obj/item/ammo_magazine/handful/buckshot)
+	shells.current_rounds = 2
+	belt.storage_datum.handle_item_insertion(shells)
+	shotgun.reload_from_belt(shooter)
+	TEST_ASSERT_EQUAL(shotgun.rounds, before + 2, "Load every shell the belt has.")
+	TEST_ASSERT(!length(belt.contents), "Used shells leave the belt.")
+	shooter.drop_all_held_items()
+
+	var/obj/item/weapon/gun/revolver/standard_revolver/revolver = allocate(/obj/item/weapon/gun/revolver/standard_revolver)
+	shooter.put_in_active_hand(revolver)
+	revolver.unique_action(shooter)
+	revolver.unique_action(shooter)
+	TEST_ASSERT_EQUAL(revolver.rounds, 0, "Opening the revolver ejects its rounds.")
+	belt.storage_datum.handle_item_insertion(allocate(/obj/item/ammo_magazine/revolver/standard_revolver))
+	revolver.reload_from_belt(shooter)
+	TEST_ASSERT_EQUAL(revolver.rounds, revolver.max_chamber_items, "Fill the revolver with a speedloader.")
+	TEST_ASSERT(CHECK_BITFIELD(revolver.reciever_flags, AMMO_RECIEVER_CLOSED), "Close the revolver again.")

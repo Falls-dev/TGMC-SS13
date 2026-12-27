@@ -10,6 +10,7 @@
 "j" = (/obj/structure/bed,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
 "k" = (/obj/effect/turf_decal/warning_stripes/thin,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
 "l" = (/obj/structure/closet/crate,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"m" = (/obj/structure/raid_fixer,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
 
 (1,1,1) = {"
 aaaaaabbbbbbbbbaaaaaa
@@ -22,6 +23,6 @@ bjcececbcccccbdcfdfjb
 bjcececbcccccbdcfdfjb
 bbcccccccccccccccccbb
 abbciicckkkkkcciicbba
-aabbbclccccccclcbbbaa
+aabbbclcccmccclcbbbaa
 aaaabbbbbbbbbbbbbaaaa
 "}

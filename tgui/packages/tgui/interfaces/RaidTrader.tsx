@@ -107,8 +107,9 @@ export function RaidTrader() {
             'Hold an item in your inactive hand to sell or store it.'}
           {!!data.held && !data.canStore && (
             <Box color="label">
-              Check for armed explosives, occupants or externally connected
-              ammunition. Filled bags and modified weapons are supported.
+              Quest items cannot be stored. Check for armed explosives,
+              occupants or externally connected ammunition. Filled bags and
+              modified weapons are supported.
             </Box>
           )}
         </Section>

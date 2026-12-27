@@ -63,6 +63,8 @@
 			//we ensure that they are capitalised also by DM so they match.
 			_key = capitalize(_key)
 			full_key = "[AltMod][CtrlMod][ShiftMod][_key]"
+	if(use_quick_slot(prefs.key_bindings[full_key])) //a filled quick slot takes the key over
+		return
 	var/keycount = 0
 	for(var/kb_name in prefs.key_bindings[full_key])
 		keycount++

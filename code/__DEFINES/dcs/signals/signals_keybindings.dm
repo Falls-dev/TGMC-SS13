@@ -79,6 +79,8 @@
 #define COMSIG_KB_MUZZLEATTACHMENT "keybinding_muzzleattachment"
 #define COMSIG_KB_UNDERRAILATTACHMENT "keybinding_underrailattachment"
 #define COMSIG_KB_UNLOADGUN "keybinding_unloadgun"
+#define COMSIG_KB_RELOAD_FROM_BELT "keybinding_reload_from_belt"
+#define COMSIG_KB_QUICK_SLOT "keybinding_quick_slot"
 #define COMSIG_KB_AIMMODE "keybinding_aimmode"
 #define COMSIG_KB_FIREMODE "keybind_firemode"
 #define COMSIG_KB_AUTOEJECT "keybind_autoeject"

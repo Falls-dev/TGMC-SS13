@@ -34,6 +34,11 @@
 /datum/keybinding/carbon/toggle_throw_mode/down(client/user)
 	if(!iscarbon(user.mob))
 		return FALSE
+	if(ishuman(user.mob) && isgun(user.mob.get_active_held_item()))
+		for(var/key in user.keys_held) //a key that also reloads does not throw the gun
+			var/list/binds = user.prefs.key_bindings[key]
+			if((name in binds) && ("reload_from_belt" in binds))
+				return FALSE
 	. = ..()
 	if(.)
 		return

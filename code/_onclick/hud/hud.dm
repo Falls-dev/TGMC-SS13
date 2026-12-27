@@ -14,6 +14,8 @@
 	var/hud_shown = TRUE
 	///the inventory
 	var/inventory_shown = TRUE
+	///Whether worn items are drawn on the HUD at all. FALSE in Extraction, where the raid inventory shows them.
+	var/gear_shown = TRUE
 	var/show_intent_icons = 0
 	///This is to hide the buttons that can be used via hotkeys. (hotkeybuttons list of buttons)
 	var/hotkey_ui_hidden = FALSE
