@@ -80,6 +80,8 @@
 
 ///Body silhouette of Extraction
 #define ui_raid_health "WEST:6,NORTH-4:16"
+///Health bars of the squad below it, counted from 0
+#define ui_raid_squad(number) "WEST:6,NORTH-5:[4 - (number) * 26]"
 
 //Upper-middle right (damage indicators)
 #define ui_predator_power "EAST-1:28,CENTER:17"

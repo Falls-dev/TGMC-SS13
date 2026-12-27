@@ -4,7 +4,15 @@ import { Box, Button, Section, Stack, Tabs } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
+type Squad = {
+  members: { name: string; status: string; leader: number }[];
+  guests: { name: string; ref: string; asked: number }[];
+  ready: number;
+  size: number;
+};
+
 type Data = {
+  squad: Squad;
   credits: number;
   rep: number;
   crew: string;
@@ -31,6 +39,57 @@ type Data = {
   canDeliver: number;
 };
 
+function SquadSection() {
+  const { act, data } = useBackend<Data>();
+  const { members = [], guests = [], size = 0 } = data.squad || {};
+  return (
+    <Section
+      title={`Отряд · ${members.length || 1}/${size}`}
+      buttons={
+        !!members.length && (
+          <Button
+            icon="person-walking-arrow-right"
+            onClick={() => act('leave')}
+          >
+            Выйти из отряда
+          </Button>
+        )
+      }
+    >
+      <Box color="label" mb={0.5}>
+        {members.length
+          ? 'Высадка начнётся, когда будут готовы все, кто на корабле.'
+          : 'Позовите товарищей по экипажу, чтобы высадиться вместе.'}
+      </Box>
+      {members.map((member) => (
+        <Stack key={member.name} mb={0.5}>
+          <Stack.Item grow>
+            {member.name}
+            {!!member.leader && ' (командир)'}
+          </Stack.Item>
+          <Stack.Item color={member.status === 'готов' ? 'good' : 'label'}>
+            {member.status}
+          </Stack.Item>
+        </Stack>
+      ))}
+      {guests.map((guest) => (
+        <Stack key={guest.ref} align="center" mb={0.5}>
+          <Stack.Item grow>{guest.name}</Stack.Item>
+          <Stack.Item>
+            <Button
+              icon="user-plus"
+              disabled={!!guest.asked}
+              onClick={() => act('invite', { ref: guest.ref })}
+            >
+              {guest.asked ? 'Приглашение отправлено' : 'Пригласить'}
+            </Button>
+          </Stack.Item>
+        </Stack>
+      ))}
+    </Section>
+  );
+}
+
 export function RaidTrader() {
   const { act, data } = useBackend<Data>();
   const [tier, setTier] = useState(1);
@@ -45,8 +104,16 @@ export function RaidTrader() {
         <Section
           title={`${data.crew} crew`}
           buttons={
-            <Button icon="rocket" color="good" onClick={() => act('deploy')}>
-              Deploy to Big Red
+            <Button
+              icon="rocket"
+              color={data.squad?.ready ? 'average' : 'good'}
+              onClick={() => act('deploy')}
+            >
+              {data.squad?.ready
+                ? 'Отменить готовность'
+                : data.squad?.members.length
+                  ? 'Готов к высадке'
+                  : 'Deploy to Big Red'}
             </Button>
           }
         >
@@ -57,6 +124,7 @@ export function RaidTrader() {
             Carry only what you can risk. Stashed gear stays aboard.
           </Box>
         </Section>
+        <SquadSection />
         <Section
           title="Recovery contract"
           buttons={

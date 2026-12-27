@@ -63,6 +63,10 @@
 	if(shown == key)
 		return
 	shown = key
+	var/datum/game_mode/extraction/raid = SSticker.mode
+	if(istype(raid))
+		var/datum/extraction_account/account = raid.accounts[user.ckey]
+		account?.squad?.redraw()
 	cut_overlays()
 	for(var/part in parts)
 		var/mutable_appearance/look = mutable_appearance(icon, part)

@@ -36,6 +36,11 @@
 			button.slot = i
 			quick_slots += button
 			static_inventory += button
+		for(var/i in 0 to 2)
+			var/atom/movable/screen/raid_squad/row = new(null, src)
+			row.screen_loc = ui_raid_squad(i)
+			raid_squad += row
+			static_inventory += row
 		addtimer(CALLBACK(GLOB.raid_inventory, TYPE_PROC_REF(/datum/raid_inventory, update_quick_slots), owner), 1) //once the owner has this HUD
 	for(var/gear_slot in gear_shown ? hud_data.gear : null)
 

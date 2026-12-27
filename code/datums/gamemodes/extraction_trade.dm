@@ -374,6 +374,7 @@
 		"credits" = account.credits,
 		"rep" = account.reputation,
 		"crew" = user.job.comm_title,
+		"squad" = raid.squad_data(user),
 		"stock" = products,
 		"thresholds" = raid.tier_rep,
 		"stash" = items,
@@ -407,7 +408,16 @@
 	switch(action)
 		if("claim")
 			return raid.claim_combat(account)
+		if("invite")
+			INVOKE_ASYNC(raid, TYPE_PROC_REF(/datum/game_mode/extraction, invite), user, locate(params["ref"]) in GLOB.human_mob_list)
+			return TRUE
+		if("leave")
+			account.squad?.remove(user.ckey)
+			return TRUE
 		if("deploy")
+			if(account.squad)
+				account.squad.toggle_ready(user.ckey)
+				return TRUE
 			ui.close()
 			raid.deploy(user)
 			return TRUE

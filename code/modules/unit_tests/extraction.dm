@@ -132,6 +132,43 @@
 	if(is_ground_level(victim.z)) //elsewhere kills are ignored
 		TEST_ASSERT(length(account.report.kills) == 1 && account.report.kills[1]["crew"] == "Дикий", "The death screen lists the scav.")
 
+/datum/unit_test/extraction_squad/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	var/list/raiders = list()
+	for(var/i in 1 to 4)
+		var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+		raider.ckey = "squadmate[i]"
+		raiders += raider
+	var/mob/living/carbon/human/leader = raiders[1]
+	var/mob/living/carbon/human/second = raiders[2]
+	TEST_ASSERT(!raid.can_invite(leader, second), "Only connected players are invited.")
+	for(var/i in 2 to 4)
+		raid.form_squad(leader, raiders[i])
+	var/datum/raid_squad/squad = raid.get_account("squadmate1").squad
+	TEST_ASSERT_EQUAL(length(squad.members), 3, "A squad holds three.")
+	TEST_ASSERT(!raid.get_account("squadmate4").squad, "The fourth stays out.")
+	leader.hud_used = allocate(/datum/hud, leader)
+	for(var/i in 1 to 3)
+		leader.hud_used.raid_squad += allocate(/atom/movable/screen/raid_squad, null, leader.hud_used)
+	second.death()
+	squad.redraw()
+	var/atom/movable/screen/raid_squad/row = leader.hud_used.raid_squad[2]
+	TEST_ASSERT(squad.health("squadmate1") == 100 && squad.health("squadmate2") == 0, "Health follows the body.")
+	TEST_ASSERT(findtext(row.maptext, "погиб"), "The dead are marked.")
+	raid.drop_sites += run_loc_floor_bottom_left
+	raid.beacons += allocate(/obj/structure/extraction_beacon, locate(world.maxx, world.maxy, run_loc_floor_bottom_left.z))
+	for(var/mob/living/carbon/human/raider AS in raiders)
+		raider.moveToNullspace()
+	raid.deploy(leader, list(leader, raiders[3]))
+	var/mob/living/carbon/human/third = raiders[3]
+	TEST_ASSERT(leader.loc == run_loc_floor_bottom_left && get_dist(leader, third) == 1, "The squad lands side by side.")
+	squad.remove("squadmate1")
+	TEST_ASSERT_EQUAL(squad.members[1], "squadmate2", "The next member leads.")
+	TEST_ASSERT(!row.maptext, "Leaving clears the bars.")
+	squad.remove("squadmate2")
+	TEST_ASSERT(!raid.get_account("squadmate3").squad && !length(raid.squads), "A squad of one is dissolved.")
+	leader.hud_used = null
+
 /datum/unit_test/extraction_health/Run()
 	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
 	var/atom/movable/screen/healths/raid/doll = allocate(/atom/movable/screen/healths/raid)

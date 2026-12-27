@@ -215,6 +215,9 @@
 		next_loot = SSticker.round_start_time + loot_interval
 	if(round_finished)
 		return
+	for(var/datum/raid_squad/squad AS in squads)
+		squad.try_deploy()
+		squad.redraw()
 	if(world.time >= next_loot)
 		next_loot = world.time + loot_interval
 		refresh_loot()
@@ -345,7 +348,8 @@
 		item.desc += " Doubles forward viewing range from 7 to 14 tiles."
 	return item
 
-/datum/game_mode/extraction/proc/deploy(mob/living/carbon/human/user)
+/// Lands user at a random quiet site with the rest of the team next to them.
+/datum/game_mode/extraction/proc/deploy(mob/living/carbon/human/user, list/team = list(user))
 	for(var/turf/site AS in shuffle(drop_sites))
 		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 15)
 			continue
@@ -356,15 +360,21 @@
 				break
 		if(occupied)
 			continue
-		user.stop_pulling()
-		user.forceMove(site)
-		var/datum/extraction_account/account = get_account(user.ckey)
-		hide_quest_item(user, account)
-		QDEL_NULL(account.report)
-		account.report = new(user, src)
-		to_chat(user, span_boldnotice("Deployed at [get_area(site)]. Check Status for the nearest extraction beacon."))
+		var/list/spots = list()
+		for(var/turf/open/floor/spot in orange(1, site))
+			if(!is_blocked_turf(spot))
+				spots += spot
+		for(var/mob/living/carbon/human/raider AS in team)
+			raider.stop_pulling()
+			raider.forceMove(raider == user || !length(spots) ? site : pick_n_take(spots))
+			var/datum/extraction_account/account = get_account(raider.ckey)
+			hide_quest_item(raider, account)
+			QDEL_NULL(account.report)
+			account.report = new(raider, src)
+			to_chat(raider, span_boldnotice("Deployed at [get_area(site)]. Check Status for the nearest extraction beacon."))
 		return
-	to_chat(user, span_warning("No clear landing site. Try again shortly."))
+	for(var/mob/raider AS in team)
+		to_chat(raider, span_warning("No clear landing site. Try again shortly."))
 
 /datum/game_mode/extraction/game_end_countdown()
 	return time2text(max(0, SSticker.round_start_time + operation_duration - world.time), "mm:ss")
