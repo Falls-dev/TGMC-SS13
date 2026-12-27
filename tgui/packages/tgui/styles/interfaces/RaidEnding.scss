@@ -1,0 +1,62 @@
+.RaidEnding {
+  --u: min(1vh, 0.72vw);
+
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #dcdac8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: max(12px, calc(var(--u) * 3));
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  h1 {
+    margin: 0 0 calc(var(--u) * 3);
+    font-size: calc(var(--u) * 9);
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    max-height: 60%;
+    overflow-y: auto;
+    list-style: none;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  button {
+    position: absolute;
+    right: calc(var(--u) * 3);
+    bottom: calc(var(--u) * 3);
+    padding: calc(var(--u) * 1) calc(var(--u) * 2.5);
+    border: 0;
+    background: #262825;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8em;
+    cursor: pointer;
+
+    &:hover {
+      background: #3a3d37;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #dcdac8;
+      outline-offset: 2px;
+    }
+  }
+}

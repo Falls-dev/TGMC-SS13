@@ -12,7 +12,8 @@
 	var/list/score = list(FACTION_TERRAGOV = 0, FACTION_ICC = 0)
 	allow_persistence_save = FALSE
 	respawn_time = 2 MINUTES
-	var/operation_duration = 45 MINUTES
+	/// Time until the radio tower shows up, see extraction_tower.dm.
+	var/operation_duration = 90 MINUTES
 	/// Per-ckey accounts survive death and reconnects.
 	var/list/accounts = list()
 	var/list/traders = list()
@@ -174,7 +175,7 @@
 
 /datum/game_mode/extraction/announce()
 	to_chat(world, span_round_header("The current maps are - [SSmapping.ground_map_names()]!"))
-	priority_announce("Экипажи Kestrel и Jackal, у вас 45 минут. Победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Оружие, патроны, медицину и задания дают торговцы на борту, у каждого своё. Выбором локации и высадкой заведует интендант. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На обеих локациях бродят Дикие. На Big Red не подпускайте к себе Сварщика, на LV-624 правит Барон со свитой. Один раз за операцию на карту упадёт груз с редким оружием, о месте сообщат всем. Сейчас ночь на [SSmapping.z_list[night_z].name]: возьмите фонарь, но помните, что с ним вас видно издалека. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
+	priority_announce("Экипажи Kestrel и Jackal, через полтора часа заработает радиовышка: удержите её, и «Нормандия» заберёт вас домой. До тех пор победит команда, которая наберёт больше очков за добычу и жетоны противника. На борту «Петрела» действует перемирие. Оружие, патроны, медицину и задания дают торговцы на борту, у каждого своё. Выбором локации и высадкой заведует интендант. Вражеские подкрепления прибывают каждые пять минут, а добыча в ящиках и на земле обновляется каждые пятнадцать. На обеих локациях бродят Дикие. На Big Red не подпускайте к себе Сварщика, на LV-624 правит Барон со свитой. Один раз за операцию на карту упадёт груз с редким оружием, о месте сообщат всем. Сейчас ночь на [SSmapping.z_list[night_z].name]: возьмите фонарь, но помните, что с ним вас видно издалека. Для эвакуации найдите ближайший зелёный маяк по вкладке Status, нажмите на него пустой рукой и удерживайте позицию 10 секунд. Вернувшись на корабль, сдайте добычу интенданту.", title = "Операция «Эвакуация»", type = ANNOUNCEMENT_PRIORITY, sound = 'sound/AI/crash_start.ogg', color_override = "red")
 
 /datum/game_mode/extraction/pre_setup()
 	var/list/spawns = GLOB.spawns_by_job[/datum/job/raider]
@@ -280,6 +281,7 @@
 	for(var/datum/raid_squad/squad AS in squads)
 		squad.try_deploy()
 		squad.redraw()
+	process_tower()
 	if(world.time >= next_loot)
 		next_loot = world.time + loot_interval
 		INVOKE_ASYNC(src, PROC_REF(refresh_loot))
@@ -455,7 +457,7 @@
 		to_chat(raider, span_warning("No clear landing site. Try again shortly."))
 
 /datum/game_mode/extraction/game_end_countdown()
-	return time2text(max(0, SSticker.round_start_time + operation_duration - world.time), "mm:ss")
+	return gameTimestamp("hh:mm:ss", max(0, (defence_end || tower_deadline || SSticker.round_start_time + operation_duration) - world.time))
 
 /datum/game_mode/extraction/get_status_tab_items(datum/dcs, mob/source, list/items)
 	. = ..()
@@ -468,6 +470,8 @@
 	var/obj/item/recovery = account.recovery
 	items += "Recover: [initial(recovery.name)]"
 	items += quest_status(source, account)
+	if(tower)
+		items += "Задание «Сигнал домой»: [tower_status(source)]"
 	if(airdrop_site)
 		items += "Сброс груза: [airdrop_status()][airdrop_site.z == source.z ? ", [get_dist(source, airdrop_site)] tiles [dir2text(get_dir(source, airdrop_site))]" : ""]"
 	var/atom/destination = nearest(source, is_ground_level(source.z) ? beacons : traders)
@@ -475,12 +479,13 @@
 		items += "[destination.name]: [get_dist(source, destination)] tiles [dir2text(get_dir(source, destination))] ([get_area(destination)])"
 
 /datum/game_mode/extraction/check_finished()
-	if(world.time >= SSticker.round_start_time + operation_duration)
+	//no tower after the time is up means the map had no room for it
+	if(!round_finished && !defence_end && world.time >= (tower_deadline || SSticker.round_start_time + operation_duration + 1 MINUTES))
 		round_finished = "Extraction window closed"
 	return round_finished || ..()
 
 /datum/game_mode/extraction/declare_completion()
-	to_chat(world, span_round_header("Extraction window closed"))
+	to_chat(world, span_round_header("[evacuated ? "«Нормандия» забрала выживших: [english_list(evacuated, "никого", " и ")]" : "Extraction window closed"]"))
 	var/result = "Draw"
 	if(score[FACTION_TERRAGOV] != score[FACTION_ICC])
 		result = score[FACTION_TERRAGOV] > score[FACTION_ICC] ? "Kestrel wins" : "Jackal wins"

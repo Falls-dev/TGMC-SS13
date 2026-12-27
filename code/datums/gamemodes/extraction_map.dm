@@ -86,6 +86,8 @@ GLOBAL_DATUM_INIT(raid_map, /datum/raid_map, new)
 	return list(
 		"selected" = raid.locations.Find(raid.chosen_location(user.ckey)),
 		"time" = raid.game_end_countdown(),
+		"phase" = raid.phase(),
+		"tower" = raid.tower_status(),
 		"airdrop" = raid.airdrop_status(),
 		"squad" = raid.squad_data(user),
 		"can_choose" = !squad || squad.members[1] == user.ckey,

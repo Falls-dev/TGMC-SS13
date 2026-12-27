@@ -123,6 +123,44 @@
 	TEST_ASSERT_EQUAL(guns, 2, "The drop holds two rare weapons.")
 	TEST_ASSERT(!raid.airdrop_site && !controller.ai_behavior.goal_node, "An opened crate is no longer announced or guarded.")
 
+/datum/unit_test/extraction_tower/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	raid.operation_duration = world.time - SSticker.round_start_time + 90 MINUTES
+	TEST_ASSERT_EQUAL(raid.game_end_countdown(), "01:30:00", "The countdown must show hours.")
+	raid.process_tower()
+	TEST_ASSERT(!raid.tower && !raid.check_finished(), "No tower and no end before the time is up.")
+	var/obj/effect/ai_node/node = allocate(/obj/effect/ai_node)
+	allocated += raid.place_tower(get_step(run_loc_floor_bottom_left, NORTH), node)
+	TEST_ASSERT(!raid.check_finished(), "The tower keeps the round going.")
+	raid.tower_deadline = world.time
+	TEST_ASSERT(raid.check_finished(), "The round ends if nobody takes the tower in time.")
+	raid.round_finished = null
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+	raider.job = SSjob.GetJobType(/datum/job/raider)
+	GLOB.player_list += raider
+	raid.start_defence(raider)
+	raid.next_assault = INFINITY
+	raid.last_defended = 0
+	raid.process_tower()
+	var/held = raid.defence_end && raid.last_defended == world.time && !raid.check_finished()
+	var/mob/living/carbon/human/attacker = raid.spawn_attacker(run_loc_floor_bottom_left)
+	allocated += attacker
+	var/datum/component/ai_controller/controller = attacker.GetComponent(/datum/component/ai_controller)
+	var/sent = controller.ai_behavior.goal_node == node && (attacker in raid.patrols)
+	raider.set_stat(UNCONSCIOUS)
+	raid.last_defended = world.time - 2 MINUTES
+	raid.process_tower()
+	var/lost = !raid.defence_end && raid.tower_deadline >= world.time + 10 MINUTES
+	raider.set_stat(CONSCIOUS)
+	raid.start_defence(raider)
+	raid.defence_end = world.time
+	raid.process_tower()
+	GLOB.player_list -= raider
+	TEST_ASSERT(held, "A raider at the tower holds it.")
+	TEST_ASSERT(sent, "Attackers go to the tower and count for contracts.")
+	TEST_ASSERT(lost, "An abandoned tower must be captured again.")
+	TEST_ASSERT((raider.real_name in raid.evacuated) && raid.get_account(raider.ckey).credits == 620, "Defenders are evacuated and paid.")
+
 /datum/unit_test/extraction_night/Run()
 	var/datum/game_mode/old_mode = SSticker.mode
 	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)

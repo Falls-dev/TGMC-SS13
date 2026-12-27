@@ -83,7 +83,7 @@
 		"name" = raider.real_name,
 		"killer" = killer,
 		"area" = get_area_name(raider),
-		"time" = time2text(world.time - started, "mm:ss"),
+		"time" = gameTimestamp("hh:mm:ss", world.time - started),
 		"kills" = kills,
 		"lost" = lost,
 		"kept" = kept,

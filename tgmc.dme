@@ -621,6 +621,7 @@
 #include "code\datums\gamemodes\extraction_secure.dm"
 #include "code\datums\gamemodes\extraction_ship.dm"
 #include "code\datums\gamemodes\extraction_squad.dm"
+#include "code\datums\gamemodes\extraction_tower.dm"
 #include "code\datums\gamemodes\extraction_trade.dm"
 #include "code\datums\gamemodes\extraction_traders.dm"
 #include "code\datums\gamemodes\extermination.dm"

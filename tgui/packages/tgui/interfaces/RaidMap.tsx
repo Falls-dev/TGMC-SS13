@@ -9,6 +9,8 @@ type Data = {
   airdrop: string | null;
   selected: number;
   time: string;
+  phase: string;
+  tower: string | null;
   can_choose: BooleanLike;
   squad: {
     members: { name: string; status: string; leader: BooleanLike }[];
@@ -55,7 +57,7 @@ export function RaidMap() {
       <header>
         <h1>Выбор локации</h1>
         <p>
-          До конца операции <b>{data.time}</b>
+          {data.phase} <b>{data.time}</b>
         </p>
       </header>
       <main>
@@ -99,6 +101,12 @@ export function RaidMap() {
             </dd>
             <dt>Эвакуация</dt>
             <dd>Три маяка{info && ` ${info.exits}`}</dd>
+            {data.tower && (
+              <>
+                <dt>Радиовышка</dt>
+                <dd>{data.tower}</dd>
+              </>
+            )}
             {data.airdrop && (
               <>
                 <dt>Сброс груза</dt>
