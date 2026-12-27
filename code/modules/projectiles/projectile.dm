@@ -202,6 +202,10 @@
 	if(target)
 		original_target = target
 		original_target_turf = get_turf(target)
+		if(original_target_turf && original_target_turf.z != z)
+			var/turf/shot_origin = get_multiz_shot_origin(src, original_target_turf)
+			if(shot_origin)
+				forceMove(shot_origin)
 
 	apx = ABS_COOR(x) //Set the absolute coordinates. Center of a tile is assumed to be (16,16)
 	apy = ABS_COOR(y)

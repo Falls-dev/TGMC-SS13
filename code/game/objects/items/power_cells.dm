@@ -93,7 +93,7 @@
 	if(iscarbon(user))
 		var/mob/living/carbon/C = user
 		C.throw_mode_on()
-	overlays += new/obj/effect/overlay/danger
+	overlays += mutable_appearance('icons/obj/items/grenade.dmi', "danger", ABOVE_ALL_MOB_LAYER, offset_spokesman = src)
 	addtimer(CALLBACK(src, PROC_REF(delayed_explosion), spark_system), rand(3, 50))
 
 /obj/item/cell/proc/delayed_explosion(datum/effect_system/spark_spread/spark_system)

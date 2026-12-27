@@ -45,8 +45,10 @@
 /datum/beam/proc/Start()
 	visuals = new beam_type()
 	visuals.icon = icon
+	visuals.vis_flags = VIS_INHERIT_PLANE|VIS_INHERIT_LAYER
 	visuals.icon_state = icon_state
-	Draw()
+	if(origin.z && origin.z == target.z)
+		Draw()
 	RegisterSignal(origin, COMSIG_MOVABLE_MOVED, PROC_REF(redrawing))
 	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(redrawing))
 
@@ -60,7 +62,10 @@
  */
 /datum/beam/proc/redrawing(atom/movable/mover, atom/oldloc, direction)
 	SIGNAL_HANDLER_DOES_SLEEP
-	if(origin && target && get_dist(origin,target)<max_distance && origin.z == target.z)
+	if(origin && target && origin.z != target.z)
+		QDEL_LIST(elements)
+		return
+	if(origin && target && get_dist(origin,target)<max_distance)
 		QDEL_LIST(elements)
 		Draw()
 	else

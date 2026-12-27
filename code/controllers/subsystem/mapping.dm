@@ -361,7 +361,7 @@ SUBSYSTEM_DEF(mapping)
 	#if !(defined(CIBUILDING) && !defined(ALL_MAPS))
 	var/datum/map_config/ship_map = configs[SHIP_MAP]
 	INIT_ANNOUNCE("Loading [ship_map.map_name]...")
-	LoadGroup(FailedZs, ship_map.map_name, ship_map.map_path, ship_map.map_file, ship_map.traits, ZTRAITS_MAIN_SHIP, height_autosetup = ground_map.height_autosetup)
+	LoadGroup(FailedZs, ship_map.map_name, ship_map.map_path, ship_map.map_file, ship_map.traits, ZTRAITS_MAIN_SHIP, height_autosetup = ship_map.height_autosetup)
 	#endif
 
 	if(SSdbcore.Connect())

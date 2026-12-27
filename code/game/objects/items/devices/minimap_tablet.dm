@@ -96,6 +96,7 @@ GLOBAL_PROTECT(roles_allowed_minimap_draw)
 
 ///Setter for the offsets of the x and y of drawing based on the input z, and the drawn_image
 /atom/movable/screen/minimap_tool/proc/set_zlevel(zlevel, minimap_flag)
+	src.zlevel = zlevel
 	x_offset = SSminimaps.minimaps_by_z["[zlevel]"].x_offset
 	y_offset = SSminimaps.minimaps_by_z["[zlevel]"].y_offset
 	drawn_image = SSminimaps.get_drawing_image(zlevel, minimap_flag)

@@ -102,6 +102,8 @@
 #define ui_ghost_slot5 ui_ghost_base("+1", "")
 
 // AI
+#define ui_ai_floor_indicator "BOTTOM+3,RIGHT"
+#define ui_ai_godownup "BOTTOM+3,RIGHT-1"
 #define ui_ai_core "SOUTH:6,WEST"
 #define ui_ai_camera_list "SOUTH:6,WEST+1"
 #define ui_ai_track_with_camera "SOUTH:6,WEST+2"

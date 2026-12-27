@@ -3,11 +3,14 @@
 	if(I)
 		//TODO THIS SHOULD USE THE API!
 		overlays += I
+		SEND_SIGNAL(src, COMSIG_CARBON_APPLY_OVERLAY, cache_index, I)
 
 /mob/living/carbon/xenomorph/remove_overlay(cache_index)
-	if(overlays_standing[cache_index])
-		overlays -= overlays_standing[cache_index]
+	var/I = overlays_standing[cache_index]
+	if(I)
+		overlays -= I
 		overlays_standing[cache_index] = null
+		SEND_SIGNAL(src, COMSIG_CARBON_REMOVE_OVERLAY, cache_index, I)
 
 /mob/living/carbon/xenomorph/proc/handle_special_state()
 	return FALSE
@@ -175,7 +178,7 @@
 	var/mob/living/carbon/xenomorph/owner
 
 /atom/movable/vis_obj/xeno_wounds
-	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_ID
+	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_ID|VIS_INHERIT_PLANE
 
 /atom/movable/vis_obj/xeno_wounds/backpack_overlay/Initialize(mapload, new_owner)
 	owner = new_owner

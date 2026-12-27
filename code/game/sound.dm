@@ -77,7 +77,7 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 
 	if(ignore_walls)
 		listeners = get_hearers_in_range(sound_range, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS)
-		if(below_turf)
+		if(above_turf)
 			listeners += get_hearers_in_range(sound_range, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
 
 		if(below_turf)
@@ -86,7 +86,7 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 	else //these sounds don't carry through walls
 		listeners = get_hearers_in_view(sound_range, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS)
 
-		if(below_turf)
+		if(above_turf)
 			listeners += get_hearers_in_view(sound_range, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
 
 		if(below_turf)
@@ -106,7 +106,7 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 
 
 	for(var/mob/listener AS in listeners)
-		if(ambient_sound && !(listener.client?.prefs?.volume_ambience = 0)) //todo: kill this. this seems fucking horrible
+		if(ambient_sound && !listener.client?.prefs?.volume_ambience) //todo: kill this. this seems fucking horrible
 			continue
 		var/turf/mob_turf = get_turf(listener)
 		if(!mob_turf)

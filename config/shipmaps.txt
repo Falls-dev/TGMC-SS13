@@ -15,3 +15,7 @@ endmap
 map talos
 	default
 endmap
+
+map multiz_debug
+	disabled
+endmap

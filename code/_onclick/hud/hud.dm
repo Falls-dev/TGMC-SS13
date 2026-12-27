@@ -265,7 +265,10 @@
 
 /datum/hud/proc/eye_z_changed(atom/eye)
 	SIGNAL_HANDLER
-	update_parallax_pref(mymob) // If your eye changes z level, so should your parallax prefs
+	if(length(mymob.client?.parallax_layers))
+		update_parallax(mymob)
+	else
+		update_parallax_pref(mymob)
 	var/turf/eye_turf = get_turf(eye)
 	if(!eye_turf)
 		return

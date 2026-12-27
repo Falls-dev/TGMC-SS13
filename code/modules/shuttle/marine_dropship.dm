@@ -452,12 +452,13 @@
 // summon dropship to closest lz to A
 /datum/game_mode/proc/summon_dropship(atom/A)
 	var/list/lzs = list()
+	var/list/levels = SSmapping.get_connected_levels(A.z)
 	for(var/i in SSshuttle.stationary_docking_ports)
 		var/obj/docking_port/stationary/S = i
-		if(S.z != A.z)
+		if(!(S.z in levels))
 			continue
 		if(S.shuttle_id == "lz1" || S.shuttle_id == "lz2")
-			lzs[S] = get_dist(S, A)
+			lzs[S] = max(abs(S.x - A.x), abs(S.y - A.y))
 	if(!length(lzs))
 		stack_trace("couldn't find any lzs to call down the dropship to")
 		return FALSE

@@ -86,6 +86,10 @@
 
 	var/tinttotal = TINT_NONE
 
+	/// Is the mob looking vertically
+	var/looking_vertically = NONE
+	var/atom/movable/looking_holder/looking_holder
+
 	///a list of all status effects the mob has
 	var/list/status_effects
 	///Assoc list mapping aura types to strength, based on what we've received since the last life tick. Handled in handle_status_effects()

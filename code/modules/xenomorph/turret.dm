@@ -148,14 +148,16 @@
 ///Look for the closest human in range and in light of sight. If no human is in range, will look for xenos of other hives
 /obj/structure/xeno/turret/proc/get_target()
 	for(var/atom/nearby_hostile AS in potential_hostiles)
-		if(check_path(get_step_towards(src, nearby_hostile), nearby_hostile, PASS_PROJECTILE) != get_turf(nearby_hostile)) //xeno turret seems to not care about actual sight, for whatever reason
+		var/turf/target_turf = get_turf(nearby_hostile)
+		var/turf/origin = target_turf?.z == z ? get_step_towards(src, nearby_hostile) : get_multiz_shot_origin(src, nearby_hostile)
+		if(!origin || check_path(origin, nearby_hostile, PASS_PROJECTILE) != target_turf)
 			continue
 		. = nearby_hostile
 
 ///Checks the nearby mobs for eligability. If they can be targets it stores them in potential_targets. Returns TRUE if there are targets, FALSE if not.
 /obj/structure/xeno/turret/proc/scan()
 	potential_hostiles.Cut()
-	for(var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, range))
+	for(var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, range, TRUE))
 		if(nearby_human.stat == DEAD)
 			continue
 		if(nearby_human.get_xeno_hivenumber() == hivenumber)
@@ -163,7 +165,7 @@
 		if(HAS_TRAIT(nearby_human, TRAIT_STEALTH))
 			continue
 		potential_hostiles += nearby_human
-	for(var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, range))
+	for(var/mob/living/carbon/xenomorph/nearby_xeno AS in cheap_get_xenos_near(src, range, TRUE))
 		if(GLOB.hive_datums[hivenumber] == nearby_xeno.hive)
 			continue
 		if(nearby_xeno.stat == DEAD)
@@ -171,9 +173,9 @@
 		if(HAS_TRAIT(nearby_xeno, TRAIT_STEALTH))
 			continue
 		potential_hostiles += nearby_xeno
-	for(var/obj/vehicle/unmanned/nearby_unmanned_vehicle AS in cheap_get_unmanned_vehicles_near(src, range))
+	for(var/obj/vehicle/unmanned/nearby_unmanned_vehicle AS in cheap_get_unmanned_vehicles_near(src, range, TRUE))
 		potential_hostiles += nearby_unmanned_vehicle
-	for(var/obj/vehicle/sealed/mecha/nearby_mech AS in cheap_get_mechs_near(src, range))
+	for(var/obj/vehicle/sealed/mecha/nearby_mech AS in cheap_get_mechs_near(src, range, TRUE))
 		var/list/driver_list = nearby_mech.return_drivers()
 		if(!length(driver_list))
 			continue
@@ -181,7 +183,7 @@
 		if(human_occupant.get_xeno_hivenumber() == hivenumber) // what if zombie rides a mech?
 			continue
 		potential_hostiles += nearby_mech
-	for(var/obj/vehicle/sealed/armored/nearby_tank AS in cheap_get_tanks_near(src, range))
+	for(var/obj/vehicle/sealed/armored/nearby_tank AS in cheap_get_tanks_near(src, range, TRUE))
 		var/list/driver_list = nearby_tank.return_drivers()
 		if(!length(driver_list))
 			continue

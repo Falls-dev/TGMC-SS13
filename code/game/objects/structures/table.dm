@@ -10,7 +10,7 @@
 	density = TRUE
 	anchored = TRUE
 	layer = TABLE_LAYER
-	obj_flags = CAN_BE_HIT | IGNORE_DENSITY
+	obj_flags = CAN_BE_HIT | IGNORE_DENSITY | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
 	climbable = TRUE
 	resistance_flags = XENO_DAMAGEABLE
 	allow_pass_flags = PASS_LOW_STRUCTURE|PASSABLE|PASS_WALKOVER
@@ -269,6 +269,7 @@
 	setDir(direction)
 	if(dir != NORTH)
 		layer = FLY_LAYER
+	obj_flags &= ~(BLOCK_Z_OUT_DOWN|BLOCK_Z_IN_UP)
 	flipped = TRUE
 	coverage = 60
 	atom_flags |= ON_BORDER
@@ -285,6 +286,7 @@
 	verbs += /obj/structure/table/verb/do_flip
 
 	layer = initial(layer)
+	obj_flags |= BLOCK_Z_OUT_DOWN|BLOCK_Z_IN_UP
 	flipped = FALSE
 	coverage = 10
 	climbable = initial(climbable)

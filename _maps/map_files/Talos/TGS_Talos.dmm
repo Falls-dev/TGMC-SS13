@@ -625,7 +625,7 @@
 /turf/open/floor/mainship/metal,
 /area/mainship/hallways/hangar)
 "aoH" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "upext3"
 	},
@@ -4169,7 +4169,7 @@
 /area/mainship/squads/bravo)
 "cpo" = (
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "techext3"
 	},
@@ -5279,7 +5279,7 @@
 /turf/open/floor/plating,
 /area/mainship/hull/starboard_hull)
 "cZe" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "upext1"
 	},
@@ -5744,7 +5744,7 @@
 /obj/effect/decal/cleanable/cobweb{
 	dir = 1
 	},
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "techext2"
 	},
@@ -6900,7 +6900,7 @@
 /area/mainship/hull/starboard_hull)
 "dZk" = (
 /obj/machinery/air_alarm,
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "techext1"
 	},
@@ -9122,7 +9122,7 @@
 /obj/machinery/light/mainship{
 	dir = 4
 	},
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "cicext2"
 	},
@@ -10698,7 +10698,7 @@
 /turf/open/floor/prison,
 /area/mainship/squads/req)
 "gsj" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "upext2"
 	},
@@ -13034,7 +13034,7 @@
 /turf/open/floor/mainship/metal,
 /area/mainship/command/cic)
 "hVw" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "cicext3"
 	},
@@ -15307,7 +15307,7 @@
 /turf/open/floor/wood,
 /area/mainship/hallways/aft_hallway)
 "jlC" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "cicext3"
 	},
@@ -17819,7 +17819,7 @@
 /turf/open/floor/grass,
 /area/mainship/hallways/aft_hallway)
 "kNb" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "techext4"
 	},
@@ -18466,7 +18466,7 @@
 /turf/open/floor/mainship/metal,
 /area/mainship/shipboard/ex_firing_range)
 "lhM" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "techext4"
 	},
@@ -19645,7 +19645,7 @@
 /turf/open/floor/prison,
 /area/mainship/squads/req)
 "lIS" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "upext2"
 	},
@@ -19670,7 +19670,7 @@
 /turf/open/floor/mainship/metal/lino,
 /area/mainship/living/cafeteria)
 "lJK" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "upext3"
 	},
@@ -20062,7 +20062,7 @@
 /turf/open/floor/plating,
 /area/mainship/squads/req)
 "lXz" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "cicext2"
 	},
@@ -20896,7 +20896,7 @@
 	},
 /area/mainship/squads/delta)
 "mxa" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "cicext1"
 	},
@@ -25297,7 +25297,7 @@
 /turf/open/floor/mainship/metal/full,
 /area/mainship/hallways/starboard_hallway)
 "oWS" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "cicext1"
 	},
@@ -26439,7 +26439,7 @@
 /turf/open/floor/wood,
 /area/mainship/command/corporateliaison)
 "pBo" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "techext3"
 	},
@@ -28936,7 +28936,7 @@
 /turf/open/floor/mainship/metal/lino,
 /area/mainship/hallways/bow_hallway)
 "qZR" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "techext5"
 	},
@@ -35910,7 +35910,7 @@
 	},
 /area/mainship/squads/req)
 "vuH" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "techext2"
 	},
@@ -36996,7 +36996,7 @@
 	},
 /area/mainship/hallways/starboard_hallway)
 "wbQ" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 1;
 	id = "techext1"
 	},
@@ -37513,7 +37513,7 @@
 "wrB" = (
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "techext5"
 	},
@@ -40112,7 +40112,7 @@
 /turf/open/floor/mainship/metal,
 /area/mainship/living/cryo_cells)
 "xZH" = (
-/obj/structure/ladder{
+/obj/structure/ladder/id_linked{
 	height = 2;
 	id = "upext1"
 	},
