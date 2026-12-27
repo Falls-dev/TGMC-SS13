@@ -204,7 +204,7 @@
 	name = CHIEF_MEDICAL_OFFICER
 	jobtype = /datum/job/terragov/medical/professor
 
-	id = /obj/item/card/id
+	id = /obj/item/card/id/medical
 	belt = /obj/item/storage/belt/rig/medical
 	ears = /obj/item/radio/headset/mainship/mcom
 	w_uniform = /obj/item/clothing/under/rank/medical/blue
@@ -228,7 +228,7 @@
 	name = MEDICAL_DOCTOR
 	jobtype = /datum/job/terragov/medical/medicalofficer
 
-	id = /obj/item/card/id
+	id = /obj/item/card/id/medical
 	belt = /obj/item/storage/belt/rig/medical
 	ears = /obj/item/radio/headset/mainship/doc
 	w_uniform = /obj/item/clothing/under/rank/medical
