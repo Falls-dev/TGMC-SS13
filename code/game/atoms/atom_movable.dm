@@ -765,6 +765,21 @@
 
 	var/turf/origin = get_turf(src)
 
+	// Lift a hand-thrown item into the open column before horizontal travel.
+	// Set throwing first so openspace waits for stop_throw() to apply gravity.
+	if(isitem(src) && iscarbon(thrower) && isturf(target) && origin && target.z != origin.z)
+		var/turf/launch = get_multiz_shot_origin(origin, target)
+		if(!launch)
+			return FALSE
+		set_throwing(TRUE)
+		forceMove(launch)
+		if(QDELETED(src))
+			return FALSE
+		if(loc != launch)
+			stop_throw()
+			return FALSE
+		origin = launch
+
 	if(!targetted_throw)
 		target = get_turf_at_angle_ranged(origin, Get_Angle(origin, target), range)
 

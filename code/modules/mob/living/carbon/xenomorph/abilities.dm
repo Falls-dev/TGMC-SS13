@@ -852,7 +852,7 @@
 		return fail_activate()
 	if(QDELETED(object))
 		return
-	set_target(get_turf_on_clickcatcher(object, xeno_owner, params))
+	set_target(get_turf_on_clickcatcher(object, xeno_owner, params, ranged = TRUE))
 	if(!current_target)
 		return
 
@@ -885,7 +885,7 @@
 ///Changes the current target.
 /datum/action/ability/activable/xeno/xeno_spit/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
-	set_target(get_turf_on_clickcatcher(over_object, xeno_owner, params))
+	set_target(get_turf_on_clickcatcher(over_object, xeno_owner, params, ranged = TRUE))
 	xeno_owner.face_atom(current_target)
 
 ///Sets the current target and registers for qdel to prevent hardels

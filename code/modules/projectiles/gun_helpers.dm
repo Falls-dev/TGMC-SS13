@@ -196,9 +196,38 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 		return
 	return G
 
+/// Exterior images are mouse-transparent. Resolve their screen coordinates only
+/// for ranged attacks, leaving normal interactions and explicit Look Up alone.
+/proc/get_projected_exterior_target(atom/target, mob/user, list/modifiers)
+	if(!length(GLOB.building_exteriors) || !user?.client || !modifiers?["screen-loc"])
+		return
+	if(istype(target, /atom/movable/screen) && !istype(target, /atom/movable/screen/click_catcher))
+		return
+	var/client/viewer = user.client
+	var/turf/origin = get_turf(user)
+	if(!origin || get_turf(viewer.eye) != origin || (target?.z && target.z != origin.z))
+		return
+	var/turf/clicked = params2turf(modifiers["screen-loc"], origin, viewer)
+	if(!clicked || !in_view_range(user, clicked))
+		return
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		var/image/exterior = building.active_views[viewer]
+		if(!exterior || !(exterior in viewer.images))
+			continue
+		var/datum/exterior_cutaway/cut = building.cutaways[viewer]
+		if(cut && (cut.roof_targets[clicked] || cut.tiles[clicked]))
+			return cut.shot_target(origin, clicked)
+		var/turf/roof = building.roof_target(origin, clicked, exterior.loc)
+		if(roof)
+			return roof
+
 ///Helper proc that processes a clicked target, if the target is not black tiles, it will not change it. If they are it will return the turf of the black tiles. It will return null if the object is a screen object other than black tiles.
-/proc/get_turf_on_clickcatcher(atom/target, mob/user, params)
+/proc/get_turf_on_clickcatcher(atom/target, mob/user, params, ranged = FALSE)
 	var/list/modifiers = params2list(params)
+	if(ranged)
+		var/turf/projected = get_projected_exterior_target(target, user, modifiers)
+		if(projected)
+			return projected
 	if(!istype(target, /atom/movable/screen))
 		return target
 	if(!istype(target, /atom/movable/screen/click_catcher))

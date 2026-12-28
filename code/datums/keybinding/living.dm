@@ -34,7 +34,7 @@
 	hotkey_keys = list("L")
 	name = "look up"
 	full_name = "Look Up"
-	description = "Look up at the next z-level.  Only works if directly below open space."
+	description = "Look up through open space. Outside a building, look up to its roof if the air above you is clear."
 	keybind_signal = COMSIG_KB_LIVING_LOOKUP_DOWN
 
 /datum/keybinding/living/look_up/down(client/user)

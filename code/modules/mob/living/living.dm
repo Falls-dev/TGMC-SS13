@@ -1126,7 +1126,7 @@
 	if(!isturf(owner.loc))
 		update_container()
 	set_glide_size(container.glide_size)
-	var/turf/hole_spot = owner.get_looking_turf(look_direction, TRUE)
+	var/turf/hole_spot = owner.get_looking_turf(look_direction, TRUE, z)
 	if(!hole_spot || hole_spot.z != z) //nothing to look through next to the owner anymore, or they changed levels
 		owner.end_look()
 		return
@@ -1135,7 +1135,10 @@
 	var/turf/eye_turf = locate(owner_spot.x - view_offset_x / ICON_SIZE_X, owner_spot.y - view_offset_y / ICON_SIZE_Y, z)
 	var/glide_time = 0
 	if(!is_good_spot(eye_turf, owner_spot))
-		eye_turf = get_best_spot(owner_spot) || (is_open_spot(hole_spot) ? hole_spot : loc)
+		eye_turf = get_best_spot(owner_spot) || (is_open_spot(hole_spot) ? hole_spot : null)
+		if(!eye_turf)
+			owner.end_look()
+			return
 		if(get_dist(oldloc, container) == 1)
 			glide_time = GLIDE_SIZE_TO_DELAY(container.glide_size)
 	if(eye_turf != loc)
@@ -1143,9 +1146,30 @@
 	move_self_copy(owner_spot)
 	update_view_offset(owner_spot, glide_time, old_eye_turf)
 
-///Returns TRUE if the owner can look out from this turf, being inside dense walls blind you
+/// Scroll between the roof and the intervening floors without moving the player.
+/atom/movable/looking_holder/proc/step_exterior_view(direction)
+	var/turf/origin = get_turf(owner)
+	if(!origin || !length(GLOB.building_exteriors))
+		return FALSE
+	var/turf/target = get_step_multiz(src, direction)
+	if(!target || target.z <= origin.z || target.x != origin.x || target.y != origin.y)
+		return FALSE
+	if(!isopenspaceturf(target) || IS_OPAQUE_TURF(target))
+		return FALSE
+	if(owner.get_looking_turf(UP, TRUE, target.z) != target)
+		return FALSE
+	abstract_move(target)
+	return TRUE
+
+/// A clear camera tile alone isn't enough: the floor between it and the player must be transparent.
 /atom/movable/looking_holder/proc/is_open_spot(turf/spot)
-	return spot && spot.z == z && !IS_OPAQUE_TURF(spot)
+	if(!spot || spot.z != z || IS_OPAQUE_TURF(spot))
+		return FALSE
+	if(look_direction == UP)
+		var/turf/origin = get_turf(owner)
+		return origin && spot.x == origin.x && spot.y == origin.y && istransparentturf(spot)
+	var/turf/above = GET_TURF_ABOVE(spot)
+	return above && istransparentturf(above) && !IS_OPAQUE_TURF(above)
 
 ///Returns TRUE if this spot if we should stay on this spot, and hasn't drifted too far, preferring cardinals
 /atom/movable/looking_holder/proc/is_good_spot(turf/spot, turf/owner_spot)
@@ -1237,14 +1261,18 @@
 	looking_holder = new(above_turf, src, UP)
 	reset_perspective(looking_holder)
 
-/mob/living/proc/get_looking_turf(direction, silent = FALSE)
+/mob/living/proc/get_looking_turf(direction, silent = FALSE, max_eye_z)
 	//down needs to check this floor
 	var/turf/check_turf = get_step_multiz(src, direction == DOWN ? NONE : direction)
 	if(!get_step_multiz(src, direction)) //We are at the edge z-level.
 		if(!silent)
 			to_chat(src, span_warning("There's nothing interesting there."))
 		return
-	else if(!istransparentturf(check_turf)) //There is no turf we can look through above us
+	if(direction == UP && (!istransparentturf(check_turf) || IS_OPAQUE_TURF(check_turf)))
+		if(!silent)
+			to_chat(src, span_warning("You can't see through the floor above you."))
+		return
+	if(direction == DOWN && !istransparentturf(check_turf))
 		// it's better if we check valid cardinals first
 		for(var/angle in list(0, 90, -90, 180, 45, -45, 135, -135))
 			var/turf/checkhole = get_step(check_turf, turn(dir, angle))
@@ -1255,7 +1283,11 @@
 			if(!silent)
 				to_chat(src, span_warning("You can't see through the floor [direction == DOWN ? "below" : "above"] you."))
 			return
-	return direction == DOWN ? get_step_multiz(check_turf, DOWN) : check_turf
+	if(direction == DOWN)
+		return get_step_multiz(check_turf, DOWN)
+	if(length(GLOB.building_exteriors) && !IS_OPAQUE_TURF(check_turf))
+		return exterior_look_turf(get_turf(src), check_turf, getviewsize(client?.view || world.view), max_eye_z)
+	return check_turf
 
 /**
  * look_down Changes the perspective of the mob to any openspace turf below the mob

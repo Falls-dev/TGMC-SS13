@@ -1,0 +1,522 @@
+GLOBAL_LIST_EMPTY(building_exteriors)
+
+/// Place on the southwest corner of a rectangular building. Dimensions include walls.
+/// Project the structure, exposed rooftop contents and sightlines through openings.
+/obj/effect/landmark/building_exterior
+	name = "building exterior"
+	var/footprint_width = 1
+	var/footprint_height = 1
+	var/upper_levels = 2
+	/// Upper turfs in drawing order, indexed by height above the viewer.
+	var/list/floors = list()
+	var/list/surfaces = list()
+	var/list/surface_positions = list()
+	var/list/ground_tiles
+	var/list/cutaways = list()
+	var/roof_revision = 0
+	var/list/roof_tiles = list()
+	var/list/roof_state = list()
+	var/list/roof_overlays = list()
+	var/list/roof_effects = list()
+	/// Per-viewer status icons must never be added to the shared roof image.
+	var/list/status_views = list()
+	/// Shared exterior appearances, anchored to the near wall so opaque walls don't clip the roof.
+	var/list/images_by_anchor = list()
+	var/list/active_views = list()
+	var/dirty = TRUE
+
+/obj/effect/landmark/building_exterior/Initialize(mapload)
+	. = ..()
+	return INITIALIZE_HINT_LATELOAD
+
+/obj/effect/landmark/building_exterior/LateInitialize()
+	var/turf/corner = get_turf(src)
+	var/turf/far_corner = locate(x + footprint_width - 1, y + footprint_height - 1, z)
+	if(!far_corner)
+		return
+	ground_tiles = block(corner, far_corner)
+	for(var/turf/tile AS in ground_tiles)
+		RegisterSignal(tile, COMSIG_TURF_CHANGE, PROC_REF(mark_dirty))
+	for(var/level in 1 to upper_levels)
+		corner = GET_TURF_ABOVE(corner)
+		if(!corner)
+			break
+		var/turf/opposite = locate(x + footprint_width - 1, y + footprint_height - 1, corner.z)
+		if(!opposite)
+			break
+		var/list/tiles = block(corner, opposite)
+		floors += list(tiles)
+		// Turf signals persist through ChangeTurf. Refresh once after the changes settle.
+		for(var/turf/tile AS in tiles)
+			RegisterSignals(tile, list(COMSIG_TURF_CHANGE, COMSIG_ATOM_SMOOTHED_ICON, COMSIG_ATOM_UPDATE_ICON_STATE), PROC_REF(mark_dirty))
+	if(length(floors))
+		GLOB.building_exteriors += src
+		START_PROCESSING(SSfastprocess, src)
+
+/obj/effect/landmark/building_exterior/Destroy()
+	STOP_PROCESSING(SSfastprocess, src)
+	GLOB.building_exteriors -= src
+	clear_views()
+	floors.Cut()
+	return ..()
+
+/obj/effect/landmark/building_exterior/proc/mark_dirty()
+	SIGNAL_HANDLER
+	dirty = TRUE
+
+/obj/effect/landmark/building_exterior/proc/clear_views()
+	for(var/client/viewer in active_views)
+		hide_from(viewer)
+	active_views.Cut()
+	images_by_anchor.Cut()
+	surfaces.Cut()
+	surface_positions.Cut()
+	roof_tiles.Cut()
+	roof_state.Cut()
+	roof_overlays.Cut()
+	roof_effects.Cut()
+
+/obj/effect/landmark/building_exterior/proc/hide_from(client/viewer)
+	SIGNAL_HANDLER
+	viewer.images -= active_views[viewer]
+	cutaways -= viewer
+	if(status_views[viewer])
+		viewer.images -= status_views[viewer]
+		status_views -= viewer
+	active_views -= viewer
+	UnregisterSignal(viewer, COMSIG_CLIENT_MOB_LOGOUT)
+
+/// An eye inside the footprint or on another level sees the ordinary map instead.
+/obj/effect/landmark/building_exterior/proc/view_anchor(turf/eye)
+	if(!eye || eye.z != z)
+		return
+	var/near_x = clamp(eye.x, x, x + footprint_width - 1)
+	var/near_y = clamp(eye.y, y, y + footprint_height - 1)
+	if(near_x == eye.x && near_y == eye.y)
+		return
+	return locate(near_x, near_y, z)
+
+/// Reverse the northward offset used by build_surfaces. Aim at a turf, never
+/// a tracked mob: moving behind cover must not drag somebody's aim along.
+/obj/effect/landmark/building_exterior/proc/roof_target(turf/origin, turf/clicked, turf/anchor)
+	if(!anchor || !clicked || clicked.z != z || anchor != view_anchor(origin))
+		return
+	var/roof_y = clicked.y - length(floors)
+	if(clicked.x < x || clicked.x >= x + footprint_width || roof_y < y || roof_y >= y + footprint_height)
+		return
+	var/turf/target = locate(clicked.x, roof_y, anchor.z)
+	for(var/level in 1 to length(floors))
+		target = GET_TURF_ABOVE(target)
+		if(!target)
+			return
+	if(!istype(target, /turf/open/floor/roof) || !get_multiz_shot_origin(origin, target))
+		return
+	if(!line_of_sight(origin, anchor, INFINITY, ignore_target_opacity = TRUE))
+		return
+	return target
+
+/// Keep the camera outside the building and on the same open column as the viewer.
+/// Ordinary one-floor looking still applies indoors, under cover and away from buildings.
+/proc/exterior_look_turf(turf/origin, turf/first_opening, list/dimensions, max_eye_z)
+	if(!isopenspaceturf(first_opening) || first_opening.x != origin.x || first_opening.y != origin.y)
+		return first_opening
+	var/nearest = INFINITY
+	var/turf/result = first_opening
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		var/turf/anchor = building.view_anchor(origin)
+		if(!anchor || abs(anchor.x - origin.x) > dimensions[1] / 2 || abs(anchor.y - origin.y) > dimensions[2] / 2)
+			continue
+		var/distance = get_dist(origin, anchor)
+		if(distance >= nearest)
+			continue
+		var/turf/eye = first_opening
+		for(var/level in 2 to length(building.floors))
+			if(max_eye_z && eye.z >= max_eye_z)
+				break
+			eye = GET_TURF_ABOVE(eye)
+			if(!isopenspaceturf(eye) || IS_OPAQUE_TURF(eye))
+				eye = null
+				break
+		if(eye)
+			nearest = distance
+			result = eye
+	return result
+
+/obj/effect/landmark/building_exterior/proc/build_surfaces()
+	for(var/level in 1 to length(floors))
+		for(var/turf/tile AS in floors[level])
+			if(!iswallturf(tile) && !istype(tile, /turf/open/floor/roof))
+				continue
+			if(level == length(floors) && istype(tile, /turf/open/floor/roof))
+				roof_tiles += tile
+			var/mutable_appearance/surface = mutable_appearance(tile.icon, tile.icon_state)
+			surface.color = tile.color
+			surface.dir = tile.dir
+			surface.pixel_x = (tile.x - x) * world.icon_size
+			surface.pixel_y = (tile.y - y + level) * world.icon_size
+			surface.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+			surfaces += surface
+			surface_positions[surface] = locate(tile.x, tile.y + level, z)
+
+/// Share one snapshot across viewers. Only copy publicly visible atoms directly on
+/// the roof; a container's contents, lighting helpers and hidden mobs stay private.
+/obj/effect/landmark/building_exterior/proc/update_rooftop()
+	var/list/current = list()
+	var/list/effects = list()
+	var/changed = FALSE
+	for(var/turf/tile AS in roof_tiles)
+		for(var/atom/movable/thing AS in tile)
+			if(!can_project(thing))
+				continue
+			if(isliving(thing))
+				for(var/atom/movable/effect in thing.vis_contents)
+					if(!can_project_effect(effect))
+						continue
+					effects[effect] = effect.appearance
+					if(roof_effects[effect] != effect.appearance)
+						changed = TRUE
+			var/list/previous = roof_state[thing]
+			if(previous && previous[1] == tile && previous[2] == thing.dir && previous[3] == thing.appearance)
+				current[thing] = previous
+				continue
+			changed = TRUE
+			current[thing] = list(tile, thing.dir, thing.appearance)
+	if(!changed && length(current) == length(roof_state) && length(effects) == length(roof_effects))
+		return
+	roof_state = current
+	roof_revision++
+	roof_effects = effects
+	roof_overlays.Cut()
+	var/list/people = list()
+	for(var/atom/movable/thing AS in current)
+		var/mutable_appearance/copy = project_movable(thing, length(floors))
+		if(isliving(thing))
+			people[thing] = copy
+		else
+			roof_overlays[thing] = copy
+	roof_overlays += people
+
+/// Only mirror the original HUD images already granted to this client.
+/obj/effect/landmark/building_exterior/proc/status_overlays(list/permitted, datum/exterior_cutaway/cut)
+	var/list/result = list()
+	for(var/mob/living/occupant AS in cut.people)
+		for(var/slot in occupant.hud_list)
+			var/image/status = occupant.hud_list[slot]
+			if(!isimage(status) || !(status in permitted) || (!status.icon_state && !length(status.overlays) && !status.maptext))
+				continue
+			var/mutable_appearance/badge = new(status.appearance)
+			badge.plane = FLOAT_PLANE
+			badge.layer = FLOAT_LAYER
+			badge.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+			badge.pixel_x += (occupant.x - x) * world.icon_size
+			badge.pixel_y += (occupant.y - y + cut.people[occupant]) * world.icon_size
+			result += badge
+	return result
+
+/obj/effect/landmark/building_exterior/proc/update_status_view(client/viewer, image/exterior)
+	var/list/badges = status_overlays(viewer.images, cutaways[viewer])
+	var/image/status = status_views[viewer]
+	if(!length(badges))
+		if(status)
+			viewer.images -= status
+			status_views -= viewer
+		return
+	if(!status)
+		status = image(loc = exterior.loc, layer = FLY_LAYER + 0.1)
+		status.plane = exterior.plane
+		status.pixel_x = exterior.pixel_x
+		status.pixel_y = exterior.pixel_y
+		status.alpha = exterior.alpha
+		status.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		status_views[viewer] = status
+		viewer.images += status
+	status.overlays = badges
+
+/obj/effect/landmark/building_exterior/proc/exterior_image(turf/anchor, faded)
+	var/key = "[anchor.x],[anchor.y],[faded]"
+	if(images_by_anchor[key])
+		return images_by_anchor[key]
+	if(!length(surfaces))
+		build_surfaces()
+	var/image/exterior = image(loc = anchor, layer = FLY_LAYER)
+	SET_PLANE(exterior, ABOVE_GAME_PLANE, anchor)
+	exterior.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	exterior.appearance_flags = KEEP_TOGETHER | PIXEL_SCALE
+	exterior.pixel_x = (x - anchor.x) * world.icon_size
+	exterior.pixel_y = (y - anchor.y) * world.icon_size
+	if(faded)
+		exterior.alpha = 100
+	exterior.overlays = surfaces
+	images_by_anchor[key] = exterior
+	return exterior
+
+/obj/effect/landmark/building_exterior/process()
+	if(dirty)
+		clear_views()
+		dirty = FALSE
+	var/updated_roof = FALSE
+	for(var/client/viewer AS in GLOB.clients)
+		var/turf/eye = get_turf(viewer.eye)
+		var/turf/anchor = view_anchor(eye)
+		var/image/desired
+		var/datum/exterior_cutaway/cut
+		if(anchor)
+			var/list/dimensions = getviewsize(viewer.view)
+			var/center_x = eye.x + round(viewer.pixel_x / world.icon_size)
+			var/center_y = eye.y + round(viewer.pixel_y / world.icon_size)
+			if(abs(clamp(center_x, x, x + footprint_width - 1) - center_x) <= dimensions[1] / 2 && abs(clamp(center_y, y, y + footprint_height - 1 + length(floors)) - center_y) <= dimensions[2] / 2)
+				// Fade the overhang when standing immediately behind the north wall.
+				var/faded = eye.y > anchor.y && eye.y <= anchor.y + length(floors)
+				desired = exterior_image(anchor, faded)
+				if(!updated_roof)
+					update_rooftop()
+					updated_roof = TRUE
+				cut = cutaways[viewer]
+				if(!cut || cut.center_x != center_x || cut.center_y != center_y || !cut.valid(eye, viewer.view, desired))
+					cut = new(src, eye, viewer.view, desired, center_x, center_y)
+				desired = cut.render(src)
+		var/image/current = active_views[viewer]
+		if(current != desired || (desired && !(desired in viewer.images)))
+			if(current)
+				hide_from(viewer)
+			if(desired)
+				viewer.images += desired
+				active_views[viewer] = desired
+				RegisterSignal(viewer, COMSIG_CLIENT_MOB_LOGOUT, PROC_REF(hide_from))
+		if(desired)
+			cutaways[viewer] = cut
+			if(length(cut.people) || status_views[viewer])
+				update_status_view(viewer, desired)
+
+/obj/effect/landmark/building_exterior/proc/can_project(atom/movable/thing)
+	if(thing.invisibility || !thing.alpha || HAS_TRAIT(thing, TRAIT_STEALTH) || HAS_TRAIT(thing, TRAIT_BURROWED))
+		return FALSE
+	return isliving(thing) || isitem(thing) || isstructure(thing) || ismachinery(thing) || isvehicle(thing)
+
+/obj/effect/landmark/building_exterior/proc/can_project_effect(atom/movable/effect)
+	return (effect.vis_flags & VIS_INHERIT_PLANE) && !(effect.vis_flags & VIS_HIDE) && !effect.invisibility && effect.alpha && !effect.render_source
+
+/obj/effect/landmark/building_exterior/proc/project_movable(atom/movable/thing, level)
+	var/mutable_appearance/copy = new(thing.appearance)
+	copy.dir = thing.dir
+	copy.plane = FLOAT_PLANE
+	copy.layer = FLOAT_LAYER
+	copy.render_target = null
+	copy.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	copy.pixel_x += (thing.x - x) * world.icon_size
+	copy.pixel_y += (thing.y - y + level) * world.icon_size
+	if(isliving(thing))
+		for(var/atom/movable/effect in thing.vis_contents)
+			if(!can_project_effect(effect))
+				continue
+			var/mutable_appearance/visual = new(effect.appearance)
+			visual.plane = FLOAT_PLANE
+			visual.layer = FLOAT_LAYER
+			visual.render_target = null
+			visual.dir = (effect.vis_flags & VIS_INHERIT_DIR) ? thing.dir : effect.dir
+			copy.overlays += visual
+	return copy
+
+/// One viewer's ground coordinates -> visible real floor tiles. Cache the rays
+/// until the eye moves or a wall, door, shutter or other occluder changes.
+/datum/exterior_cutaway
+	var/turf/origin
+	var/center_x
+	var/center_y
+	var/turf/roof_eye
+	var/list/roof_targets = list()
+	var/view_size
+	var/image/base
+	var/image/display
+	var/list/tiles = list()
+	/// A closed door can be seen, but never project anyone sharing its tile.
+	var/list/opaque_faces = list()
+	var/list/columns = list()
+	var/list/opacity_checks = list()
+	var/list/people = list()
+	var/list/contents_state = list()
+	var/revision = -1
+
+/datum/exterior_cutaway/New(obj/effect/landmark/building_exterior/building, turf/eye, dimensions, image/exterior, view_x, view_y)
+	origin = eye
+	center_x = isnull(view_x) ? eye.x : view_x
+	center_y = isnull(view_y) ? eye.y : view_y
+	view_size = dimensions
+	base = exterior
+	var/list/size = getviewsize(dimensions)
+	var/turf/column = eye
+	for(var/level in 0 to length(building.floors))
+		if(level)
+			column = GET_TURF_ABOVE(column)
+			if(!column)
+				break
+			columns[column] = istransparentturf(column)
+			if(!columns[column])
+				break
+		if(blocked(column))
+			break
+		if(level == length(building.floors))
+			roof_eye = column
+			break
+		var/list/candidates = level ? building.floors[level] : building.ground_tiles
+		for(var/turf/tile AS in candidates)
+			if(!isfloorturf(tile) || istype(tile, /turf/open/floor/roof))
+				continue
+			if(abs(tile.x - center_x) > size[1] / 2 || abs(tile.y + level - center_y) > size[2] / 2)
+				continue
+			var/turf/screen_tile = locate(tile.x, tile.y + level, eye.z)
+			if(!screen_tile || tiles[screen_tile])
+				continue
+			var/opaque = IS_OPAQUE_TURF(tile)
+			if(!clear_ray(column, tile, opaque))
+				continue
+			if(opaque)
+				opaque_faces[tile] = TRUE
+			tiles[screen_tile] = tile
+
+/datum/exterior_cutaway/proc/valid(turf/eye, dimensions, image/exterior)
+	if(eye != origin || dimensions != view_size || base != exterior)
+		return FALSE
+	for(var/turf/tile AS in columns)
+		if(istransparentturf(tile) != columns[tile])
+			return FALSE
+	for(var/turf/tile AS in opacity_checks)
+		if(tile.directional_opacity != opacity_checks[tile])
+			return FALSE
+	return TRUE
+
+/datum/exterior_cutaway/proc/blocked(turf/tile)
+	opacity_checks[tile] = tile.directional_opacity
+	return IS_OPAQUE_TURF(tile)
+
+/// Recheck at click time. The projectile still crosses the actual window
+/// and uses the ordinary glass collision and damage rules.
+/datum/exterior_cutaway/proc/shot_target(turf/eye, turf/clicked)
+	var/turf/target = roof_targets[clicked] || tiles[clicked]
+	if(eye != origin || !target || target == clicked || !valid(eye, view_size, base))
+		return
+	var/turf/start = get_multiz_shot_origin(eye, target)
+	if(start && clear_ray(start, target))
+		return target
+
+/// Trace cardinal crossings so a shallow ray cannot skip a window jamb.
+/// Check both borders of each step for directional blockers.
+/datum/exterior_cutaway/proc/clear_ray(turf/start, turf/target, allow_opaque_target = FALSE)
+	var/turf/previous = start
+	for(var/turf/step_tile AS in get_traversal_line(start, target))
+		var/direction = get_dir(previous, step_tile)
+		var/is_blocked = blocked(step_tile)
+		if(previous.directional_opacity & direction)
+			return FALSE
+		if(!(allow_opaque_target && step_tile == target) && (is_blocked || (step_tile.directional_opacity & turn(direction, 180))))
+			return FALSE
+		previous = step_tile
+	return TRUE
+
+/// Leave the ground to BYOND. For upper floors replace only the corresponding
+/// projected pixels, keeping furniture and living mobs above the floor.
+/datum/exterior_cutaway/proc/render(obj/effect/landmark/building_exterior/building)
+	if(!length(tiles) && (!roof_eye || !length(building.roof_state)))
+		people.Cut()
+		roof_targets.Cut()
+		return base
+	if(!display)
+		display = image(loc = base.loc)
+		display.appearance = base.appearance
+	var/list/current = list()
+	var/changed = revision != building.roof_revision
+	for(var/turf/screen_tile AS in tiles)
+		var/turf/tile = tiles[screen_tile]
+		if(tile == screen_tile)
+			continue
+		for(var/atom/movable/thing AS in tile)
+			if(opaque_faces[tile] && (!thing.opacity || isliving(thing)))
+				continue
+			if(!building.can_project(thing))
+				continue
+			var/list/old = contents_state[thing]
+			if(!old || old[1] != tile || old[2] != thing.appearance || old[3] != thing.dir)
+				changed = TRUE
+				current[thing] = list(tile, thing.appearance, thing.dir)
+			else
+				current[thing] = old
+			if(isliving(thing))
+				for(var/atom/movable/effect in thing.vis_contents)
+					if(!building.can_project_effect(effect))
+						continue
+					current[effect] = effect.appearance
+					if(contents_state[effect] != effect.appearance)
+						changed = TRUE
+	if(!changed && length(current) == length(contents_state))
+		return display
+	contents_state = current
+	revision = building.roof_revision
+	people.Cut()
+	roof_targets.Cut()
+	var/height = length(building.floors)
+	if(roof_eye)
+		var/list/size = getviewsize(view_size)
+		for(var/atom/movable/thing AS in building.roof_overlays)
+			if(abs(thing.x - center_x) > size[1] / 2 || abs(thing.y + height - center_y) > size[2] / 2)
+				continue
+			var/turf/projected = locate(thing.x, thing.y + height, origin.z)
+			if(!projected || (tiles[projected] && !isliving(thing)))
+				continue
+			if(clear_ray(roof_eye, thing.loc, thing.opacity))
+				roof_targets[projected] = thing.loc
+	var/list/visible = list()
+	for(var/mutable_appearance/surface AS in building.surfaces)
+		var/turf/position = building.surface_positions[surface]
+		if(!tiles[position] || roof_targets[position])
+			visible += surface
+	var/list/objects = list()
+	for(var/turf/screen_tile AS in tiles)
+		var/turf/tile = tiles[screen_tile]
+		if(tile == screen_tile || roof_targets[screen_tile])
+			continue
+		var/level = screen_tile.y - tile.y
+		var/mutable_appearance/floor_copy = mutable_appearance(tile.icon, tile.icon_state)
+		floor_copy.color = tile.color
+		floor_copy.dir = tile.dir
+		floor_copy.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		floor_copy.pixel_x = (tile.x - building.x) * world.icon_size
+		floor_copy.pixel_y = (screen_tile.y - building.y) * world.icon_size
+		visible += floor_copy
+		for(var/atom/movable/thing AS in tile)
+			if(!islist(current[thing]))
+				continue
+			if(isliving(thing))
+				people[thing] = level
+			else
+				objects += building.project_movable(thing, level)
+	visible += objects
+	for(var/mob/living/occupant AS in people)
+		visible += building.project_movable(occupant, people[occupant])
+	for(var/atom/movable/thing AS in building.roof_overlays)
+		if(!roof_targets[locate(thing.x, thing.y + height, origin.z)])
+			continue
+		if(isliving(thing))
+			var/turf/occupied = thing.loc
+			if(IS_OPAQUE_TURF(occupied))
+				continue
+			people[thing] = height
+		visible += building.roof_overlays[thing]
+	display.overlays = visible
+	return display
+
+/area/exterior_test
+	name = "Exterior test yard"
+	icon_state = "green"
+	requires_power = FALSE
+	base_lighting_alpha = 255
+	minimap_color = MINIMAP_AREA_COLONY
+
+/area/exterior_test/inside
+	name = "Test building"
+	icon_state = "blue"
+	outside = FALSE
+	ceiling = CEILING_METAL
+
+/area/exterior_test/roof
+	name = "Test building roof"
+	icon_state = "red"

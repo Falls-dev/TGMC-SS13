@@ -106,3 +106,7 @@ endmap
 map kutjevo
 	minplayers 35
 endmap
+
+map exterior_test
+	minplayers 0
+endmap

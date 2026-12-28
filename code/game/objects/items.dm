@@ -918,8 +918,9 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 
 		if(user.client)
 			user.client.click_intercept = null
-			user.client.view_size.reset_to_default()
-			animate(user.client, 3*(tileoffset/7), pixel_x = 0, pixel_y = 0)
+			if(user.client.view_size.is_zooming())
+				user.client.view_size.reset_to_default()
+			animate(user.client, time = 0, pixel_x = 0, pixel_y = 0, flags = ANIMATION_END_NOW)
 		return
 
 	if(is_blind(user))
@@ -940,7 +941,8 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 		return
 
 	if(user.client)
-		user.client.view_size.add(viewsize)
+		if(viewsize)
+			user.client.view_size.add(viewsize)
 		change_zoom_offset(user, zoom_offset = tileoffset)
 
 	if(TIMER_COOLDOWN_FINISHED(user, COOLDOWN_ZOOM))
@@ -950,28 +952,28 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	RegisterSignal(user, COMSIG_ITEM_ZOOM, PROC_REF(zoom_check_return))
 	onzoom(user)
 
-///applies the offset of the zooming, using animate for smoothing.
+/// Keep the camera and screen-to-turf targeting in sync even on rapid turns.
 /obj/item/proc/change_zoom_offset(mob/user, newdir, zoom_offset)
 	SIGNAL_HANDLER
-	if(!istype(user))
+	if(!istype(user) || !user.client)
 		return
 
-	var/viewoffset = zoom_tile_offset * 32
-	if(zoom_offset)
-		viewoffset = zoom_offset * 32
-
-	var/zoom_offset_time = 3*((viewoffset/32)/7)
-	var/dirtooffset = newdir ? newdir : user.dir
-
-	switch(dirtooffset)
+	var/viewoffset = (zoom_offset || zoom_tile_offset) * world.icon_size
+	var/offset_x = 0
+	var/offset_y = 0
+	switch(newdir || user.dir)
 		if(NORTH)
-			animate(user.client, pixel_x = 0, pixel_y = viewoffset, time = zoom_offset_time)
+			offset_y = viewoffset
 		if(SOUTH)
-			animate(user.client, pixel_x = 0, pixel_y = -viewoffset, time = zoom_offset_time)
+			offset_y = -viewoffset
 		if(EAST)
-			animate(user.client, pixel_x = viewoffset, pixel_y = 0, time = zoom_offset_time)
+			offset_x = viewoffset
 		if(WEST)
-			animate(user.client, pixel_x = -viewoffset, pixel_y = 0, time = zoom_offset_time)
+			offset_x = -viewoffset
+		else
+			return
+	if(user.client.pixel_x != offset_x || user.client.pixel_y != offset_y)
+		animate(user.client, pixel_x = offset_x, pixel_y = offset_y, time = 0, flags = ANIMATION_END_NOW)
 
 
 ///returns a bitflag when another item tries to zoom same user.

@@ -165,6 +165,12 @@
 	var/spin_throw = TRUE
 	if(isgrabitem(thrown))
 		spin_throw = FALSE
+	var/turf/destination = get_turf(target)
+	if(destination && destination.z != z)
+		if(!spin_throw || !isturf(loc) || !get_multiz_shot_origin(src, destination))
+			balloon_alert(src, "no clear throw to that floor")
+			return
+		target = destination
 
 	//real item in hand, not a grab
 	thrown_thing = thrown.on_thrown(src, target)

@@ -485,10 +485,10 @@
 
 	//vars updated per mover
 	var/turf/mover_old_loc
-	var/turf/mover_old_area
+	var/area/mover_old_area
 
 	var/turf/mover_new_loc
-	var/turf/mover_new_area
+	var/area/mover_new_area
 
 	if(glide_size != glide_size_override)
 		set_glide_size(glide_size_override)
@@ -522,12 +522,19 @@
 		mover.loc = (mover_new_loc = get_step(mover, movement_direction))
 		mover_new_area = mover_new_loc.loc
 
-
 		if(mover_old_area != mover_new_area)
 			mover_old_area.Exited(mover, movement_direction)
-			mover_new_area.Entered(mover, mover_new_area)
 
-		mover.Moved(mover_old_loc, movement_direction, TRUE, null, FALSE)
+		// Direct loc assignment bypasses doMove's z-change notification. Riders
+		// and their contents need it even when both floors share the same area.
+		if(mover_old_loc.z != mover_new_loc.z)
+			var/same_z_layer = GET_TURF_PLANE_OFFSET(mover_old_loc) == GET_TURF_PLANE_OFFSET(mover_new_loc)
+			mover.on_changed_z_level(mover_old_loc, mover_new_loc, same_z_layer)
+
+		if(mover_old_area != mover_new_area)
+			mover_new_area.Entered(mover, mover_old_loc)
+
+		mover.Moved(mover_old_loc, movement_direction, TRUE)
 
 
 	return TRUE

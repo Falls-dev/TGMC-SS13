@@ -103,6 +103,11 @@
 	if(next_move > world.time)
 		return
 
+	var/obj/item/W = get_active_held_item()
+	var/obj/item/explosive/grenade/grenade = W
+	if(in_throw_mode || (istype(grenade) && grenade.active && W != A))
+		if(!isgrabitem(W))
+			A = get_projected_exterior_target(A, src, modifiers) || A
 	if(!modifiers["catcher"] && A.IsObscured())
 		return
 
@@ -115,8 +120,6 @@
 	if(in_throw_mode)
 		throw_item(A)
 		return
-
-	var/obj/item/W = get_active_held_item()
 
 	if(W == A)
 		if(modifiers["right"])

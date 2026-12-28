@@ -114,7 +114,9 @@
 
 ///applies all current outstanding changes to the client
 /datum/view_data/proc/apply()
-	chief?.change_view(get_client_view_size())
+	// A temporary scope view should scale inside the existing map window.
+	// update_pixel_format() fits the viewport once when normal zoom returns.
+	chief?.change_view(get_client_view_size(), fit_viewport = FALSE)
 	safe_apply_formatting()
 
 ///supresses any further view changes until it is unsupressed

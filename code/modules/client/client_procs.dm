@@ -920,7 +920,7 @@
 						winset(src, "default-[REF(key)]", "parent=default;name=[key];command=")
 	calculate_move_dir()
 
-/client/proc/change_view(new_size)
+/client/proc/change_view(new_size, fit_viewport = TRUE)
 	if(isnull(new_size))
 		CRASH("change_view called without argument.")
 	if(isnum(new_size))
@@ -932,7 +932,8 @@
 	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
 	apply_clickcatcher()
 	mob.reload_fullscreens()
-	attempt_auto_fit_viewport()
+	if(fit_viewport)
+		attempt_auto_fit_viewport()
 
 ///Change the fullscreen setting of the client
 /client/proc/set_fullscreen(fullscreen_mode)

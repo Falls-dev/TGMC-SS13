@@ -4,7 +4,7 @@
 	layer = LOW_FLOOR_LAYER
 	minimap_color = MINIMAP_AREA_COLONY
 	resistance_flags = PROJECTILE_IMMUNE|UNACIDABLE
-	smoothing_groups = list(SMOOTH_GROUP_OPEN_FLOOR)
+	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN)
 	/// Whether you can build things like barricades on this turf.
 	var/allow_construction = TRUE
 	/// Snow layer

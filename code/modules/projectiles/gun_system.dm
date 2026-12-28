@@ -690,6 +690,7 @@
 
 	if(modifiers["middle"])
 		return
+	object = get_projected_exterior_target(object, gun_user, modifiers) || object
 	if(modifiers["right"])
 		modifiers -= "right"
 		params = list2params(modifiers)
@@ -790,7 +791,7 @@
 ///Update the target if you draged your mouse
 /obj/item/weapon/gun/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
-	set_target(get_turf_on_clickcatcher(over_object, gun_user, params))
+	set_target(get_turf_on_clickcatcher(over_object, gun_user, params, ranged = TRUE))
 	if(!HAS_TRAIT(gun_user, TRAIT_INCAPACITATED))
 		gun_user?.face_atom(target)
 
