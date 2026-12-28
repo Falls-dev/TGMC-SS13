@@ -5,3 +5,7 @@
 /datum/xenomorph_skin/crusher/rouny
 	name = "Rouny"
 	icon = 'icons/Xeno/castes/crusher/rouny.dmi'
+
+/datum/xenomorph_skin/crusher/smasher
+	name = "Smasher"
+	icon = 'icons/Xeno/castes/crusher/smasher.dmi'

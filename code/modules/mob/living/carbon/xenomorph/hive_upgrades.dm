@@ -256,7 +256,7 @@ GLOBAL_LIST_INIT(tier_to_primo_upgrade, list(
 /datum/hive_upgrade/building/spawner
 	name = "Spawner"
 	desc = "Constructs a spawner that spawns minions over time."
-	psypoint_cost = 600
+	psypoint_cost = 450
 	icon = "spawner"
 	building_type = /obj/structure/xeno/spawner
 

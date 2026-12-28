@@ -47,6 +47,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/volume_weather = 100
 	/// Volume setting that sets the volume of end of the round sound
 	var/volume_end_of_round = 100
+	/// Volume of human speech voice effects.
+	var/volume_human_voice = 15
+	/// Volume of xenomorph speech voice effects.
+	var/volume_xeno_voice = 15
+	/// Whether human speech voice effects are enabled.
+	var/hear_human_speech = TRUE
 
 	var/ghost_hud = TOGGLES_GHOSTHUD_DEFAULT
 	var/ghost_vision = TRUE

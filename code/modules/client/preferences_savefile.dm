@@ -131,6 +131,9 @@
 	READ_FILE(S["volume_instruments"], volume_instruments)
 	READ_FILE(S["volume_weather"], volume_weather)
 	READ_FILE(S["volume_end_of_round"], volume_end_of_round)
+	READ_FILE(S["volume_human_voice"], volume_human_voice)
+	READ_FILE(S["volume_xeno_voice"], volume_xeno_voice)
+	READ_FILE(S["hear_human_speech"], hear_human_speech)
 
 	READ_FILE(S["toggles_gameplay"], toggles_gameplay)
 	READ_FILE(S["fullscreen_mode"], fullscreen_mode)
@@ -211,6 +214,9 @@
 	volume_instruments = sanitize_integer(volume_instruments, 0, 100, initial(volume_instruments))
 	volume_weather = sanitize_integer(volume_weather, 0, 100, initial(volume_weather))
 	volume_end_of_round = sanitize_integer(volume_end_of_round, 0, 100, initial(volume_end_of_round))
+	volume_human_voice = sanitize_integer(volume_human_voice, 0, 100, initial(volume_human_voice))
+	volume_xeno_voice = sanitize_integer(volume_xeno_voice, 0, 100, initial(volume_xeno_voice))
+	hear_human_speech = sanitize_integer(hear_human_speech, FALSE, TRUE, initial(hear_human_speech))
 
 	toggles_gameplay = sanitize_integer(toggles_gameplay, NONE, MAX_BITFLAG, initial(toggles_gameplay))
 	fullscreen_mode = sanitize_integer(fullscreen_mode, FALSE, TRUE, initial(fullscreen_mode))
@@ -307,6 +313,9 @@
 	volume_instruments = sanitize_integer(volume_instruments, 0, 100, initial(volume_instruments))
 	volume_weather = sanitize_integer(volume_weather, 0, 100, initial(volume_weather))
 	volume_end_of_round = sanitize_integer(volume_end_of_round, 0, 100, initial(volume_end_of_round))
+	volume_human_voice = sanitize_integer(volume_human_voice, 0, 100, initial(volume_human_voice))
+	volume_xeno_voice = sanitize_integer(volume_xeno_voice, 0, 100, initial(volume_xeno_voice))
+	hear_human_speech = sanitize_integer(hear_human_speech, FALSE, TRUE, initial(hear_human_speech))
 
 	toggles_gameplay = sanitize_integer(toggles_gameplay, NONE, MAX_BITFLAG, initial(toggles_gameplay))
 	fullscreen_mode = sanitize_integer(fullscreen_mode, FALSE, TRUE, initial(fullscreen_mode))
@@ -378,6 +387,9 @@
 	WRITE_FILE(S["volume_instruments"], volume_instruments)
 	WRITE_FILE(S["volume_weather"], volume_weather)
 	WRITE_FILE(S["volume_end_of_round"], volume_end_of_round)
+	WRITE_FILE(S["volume_human_voice"], volume_human_voice)
+	WRITE_FILE(S["volume_xeno_voice"], volume_xeno_voice)
+	WRITE_FILE(S["hear_human_speech"], hear_human_speech)
 
 	WRITE_FILE(S["toggles_gameplay"], toggles_gameplay)
 	WRITE_FILE(S["fullscreen_mode"], fullscreen_mode)

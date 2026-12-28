@@ -41,12 +41,12 @@
 		return INITIALIZE_HINT_QDEL
 
 	var/static/list/connections = list(
-		COMSIG_FIND_FOOTSTEP_SOUND = TYPE_PROC_REF(/atom/movable, footstep_override)
+		COMSIG_FIND_FOOTSTEP_SOUND = TYPE_PROC_REF(/atom/movable, footstep_override),
+		COMSIG_ATOM_ENTERED = PROC_REF(on_loc_entered),
 	)
 	AddElement(/datum/element/connect_loc, connections)
 
 	update_icon()
-	AddElement(/datum/element/accelerate_on_crossed)
 	if(!from_swapping)
 		update_neighbours()
 	for(var/mob/living/living_mob in loc.contents)
@@ -165,26 +165,6 @@
 /obj/alien/weeds/sticky/on_loc_entered(datum/source, atom/movable/crosser)
 	. = ..()
 	slow_down_crosser(crosser, STICKY_SLOWDOWN)
-
-	if(HAS_TRAIT(crosser, TRAIT_SUPER_STRONG))
-		return
-
-	if(isxeno(crosser))
-		var/mob/living/carbon/xenomorph/X = crosser
-		X.next_move_slowdown += X.xeno_caste.weeds_speed_mod
-		return
-
-	if(!ishuman(crosser))
-		return
-
-	if(CHECK_MULTIPLE_BITFIELDS(crosser.pass_flags, HOVERING))
-		return
-
-	var/mob/living/carbon/human/victim = crosser
-
-	if(victim.lying_angle)
-		return
-	victim.next_move_slowdown += STICKY_SLOWDOWN
 
 /obj/alien/weeds/resting
 	name = "resting weeds"
