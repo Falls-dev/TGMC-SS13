@@ -9,6 +9,8 @@
 	return ..() //we're just changing the death message
 
 /mob/living/carbon/xenomorph/on_death()
+	if(wall_grip)
+		release_wall()
 	GLOB.alive_xeno_list -= src
 	LAZYREMOVE(GLOB.alive_xeno_list_hive[hivenumber], src)
 	GLOB.dead_xeno_list += src

@@ -344,12 +344,15 @@
 
 //Add all your inherent caste verbs and procs. Used in evolution.
 /mob/living/carbon/xenomorph/proc/add_inherent_verbs()
+	if(can_climb_walls())
+		add_verb(src, /mob/living/carbon/xenomorph/proc/climb_wall)
 	if(inherent_verbs)
 		add_verb(src, inherent_verbs)
 	add_verb(src, /mob/living/proc/toggle_resting)
 
 //Strip all inherent xeno verbs from your caste. Used in evolution.
 /mob/living/carbon/xenomorph/proc/remove_inherent_verbs()
+	remove_verb(src, /mob/living/carbon/xenomorph/proc/climb_wall)
 	if(inherent_verbs)
 		for(var/verb_path in inherent_verbs)
 			remove_verb(src, verb_path)

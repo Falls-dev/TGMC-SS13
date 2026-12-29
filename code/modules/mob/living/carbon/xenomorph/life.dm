@@ -10,6 +10,12 @@
 
 	. = ..()
 
+	if(wall_grip)
+		if(!can_grip_wall(wall_grip))
+			release_wall()
+		else
+			update_wall_shadow()
+
 	if(notransform) //If we're in true stasis don't bother processing life
 		return
 

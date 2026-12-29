@@ -278,6 +278,7 @@
 	return
 
 /mob/living/carbon/xenomorph/Destroy()
+	QDEL_NULL(wall_shadow)
 	if(mind)
 		mind.name = name //Grabs the name when the xeno is getting deleted, to reference through hive status later.
 	if(xeno_flags & XENO_ZOOMED)
@@ -431,6 +432,11 @@
 
 
 /mob/living/carbon/xenomorph/Moved(atom/old_loc, movement_dir)
+	if(wall_grip)
+		if(!movement_dir || !can_grip_wall(wall_grip))
+			release_wall()
+		else
+			update_wall_shadow()
 	if(xeno_flags & XENO_ZOOMED)
 		if(!can_walk_zoomed)
 			zoom_out()

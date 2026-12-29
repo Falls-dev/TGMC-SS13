@@ -25,6 +25,10 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/floors = list()
 	var/list/surfaces = list()
 	var/list/surface_positions = list()
+	var/list/surface_sources = list()
+	/// Only dim upper tiles need an override on the projected image.
+	var/list/dim_tiles = list()
+	var/next_light_sample = 0
 	var/list/ground_tiles
 	var/list/cutaways = list()
 	var/roof_revision = 0
@@ -85,6 +89,9 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	images_by_anchor.Cut()
 	surfaces.Cut()
 	surface_positions.Cut()
+	surface_sources.Cut()
+	dim_tiles.Cut()
+	next_light_sample = 0
 	roof_tiles.Cut()
 	roof_state.Cut()
 	roof_overlays.Cut()
@@ -170,7 +177,31 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			surface.pixel_y = (tile.y - y + level) * world.icon_size
 			surface.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 			surfaces += surface
+			surface_sources[surface] = tile
 			surface_positions[surface] = locate(tile.x, tile.y + level, z)
+
+/// Sample the real upper floors once per building, independently of the
+/// ground tiles that happen to sit behind their screen coordinates.
+/obj/effect/landmark/building_exterior/proc/sample_lighting()
+	if(world.time < next_light_sample)
+		return
+	next_light_sample = world.time + 0.5 SECONDS
+	var/list/updated = list()
+	var/changed = FALSE
+	for(var/list/floor_tiles AS in floors)
+		for(var/turf/tile AS in floor_tiles)
+			var/area/source_area = tile.loc
+			if(source_area.base_lighting_alpha == 255)
+				continue
+			var/brightness = min(255, source_area.base_lighting_alpha + round(255 * tile.get_lumcount()))
+			if(brightness == 255)
+				continue
+			updated[tile] = brightness
+			if(isnull(dim_tiles[tile]) || dim_tiles[tile] != brightness)
+				changed = TRUE
+	if(changed || length(updated) != length(dim_tiles))
+		dim_tiles = updated
+		roof_revision++
 
 /// Share one snapshot across viewers. Only copy publicly visible atoms directly on
 /// the roof; a container's contents, lighting helpers and hidden mobs stay private.
@@ -253,7 +284,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	if(!length(surfaces))
 		build_surfaces()
 	var/image/exterior = image(loc = anchor, layer = FLY_LAYER)
-	SET_PLANE(exterior, ABOVE_GAME_PLANE, anchor)
+	// Ground light masks (especially flares) must not multiply the upper floors.
+	SET_PLANE(exterior, ABOVE_LIGHTING_PLANE, anchor)
 	exterior.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	exterior.appearance_flags = KEEP_TOGETHER | PIXEL_SCALE
 	exterior.pixel_x = (x - anchor.x) * world.icon_size
@@ -283,12 +315,13 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 				var/faded = eye.y > anchor.y && eye.y <= anchor.y + length(floors)
 				desired = exterior_image(anchor, faded)
 				if(!updated_roof)
+					sample_lighting()
 					update_rooftop()
 					updated_roof = TRUE
 				cut = cutaways[viewer]
 				if(!cut || cut.center_x != center_x || cut.center_y != center_y || !cut.valid(eye, viewer.view, desired))
 					cut = new(src, eye, viewer.view, desired, center_x, center_y, viewer.show_building_interiors)
-				desired = cut.render(src)
+				desired = cut.render(src, viewer.mob)
 		var/image/current = active_views[viewer]
 		if(current != desired || (desired && !(desired in viewer.images)))
 			if(current)
@@ -354,6 +387,9 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/people = list()
 	var/list/contents_state = list()
 	var/revision = -1
+	var/minimum_red
+	var/minimum_green
+	var/minimum_blue
 
 /datum/exterior_cutaway/New(obj/effect/landmark/building_exterior/building, turf/eye, dimensions, image/exterior, view_x, view_y, show_interiors = TRUE)
 	origin = eye
@@ -433,10 +469,21 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		previous = step_tile
 	return TRUE
 
+/// Apply sampled brightness with the viewer's night vision thresholds.
+/datum/exterior_cutaway/proc/shaded(mutable_appearance/sprite, brightness)
+	if(isnull(brightness))
+		return sprite
+	// Keep the original sprite's color matrix and its overlays intact.
+	var/mutable_appearance/group = mutable_appearance(appearance_flags = KEEP_TOGETHER)
+	group.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	group.color = rgb(max(brightness, minimum_red), max(brightness, minimum_green), max(brightness, minimum_blue))
+	group.overlays += sprite
+	return group
+
 /// Leave the ground to BYOND. For upper floors replace only the corresponding
 /// projected pixels, keeping furniture and living mobs above the floor.
-/datum/exterior_cutaway/proc/render(obj/effect/landmark/building_exterior/building)
-	if(!length(tiles) && (!roof_eye || !length(building.roof_state)))
+/datum/exterior_cutaway/proc/render(obj/effect/landmark/building_exterior/building, mob/viewer)
+	if(!length(building.dim_tiles) && !length(tiles) && (!roof_eye || !length(building.roof_state)))
 		people.Cut()
 		roof_targets.Cut()
 		return base
@@ -444,7 +491,15 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		display = image(loc = base.loc)
 		display.appearance = base.appearance
 	var/list/current = list()
-	var/changed = revision != building.roof_revision
+	var/cutoff = viewer?.lighting_cutoff || 0
+	var/list/channels = viewer?.lighting_color_cutoffs
+	var/red = clamp(round(255 * (cutoff + LAZYACCESS(channels, 1)) / 100), 0, 255)
+	var/green = clamp(round(255 * (cutoff + LAZYACCESS(channels, 2)) / 100), 0, 255)
+	var/blue = clamp(round(255 * (cutoff + LAZYACCESS(channels, 3)) / 100), 0, 255)
+	var/changed = revision != building.roof_revision || minimum_red != red || minimum_green != green || minimum_blue != blue
+	minimum_red = red
+	minimum_green = green
+	minimum_blue = blue
 	for(var/turf/screen_tile AS in tiles)
 		var/turf/tile = tiles[screen_tile]
 		if(tile == screen_tile)
@@ -488,7 +543,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	for(var/mutable_appearance/surface AS in building.surfaces)
 		var/turf/position = building.surface_positions[surface]
 		if(!tiles[position] || roof_targets[position])
-			visible += surface
+			visible += shaded(surface, building.dim_tiles[building.surface_sources[surface]])
 	var/list/objects = list()
 	for(var/turf/screen_tile AS in tiles)
 		var/turf/tile = tiles[screen_tile]
@@ -501,17 +556,17 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		floor_copy.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 		floor_copy.pixel_x = (tile.x - building.x) * world.icon_size
 		floor_copy.pixel_y = (screen_tile.y - building.y) * world.icon_size
-		visible += floor_copy
+		visible += shaded(floor_copy, building.dim_tiles[tile])
 		for(var/atom/movable/thing AS in tile)
 			if(!islist(current[thing]))
 				continue
 			if(isliving(thing))
 				people[thing] = level
 			else
-				objects += building.project_movable(thing, level)
+				objects += shaded(building.project_movable(thing, level), building.dim_tiles[tile])
 	visible += objects
 	for(var/mob/living/occupant AS in people)
-		visible += building.project_movable(occupant, people[occupant])
+		visible += shaded(building.project_movable(occupant, people[occupant]), building.dim_tiles[occupant.loc])
 	for(var/atom/movable/thing AS in building.roof_overlays)
 		if(!roof_targets[locate(thing.x, thing.y + height, origin.z)])
 			continue
@@ -520,7 +575,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			if(IS_OPAQUE_TURF(occupied))
 				continue
 			people[thing] = height
-		visible += building.roof_overlays[thing]
+		visible += shaded(building.roof_overlays[thing], building.dim_tiles[thing.loc])
 	display.overlays = visible
 	return display
 
