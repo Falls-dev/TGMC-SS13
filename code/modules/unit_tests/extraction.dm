@@ -161,6 +161,28 @@
 	TEST_ASSERT(lost, "An abandoned tower must be captured again.")
 	TEST_ASSERT((raider.real_name in raid.evacuated) && raid.get_account(raider.ckey).credits == 620, "Defenders are evacuated and paid.")
 
+/datum/unit_test/extraction_boosty/Run()
+	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)
+	for(var/tier in BOOSTY_TIER_1 to BOOSTY_TIER_3)
+		var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
+		var/datum/outfit/outfit = new /datum/outfit/job/raider
+		outfit.equip(raider)
+		var/datum/extraction_account/account = allocate(/datum/extraction_account)
+		TEST_ASSERT(!raid.give_boosty_kit(raider, account, BOOSTY_TIER_0) && !account.kit_given, "No subscription, no kit.")
+		TEST_ASSERT(raid.give_boosty_kit(raider, account, tier), "A subscriber gets a kit.")
+		TEST_ASSERT(!raid.give_boosty_kit(raider, account, tier), "One kit per round.")
+		var/list/carried = raider.GetAllContents()
+		var/list/kit = raid.boosty_kits[tier]
+		for(var/path in kit)
+			var/amount = 0
+			for(var/obj/item/item in carried)
+				amount += item.type == path && (item.loc == raider || item.loc == raider.belt || item.loc == raider.back)
+			TEST_ASSERT(amount >= kit[path], "The tier [tier] kit must fit on the raider: [path], [amount] of [kit[path]].")
+			TEST_ASSERT(raid.stock[path] || raid.tier_two[path], "[path] must also be sold by the traders.")
+		if(tier > BOOSTY_TIER_1)
+			var/obj/item/weapon/gun/gun = locate() in carried
+			TEST_ASSERT(gun.find_belt_ammo(raider.belt), "The gun can be reloaded from the belt.")
+
 /datum/unit_test/extraction_night/Run()
 	var/datum/game_mode/old_mode = SSticker.mode
 	var/datum/game_mode/extraction/raid = allocate(/datum/game_mode/extraction)

@@ -605,6 +605,7 @@
 #include "code\datums\gamemodes\extended.dm"
 #include "code\datums\gamemodes\extraction.dm"
 #include "code\datums\gamemodes\extraction_airdrop.dm"
+#include "code\datums\gamemodes\extraction_boosty.dm"
 #include "code\datums\gamemodes\extraction_bruiser.dm"
 #include "code\datums\gamemodes\extraction_chief.dm"
 #include "code\datums\gamemodes\extraction_corpse.dm"
