@@ -1,5 +1,19 @@
 GLOBAL_LIST_EMPTY(building_exteriors)
 
+/client/var/show_building_interiors = TRUE
+
+/mob/verb/toggle_building_cutaways()
+	set name = "Toggle Building Cutaways"
+	set category = "IC"
+	set desc = "Switch between seeing through exterior openings and keeping the roof visible."
+	if(!client)
+		return
+	client.show_building_interiors = !client.show_building_interiors
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		if(building.active_views[client])
+			building.hide_from(client)
+	to_chat(src, span_notice("Building cutaways [client.show_building_interiors ? "enabled" : "disabled"]."))
+
 /// Place on the southwest corner of a rectangular building. Dimensions include walls.
 /// Project the structure, exposed rooftop contents and sightlines through openings.
 /obj/effect/landmark/building_exterior
@@ -273,7 +287,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 					updated_roof = TRUE
 				cut = cutaways[viewer]
 				if(!cut || cut.center_x != center_x || cut.center_y != center_y || !cut.valid(eye, viewer.view, desired))
-					cut = new(src, eye, viewer.view, desired, center_x, center_y)
+					cut = new(src, eye, viewer.view, desired, center_x, center_y, viewer.show_building_interiors)
 				desired = cut.render(src)
 		var/image/current = active_views[viewer]
 		if(current != desired || (desired && !(desired in viewer.images)))
@@ -291,7 +305,11 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /obj/effect/landmark/building_exterior/proc/can_project(atom/movable/thing)
 	if(thing.invisibility || !thing.alpha || HAS_TRAIT(thing, TRAIT_STEALTH) || HAS_TRAIT(thing, TRAIT_BURROWED))
 		return FALSE
-	return isliving(thing) || isitem(thing) || isstructure(thing) || ismachinery(thing) || isvehicle(thing)
+	return isliving(thing) || isitem(thing) || isstructure(thing) || ismachinery(thing) || isvehicle(thing) || is_exterior_effect(thing)
+
+/// Only public world effects; never project targeting markers or camera helpers.
+/obj/effect/landmark/building_exterior/proc/is_exterior_effect(atom/movable/thing)
+	return istype(thing, /obj/fire) || istype(thing, /obj/effect/particle_effect/smoke) || istype(thing, /obj/effect/particle_effect/sparks) || istype(thing, /obj/effect/temp_visual/explosion)
 
 /obj/effect/landmark/building_exterior/proc/can_project_effect(atom/movable/effect)
 	return (effect.vis_flags & VIS_INHERIT_PLANE) && !(effect.vis_flags & VIS_HIDE) && !effect.invisibility && effect.alpha && !effect.render_source
@@ -337,7 +355,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/contents_state = list()
 	var/revision = -1
 
-/datum/exterior_cutaway/New(obj/effect/landmark/building_exterior/building, turf/eye, dimensions, image/exterior, view_x, view_y)
+/datum/exterior_cutaway/New(obj/effect/landmark/building_exterior/building, turf/eye, dimensions, image/exterior, view_x, view_y, show_interiors = TRUE)
 	origin = eye
 	center_x = isnull(view_x) ? eye.x : view_x
 	center_y = isnull(view_y) ? eye.y : view_y
@@ -358,6 +376,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		if(level == length(building.floors))
 			roof_eye = column
 			break
+		if(!show_interiors)
+			continue
 		var/list/candidates = level ? building.floors[level] : building.ground_tiles
 		for(var/turf/tile AS in candidates)
 			if(!isfloorturf(tile) || istype(tile, /turf/open/floor/roof))
@@ -460,7 +480,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			if(abs(thing.x - center_x) > size[1] / 2 || abs(thing.y + height - center_y) > size[2] / 2)
 				continue
 			var/turf/projected = locate(thing.x, thing.y + height, origin.z)
-			if(!projected || (tiles[projected] && !isliving(thing)))
+			if(!projected || (tiles[projected] && !isliving(thing) && !building.is_exterior_effect(thing)))
 				continue
 			if(clear_ray(roof_eye, thing.loc, thing.opacity))
 				roof_targets[projected] = thing.loc

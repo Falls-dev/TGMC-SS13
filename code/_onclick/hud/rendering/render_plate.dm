@@ -183,12 +183,16 @@
 		<br>This plane exists to uplayer the master rendering plate to the correct spot in our z layer's rendering order"
 	plane = RENDER_PLANE_TRANSPARENT
 	appearance_flags = PLANE_MASTER
+	// Composite below this floor's lit game, after each floor has been lit once.
+	render_relay_planes = list(RENDER_PLANE_MASTER)
 
 /atom/movable/screen/plane_master/rendering_plate/transparent/Initialize(mapload, datum/hud/hud_owner, datum/plane_master_group/home, offset)
 	. = ..()
 	// Don't display us if we're below everything else yeah?
 	AddComponent(/datum/component/plane_hide_highest_offset)
-	color = list(0.9,0,0,0, 0,0.9,0,0, 0,0,0.9,0, 0,0,0,1, 0,0,0,0)
+	// Keep the upper floor's visibility boundary without multiplying its
+	// darkness or a depth tint into the already-lit scene from below.
+	add_filter("visible_tiles", 1, alpha_mask_filter(render_source = OFFSET_RENDER_TARGET(LIGHT_MASK_RENDER_TARGET, offset)))
 
 ///Contains most things in the game world
 /atom/movable/screen/plane_master/rendering_plate/game_world

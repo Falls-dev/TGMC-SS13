@@ -1,7 +1,7 @@
 /// Exercise the projected south edge on the three-level Exterior Test Yard.
 /datum/unit_test/exterior_roof/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test))
+		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
 			continue
 		var/turf/anchor = locate(building.x + 5, building.y, building.z)
 		var/turf/outside = locate(anchor.x, anchor.y - 4, anchor.z)
@@ -50,6 +50,34 @@
 		building.update_rooftop()
 		cut.render(building)
 		TEST_ASSERT(!(occupant in cut.people), "Invisible occupant was projected")
+		var/obj/fire/flame = allocate(/obj/fire, roof)
+		building.update_rooftop()
+		cut.render(building)
+		TEST_ASSERT_EQUAL(cut.roof_targets[clicked], roof, "Doorway hid roof fire")
+		var/mutable_appearance/flame_image = building.roof_overlays[flame]
+		TEST_ASSERT_NOTNULL(flame_image, "No projected flame")
+		TEST_ASSERT_EQUAL(flame_image.icon_state, flame.icon_state, "Fire sprite lost its animation state")
+		qdel(flame)
+		building.update_rooftop()
+		cut.render(building)
+		TEST_ASSERT(!cut.roof_targets[clicked], "Extinguished fire still covers doorway")
+
+		var/mob/dead/observer/ghost = allocate(/mob/dead/observer)
+		ghost.abstract_move(anchor)
+		ghost.ghost_floor_up()
+		TEST_ASSERT_EQUAL(ghost.loc, GET_TURF_ABOVE(anchor), "Ghost couldn't move through the ceiling")
+		ghost.up()
+		TEST_ASSERT_EQUAL(ghost.loc, roof, "Ghost couldn't reach roof")
+		ghost.up()
+		TEST_ASSERT_EQUAL(ghost.loc, roof, "Ghost left the connected stack")
+		ghost.ghost_floor_down()
+		TEST_ASSERT_EQUAL(ghost.loc, GET_TURF_ABOVE(anchor), "Ghost couldn't descend")
+
+		var/datum/hud/test_hud = new(ghost)
+		var/atom/movable/screen/plane_master/plate = test_hud.get_plane_master(RENDER_PLANE_TRANSPARENT)
+		var/single_lighting_pass = plate.get_relay_to(RENDER_PLANE_MASTER) && !plate.get_relay_to(RENDER_PLANE_GAME) && !plate.color
+		qdel(test_hud)
+		TEST_ASSERT(single_lighting_pass, "Lower floor lighting would be multiplied again")
 
 		var/mob/living/carbon/human/climber = allocate(/mob/living/carbon/human)
 		climber.forceMove(get_step(anchor, SOUTH))
@@ -73,7 +101,7 @@
 /// Check the Test Yard's upper window and the separate ground doorway.
 /datum/unit_test/exterior_opening/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test))
+		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
 			continue
 		var/turf/anchor = locate(building.x + 7, building.y, building.z)
 		var/turf/outside = locate(anchor.x, anchor.y - 4, anchor.z)
@@ -86,6 +114,9 @@
 		var/datum/exterior_cutaway/cut = new(building, outside, 8, base)
 		TEST_ASSERT_EQUAL(cut.tiles[clicked], inside, "Transparent window hid the interior")
 		TEST_ASSERT_EQUAL(cut.shot_target(outside, clicked), inside, "Shot missed the interior")
+		var/datum/exterior_cutaway/roof_only = new(building, outside, 8, base, show_interiors = FALSE)
+		TEST_ASSERT(!length(roof_only.tiles) && roof_only.roof_eye, "Exterior-only perspective revealed an interior or lost the roof")
+		TEST_ASSERT(!roof_only.shot_target(outside, clicked), "Exterior-only perspective targeted an interior")
 		var/mob/living/carbon/human/occupant = allocate(/mob/living/carbon/human)
 		occupant.forceMove(inside)
 		var/image/shown = cut.render(building)

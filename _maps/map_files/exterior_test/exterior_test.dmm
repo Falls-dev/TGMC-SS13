@@ -23,9 +23,7 @@
 /turf/open/floor/iron,
 /area/exterior_test/inside)
 "ag" = (
-/obj/structure/stairs/multiz{
-	dir = 1
-	},
+/obj/structure/stairs/multiz/directional/south,
 /turf/open/floor/iron,
 /area/exterior_test/inside)
 "ah" = (
@@ -77,6 +75,17 @@
 /area/exterior_test/inside)
 "at" = (
 /obj/item/climbing_rope,
+/turf/open/floor/plating/ground/concrete,
+/area/exterior_test)
+"ft" = (
+/obj/effect/landmark/building_exterior,
+/turf/closed/wall,
+/area/exterior_test/inside)
+"xV" = (
+/turf/closed/wall,
+/area/exterior_test)
+"Wn" = (
+/obj/structure/solaris_sign,
 /turf/open/floor/plating/ground/concrete,
 /area/exterior_test)
 
@@ -432,7 +441,7 @@ ad
 ad
 ae
 ac
-ac
+Wn
 aa
 aa
 aa
@@ -855,11 +864,11 @@ aa
 aa
 ab
 aa
+ad
+ft
 aa
-aa
-aa
-aa
-aa
+ad
+ft
 aa
 aa
 aa
@@ -888,11 +897,11 @@ aa
 aa
 ab
 ab
+ad
+ad
 aa
-aa
-aa
-aa
-aa
+ad
+ad
 aa
 aa
 aa
@@ -1103,6 +1112,7 @@ aa
 aa
 aa
 "}
+
 (1,1,2) = {"
 ak
 ak
@@ -1878,11 +1888,11 @@ ak
 ak
 ak
 ak
+ad
+ad
 ak
-ak
-ak
-ak
-ak
+ad
+ad
 ak
 ak
 ak
@@ -1911,11 +1921,11 @@ ak
 ak
 ak
 ak
+ad
+ad
 ak
-ak
-ak
-ak
-ak
+ad
+ad
 ak
 ak
 ak
@@ -2126,6 +2136,7 @@ ak
 ak
 ak
 "}
+
 (1,1,3) = {"
 ak
 ak
@@ -2745,7 +2756,7 @@ ak
 ak
 ak
 ak
-ak
+xV
 ak
 ak
 ak
@@ -2901,11 +2912,11 @@ ak
 ak
 ak
 ak
+aq
+aq
 ak
-ak
-ak
-ak
-ak
+aq
+aq
 ak
 ak
 ak
@@ -2934,11 +2945,11 @@ ak
 ak
 ak
 ak
+aq
+aq
 ak
-ak
-ak
-ak
-ak
+aq
+aq
 ak
 ak
 ak
