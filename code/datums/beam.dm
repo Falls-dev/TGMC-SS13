@@ -199,6 +199,32 @@
 		log_attack("[living] was zapped by [source]")
 	return xenos
 
+/// Tesla orb discharge. Only reachable living targets count against the limit.
+/proc/zap_all(atom/source, zap_range, damage, armor_pierce, zap_message = "", xeno_damage_multiplier = 1, max_targets = INFINITY, beam_passflags = PASS_PROJECTILE|PASS_GLASS)
+	var/list/targets = list()
+	for(var/mob/living/target AS in cheap_get_living_near(source, zap_range))
+		if(length(targets) >= max_targets)
+			break
+		if(target.stat == DEAD || (target.status_flags & (INCORPOREAL|GODMODE)))
+			continue
+		if(check_path(source, target, beam_passflags) != get_turf(target))
+			continue
+		targets += target
+		var/dmg = damage
+		source.beam(target, icon_state = "lightning[rand(1,12)]", time = 3, maxdistance = zap_range + 2)
+		if(isxeno(target))
+			var/mob/living/carbon/xenomorph/victim = target
+			dmg *= xeno_damage_multiplier
+			if(victim.xeno_caste.can_flags & CASTE_CAN_BE_GIVEN_PLASMA)
+				victim.apply_status_effect(/datum/status_effect/noplasmaregen, 2 SECONDS)
+				victim.apply_status_effect(/datum/status_effect/plasmadrain, 2 SECONDS)
+				victim.add_slowdown(0.5)
+		target.apply_damage(dmg, BURN, BODY_ZONE_CHEST, ENERGY, FALSE, FALSE, TRUE, armor_pierce)
+		if(zap_message)
+			to_chat(target, span_userdanger(zap_message))
+		log_attack("[target] was zapped by [source]")
+	return targets
+
 /// executes a BFG zap. just damages living mobs in an AOE from the source
 /proc/bfg_beam(atom/source, zap_range, damage, armor_pierce, list/blacklistmobs)
 	for(var/mob/living/target AS in cheap_get_living_near(source, zap_range))

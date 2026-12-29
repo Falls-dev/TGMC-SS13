@@ -21,6 +21,7 @@
 		#include "map_files\Lawanka_Outpost\LawankaOutpost.dmm"
 		#include "map_files\slumbridge\slumbridge.dmm"
 		#include "map_files\Talos\TGS_Talos.dmm"
+		#include "map_files\Medium_Green\medium_green.dmm"
 		#ifdef CIBUILDING
 			#include "templates.dm"
 		#endif

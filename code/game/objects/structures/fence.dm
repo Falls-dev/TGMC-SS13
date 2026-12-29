@@ -1,4 +1,5 @@
 /obj/structure/fence
+	var/destroyed_icon = 'icons/obj/smooth_objects/brokenfence.dmi'
 	name = "fence"
 	desc = "A large metal mesh strewn between two poles. Intended as a cheap way to separate areas, while allowing one to see through it."
 	icon = 'icons/obj/smooth_objects/fence.dmi'
@@ -111,7 +112,7 @@
 		new /obj/item/stack/rods(loc)
 	cut = TRUE
 	density = FALSE
-	icon = 'icons/obj/smooth_objects/brokenfence.dmi'
+	icon = destroyed_icon
 
 /obj/structure/fence/Initialize(mapload, start_dir)
 	. = ..()
@@ -125,7 +126,7 @@
 
 /obj/structure/fence/Destroy()
 	density = FALSE
-	icon = 'icons/obj/smooth_objects/brokenfence.dmi'
+	icon = destroyed_icon
 	return ..()
 
 /obj/structure/fence/fire_act(burn_level, flame_color)

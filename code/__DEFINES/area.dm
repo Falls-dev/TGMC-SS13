@@ -13,3 +13,7 @@
 #define ALWAYS_RADIO (1<<5)
 ///When present, prevents construction in this area
 #define NO_CONSTRUCTION (1<<6)
+/// Prevent nuclear detonation in this area.
+#define CANNOT_NUKE (1<<7)
+/// Prevent xenos from building silos here.
+#define DISALLOW_SILO (1<<9)

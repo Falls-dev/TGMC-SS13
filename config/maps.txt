@@ -110,3 +110,9 @@ endmap
 map exterior_test
 	minplayers 0
 endmap
+
+# Green Hell is available for testing while upstream mapping work continues.
+map medium_green
+	minplayers 50
+	weight 0
+endmap

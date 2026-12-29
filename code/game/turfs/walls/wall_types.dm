@@ -383,6 +383,18 @@ INITIALIZE_IMMEDIATE(/turf/closed/wall/indestructible/splashscreen)
 	walltype = "woodwall"
 	explosion_block = 1
 
+/turf/closed/wall/wood/bark
+	icon = 'icons/turf/walls/woodbark.dmi'
+	icon_state = "bark-0"
+	base_icon_state = "bark"
+	walltype = "bark"
+
+/turf/closed/wall/wood/reinforced/bark
+	icon = 'icons/turf/walls/woodbark.dmi'
+	icon_state = "bark-0"
+	base_icon_state = "bark"
+	walltype = "bark"
+
 /turf/closed/wall/wood/add_debris_element()
 	AddElement(/datum/element/debris, DEBRIS_WOOD, -40, 5)
 
