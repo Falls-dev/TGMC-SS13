@@ -4,6 +4,8 @@
 /mob/living/carbon/human
 	/// Weakrefs of items by quick slot, null until something is bound.
 	var/list/quick_slots
+	/// Where the item of every quick slot was taken from, as a destination for move_item().
+	var/list/quick_origins
 
 /mob/living/carbon/human/proc/on_quick_item_changed(obj/item/source)
 	SIGNAL_HANDLER
@@ -80,6 +82,7 @@
 	clear_quick_slot(user, slot)
 	if(item && item != old)
 		user.quick_slots ||= new /list(RAID_QUICK_SLOTS)
+		user.quick_origins ||= new /list(RAID_QUICK_SLOTS)
 		for(var/i in 1 to RAID_QUICK_SLOTS)
 			if(quick_item(user, i) == item)
 				clear_quick_slot(user, i)
@@ -92,6 +95,7 @@
 	if(!bound)
 		return
 	user.quick_slots[slot] = null
+	user.quick_origins[slot] = null
 	var/obj/item/item = bound.resolve()
 	if(item)
 		user.UnregisterSignal(item, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
@@ -119,14 +123,25 @@
 	if(!item)
 		return FALSE
 	if(!user.do_actions && !user.incapacitated() && !user.restrained() && user.next_move <= world.time)
-		INVOKE_ASYNC(src, PROC_REF(use_quick_item), user, item)
+		INVOKE_ASYNC(src, PROC_REF(use_quick_item), user, item, slot)
 	return TRUE
 
-/// Takes the item in hand. Medicine is used at once and put back, anything already in hand is activated.
-/datum/raid_inventory/proc/use_quick_item(mob/living/carbon/human/user, obj/item/item)
+/// Puts the held item back where its quick slot took it from, or anywhere else it fits.
+/datum/raid_inventory/proc/return_quick_item(mob/living/carbon/human/user, obj/item/item, origin)
+	if(origin)
+		move_item(user, REF(item), origin)
+	if(user.get_active_held_item() == item && !user.equip_to_appropriate_slot(item, FALSE))
+		user.balloon_alert(user, "Некуда убрать")
+		return
+	if(!user.get_active_held_item() && user.get_inactive_held_item())
+		user.swap_hand() //back to what was held before
+
+/// Takes the item in hand, or puts it back if it is there. Medicine is used at once and put back.
+/datum/raid_inventory/proc/use_quick_item(mob/living/carbon/human/user, obj/item/item, slot)
 	var/obj/item/held = user.get_active_held_item()
 	if(item == held)
-		item.attack_self(user)
+		return_quick_item(user, item, user.quick_origins[slot])
+		SStgui.try_update_ui(user, src)
 		return
 	if(item == user.get_inactive_held_item())
 		user.swap_hand()
@@ -147,6 +162,7 @@
 	move_item(user, REF(item), user.hand ? "l_hand" : "r_hand")
 	var/taken = user.get_active_held_item() == item
 	if(taken && !is_medicine(item))
+		user.quick_origins[slot] = origin
 		return
 	if(taken)
 		item.attack_self(user)

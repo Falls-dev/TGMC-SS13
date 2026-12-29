@@ -697,6 +697,7 @@
 	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human)
 	var/obj/item/storage/backpack/satchel/pack = allocate(/obj/item/storage/backpack/satchel) //no access delay
 	raider.equip_to_slot_if_possible(pack, SLOT_BACK)
+	raider.equip_to_slot_if_possible(allocate(/obj/item/clothing/under/marine), SLOT_W_UNIFORM) //has the pockets
 	var/obj/item/tool/wrench/wrench = allocate(/obj/item/tool/wrench)
 	TEST_ASSERT(!inventory.use_quick_slot(raider, 1), "An empty slot must leave the key to its other binds.")
 	inventory.bind_quick_slot(raider, REF(wrench), 1)
@@ -714,6 +715,29 @@
 	sleep(1 SECONDS)
 	TEST_ASSERT_EQUAL(raider.get_active_held_item(), wrench, "Take the bound item in hand.")
 	TEST_ASSERT_EQUAL(inventory.quick_item(raider, 2), wrench, "The item stays bound while it is carried.")
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 2)
+	sleep(2)
+	TEST_ASSERT(wrench.loc == pack && inventory.quick_item(raider, 2) == wrench, "The same key puts the item back into its container.")
+	inventory.move_item(raider, REF(wrench), "l_store")
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 2)
+	sleep(2)
+	TEST_ASSERT_EQUAL(raider.get_active_held_item(), wrench, "Take the item out of the pocket.")
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 2)
+	sleep(2)
+	TEST_ASSERT_EQUAL(raider.l_store, wrench, "The item returns to the pocket, not to the backpack.")
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 2)
+	sleep(2)
+	var/obj/item/tool/wrench/other = allocate(/obj/item/tool/wrench)
+	raider.equip_to_slot_if_possible(other, SLOT_L_STORE)
+	raider.next_move = 0
+	inventory.use_quick_slot(raider, 2)
+	sleep(2)
+	TEST_ASSERT(raider.l_store == other && !raider.get_active_held_item() && inventory.quick_item(raider, 2) == wrench, "The item goes elsewhere if its place is taken.")
+	raider.put_in_active_hand(wrench)
 	raider.dropItemToGround(wrench)
 	sleep(2)
 	TEST_ASSERT(!raider.quick_slots[2], "Dropping the item frees its slot.")

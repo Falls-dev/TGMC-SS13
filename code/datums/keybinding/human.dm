@@ -97,7 +97,7 @@
 
 ///Handled by /client/proc/use_quick_slot, which runs before the other binds of the key.
 /datum/keybinding/human/quick_slot
-	description = "Extraction: uses the item bound to this slot in the inventory. An empty slot leaves the key to its other binds."
+	description = "Extraction: takes the item bound to this slot in the inventory, press again to put it back. An empty slot leaves the key to its other binds."
 	keybind_signal = COMSIG_KB_QUICK_SLOT
 
 /datum/keybinding/human/quick_slot/slot_1
