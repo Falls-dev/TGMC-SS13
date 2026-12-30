@@ -119,6 +119,39 @@
 	var/lift_time = 10 SECONDS
 	soft_armor = list(MELEE = 50, BULLET = 50, LASER = 50, ENERGY = 50, BOMB = 15, BIO = 50, FIRE = 50, ACID = 50)
 
+/obj/machinery/door/poddoor/shutters/urban/update_icon_state()
+	if(!operating)
+		icon_state = "[base_icon_state][density]"
+
+/obj/machinery/door/poddoor/shutters/urban/do_animate(animation)
+	flick("[base_icon_state]c[animation == "opening" ? 0 : 1]", src)
+
+/obj/machinery/door/poddoor/shutters/urban/open()
+	. = ..()
+	if(.)
+		icon_state = "[base_icon_state]0"
+
+/obj/machinery/door/poddoor/shutters/urban/close()
+	. = ..()
+	if(.)
+		icon_state = "[base_icon_state]1"
+
+/obj/machinery/door/poddoor/shutters/urban/attackby(obj/item/attacking_item, mob/user, params)
+	if(!iscrowbar(attacking_item) || !density || operating)
+		return ..()
+	user.balloon_alert(user, "lifting [src]...")
+	if(do_after(user, 15 SECONDS, NONE, src, BUSY_ICON_FRIENDLY) && density)
+		open()
+	return TRUE
+
+/obj/machinery/door/poddoor/shutters/urban/attack_alien(mob/living/carbon/xenomorph/xeno_attacker, damage_amount, damage_type, damage_flag, effects, armor_penetration, isrightclick)
+	if(xeno_attacker.a_intent == INTENT_HELP || !density || operating)
+		return
+	xeno_attacker.balloon_alert(xeno_attacker, "lifting [src]...")
+	var/delay = xeno_attacker.mob_size == MOB_SIZE_BIG ? 5 SECONDS : lift_time
+	if(do_after(xeno_attacker, delay, NONE, src, BUSY_ICON_HOSTILE) && density)
+		open()
+
 /obj/machinery/door/poddoor/shutters/urban/secure_red_door
 	desc = "That looks like it doesn't open easily."
 	icon_state = "pdoor"
@@ -163,6 +196,24 @@
 	layer = HIGH_TURF_LAYER
 	light_color =  "#00ffa0"
 	light_power = 6
+	power_channel = LIGHT
+
+/obj/machinery/streetlight/engineer_circular/Initialize(mapload)
+	. = ..()
+	update_icon_state()
+
+/obj/machinery/streetlight/engineer_circular/power_change()
+	. = ..()
+	update_icon_state()
+
+/obj/machinery/streetlight/engineer_circular/update_icon_state()
+	var/area/room = get_area(src)
+	if(obj_integrity == max_integrity && room?.power_light)
+		icon_state = "engineerlight_on"
+		set_light(7, 5, COLOR_WHITE)
+	else
+		icon_state = "engineerlight_off"
+		set_light(0)
 
 /obj/structure/barricade/handrail/urban
 	icon_state = "plasticroadbarrierred"
