@@ -43,8 +43,5 @@
 	track_contract_target(bruiser)
 	mark_salvage(bruiser.head)
 	mark_salvage(locate(/obj/item/weapon/twohanded/sledgehammer) in bruiser)
-	for(var/i in 1 to 3)
-		var/obj/item/loot = create_product(pick_product(list(/obj/item/attachable, /obj/item/clothing/glasses, /obj/item/reagent_containers), 3), site)
-		mark_salvage(loot)
-		bruiser.back.storage_datum.handle_item_insertion(loot, TRUE)
+	fill_bag(bruiser, 3, list(/obj/item/attachable, /obj/item/clothing/glasses, /obj/item/reagent_containers), 3)
 	return bruiser

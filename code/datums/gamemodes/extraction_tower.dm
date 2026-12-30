@@ -144,12 +144,6 @@
 			if(distance >= 18 && distance <= 35 && !is_blocked_turf(site) && !raider_within(site, 14))
 				. += site
 
-/datum/game_mode/extraction/proc/raider_within(atom/center, distance)
-	for(var/mob/living/raider in GLOB.player_list)
-		if(raider.stat != DEAD && raider.z == center.z && get_dist(raider, center) <= distance)
-			return TRUE
-	return FALSE
-
 /datum/game_mode/extraction/proc/spawn_attacker(turf/site)
 	var/list/squad = spawn_npc_squad(site, list(pick(35; /datum/job/som/ert/recruit, 45; /datum/job/som/ert/standard, 20; /datum/job/som/ert/veteran)), /datum/ai_behavior/human/raid_patrol)
 	var/mob/living/carbon/human/guard = squad[1]
@@ -192,7 +186,7 @@
 		if(!player || !evacuated)
 			return
 		ui = new(user, src, "RaidEnding", "Эвакуация")
-		ui.open(player.tgui_windows["raid_menu"] || new /datum/tgui_window/raid_menu(player, "raid_menu"))
+		ui.open(player.raid_window())
 
 /datum/game_mode/extraction/ui_static_data(mob/user)
 	return list("evacuated" = evacuated)
@@ -224,4 +218,4 @@
 	else
 		. += " (захватите её)"
 	if(user?.z == tower.z)
-		. += ", [get_dist(user, tower)] tiles [dir2text(get_dir(user, tower))]"
+		. += ", [raid_bearing(user, tower)]"

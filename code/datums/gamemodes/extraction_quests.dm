@@ -547,6 +547,6 @@ GLOBAL_LIST_EMPTY(raid_containers)
 			if(site)
 				goal = "[initial(quest.item.name)]: [progress.site ? "[progress.site.name], " : ""][get_area(site)]"
 				if(site.z == user.z)
-					goal += ", [get_dist(user, site)] tiles [dir2text(get_dir(user, site))]"
+					goal += ", [raid_bearing(user, site)]"
 			goals += goal
 		. += "Задание «[quest.name]»: [length(goals) ? goals.Join("; ") : "вернитесь к [quest.giver]"]"

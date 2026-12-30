@@ -3,6 +3,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Layout } from '../layouts';
+import { useRaidWindow } from './common/useRaidWindow';
 
 export type Item = {
   ref: string;
@@ -314,12 +315,9 @@ export function RaidInventory() {
     }
   };
 
-  useEffect(() => {
-    // Embedded in the map, so it skips Window, which would move and resize it.
-    document.body.style.zoom = '';
-    Byond.winset('mapwindow.raid_menu', { 'is-visible': true, focus: true });
-    Byond.sendMessage('visible');
+  useRaidWindow(true);
 
+  useEffect(() => {
     function onMove(event: globalThis.PointerEvent) {
       const held = dragRef.current;
       if (!held) {

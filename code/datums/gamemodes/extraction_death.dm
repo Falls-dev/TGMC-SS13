@@ -112,7 +112,7 @@
 		if(!player)
 			return
 		ui = new(user, src, "RaidDeath", "Итоги рейда")
-		ui.open(player.tgui_windows["raid_menu"] || new /datum/tgui_window/raid_menu(player, "raid_menu"))
+		ui.open(player.raid_window())
 
 /datum/raid_report/ui_static_data(mob/user)
 	return result

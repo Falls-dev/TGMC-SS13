@@ -25,6 +25,10 @@ GLOBAL_DATUM_INIT(raid_menu, /datum/raid_menu, new)
 		return
 	INVOKE_ASYNC(GLOB.raid_menu, TYPE_PROC_REF(/datum, ui_interact), src)
 
+/// The browser shared by all screens of the raid that cover the map.
+/client/proc/raid_window()
+	return tgui_windows["raid_menu"] || new /datum/tgui_window/raid_menu(src, "raid_menu")
+
 /// Browser that covers the map, see "raid_menu" in skin.dmf.
 /datum/tgui_window/raid_menu
 	is_browser = TRUE
@@ -56,7 +60,7 @@ GLOBAL_DATUM_INIT(raid_menu, /datum/raid_menu, new)
 			return
 		RegisterSignal(player, COMSIG_CLIENT_PREFERENCES_UIACTED, PROC_REF(on_character_edited), override = TRUE)
 		ui = new(user, src, "RaidMenu", "Extraction")
-		ui.open(player.tgui_windows["raid_menu"] || new /datum/tgui_window/raid_menu(player, "raid_menu"))
+		ui.open(player.raid_window())
 
 /// Redraws the character once a burst of preference edits is over.
 /datum/raid_menu/proc/on_character_edited(client/source)

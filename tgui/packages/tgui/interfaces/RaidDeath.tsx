@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Layout } from '../layouts';
+import { useRaidWindow } from './common/useRaidWindow';
 import { type Item, ItemIcon } from './RaidInventory';
 
 type Fighter = { name: string | null; crew?: string | null };
@@ -58,12 +58,7 @@ export function RaidDeath() {
   const { act, data } = useBackend<Data>();
   const { killer, kills, lost, kept, respawn } = data;
 
-  useEffect(() => {
-    // Embedded in the map, so it skips Window, which would move and resize it.
-    document.body.style.zoom = '';
-    Byond.winset('mapwindow.raid_menu', { 'is-visible': true, focus: true });
-    Byond.sendMessage('visible');
-  }, []);
+  useRaidWindow(true);
 
   return (
     <Layout className="RaidDeath">

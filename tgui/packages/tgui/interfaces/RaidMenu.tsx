@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Layout } from '../layouts';
+import { useRaidWindow } from './common/useRaidWindow';
 
 type Crew = {
   id: string;
@@ -150,12 +150,7 @@ export function RaidMenu() {
   const { data } = useBackend<Data>();
   const crew = data.crews.find(({ selected }) => selected);
 
-  // Embedded in the map, so it skips Window, which would move and resize it.
-  useEffect(() => {
-    document.body.style.zoom = '';
-    Byond.winset('mapwindow.raid_menu', { 'is-visible': true });
-    Byond.sendMessage('visible');
-  }, []);
+  useRaidWindow();
 
   return (
     <Layout className="RaidMenu">

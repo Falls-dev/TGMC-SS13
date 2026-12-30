@@ -199,6 +199,13 @@
 		if(length(options))
 			return pick(options)
 
+/// Puts random trader goods of the given types into a guard's backpack.
+/datum/game_mode/extraction/proc/fill_bag(mob/living/carbon/human/guard, amount, list/theme, min_tier = 1)
+	for(var/i in 1 to amount)
+		var/obj/item/loot = create_product(pick_product(theme, min_tier), guard.loc)
+		mark_salvage(loot)
+		guard.back.storage_datum.handle_item_insertion(loot, TRUE)
+
 /// Free tile by a wall near origin where a container leaves room to walk around it.
 /datum/game_mode/extraction/proc/container_site(turf/origin)
 	for(var/turf/open/floor/site in shuffle(RANGE_TURFS(4, origin)))

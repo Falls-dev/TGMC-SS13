@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Layout } from '../layouts';
+import { useRaidWindow } from './common/useRaidWindow';
 
 type Data = { evacuated: string[] };
 
@@ -11,12 +12,7 @@ export function RaidEnding() {
   const [ended, setEnded] = useState(false);
   const started = useRef(false);
 
-  useEffect(() => {
-    // Embedded in the map, so it skips Window, which would move and resize it.
-    document.body.style.zoom = '';
-    Byond.winset('mapwindow.raid_menu', { 'is-visible': true, focus: true });
-    Byond.sendMessage('visible');
-  }, []);
+  useRaidWindow(true);
 
   return (
     <Layout className="RaidEnding">

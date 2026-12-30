@@ -52,8 +52,5 @@
 	scav.fully_replace_character_name(scav.real_name, "[pick("Васян", "Толян", "Гоша", "Серый", "Миха", "Лёха", "Жека", "Саныч", "Колян", "Димон")] [pick("Гвоздь", "Сапог", "Тушёнка", "Ржавый", "Хмурый", "Кирпич", "Болт", "Чайник", "Штырь", "Фуфайка")]")
 	scavs += scav
 	track_contract_target(scav)
-	for(var/i in 1 to rand(1, 2))
-		var/obj/item/loot = create_product(pick_product(list(/obj/item/attachable, /obj/item/stack/medical, /obj/item/reagent_containers)), site)
-		mark_salvage(loot)
-		scav.back.storage_datum.handle_item_insertion(loot, TRUE)
+	fill_bag(scav, rand(1, 2), list(/obj/item/attachable, /obj/item/stack/medical, /obj/item/reagent_containers))
 	return scav

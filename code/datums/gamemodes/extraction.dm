@@ -307,6 +307,13 @@
 		if(guard.z == location.z)
 			.++
 
+/// Whether nobody alive is around a turf.
+/datum/game_mode/extraction/proc/is_quiet(turf/site, distance)
+	for(var/mob/living/carbon/human/nearby in range(distance, site))
+		if(nearby.stat != DEAD)
+			return FALSE
+	return TRUE
+
 /datum/game_mode/extraction/proc/reinforce(datum/raid_location/location)
 	location.patrol_limit = min(24, location.patrol_limit + 1)
 	var/remaining = clamp(location.patrol_limit - count_on(location, patrols), 0, 3)
@@ -314,14 +321,7 @@
 	for(var/turf/site AS in shuffle(location.patrol_sites))
 		if(!remaining && !new_scavs)
 			break
-		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 12)
-			continue
-		var/occupied = FALSE
-		for(var/mob/living/carbon/human/nearby in range(12, site))
-			if(nearby.stat != DEAD)
-				occupied = TRUE
-				break
-		if(occupied)
+		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 12 || !is_quiet(site, 12))
 			continue
 		if(remaining)
 			spawn_patrol(site)
@@ -349,21 +349,6 @@
 	loot.desc += " [tier] salvage. The quartermaster offers [value] credits."
 	RegisterSignal(loot, COMSIG_QDELETING, PROC_REF(remove_salvage))
 
-/datum/job/som/ert/recruit
-	title = "SOM Patrol Recruit"
-	paygrade = "SOM_E3"
-	outfit = /datum/outfit/job/raid_recruit
-
-/datum/outfit/job/raid_recruit
-	name = "Patrol recruit"
-	jobtype = /datum/job/som/ert/recruit
-	id = /obj/item/card/id/dogtag/som
-	w_uniform = /obj/item/clothing/under/som/webbing
-	shoes = /obj/item/clothing/shoes/marine/som
-	r_hand = /obj/item/weapon/gun/pistol/m1911
-	back = /obj/item/storage/backpack/satchel
-	backpack_contents = list(/obj/item/ammo_magazine/pistol/m1911 = 3)
-
 /datum/game_mode/extraction/proc/remove_salvage(obj/item/source)
 	SIGNAL_HANDLER
 	salvage -= source
@@ -376,6 +361,10 @@
 		if(!closest || get_dist(origin, location) < get_dist(origin, closest))
 			closest = location
 	return closest
+
+/// Distance and direction for the Status tab.
+/proc/raid_bearing(atom/origin, atom/target)
+	return "[get_dist(origin, target)] tiles [dir2text(get_dir(origin, target))]"
 
 /datum/extraction_account
 	var/credits = 120
@@ -430,14 +419,7 @@
 /datum/game_mode/extraction/proc/deploy(mob/living/carbon/human/user, list/team = list(user))
 	var/datum/raid_location/location = chosen_location(user.ckey)
 	for(var/turf/site AS in shuffle(location.drop_sites))
-		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 15)
-			continue
-		var/occupied = FALSE
-		for(var/mob/living/carbon/human/nearby in range(10, site))
-			if(nearby.stat != DEAD)
-				occupied = TRUE
-				break
-		if(occupied)
+		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 15 || !is_quiet(site, 10))
 			continue
 		var/list/spots = list()
 		for(var/turf/open/floor/spot in orange(1, site))
@@ -473,10 +455,10 @@
 	if(tower)
 		items += "Задание «Сигнал домой»: [tower_status(source)]"
 	if(airdrop_site)
-		items += "Сброс груза: [airdrop_status()][airdrop_site.z == source.z ? ", [get_dist(source, airdrop_site)] tiles [dir2text(get_dir(source, airdrop_site))]" : ""]"
+		items += "Сброс груза: [airdrop_status()][airdrop_site.z == source.z ? ", [raid_bearing(source, airdrop_site)]" : ""]"
 	var/atom/destination = nearest(source, is_ground_level(source.z) ? beacons : traders)
 	if(destination)
-		items += "[destination.name]: [get_dist(source, destination)] tiles [dir2text(get_dir(source, destination))] ([get_area(destination)])"
+		items += "[destination.name]: [raid_bearing(source, destination)] ([get_area(destination)])"
 
 /datum/game_mode/extraction/check_finished()
 	//no tower after the time is up means the map had no room for it
@@ -532,220 +514,3 @@
 	QDEL_NULL(account.report)
 	account.save_account()
 	to_chat(user, span_boldnotice("Extraction complete. Hold salvage in your other hand and click the quartermaster to sell it."))
-
-/datum/ai_behavior/human/raid_patrol
-	base_action = MOVING_TO_NODE
-	/// Frozen in place to save server time, as no raider is around to notice.
-	var/asleep = FALSE
-
-/// Whether a living player is close. The distance is well beyond any scope, so guards are up before they are seen.
-/datum/ai_behavior/human/raid_patrol/proc/raider_near()
-	for(var/mob/living/raider in GLOB.player_list)
-		var/turf/site = get_turf(raider)
-		if(raider.stat != DEAD && site?.z == mob_parent.z && get_dist(site, mob_parent) <= 30)
-			return TRUE
-	return FALSE
-
-/// At night guards only notice what is close or lit, so a flashlight gives raiders away.
-/datum/ai_behavior/human/raid_patrol/proc/can_spot(atom/target)
-	var/datum/game_mode/extraction/raid = SSticker.mode
-	if(!istype(raid) || raid.night_z != mob_parent.z || get_dist(mob_parent, target) <= 5)
-		return TRUE
-	var/turf/site = get_turf(target)
-	return site.get_lumcount() + site.dynamic_lumcount > 0.2
-
-/datum/ai_behavior/human/raid_patrol/process()
-	//those sent somewhere sleep only once they are there
-	if(!combat_target && (!goal_node || get_dist(mob_parent, goal_node) <= 8) && !should_hold() && !raider_near())
-		if(!asleep)
-			asleep = TRUE
-			deltimer(anti_stuck_timer)
-			SSadvanced_pathfinding.tile_pathfinding_to_do -= src
-		return
-	if(asleep)
-		asleep = FALSE
-		change_action(current_action) //restarts the anti-stuck timer
-		if(!registered_for_move)
-			scheduled_move()
-	return ..()
-
-/datum/ai_behavior/human/raid_patrol/scheduled_move()
-	if(asleep)
-		registered_for_move = FALSE
-		return
-	return ..()
-
-/datum/ai_behavior/human/raid_patrol/set_escort()
-	return FALSE
-
-/datum/ai_behavior/human/raid_patrol/look_for_new_state(atom/next_target)
-	if(next_target && !can_spot(next_target)) //shortcut: only checks the nearest enemy, look at them all if lit raiders behind a hidden one matter
-		next_target = null
-	. = ..(next_target)
-	if(current_action == ESCORTING_ATOM && !escorted_atom && !combat_target && !interact_target && !should_hold())
-		look_for_next_node()
-
-/datum/ai_behavior/human/raid_patrol/finished_node_move()
-	if(goal_node || !length(current_node?.adjacent_nodes))
-		return ..()
-	set_current_node(current_node.get_best_adj_node())
-	change_action(MOVING_TO_NODE, current_node)
-	return COMSIG_MAINTAIN_POSITION
-
-ADMIN_VERB(extraction_tank, R_FUN, "Spawn tank boss", "Deploy a hostile Banteng at your current ground location.", ADMIN_CATEGORY_FUN)
-	var/datum/game_mode/extraction/raid = SSticker.mode
-	var/turf/site = get_turf(user.mob)
-	if(!istype(raid) || raid.round_finished || !site || !is_ground_level(site.z))
-		to_chat(user, span_warning("Stand on a ground map during Extraction."))
-		return
-	if(!QDELETED(raid.boss))
-		to_chat(user, span_warning("A tank boss is already active."))
-		return
-	var/list/footprint = RANGE_TURFS(1, site)
-	if(length(footprint) != 9)
-		return
-	for(var/turf/tile AS in footprint)
-		if(!istype(tile, /turf/open/floor) || is_blocked_turf(tile) || locate(/mob/living) in tile)
-			to_chat(user, span_warning("Choose an empty 3x3 area as a ghost."))
-			return
-	raid.boss = new(site)
-	message_admins("[key_name_admin(user)] deployed an Extraction tank boss at [AREACOORD(site)].")
-	log_admin("[key_name(user)] deployed an Extraction tank boss at [AREACOORD(site)].")
-
-/obj/vehicle/sealed/armored/multitile/raid_boss
-	name = "Banteng autonomous assault tank"
-	desc = "An unmanned patrol tank. Move away when the turret locks onto your position."
-	interior = null
-	armored_flags = ARMORED_HAS_PRIMARY_WEAPON|ARMORED_HAS_UNDERLAY|ARMORED_HAS_HEADLIGHTS
-	light_on = FALSE
-	idle_loop = null
-	idle_inside_loop = null
-	drive_inside_loop = null
-	max_integrity = 1000
-	soft_armor = list(MELEE = 80, BULLET = 85, LASER = 85, ENERGY = 70, BOMB = 35, BIO = 100, FIRE = 80, ACID = 60)
-	var/turf/aim_point
-	var/next_shot = 0
-	var/list/patrol_route = list()
-	var/turf/last_stop
-
-/obj/vehicle/sealed/armored/multitile/raid_boss/Initialize(mapload)
-	. = ..()
-	var/obj/item/armored_weapon/cannon = new(src)
-	cannon.attach(src, TRUE)
-	START_PROCESSING(SSprocessing, src)
-
-/obj/vehicle/sealed/armored/multitile/raid_boss/Destroy()
-	STOP_PROCESSING(SSprocessing, src)
-	return ..()
-
-/obj/vehicle/sealed/armored/multitile/raid_boss/enter_checks(mob/entering_mob, loc_override = FALSE)
-	return FALSE
-
-// Autonomous movement bypasses the driver relay that normally starts the engine.
-/obj/vehicle/sealed/armored/multitile/raid_boss/after_move(direction)
-	. = ..()
-	if(!light_on)
-		armored_flags |= ARMORED_LIGHTS_ON
-		set_light_on(TRUE)
-	drive_loop.start()
-
-/obj/vehicle/sealed/armored/multitile/raid_boss/crowbar_act(mob/living/user, obj/item/I)
-	balloon_alert(user, "cannon is welded in place")
-	return TRUE
-
-/// Search nearby roads for a reachable patrol node. Infantry routes can pass
-/// through single doors, so check the three tiles ahead of each simulated step.
-/obj/vehicle/sealed/armored/multitile/raid_boss/proc/plan_patrol()
-	var/turf/start = get_turf(src)
-	var/list/queue = list(start)
-	var/list/parents = list()
-	parents[start] = start
-	var/list/goals = list()
-	var/list/fallback = list()
-	var/index = 1
-	while(index <= length(queue) && index <= 300)
-		var/turf/current = queue[index++]
-		if(get_dist(start, current) >= 5 && (!last_stop || get_dist(last_stop, current) > 3))
-			fallback += current
-			if(locate(/obj/effect/ai_node) in current)
-				goals += current
-		for(var/direction in GLOB.cardinals)
-			var/turf/step_tile = get_step(current, direction)
-			if(!step_tile || parents[step_tile])
-				continue
-			var/turf/front = get_step(step_tile, direction)
-			if(!front)
-				continue
-			var/clear = TRUE
-			for(var/turf/tile AS in hitbox.get_bump_turfs(front, direction))
-				if(!istype(tile, /turf/open/floor) || (get_dist(start, tile) > 1 && is_blocked_turf(tile)))
-					clear = FALSE
-					break
-			if(clear)
-				parents[step_tile] = current
-				queue += step_tile
-	if(!length(goals))
-		goals = fallback
-	if(!length(goals))
-		last_stop = null
-		if(length(queue) < 2)
-			return
-		goals = queue.Copy(2)
-	var/turf/goal = pick(goals)
-	last_stop = start
-	while(goal != start)
-		patrol_route += goal
-		goal = parents[goal]
-
-/obj/vehicle/sealed/armored/multitile/raid_boss/proc/patrol_step()
-	if(!length(patrol_route))
-		plan_patrol()
-	if(!length(patrol_route))
-		return
-	var/turf/destination = patrol_route[length(patrol_route)]
-	var/old_dir = dir
-	vehicle_move(null, get_dir(src, destination))
-	if(loc == destination)
-		patrol_route.len--
-	else if(dir == old_dir) // Turning in place also consumes a movement tick.
-		patrol_route.Cut()
-
-/obj/vehicle/sealed/armored/multitile/raid_boss/process()
-	. = ..()
-	// The armored vehicle process stops the drive loop after movement ceases.
-	if(light_on && !drive_loop.timer_id)
-		armored_flags &= ~ARMORED_LIGHTS_ON
-		set_light_on(FALSE)
-	if(!is_ground_level(z) || !istype(SSticker.mode, /datum/game_mode/extraction) || SSticker.mode.round_finished)
-		return
-	if(aim_point)
-		var/turf/muzzle = hitbox.get_projectile_loc(primary_weapon)
-		var/atom/movable/projectile/shell = new(muzzle)
-		shell.generate_bullet(GLOB.ammo_list[primary_weapon.ammo.default_ammo])
-		flick("[primary_weapon.icon_state]_fire", turret_overlay.primary_overlay)
-		playsound(muzzle, pick(primary_weapon.fire_sound), GUN_FIRE_SOUND_VOLUME, TRUE, FIREARM_SOUND_RANGE)
-		shell.fire_at(aim_point, null, src, get_dist(muzzle, aim_point), shell.projectile_speed, loc_override = muzzle)
-		aim_point = null
-		next_shot = world.time + 6 SECONDS
-		return
-	var/mob/living/target
-	for(var/mob/living/candidate in view(14, src))
-		if(candidate.stat == DEAD || !isturf(candidate.loc))
-			continue
-		if(!target || get_dist(src, candidate) < get_dist(src, target))
-			target = candidate
-	if(!target)
-		patrol_step()
-		return
-	patrol_route.Cut()
-	var/direction = angle2dir_cardinal(Get_Angle(src, target))
-	if(get_dist(src, target) <= 1)
-		vehicle_move(null, direction)
-		return
-	if(world.time >= next_shot)
-		turret_overlay.setDir(direction)
-		aim_point = get_turf(target)
-		playsound(src, 'sound/vehicles/tankswivel.ogg', 80, TRUE)
-		to_chat(target, span_userdanger("The Banteng locks onto your position! Move!"))
-	else if(get_dist(src, target) > 10 || get_dist(src, target) <= 3)
-		vehicle_move(null, direction)

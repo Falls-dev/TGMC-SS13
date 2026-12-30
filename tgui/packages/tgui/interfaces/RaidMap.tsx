@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Layout } from '../layouts';
+import { useRaidWindow } from './common/useRaidWindow';
 
 type Data = {
   locations: { name: string; picture: string; night: BooleanLike }[];
@@ -45,12 +45,7 @@ export function RaidMap() {
   const info = INFO[current?.name];
   const members = squad?.members || [];
 
-  // Embedded in the map, so it skips Window, which would move and resize it.
-  useEffect(() => {
-    document.body.style.zoom = '';
-    Byond.winset('mapwindow.raid_menu', { 'is-visible': true });
-    Byond.sendMessage('visible');
-  }, []);
+  useRaidWindow();
 
   return (
     <Layout className="RaidMap">

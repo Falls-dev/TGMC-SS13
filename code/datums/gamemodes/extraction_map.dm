@@ -71,7 +71,7 @@ GLOBAL_DATUM_INIT(raid_map, /datum/raid_map, new)
 			return
 		SStgui.close_user_uis(user, GLOB.raid_inventory) //both use the same browser
 		ui = new(user, src, "RaidMap", "Выбор локации")
-		ui.open(player.tgui_windows["raid_menu"] || new /datum/tgui_window/raid_menu(player, "raid_menu"))
+		ui.open(player.raid_window())
 
 /datum/raid_map/ui_static_data(mob/user)
 	var/datum/game_mode/extraction/raid = SSticker.mode

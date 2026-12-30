@@ -146,9 +146,7 @@
 	account.credits += combat_rewards[account.combat]
 	account.reputation++
 	account.kills = 0
-	var/list/choices = combat_rewards.Copy()
-	choices -= account.combat
-	account.combat = pick(choices)
+	account.combat = pick(combat_rewards - account.combat)
 	account.kill_goal = account.combat == "captain" ? 1 : 5
 	account.save_account()
 	return TRUE
