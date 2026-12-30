@@ -14,7 +14,7 @@
 	anchored = TRUE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	layer = LOW_OBJ_LAYER
-	appearance_flags = LONG_GLIDE | PIXEL_SCALE
+	appearance_flags = PIXEL_SCALE
 	color = "#000000"
 	var/mob/living/carbon/xenomorph/climber
 	var/image/body
@@ -27,6 +27,8 @@
 		return INITIALIZE_HINT_QDEL
 	climber = crawler
 	glide_size = crawler.glide_size
+	appearance_flags |= crawler.appearance_flags & LONG_GLIDE
+	RegisterSignal(crawler, COMSIG_ATOM_DIR_CHANGE, PROC_REF(sync_direction))
 	RegisterSignal(crawler, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(sync_glide))
 	RegisterSignals(crawler, list(SIGNAL_ADDTRAIT(TRAIT_STEALTH), SIGNAL_ADDTRAIT(TRAIT_BURROWED)), PROC_REF(conceal))
 
@@ -72,6 +74,9 @@
 	body.dir = climber.dir
 	body.render_target = null
 	body.appearance_flags &= ~TILE_BOUND
+	// The anchor is black, translucent and flattened. None of those transforms
+	// belong to the separate body image seen from below.
+	body.appearance_flags |= RESET_TRANSFORM | RESET_ALPHA | RESET_COLOR | KEEP_APART
 	body.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	body.pixel_y += height * world.icon_size
 	body.layer = FLY_LAYER + 0.2
@@ -111,6 +116,13 @@
 /obj/effect/overlay/wall_shadow/proc/sync_glide(datum/source, speed)
 	SIGNAL_HANDLER
 	glide_size = speed
+
+/// setDir signals before writing the new direction, including turns without a step.
+/obj/effect/overlay/wall_shadow/proc/sync_direction(datum/source, old_dir, new_dir)
+	SIGNAL_HANDLER
+	dir = new_dir
+	if(body)
+		body.dir = new_dir
 
 /mob/living/carbon/xenomorph/proc/can_climb_walls()
 	return isxenofacehugger(src) || isxenorunner(src) || isxenodrone(src) || isxenohunter(src) || isxenosentinel(src) || isxenospitter(src)

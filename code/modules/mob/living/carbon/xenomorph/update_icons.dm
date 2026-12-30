@@ -45,6 +45,8 @@
 
 	hud_set_sunder()
 	hud_set_firestacks()
+	if(wall_grip)
+		update_wall_shadow()
 
 /mob/living/carbon/xenomorph/regenerate_icons()
 	update_inv_r_hand()

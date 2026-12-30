@@ -39,6 +39,9 @@
 		<br>Will always be below almost everything else"
 	plane = CLICKCATCHER_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
+	// Keep the full-screen mouse surface behind every floor. Relaying it
+	// through the bottom floor subjects it to the intervening visibility masks.
+	render_relay_planes = list()
 	multiz_scaled = FALSE
 	critical = PLANE_CRITICAL_DISPLAY
 
