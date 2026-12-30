@@ -34,7 +34,7 @@
 	hotkey_keys = list("L")
 	name = "look up"
 	full_name = "Look Up"
-	description = "Look up through open space. Outside a building, look up to its roof if the air above you is clear."
+	description = "Press once to look up through open space, then press again to return. Choose the floor with Set Look Up Level in the IC menu."
 	keybind_signal = COMSIG_KB_LIVING_LOOKUP_DOWN
 
 /datum/keybinding/living/look_up/down(client/user)
@@ -42,14 +42,9 @@
 	if(.)
 		return
 	var/mob/living/L = user.mob
-	L.look_up()
-	return TRUE
-
-/datum/keybinding/living/look_up/up(client/user)
-	. = ..()
-	var/mob/living/L = user.mob
-	if(istype(L) && L.looking_vertically == UP && !L.looking_holder?.focused)
-		L.end_look()
+	if(!istype(L))
+		return FALSE
+	L.look_up(toggle = TRUE)
 	return TRUE
 
 /datum/keybinding/living/look_down

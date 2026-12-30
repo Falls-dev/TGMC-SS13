@@ -1254,8 +1254,11 @@
  * This also checks if an openspace turf is above the mob before looking up or resets the perspective if already looking up
  *
  */
-/mob/living/proc/look_up()
+/mob/living/proc/look_up(toggle = FALSE)
 	if(looking_vertically == UP)
+		// Scrolling beyond the highest visible floor should keep the view there.
+		if(toggle)
+			end_look()
 		return
 	if(looking_vertically == DOWN)
 		end_look()

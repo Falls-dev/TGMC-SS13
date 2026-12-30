@@ -183,6 +183,16 @@
 		return TRUE
 	if(original_target_turf.z < z && is_on_connected_level(src, original_target_turf))
 		descending_to = original_target_turf.z
+		// Looking through open air often supplies only a tile. Restore direct
+		// aim for this shot only, leaving the gun's sustained aim on the tile.
+		if(isturf(original_target))
+			for(var/mob/living/occupant in original_target_turf)
+				if(occupant.stat == DEAD || occupant.status_flags & INCORPOREAL || (!occupant.lying_angle && !occupant.InCritical()))
+					continue
+				if(occupant.invisibility || !occupant.alpha || HAS_TRAIT(occupant, TRAIT_STEALTH) || HAS_TRAIT(occupant, TRAIT_BURROWED))
+					continue
+				original_target = occupant
+				break
 		return TRUE
 	var/turf/shot_origin = get_multiz_shot_origin(src, original_target_turf)
 	if(!shot_origin)

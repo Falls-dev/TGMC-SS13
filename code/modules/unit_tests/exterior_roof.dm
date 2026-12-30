@@ -22,6 +22,15 @@
 		SEND_SIGNAL(user, COMSIG_MOB_MOUSEDRAG, picked, catcher, null, null, "mapwindow.map", "mapwindow.map", params)
 		TEST_ASSERT_EQUAL(gun.target, ground, "Dragging across open space lost the ground target")
 		SEND_SIGNAL(user, COMSIG_MOB_MOUSEUP, catcher, null, "mapwindow.map", params)
+		user.forceMove(ground)
+		user.look_up_height = 1
+		user.next_move = world.time
+		user.look_up(toggle = TRUE)
+		TEST_ASSERT_EQUAL(user.looking_holder?.loc, GET_TURF_ABOVE(ground), "Look Up ignored the selected floor")
+		user.look_up()
+		TEST_ASSERT_EQUAL(user.looking_vertically, UP, "Scrolling up canceled Look Up")
+		user.look_up(toggle = TRUE)
+		TEST_ASSERT(!user.looking_holder && !user.looking_vertically, "Second Look Up press did not restore normal view")
 		return
 
 /datum/unit_test/exterior_downward/Run()
@@ -92,6 +101,31 @@
 		TEST_ASSERT_EQUAL(box.obj_integrity, before, "Laser skipped cover on roof")
 		qdel(cover)
 		qdel(box)
+		var/mob/living/carbon/xenomorph/runner/downed = allocate(/mob/living/carbon/xenomorph/runner, ground)
+		downed.gib_chance = 0 // Keep the body available for the death assertion.
+		downed.set_lying_angle(90)
+		// Xenos record brute loss immediately but defer their health update.
+		var/initial_brute = downed.get_brute_loss()
+		shot = allocate(/atom/movable/projectile, start)
+		shot.generate_bullet(/datum/ammo/bullet/pistol)
+		shot.accuracy = 300
+		shot.fire_at(get_step(air, SOUTH), user, start, 8, 8)
+		TEST_ASSERT_EQUAL(downed.get_brute_loss(), initial_brute, "Shot aimed past a prone xeno hit it instead")
+		shot = allocate(/atom/movable/projectile, start)
+		shot.generate_bullet(/datum/ammo/bullet/pistol)
+		shot.accuracy = 300
+		shot.fire_at(air, user, start, 8, 8)
+		TEST_ASSERT(downed.get_brute_loss() > initial_brute, "Aimed rooftop bullet passed over prone xeno")
+		downed.set_brute_loss(downed.maxHealth - downed.get_death_threshold() - 1)
+		downed.update_health()
+		TEST_ASSERT(downed.InCritical(), "Test xeno did not enter critical condition")
+		laser = allocate(/atom/movable/projectile/hitscan, start)
+		laser.generate_bullet(/datum/ammo/energy/lasburster)
+		laser.accuracy = 300
+		laser.fire_at(air, user, start, 8, 1)
+		downed.update_health()
+		TEST_ASSERT(downed.stat == DEAD, "Aimed rooftop laser failed to finish critical xeno")
+		qdel(downed)
 		var/obj/item/weapon/gun/flamer/big_flamer/flamer = allocate(/obj/item/weapon/gun/flamer/big_flamer, edge)
 		flamer.recursive_flame_straight(1, list(edge), list(get_highest_turf(first)), 1, first, 1)
 		var/obj/fire/flamer/fire = locate() in first
