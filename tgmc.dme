@@ -610,6 +610,7 @@
 #include "code\datums\gamemodes\extraction_chief.dm"
 #include "code\datums\gamemodes\extraction_corpse.dm"
 #include "code\datums\gamemodes\extraction_death.dm"
+#include "code\datums\gamemodes\extraction_debug.dm"
 #include "code\datums\gamemodes\extraction_health.dm"
 #include "code\datums\gamemodes\extraction_inventory.dm"
 #include "code\datums\gamemodes\extraction_kits.dm"
