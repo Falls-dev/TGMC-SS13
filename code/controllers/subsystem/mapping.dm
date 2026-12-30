@@ -126,6 +126,7 @@ SUBSYSTEM_DEF(mapping)
 	require_area_resort()
 	load_last_round_playercount()
 	preloadTemplates()
+	load_multiz_eord()
 	// Add the first transit level
 	var/datum/space_level/base_transit = add_reservation_zlevel()
 	require_area_resort()
@@ -378,6 +379,46 @@ SUBSYSTEM_DEF(mapping)
 				msg += ", [FailedZs[I]]"
 		msg += ". Yell at your server host!"
 		INIT_ANNOUNCE(msg)
+
+/// Give each multi-floor arena the same chance as one eligible Admin Level template.
+/// Load before atom initialization so stairs, exterior landmarks and spawn points
+/// see the complete stack. The Admin Level marker handles the single-floor draw.
+/datum/controller/subsystem/mapping/proc/load_multiz_eord()
+	var/path = "modularmaps/EORG/multiz"
+	var/list/arenas = list()
+	var/arena
+	var/configured_map = CONFIG_GET(string/eord_multiz_map)
+	if(configured_map)
+		var/last_slash = findlasttext(configured_map, "/")
+		if(!last_slash || copytext(configured_map, -4) != ".dmm")
+			INIT_ANNOUNCE("Invalid EORD_MULTIZ_MAP '[configured_map]': expected a .dmm path relative to _maps/.")
+			return
+		path = copytext(configured_map, 1, last_slash)
+		arena = copytext(configured_map, last_slash + 1)
+		if(!fexists("_maps/[path]/[arena]"))
+			INIT_ANNOUNCE("Configured EORD multiz arena '_maps/[configured_map]' does not exist.")
+			return
+	else
+		for(var/filename in flist("_maps/[path]/"))
+			if(copytext(filename, -4) == ".dmm")
+				arenas += filename
+		if(!length(arenas) || rand(1, length(arenas) + length(modular_templates["EORG"])) > length(arenas))
+			return
+		arena = pick(arenas)
+
+	var/datum/parsed_map/parsed = new(file("_maps/[path]/[arena]"))
+	var/list/levels = list()
+	for(var/datum/grid_set/grid AS in parsed.gridSets)
+		levels["[grid.zcrd]"] = TRUE
+	if(!parsed.bounds || length(levels) < 2 || !levels["1"] || length(levels) != parsed.bounds[MAP_MAXZ])
+		INIT_ANNOUNCE("Skipping [arena]: EORD requires consecutive floors starting at Z1.")
+		return
+
+	var/list/errors = list()
+	LoadGroup(errors, "EORD: [arena]", path, arena, list(), ZTRAITS_CENTCOM)
+	if(length(errors))
+		INIT_ANNOUNCE("Failed to load EORD arena [arena].")
+
 #undef INIT_ANNOUNCE
 
 /datum/controller/subsystem/mapping/proc/changemap(datum/map_config/VM, maptype = GROUND_MAP)

@@ -109,6 +109,9 @@ LOG_MANIFEST
 
 ## Gameplay options
 
+# Force a specific multiz EORG map at startup. Path is relative to _maps/.
+EORD_MULTIZ_MAP modularmaps/EORG/cs_mansion_z.dmm
+
 ALLOW_AI
 ALLOW_AI_MULTICAM
 

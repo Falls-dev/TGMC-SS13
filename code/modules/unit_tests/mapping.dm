@@ -22,3 +22,11 @@
 			continue
 		*/
 		Fail(log_entry)
+
+/// Respawns must never mix the Admin Level arena with a separate EORD stack.
+/datum/unit_test/eord_spawns/Run()
+	TEST_ASSERT(length(GLOB.deathmatch), "EORD has no spawn points")
+	var/turf/first = GLOB.deathmatch[1]
+	for(var/turf/spawn_point AS in GLOB.deathmatch)
+		TEST_ASSERT(is_centcom_level(spawn_point.z), "EORD spawn outside CentCom at [AREACOORD(spawn_point)]")
+		TEST_ASSERT(is_on_connected_level(first, spawn_point), "Disconnected EORD spawn at [AREACOORD(spawn_point)]")
