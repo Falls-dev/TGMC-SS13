@@ -127,7 +127,7 @@
 
 	// Each time we go "down" a visual z level, we'll reduce the scale by this amount
 	// Chosen because mothblocks liked it, didn't cause motion sickness while also giving a sense of height
-	var/scale_by = 0.965
+	var/scale_by = MULTIZ_DEPTH_SCALE
 	if(!use_scale)
 		// This is a workaround for two things
 		// First of all, if a mob can see objects but not turfs, they will not be shown the holder objects we use for

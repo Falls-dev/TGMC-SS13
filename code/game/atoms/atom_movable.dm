@@ -749,6 +749,18 @@
 
 	step(src, angle2dir(new_angle))
 
+/// Keep the normal bump/impact checks on both sides of a ledge.
+/atom/movable/proc/throw_step(turf/next, speed, landing_z)
+	if(!Move(next, glide_size_override = DELAY_TO_GLIDE_SIZE(1 / speed)))
+		return FALSE
+	while(landing_z && throwing && loc == next && z > landing_z)
+		next = get_multiz_shot_step(next, DOWN)
+		if(!next)
+			break
+		if(!Move(next, DOWN))
+			return FALSE
+	return TRUE
+
 /atom/movable/proc/throw_at(atom/target, range, speed = 5, thrower, spin, flying = FALSE, targetted_throw = TRUE)
 	set waitfor = FALSE
 	if(!target || !src)
@@ -764,10 +776,16 @@
 		return FALSE
 
 	var/turf/origin = get_turf(src)
+	var/landing_z
+	if(isitem(src) && iscarbon(thrower) && origin)
+		target = resolve_open_aim(target, origin)
+		var/turf/destination = get_turf(target)
+		if(destination && destination.z < origin.z && (destination.z in SSmapping.get_connected_levels(origin.z)))
+			landing_z = destination.z
 
 	// Lift a hand-thrown item into the open column before horizontal travel.
 	// Set throwing first so openspace waits for stop_throw() to apply gravity.
-	if(isitem(src) && iscarbon(thrower) && isturf(target) && origin && target.z != origin.z)
+	if(isitem(src) && iscarbon(thrower) && isturf(target) && origin && target.z > origin.z)
 		var/turf/launch = get_multiz_shot_origin(origin, target)
 		if(!launch)
 			return FALSE
@@ -821,13 +839,13 @@
 	var/failed_to_move = FALSE
 	if(dist_x > dist_y)
 		var/error = dist_x * 0.5 - dist_y
-		while(!gc_destroyed && target &&((((x < target.x && dx == EAST) || (x > target.x && dx == WEST))  && get_dist_euclidean(origin, src) < range) || isspaceturf(loc)) && (!failed_to_move && throwing) && istype(loc, /turf))
+		while(!gc_destroyed && target &&((((x < target.x && dx == EAST) || (x > target.x && dx == WEST)) && sqrt((origin.x - x)**2 + (origin.y - y)**2) < range) || isspaceturf(loc)) && (!failed_to_move && throwing) && istype(loc, /turf))
 			// only stop when we've gone the whole distance (or max throw range) and are on a non-space tile, or hit something, or hit the end of the map, or someone picks it up
 			if(error < 0)
 				var/atom/step = get_step(src, dy)
 				if(!step) // going off the edge of the map makes get_step return null, don't let things go off the edge
 					break
-				if(!Move(step, glide_size_override = DELAY_TO_GLIDE_SIZE(1 / speed)))
+				if(!throw_step(step, speed, landing_z))
 					failed_to_move = TRUE
 				error += dist_x
 				dist_since_sleep++
@@ -838,7 +856,7 @@
 				var/atom/step = get_step(src, dx)
 				if(!step) // going off the edge of the map makes get_step return null, don't let things go off the edge
 					break
-				if(!Move(step, glide_size_override = DELAY_TO_GLIDE_SIZE(1 / speed)))
+				if(!throw_step(step, speed, landing_z))
 					failed_to_move = TRUE
 				error -= dist_y
 				dist_since_sleep++
@@ -847,13 +865,13 @@
 					sleep(0.1 SECONDS)
 	else
 		var/error = dist_y * 0.5 - dist_x
-		while(!gc_destroyed && target &&((((y < target.y && dy == NORTH) || (y > target.y && dy == SOUTH)) && get_dist_euclidean(origin, src) < range) || isspaceturf(loc)) && (!failed_to_move && throwing) && istype(loc, /turf))
+		while(!gc_destroyed && target &&((((y < target.y && dy == NORTH) || (y > target.y && dy == SOUTH)) && sqrt((origin.x - x)**2 + (origin.y - y)**2) < range) || isspaceturf(loc)) && (!failed_to_move && throwing) && istype(loc, /turf))
 			// only stop when we've gone the whole distance (or max throw range) and are on a non-space tile, or hit something, or hit the end of the map, or someone picks it up
 			if(error < 0)
 				var/atom/step = get_step(src, dx)
 				if(!step) // going off the edge of the map makes get_step return null, don't let things go off the edge
 					break
-				if(!Move(step, glide_size_override = DELAY_TO_GLIDE_SIZE(1 / speed)))
+				if(!throw_step(step, speed, landing_z))
 					failed_to_move = TRUE
 				error += dist_y
 				dist_since_sleep++
@@ -864,7 +882,7 @@
 				var/atom/step = get_step(src, dy)
 				if(!step) // going off the edge of the map makes get_step return null, don't let things go off the edge
 					break
-				if(!Move(step, glide_size_override = DELAY_TO_GLIDE_SIZE(1 / speed)))
+				if(!throw_step(step, speed, landing_z))
 					failed_to_move = TRUE
 				error -= dist_x
 				dist_since_sleep++

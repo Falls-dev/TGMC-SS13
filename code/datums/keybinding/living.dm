@@ -48,7 +48,7 @@
 /datum/keybinding/living/look_up/up(client/user)
 	. = ..()
 	var/mob/living/L = user.mob
-	if(istype(L) && L.looking_vertically == UP)
+	if(istype(L) && L.looking_vertically == UP && !L.looking_holder?.focused)
 		L.end_look()
 	return TRUE
 
@@ -70,6 +70,6 @@
 /datum/keybinding/living/look_down/up(client/user)
 	. = ..()
 	var/mob/living/L = user.mob
-	if(istype(L) && L.looking_vertically == DOWN)
+	if(istype(L) && L.looking_vertically == DOWN && !L.looking_holder?.focused)
 		L.end_look()
 	return TRUE

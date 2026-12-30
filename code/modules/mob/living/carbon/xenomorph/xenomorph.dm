@@ -433,7 +433,10 @@
 
 /mob/living/carbon/xenomorph/Moved(atom/old_loc, movement_dir)
 	if(wall_grip)
-		if(!movement_dir || !can_grip_wall(wall_grip))
+		var/new_side = turning_wall && movement_dir ? get_dir(src, get_step(old_loc, wall_grip)) : NONE
+		if(new_side && can_grip_wall(new_side))
+			grip_wall(new_side)
+		else if(!movement_dir || !can_grip_wall(wall_grip))
 			release_wall()
 		else
 			update_wall_shadow()
@@ -444,7 +447,20 @@
 	return ..()
 
 /mob/living/carbon/xenomorph/Move(NewLoc, direct, glide_size_override)
+	if(turning_wall)
+		return FALSE
+	if(wall_grip && direct && !ISDIAGONALDIR(direct) && !(direct & (wall_grip | REVERSE_DIR(wall_grip))) && NewLoc == get_step(src, direct) && can_grip_wall(wall_grip))
+		if(can_grip_wall(direct))
+			grip_wall(direct)
+			return FALSE
+		if(!iswallturf(get_step(NewLoc, wall_grip)))
+			var/turf/corner = round_wall(NewLoc, direct)
+			if(corner)
+				NewLoc = corner
+				direct |= wall_grip
+				turning_wall = TRUE
 	. = ..()
+	turning_wall = FALSE
 	if(!.)
 		return
 	if(interactee)// moving stops any kind of interaction

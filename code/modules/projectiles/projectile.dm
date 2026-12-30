@@ -64,6 +64,8 @@
 	var/atom/original_target
 	///the original target's starting turf
 	var/turf/original_target_turf
+	/// Lower floor aimed at; horizontal movement determines where we leave the roof.
+	var/descending_to
 	///The mob responsible for firing this projectile, if any
 	var/mob/living/firer
 	///List of border movable atoms to check for when exiting a turf.
@@ -172,6 +174,22 @@
 	proj_max_range = ammo.max_range
 	projectile_speed = ammo.shell_speed
 
+/// Upward shots launch through the source column. Downward shots instead
+/// follow their actual firing angle until a step takes them over an opening.
+/atom/movable/projectile/proc/prepare_shot_target(atom/target)
+	original_target = resolve_open_aim(target, starting_turf)
+	original_target_turf = get_turf(original_target)
+	if(!original_target_turf || original_target_turf.z == z)
+		return TRUE
+	if(original_target_turf.z < z && is_on_connected_level(src, original_target_turf))
+		descending_to = original_target_turf.z
+		return TRUE
+	var/turf/shot_origin = get_multiz_shot_origin(src, original_target_turf)
+	if(!shot_origin)
+		return FALSE
+	forceMove(shot_origin)
+	return TRUE
+
 //Target, firer, shot from. Ie the gun
 /atom/movable/projectile/proc/fire_at(atom/target, mob/living/shooter, atom/source, range, speed, angle, recursivity, suppress_light = FALSE, atom/loc_override = source, scan_loc = FALSE)
 	if(!isnull(speed))
@@ -200,12 +218,8 @@
 	starting_turf = loc
 
 	if(target)
-		original_target = target
-		original_target_turf = get_turf(target)
-		if(original_target_turf && original_target_turf.z != z)
-			var/turf/shot_origin = get_multiz_shot_origin(src, original_target_turf)
-			if(shot_origin)
-				forceMove(shot_origin)
+		prepare_shot_target(target)
+		target = original_target
 
 	apx = ABS_COOR(x) //Set the absolute coordinates. Center of a tile is assumed to be (16,16)
 	apy = ABS_COOR(y)
@@ -497,7 +511,11 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 					x_pixel_dist_travelled += pixel_moves_until_crossing_y_border * x_offset
 					y_pixel_dist_travelled += pixel_moves_until_crossing_y_border * y_offset
 				break
-			if(scan_a_turf(turf_crossed_by, border_escaped_through))
+			var/crossed_hit = scan_shot_step(turf_crossed_by, border_escaped_through)
+			if(turf_crossed_by.z != z)
+				turf_crossed_by = loc
+				next_turf = locate(next_turf.x, next_turf.y, z)
+			if(crossed_hit)
 				last_processed_turf = turf_crossed_by
 				if(border_escaped_through & (NORTH|SOUTH)) //Escapes through X.
 					x_pixel_dist_travelled += pixel_moves_until_crossing_x_border * x_offset
@@ -569,8 +587,11 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 			ammo.on_leave_turf(last_processed_turf, src)
 		x_pixel_dist_travelled += 32 * x_offset
 		y_pixel_dist_travelled += 32 * y_offset
+		var/step_hit = scan_shot_step(next_turf, movement_dir)
+		if(next_turf.z != z)
+			next_turf = loc
 		last_processed_turf = next_turf
-		if(scan_a_turf(next_turf, movement_dir))
+		if(step_hit)
 			end_of_movement = i
 			break
 		if(HAS_TRAIT(next_turf, TRAIT_TURF_BULLET_MANIPULATION))
@@ -614,6 +635,21 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	if(end_of_movement) //We hit something ...probably!
 		return PROJECTILE_HIT
 	return FALSE //No hits ...yet!
+
+/atom/movable/projectile/proc/scan_shot_step(turf/entered, cardinal_move)
+	if(scan_a_turf(entered, cardinal_move))
+		return TRUE
+	// Scan the upper tile before dropping, and the landing tile before the
+	// next horizontal step. Moving here also switches the beam's render level.
+	while(descending_to && entered.z > descending_to && istype(entered, /turf/open/openspace))
+		var/turf/below = get_multiz_shot_step(entered, DOWN)
+		if(!below)
+			break
+		forceMove(below)
+		entered = below
+		if(scan_a_turf(entered, cardinal_move))
+			return TRUE
+	return FALSE
 
 /atom/movable/projectile/proc/scan_a_turf(turf/turf_to_scan, cardinal_move)
 	if(turf_to_scan.density) //Handle wall hit.
@@ -967,18 +1003,15 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	starting_turf = loc
 
 	if(target)
-		original_target = target
-		original_target_turf = get_turf(target)
-		if(original_target_turf && original_target_turf.z != z)
-			var/turf/shot_origin = get_multiz_shot_origin(src, original_target_turf)
-			if(!shot_origin)
-				qdel(src)
-				return
-			forceMove(shot_origin)
+		if(!prepare_shot_target(target))
+			qdel(src)
+			return
+		target = original_target
+		if(original_target_turf && original_target_turf.z != starting_turf.z)
 			// A projection supplies a turf instead of the clicked object's ref.
 			// Restore direct aim for low cover only at firing time; never track
 			// a moving occupant or bypass collisions along the beam.
-			if(istype(target, /turf/open/floor/roof))
+			if(isopenturf(target) && !isgroundlessturf(target))
 				for(var/atom/movable/visible in original_target_turf)
 					if(visible.invisibility || !visible.alpha || HAS_TRAIT(visible, TRAIT_STEALTH) || HAS_TRAIT(visible, TRAIT_BURROWED))
 						continue
@@ -1116,7 +1149,12 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 			uncross_scheduled.Cut()
 			if(end_of_movement)
 				break
-			if(scan_a_turf(turf_crossed_by, border_escaped_through))
+			var/crossed_hit = scan_shot_step(turf_crossed_by, border_escaped_through)
+			if(turf_crossed_by.z != z)
+				turf_crossed_by = loc
+				next_turf = locate(next_turf.x, next_turf.y, z)
+			if(crossed_hit)
+				last_processed_turf = turf_crossed_by
 				break
 			if(turf_crossed_by == original_target_turf && ammo.ammo_behavior_flags & AMMO_TARGET_TURF)
 				last_processed_turf = turf_crossed_by
@@ -1163,8 +1201,11 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 				break
 		if(ammo.ammo_behavior_flags & AMMO_LEAVE_TURF)
 			ammo.on_leave_turf(last_processed_turf, src)
+		var/step_hit = scan_shot_step(next_turf, movement_dir)
+		if(next_turf.z != z)
+			next_turf = loc
 		last_processed_turf = next_turf
-		if(scan_a_turf(next_turf, movement_dir))
+		if(step_hit)
 			end_of_movement = TRUE
 			break
 		if(next_turf == original_target_turf && ammo.ammo_behavior_flags & AMMO_TARGET_TURF)
@@ -1196,7 +1237,10 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		apy += 0.1
 	if(first_projectile)
 		laser_effects += new /atom/movable/hitscan_projectile_effect(PROJ_ABS_PIXEL_TO_TURF(apx, apy, z), dir_angle, apx % 32 - 16, apy % 32 - 16, 1.01, "muzzle_"+effect_icon, ammo.bullet_color)
-	laser_effects += new /atom/movable/hitscan_projectile_effect(PROJ_ABS_PIXEL_TO_TURF(apx, apy, z), dir_angle, apx % 32 - 16, apy % 32 - 16, 1.01, "impact_"+effect_icon, ammo.bullet_color)
+	// The eight-pixel setback can cross a tile boundary on diagonal hits.
+	var/impact_x = clamp(apx - ABS_COOR(last_processed_turf.x), -15, 15)
+	var/impact_y = clamp(apy - ABS_COOR(last_processed_turf.y), -15, 15)
+	laser_effects += new /atom/movable/hitscan_projectile_effect(last_processed_turf, dir_angle, impact_x, impact_y, 1.01, "impact_"+effect_icon, ammo.bullet_color)
 	QDEL_LIST_IN(laser_effects, 2)
 
 /atom/movable/projectile/hitscan/resume_move(datum/source)

@@ -107,7 +107,7 @@
 	var/obj/item/explosive/grenade/grenade = W
 	if(in_throw_mode || (istype(grenade) && grenade.active && W != A))
 		if(!isgrabitem(W))
-			A = get_projected_exterior_target(A, src, modifiers) || A
+			A = get_turf_on_clickcatcher(A, src, params, ranged = TRUE) || A
 	if(!modifiers["catcher"] && A.IsObscured())
 		return
 

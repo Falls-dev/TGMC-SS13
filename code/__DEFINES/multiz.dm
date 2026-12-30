@@ -1,3 +1,6 @@
+/// Per-level scale shared by the lower-floor renderer and mouse targeting.
+#define MULTIZ_DEPTH_SCALE 0.965
+
 /// Attempt to get the turf below the provided one according to Z traits
 #define GET_TURF_BELOW(turf) ( \
 	((turf)?.turf_flags & RESERVATION_TURF) ? SSmapping.get_reservation_from_turf(turf)?.get_turf_below(turf) : \

@@ -397,6 +397,14 @@
 		SEND_SOUND(src, sound('sound/effects/alien/evolveready.ogg'))
 
 
+/// Pounces lose temporary flight during POST_THROW, after the first gravity
+/// check. Only retry if the xeno is still over open air after cleanup.
+/mob/living/carbon/xenomorph/stop_throw(flying = FALSE, original_layer)
+	. = ..()
+	if(!QDELETED(src) && isopenspaceturf(loc))
+		var/turf/landing = loc
+		landing.zFall(src)
+
 //This deals with "throwing" xenos -- ravagers, hunters, and runners in particular. Everyone else defaults to normal
 //Pounce, charge both use throw_at, so we need extra code to do stuff rather than just push people aside.
 /mob/living/carbon/xenomorph/throw_impact(atom/hit_atom, speed)

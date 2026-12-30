@@ -165,9 +165,11 @@
 	var/spin_throw = TRUE
 	if(isgrabitem(thrown))
 		spin_throw = FALSE
+	else
+		target = resolve_open_aim(target, get_turf(src))
 	var/turf/destination = get_turf(target)
 	if(destination && destination.z != z)
-		if(!spin_throw || !isturf(loc) || !get_multiz_shot_origin(src, destination))
+		if(!spin_throw || !isturf(loc) || (destination.z > z ? !get_multiz_shot_origin(src, destination) : !(destination.z in SSmapping.get_connected_levels(z))))
 			balloon_alert(src, "no clear throw to that floor")
 			return
 		target = destination

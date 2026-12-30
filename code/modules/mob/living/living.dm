@@ -1016,6 +1016,8 @@
 	resistance_flags = RESIST_ALL
 	///the direction we are operating in
 	var/look_direction
+	/// Menu focus persists after the temporary look key is released.
+	var/focused = FALSE
 	///actual atom on the turf, usually the owner
 	var/atom/movable/container
 	///the actual owner who is "looking"
@@ -1126,6 +1128,9 @@
 	if(!isturf(owner.loc))
 		update_container()
 	set_glide_size(container.glide_size)
+	if((look_direction == UP && owner.z >= z) || (look_direction == DOWN && owner.z <= z))
+		owner.end_look()
+		return
 	var/turf/hole_spot = owner.get_looking_turf(look_direction, TRUE, z)
 	if(!hole_spot || hole_spot.z != z) //nothing to look through next to the owner anymore, or they changed levels
 		owner.end_look()
@@ -1149,7 +1154,7 @@
 /// Scroll between the roof and the intervening floors without moving the player.
 /atom/movable/looking_holder/proc/step_exterior_view(direction)
 	var/turf/origin = get_turf(owner)
-	if(!origin || !length(GLOB.building_exteriors))
+	if(!origin)
 		return FALSE
 	var/turf/target = get_step_multiz(src, direction)
 	if(!target || target.z <= origin.z || target.x != origin.x || target.y != origin.y)
@@ -1168,8 +1173,12 @@
 	if(look_direction == UP)
 		var/turf/origin = get_turf(owner)
 		return origin && spot.x == origin.x && spot.y == origin.y && istransparentturf(spot)
-	var/turf/above = GET_TURF_ABOVE(spot)
-	return above && istransparentturf(above) && !IS_OPAQUE_TURF(above)
+	var/turf/above = spot
+	while(above.z < owner.z)
+		above = GET_TURF_ABOVE(above)
+		if(!above || !istransparentturf(above) || IS_OPAQUE_TURF(above))
+			return FALSE
+	return above.z == owner.z
 
 ///Returns TRUE if this spot if we should stay on this spot, and hasn't drifted too far, preferring cardinals
 /atom/movable/looking_holder/proc/is_good_spot(turf/spot, turf/owner_spot)
@@ -1254,13 +1263,14 @@
 	if(!can_look_up())
 		return
 	changeNext_move(CLICK_CD_LOOK_UP)
-	var/turf/above_turf = get_looking_turf(UP)
+	var/turf/above_turf = get_looking_turf(UP, FALSE, look_up_height ? z + look_up_height : null)
 	if(!above_turf)
 		return
 	looking_vertically = UP
 	looking_holder = new(above_turf, src, UP)
 	reset_perspective(looking_holder)
 
+/// Explicit focus follows only an unbroken column of transparent floors.
 /mob/living/proc/get_looking_turf(direction, silent = FALSE, max_eye_z)
 	//down needs to check this floor
 	var/turf/check_turf = get_step_multiz(src, direction == DOWN ? NONE : direction)
@@ -1272,22 +1282,101 @@
 		if(!silent)
 			to_chat(src, span_warning("You can't see through the floor above you."))
 		return
-	if(direction == DOWN && !istransparentturf(check_turf))
+	if(direction == DOWN && (!istransparentturf(check_turf) || IS_OPAQUE_TURF(check_turf)))
 		// it's better if we check valid cardinals first
 		for(var/angle in list(0, 90, -90, 180, 45, -45, 135, -135))
 			var/turf/checkhole = get_step(check_turf, turn(dir, angle))
-			if(istransparentturf(checkhole))
+			if(checkhole && istransparentturf(checkhole) && !IS_OPAQUE_TURF(checkhole))
 				check_turf = checkhole
 				break
-		if(!istransparentturf(check_turf))
+		if(!istransparentturf(check_turf) || IS_OPAQUE_TURF(check_turf))
 			if(!silent)
 				to_chat(src, span_warning("You can't see through the floor [direction == DOWN ? "below" : "above"] you."))
 			return
 	if(direction == DOWN)
-		return get_step_multiz(check_turf, DOWN)
+		check_turf = GET_TURF_BELOW(check_turf)
+		while(max_eye_z && check_turf && check_turf.z > max_eye_z && istransparentturf(check_turf) && !IS_OPAQUE_TURF(check_turf))
+			check_turf = GET_TURF_BELOW(check_turf)
+		return check_turf
+	if(max_eye_z)
+		while(check_turf.z < max_eye_z)
+			var/turf/next = GET_TURF_ABOVE(check_turf)
+			if(!next || !istransparentturf(next) || IS_OPAQUE_TURF(next))
+				break
+			check_turf = next
+		return check_turf
 	if(length(GLOB.building_exteriors) && !IS_OPAQUE_TURF(check_turf))
 		return exterior_look_turf(get_turf(src), check_turf, getviewsize(client?.view || world.view), max_eye_z)
 	return check_turf
+
+/// Offer relative floor names so players don't have to know map z indices.
+/mob/living/proc/visible_floor_choices(above_only = FALSE)
+	var/list/choices = list()
+	var/turf/above = get_turf(src)
+	while(above)
+		above = GET_TURF_ABOVE(above)
+		if(!above || !istransparentturf(above) || IS_OPAQUE_TURF(above))
+			break
+		var/height = above.z - z
+		choices["[height] [height == 1 ? "floor" : "floors"] above"] = height
+	if(above_only)
+		return choices
+	var/turf/below = get_looking_turf(DOWN, TRUE)
+	while(below)
+		var/depth = z - below.z
+		choices["[depth] [depth == 1 ? "floor" : "floors"] below"] = -depth
+		if(!istransparentturf(below) || IS_OPAQUE_TURF(below))
+			break
+		below = GET_TURF_BELOW(below)
+	return choices
+
+/mob/living/verb/set_look_up_level()
+	set name = "Set Look Up Level"
+	set category = "IC"
+	set desc = "Choose how far above you the Look Up key looks."
+	if(!client || !isturf(loc))
+		return
+	var/list/choices = list("Automatic (nearby roof)" = 0) + visible_floor_choices(TRUE)
+	var/choice = tgui_input_list(src, "Choose the default for Look Up.", "Set Look Up Level", choices)
+	if(!choice || !client)
+		return
+	look_up_height = choices[choice]
+	to_chat(src, span_notice("Look Up: [choice]."))
+
+/mob/living/verb/focus_level()
+	set name = "Focus Level"
+	set category = "IC"
+	set desc = "Keep a visible floor in focus until you switch back or lose sight of it."
+	if(!client || !isturf(loc))
+		return
+	var/list/choices = list("My floor" = 0) + visible_floor_choices()
+	var/choice = tgui_input_list(src, "Keep which floor in view?", "Focus Level", choices)
+	if(!choice || !client)
+		return
+	if(focus_visible_floor(choices[choice]) && looking_holder)
+		to_chat(src, span_notice("Focused on [choice]. Choose My floor to return."))
+
+/// Recheck the sightline after the player has answered the menu.
+/mob/living/proc/focus_visible_floor(height)
+	if(!height)
+		if(looking_holder)
+			end_look()
+		return TRUE
+	if(!isturf(loc) || !can_look_up())
+		return FALSE
+	var/direction = height > 0 ? UP : DOWN
+	var/turf/eye = get_looking_turf(direction, TRUE, z + height)
+	if(!eye || eye.z != z + height)
+		to_chat(src, span_warning("You can no longer see that floor."))
+		return FALSE
+	if(looking_holder)
+		end_look()
+	changeNext_move(CLICK_CD_LOOK_UP)
+	looking_vertically = direction
+	looking_holder = new(eye, src, direction)
+	looking_holder.focused = TRUE
+	reset_perspective(looking_holder)
+	return TRUE
 
 /**
  * look_down Changes the perspective of the mob to any openspace turf below the mob

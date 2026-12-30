@@ -59,6 +59,19 @@
 	if(next_turf && from_turf.zPassOut(direction) && next_turf.zPassIn(direction))
 		return next_turf
 
+/// A click on empty air aims at the first reachable surface. Keep explicit
+/// targets (including airborne mobs and upward projections) on their own level.
+/proc/resolve_open_aim(atom/target, turf/origin)
+	if(!istype(target, /turf/open/openspace) || target.z != origin?.z)
+		return target
+	var/turf/surface = target
+	while(istype(surface, /turf/open/openspace))
+		var/turf/below = get_multiz_shot_step(surface, DOWN)
+		if(!below)
+			break
+		surface = below
+	return surface
+
 /**
  * Returns the turf on the target's z level that a projectile fired from source will start from.
  * Returns source's turf if they are on the same z level, or null if the projectile can't reach the target's z level.

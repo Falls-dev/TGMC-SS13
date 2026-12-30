@@ -319,6 +319,17 @@
 	return ..()
 
 /datum/action/ability/activable/xeno/pounce/use_ability(atom/A)
+	// Travel horizontally to the open column above a lower click. The throw
+	// still checks every obstruction and stops at the normal range limit.
+	var/turf/destination = get_turf(A)
+	if(destination && destination.z != owner.z)
+		var/turf/column = locate(destination.x, destination.y, owner.z)
+		var/turf/landing = column
+		while(isopenspaceturf(landing) && landing != destination)
+			landing = get_multiz_shot_step(landing, DOWN)
+		if(landing != destination)
+			return
+		A = column
 	if(owner.buckled)
 		owner.buckled.unbuckle_mob(owner)
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(movement_fx))

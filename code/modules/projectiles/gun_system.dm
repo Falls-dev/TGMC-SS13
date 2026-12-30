@@ -690,7 +690,9 @@
 
 	if(modifiers["middle"])
 		return
-	object = get_projected_exterior_target(object, gun_user, modifiers) || object
+	object = get_turf_on_clickcatcher(object, gun_user, params, ranged = TRUE)
+	if(!object)
+		return
 	if(modifiers["right"])
 		modifiers -= "right"
 		params = list2params(modifiers)
@@ -722,7 +724,7 @@
 			return
 	if(QDELETED(object))
 		return
-	set_target(get_turf_on_clickcatcher(object, gun_user, params))
+	set_target(object)
 	if(gun_firemode == GUN_FIREMODE_SEMIAUTO)
 		var/fire_return // todo fix: code expecting return values from async
 		ASYNC

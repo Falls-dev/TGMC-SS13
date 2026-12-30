@@ -1,6 +1,6 @@
 GLOBAL_LIST_EMPTY(building_exteriors)
 
-/client/var/show_building_interiors = TRUE
+/client/var/show_building_interiors = FALSE
 
 /mob/verb/toggle_building_cutaways()
 	set name = "Toggle Building Cutaways"
@@ -15,7 +15,10 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	to_chat(src, span_notice("Building cutaways [client.show_building_interiors ? "enabled" : "disabled"]."))
 
 /// Place on the southwest corner of a rectangular building. Dimensions include walls.
-/// Project the structure, exposed rooftop contents and sightlines through openings.
+/// Stack ordinary /turf/closed/wall at matching x,y along the south edge.
+/// Cap the building with /turf/open/floor/roof. Count the roof in upper_levels:
+/// three wall floors plus a roof use upper_levels = 3. No facade objects needed.
+/// The exterior view chooses the foundation, middle panels and rim at runtime.
 /obj/effect/landmark/building_exterior
 	name = "building exterior"
 	var/footprint_width = 1
@@ -30,6 +33,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/dim_tiles = list()
 	var/next_light_sample = 0
 	var/list/ground_tiles
+	/// Per-turf replacements stay on the wall plane, behind signs and fixtures.
+	var/list/ground_faces = list()
 	var/list/cutaways = list()
 	var/roof_revision = 0
 	var/list/roof_tiles = list()
@@ -55,7 +60,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		return
 	ground_tiles = block(corner, far_corner)
 	for(var/turf/tile AS in ground_tiles)
-		RegisterSignal(tile, COMSIG_TURF_CHANGE, PROC_REF(mark_dirty))
+		RegisterSignals(tile, list(COMSIG_TURF_CHANGE, COMSIG_ATOM_SMOOTHED_ICON, COMSIG_ATOM_UPDATE_ICON_STATE), PROC_REF(mark_dirty))
 	for(var/level in 1 to upper_levels)
 		corner = GET_TURF_ABOVE(corner)
 		if(!corner)
@@ -88,6 +93,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		hide_from(viewer)
 	active_views.Cut()
 	images_by_anchor.Cut()
+	ground_faces.Cut()
 	surfaces.Cut()
 	surface_positions.Cut()
 	surface_sources.Cut()
@@ -101,6 +107,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /obj/effect/landmark/building_exterior/proc/hide_from(client/viewer)
 	SIGNAL_HANDLER
 	viewer.images -= active_views[viewer]
+	viewer.images -= ground_faces
 	if(particle_views[viewer])
 		var/list/holders = particle_views[viewer]
 		for(var/owner in holders)
@@ -136,7 +143,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		target = GET_TURF_ABOVE(target)
 		if(!target)
 			return
-	if(!istype(target, /turf/open/floor/roof) || !get_multiz_shot_origin(origin, target))
+	if(isgroundlessturf(target) || !get_multiz_shot_origin(origin, target))
 		return
 	if(!line_of_sight(origin, anchor, INFINITY, ignore_target_opacity = TRUE))
 		return
@@ -169,29 +176,50 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			result = eye
 	return result
 
+/// Only stacked, front-facing regular walls share a continuous vertical face.
+/// A window, other wall material or end of the mapped stack breaks the run.
+/obj/effect/landmark/building_exterior/proc/wall_face(turf/tile, level)
+	if(tile.y != y || !iswallturf(tile) || tile.icon != 'icons/turf/walls/regular_wall.dmi')
+		return
+	var/turf/above = level < length(floors) ? GET_TURF_ABOVE(tile) : null
+	var/turf/below = level ? GET_TURF_BELOW(tile) : null
+	var/joins_above = iswallturf(above) && above.icon == tile.icon
+	var/joins_below = iswallturf(below) && below.icon == tile.icon
+	if(!joins_above && !joins_below)
+		return
+	var/section = joins_above ? (joins_below ? "middle" : "ground") : "roof"
+	return "[section]-[tile.smoothing_junction & (EAST_JUNCTION | WEST_JUNCTION)]"
+
 /obj/effect/landmark/building_exterior/proc/build_surfaces()
+	for(var/turf/tile AS in ground_tiles)
+		var/face = wall_face(tile, 0)
+		if(!face)
+			continue
+		var/image/replacement = image(loc = tile)
+		replacement.appearance = tile.appearance
+		replacement.icon = 'icons/turf/walls/exterior_metal.dmi'
+		replacement.icon_state = face
+		replacement.override = TRUE
+		ground_faces += replacement
 	for(var/level in 1 to length(floors))
 		for(var/turf/tile AS in floors[level])
-			if(!iswallturf(tile) && !istype(tile, /turf/open/floor/roof))
+			// The landmark defines the roof level. Replacing a roof tile with
+			// plating or building a wall on it must keep that level visible.
+			var/top_surface = level == length(floors) && !isgroundlessturf(tile)
+			if(!top_surface && !iswallturf(tile) && !istype(tile, /turf/open/floor/roof))
 				continue
-			if(level == length(floors) && istype(tile, /turf/open/floor/roof))
+			if(top_surface && isopenturf(tile))
 				roof_tiles += tile
 			var/mutable_appearance/surface = mutable_appearance(tile.icon, tile.icon_state)
+			var/face = wall_face(tile, level)
+			if(face)
+				surface.icon = 'icons/turf/walls/exterior_metal.dmi'
+				surface.icon_state = face
 			surface.color = tile.color
 			surface.dir = tile.dir
 			surface.pixel_x = (tile.x - x) * world.icon_size
 			surface.pixel_y = (tile.y - y + level) * world.icon_size
 			surface.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-			// Cover the exposed top bevel of a supporting wall with a recessed
-			// fascia. Keep the floor grid, occupants and aim on the same pixels.
-			var/turf/support = GET_TURF_BELOW(tile)
-			if(tile.y == y && iswallturf(support))
-				var/mutable_appearance/trim = mutable_appearance(support.icon, support.icon_state)
-				trim.dir = support.dir
-				trim.pixel_y = -world.icon_size / 4
-				trim.color = "#a0a0a0"
-				trim.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-				surface.underlays += trim
 			surfaces += surface
 			surface_sources[surface] = tile
 			surface_positions[surface] = locate(tile.x, tile.y + level, z)
@@ -374,6 +402,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 				hide_from(viewer)
 			if(desired)
 				viewer.images += desired
+				viewer.images += ground_faces
 				active_views[viewer] = desired
 				RegisterSignal(viewer, COMSIG_CLIENT_MOB_LOGOUT, PROC_REF(hide_from))
 		if(desired)
@@ -483,10 +512,14 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		if(level == length(building.floors))
 			roof_eye = column
 			break
-		if(!show_interiors)
+		if(!show_interiors && !level)
 			continue
 		var/list/candidates = level ? building.floors[level] : building.ground_tiles
 		for(var/turf/tile AS in candidates)
+			// Keep the window itself on the facade without cutting a strip
+			// through the roof to show the room behind it.
+			if(!show_interiors && tile.y != building.y)
+				continue
 			if(!isfloorturf(tile) || istype(tile, /turf/open/floor/roof))
 				continue
 			if(abs(tile.x - center_x) > size[1] / 2 || abs(tile.y + level - center_y) > size[2] / 2)
