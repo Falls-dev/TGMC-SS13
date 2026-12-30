@@ -7,6 +7,7 @@
 	file["credits"] >> credits
 	file["reputation"] >> reputation
 	file["stash"] >> stash
+	file["car"] >> car
 	file["secure"] >> secure_items
 	secure_items ||= list() //missing in older saves
 	var/list/saved
@@ -30,6 +31,7 @@
 	file["credits"] << credits
 	file["reputation"] << reputation
 	file["stash"] << stash
+	file["car"] << car
 	file["secure"] << secure_items
 	var/list/saved = list()
 	for(var/trader in quests)

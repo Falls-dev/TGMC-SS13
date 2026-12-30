@@ -415,12 +415,25 @@
 		item.desc += " Doubles forward viewing range from 7 to 14 tiles."
 	return item
 
-/// Lands user at a random quiet site of their location with the rest of the team next to them.
+/// Lands user at a random quiet site of their location with the rest of the team next to them, or everyone in a car if somebody paid for one.
 /datum/game_mode/extraction/proc/deploy(mob/living/carbon/human/user, list/team = list(user))
 	var/datum/raid_location/location = chosen_location(user.ckey)
+	var/datum/extraction_account/owner = car_owner(team)
+	if(owner && !car_allowed(user.faction))
+		owner = null
+		for(var/mob/raider AS in team)
+			to_chat(raider, span_warning("У экипажа уже слишком много машин на земле. Высаживаетесь пешком, купленная машина ждёт следующего раза."))
 	for(var/turf/site AS in shuffle(location.drop_sites))
 		if(is_blocked_turf(site) || get_dist(site, nearest(site, beacons)) < 15 || !is_quiet(site, 10))
 			continue
+		var/obj/vehicle/sealed/armored/multitile/warthog/car
+		if(owner)
+			var/direction = car_direction(site)
+			if(!direction)
+				continue
+			car = spawn_car(site, direction, user.faction)
+			owner.car = FALSE
+			owner.save_account()
 		var/list/spots = list()
 		for(var/turf/open/floor/spot in orange(1, site))
 			if(!is_blocked_turf(spot))
@@ -428,7 +441,9 @@
 		for(var/mob/living/carbon/human/raider AS in team)
 			raider.stop_pulling()
 			SStgui.close_user_uis(raider, GLOB.raid_map)
-			raider.forceMove(raider == user || !length(spots) ? site : pick_n_take(spots))
+			raider.forceMove(car || raider == user || !length(spots) ? site : pick_n_take(spots))
+			if(car && !car.mob_enter(raider, TRUE))
+				raider.forceMove(car.exit_location(raider))
 			var/datum/extraction_account/account = get_account(raider.ckey)
 			hide_quest_items(raider, account)
 			QDEL_NULL(account.report)

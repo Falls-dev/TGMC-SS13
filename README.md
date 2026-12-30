@@ -37,6 +37,7 @@ tools/build/build server
 - Звуки из [#5261](https://github.com/tgstation/TerraGov-Marine-Corps/pull/5261) и [#5861](https://github.com/tgstation/TerraGov-Marine-Corps/pull/5861), а также иконки из [#6010](https://github.com/tgstation/TerraGov-Marine-Corps/pull/6010) лицензированы под [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - Спрайты Rouny из [#6938](https://github.com/tgstation/TerraGov-Marine-Corps/pull/6938) под лицензией [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Звуки из [#5604](https://github.com/tgstation/TerraGov-Marine-Corps/pull/5604) с сайта [Freesound](https://freesound.org/people/nicStage/sounds/127731/) под лицензией [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Спрайты и звуки «Вартхога» (`icons/obj/armored/2x2/warthog*.dmi`, `sound/vehicles/warthog`) взяты из Halo-форка [CM-SS13-PVE](https://github.com/cmss13-devs/cmss13-pve-halo) под лицензией [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - [TGS DMAPI](code/modules/tgs/LICENSE) для работы с TGS лицензирован под MIT.
 
 Дополнительные условия для отдельных ассетов приведены [тут](sound/credits.md) и лицензируются под [CC BY-NC 3.0](LICENSE-CC-BY-NC-3.0) и [CC BY-NC-SA 3.0](LICENSE-CC-BY-NC-SA-3.0).

@@ -219,7 +219,7 @@
 		chassis.interior?.breech.on_main_fire(ammo)
 
 	for(var/mob/occupant AS in chassis.occupants)
-		occupant.hud_used.update_ammo_hud(src, list(ammo.default_ammo.hud_state, ammo.default_ammo.hud_state_empty), ammo.current_rounds)
+		occupant.hud_used?.update_ammo_hud(src, list(ammo.default_ammo.hud_state, ammo.default_ammo.hud_state_empty), ammo.current_rounds)
 	if(ammo.current_rounds > 0)
 		return AUTOFIRE_CONTINUE|AUTOFIRE_SUCCESS
 	playsound(src, 'sound/weapons/guns/misc/empty_alarm.ogg', 25, 1, MEDIUM_SOUND_RANGE)
@@ -248,7 +248,7 @@
 ///eject current ammo from tank
 /obj/item/armored_weapon/proc/eject_ammo()
 	for(var/mob/occupant AS in chassis.occupants)
-		occupant.hud_used.update_ammo_hud(src, list(hud_state_empty, hud_state_empty), 0)
+		occupant.hud_used?.update_ammo_hud(src, list(hud_state_empty, hud_state_empty), 0)
 	ammo.update_appearance()
 	var/obj/item/ammo_magazine/old_ammo = ammo
 	ammo = null
@@ -268,11 +268,11 @@
 
 	if(!ammo)
 		for(var/mob/occupant AS in chassis.occupants)
-			occupant.hud_used.update_ammo_hud(src, list(hud_state_empty, hud_state_empty), 0)
+			occupant.hud_used?.update_ammo_hud(src, list(hud_state_empty, hud_state_empty), 0)
 		return
 
 	for(var/mob/occupant AS in chassis.occupants)
-		occupant.hud_used.update_ammo_hud(src, list(ammo.default_ammo.hud_state, ammo.default_ammo.hud_state_empty), ammo.current_rounds)
+		occupant.hud_used?.update_ammo_hud(src, list(ammo.default_ammo.hud_state, ammo.default_ammo.hud_state_empty), ammo.current_rounds)
 
 ///attach this weapon to a chassis
 /obj/item/armored_weapon/proc/attach(obj/vehicle/sealed/armored/tank, attach_primary)
@@ -299,7 +299,7 @@
 	else
 		icon_list = list(hud_state_empty, hud_state_empty)
 	for(var/mob/occupant AS in chassis.occupants)
-		occupant.hud_used.add_ammo_hud(src, icon_list, ammo ? ammo.current_rounds : 0)
+		occupant.hud_used?.add_ammo_hud(src, icon_list, ammo ? ammo.current_rounds : 0)
 
 ///detach this weapon to a chassis
 /obj/item/armored_weapon/proc/detach(atom/moveto)
@@ -316,6 +316,6 @@
 			chassis.secondary_weapon_overlay = null
 			chassis.update_appearance(UPDATE_OVERLAYS)
 	for(var/mob/occupant AS in chassis.occupants)
-		occupant.hud_used.remove_ammo_hud(src)
+		occupant.hud_used?.remove_ammo_hud(src)
 	chassis = null
 	forceMove(moveto)

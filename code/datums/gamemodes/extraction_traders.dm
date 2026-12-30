@@ -275,6 +275,7 @@
 	.["ship"] = list(
 		"crew" = user.job.comm_title,
 		"squad" = raid.squad_data(user),
+		"car" = raid.car_data(account),
 		"stash" = items,
 		"capacity" = raid.stash_capacity,
 		"canStore" = !!raid.stash_entry(offered),
@@ -301,6 +302,10 @@
 	switch(action)
 		if("claim")
 			return raid.claim_combat(account)
+		if("buy_car")
+			return raid.buy_car(account)
+		if("buy_car_ammo")
+			return raid.buy_car_ammo(user, account)
 		if("invite")
 			INVOKE_ASYNC(raid, TYPE_PROC_REF(/datum/game_mode/extraction, invite), user, locate(params["ref"]) in GLOB.human_mob_list)
 			return TRUE

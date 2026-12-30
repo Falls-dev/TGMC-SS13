@@ -23,6 +23,13 @@ type Squad = {
 type Ship = {
   crew: string;
   squad: Squad;
+  car: {
+    owned: BooleanLike;
+    price: number;
+    ammo: number;
+    rep: number;
+    limit: number;
+  };
   stash: {
     name: string;
     salvage: BooleanLike;
@@ -252,6 +259,55 @@ function Contracts({ ship }: { ship: Ship }) {
   );
 }
 
+function Garage({ ship }: { ship: Ship }) {
+  const { act, data } = useBackend<Data>();
+  const { car } = ship;
+  const locked = car.rep > data.rep;
+  return (
+    <Section title={`Техника${locked ? ` · нужна репутация ${car.rep}` : ''}`}>
+      <Stack align="center" mb={0.5}>
+        <Stack.Item grow color={locked ? 'label' : 'white'}>
+          «Вартхог» с пулемётом и двумя запасными магазинами
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            width="9em"
+            textAlign="center"
+            icon={locked ? 'lock' : undefined}
+            disabled={!!car.owned || car.price > data.credits || locked}
+            onClick={() => act('buy_car')}
+          >
+            {car.owned ? 'Куплен' : `${car.price} кр.`}
+          </Button>
+        </Stack.Item>
+      </Stack>
+      <Stack align="center" mb={0.5}>
+        <Stack.Item grow color={locked ? 'label' : 'white'}>
+          Магазин к пулемёту «Вартхога»
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            width="9em"
+            textAlign="center"
+            icon={locked ? 'lock' : undefined}
+            disabled={!!data.occupied || car.ammo > data.credits || locked}
+            onClick={() => act('buy_car_ammo')}
+          >
+            {car.ammo} кр.
+          </Button>
+        </Stack.Item>
+      </Stack>
+      <Box color="label" mt={1}>
+        {car.owned
+          ? 'Машина ждёт. При следующей высадке вы и ваш отряд появитесь прямо в ней.'
+          : 'Машины хватает на одну высадку: вы и ваш отряд появитесь прямо в ней.'}{' '}
+        Перед эвакуацией из неё нужно выйти, она останется на земле. У экипажа
+        может быть не больше {car.limit} машин одновременно.
+      </Box>
+    </Section>
+  );
+}
+
 function Stash({ ship }: { ship: Ship }) {
   const { act, data } = useBackend<Data>();
   return (
@@ -383,6 +439,14 @@ export function RaidTrader() {
                 Отряд и контракты
               </Tabs.Tab>
               <Tabs.Tab
+                icon="truck-pickup"
+                color={ship.car.owned ? 'good' : undefined}
+                selected={tab === 'car'}
+                onClick={() => setTab('car')}
+              >
+                Техника
+              </Tabs.Tab>
+              <Tabs.Tab
                 icon="box"
                 selected={tab === 'stash'}
                 onClick={() => setTab('stash')}
@@ -392,7 +456,7 @@ export function RaidTrader() {
             </>
           )}
         </Tabs>
-        {!!data.occupied && (tab === 'goods' || tab === 'stash') && (
+        {!!data.occupied && ['goods', 'car', 'stash'].includes(tab) && (
           <NoticeBox>Освободите активную руку, чтобы получить вещь.</NoticeBox>
         )}
         {tab === 'goods' && <Goods />}
@@ -403,6 +467,7 @@ export function RaidTrader() {
             <Contracts ship={ship} />
           </>
         )}
+        {!!ship && tab === 'car' && <Garage ship={ship} />}
         {!!ship && tab === 'stash' && <Stash ship={ship} />}
       </Window.Content>
     </Window>

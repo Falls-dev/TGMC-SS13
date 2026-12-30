@@ -118,8 +118,8 @@
 	if(!action_entries || !action_entries[actiontype])
 		return TRUE
 	var/datum/action/action = action_entries[actiontype]
-	action.remove_action(take_from)
 	action_entries -= actiontype
+	qdel(action) //also removes it from the mob, otherwise it keeps the vehicle from being garbage collected
 	if(!length(action_entries))
 		occupant_actions -= take_from
 	return TRUE
