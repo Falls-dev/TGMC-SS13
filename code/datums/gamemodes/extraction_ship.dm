@@ -68,7 +68,7 @@
 	raid.crews[player.ckey] = faction
 	if(player.ckey)
 		raid.give_secure(raider, raid.get_account(player.ckey))
-		INVOKE_ASYNC(raid, TYPE_PROC_REF(/datum/game_mode/extraction, offer_boosty_kit), raider, player.ckey)
+		INVOKE_ASYNC(raid, TYPE_PROC_REF(/datum/game_mode/extraction, offer_starter_kit), raider, player.ckey)
 	raid.protect_raider(raider)
 	raid.track_contract_target(raider, player.ckey)
 	raid.register_tag(raider, player.ckey)
