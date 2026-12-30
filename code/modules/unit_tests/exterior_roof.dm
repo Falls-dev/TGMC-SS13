@@ -15,17 +15,36 @@
 		shot.fire_at(target, null, outside, 8, 1)
 		TEST_ASSERT_EQUAL(shot.z, roof.z, "Shot stayed on the ground")
 		qdel(shot)
-
+		var/obj/structure/closet/crate/box = allocate(/obj/structure/closet/crate, roof)
 		var/image/exterior = building.exterior_image(anchor, FALSE)
+		var/datum/exterior_cutaway/cut = new(building, outside, 8, exterior)
+		building.update_rooftop()
+		cut.render(building)
+		target = cut.shot_target(outside, clicked)
+		TEST_ASSERT_EQUAL(target, roof, "Doorway intercepted aim at rooftop crate")
+		var/before = box.obj_integrity
+		var/atom/movable/projectile/hitscan/laser = allocate(/atom/movable/projectile/hitscan, outside)
+		laser.generate_bullet(/datum/ammo/energy/lasburster)
+		laser.fire_at(target, null, outside, 8, 1)
+		TEST_ASSERT(box.obj_integrity < before, "Laser failed to damage rooftop crate")
+		TEST_ASSERT(locate(/atom/movable/hitscan_projectile_effect) in roof, "Laser impact rendered on wrong floor")
+		qdel(box)
+
+		var/turf/back = locate(anchor.x, building.y + building.footprint_height, building.z)
+		var/image/faded = building.exterior_image(get_step(back, SOUTH), TRUE)
+		var/datum/exterior_cutaway/overhang = new(building, back, 8, faded, show_interiors = FALSE)
+		var/turf/reachable = get_step(back, EAST)
+		TEST_ASSERT_EQUAL(overhang.tiles[reachable], reachable, "Roof masked reachable ground")
+		TEST_ASSERT(!overhang.shot_target(back, reachable), "Exposed ground redirected to roof")
 		var/obj/item/explosive/grenade/flare/on/flare = allocate(/obj/item/explosive/grenade/flare/on, outside)
 		building.sample_lighting()
 		TEST_ASSERT_EQUAL(exterior.plane, MUTATE_PLANE(ABOVE_LIGHTING_PLANE, anchor), "Ground flare can tint the projected roof")
 		TEST_ASSERT(isnull(building.dim_tiles[roof]), "Fully lit roof inherited ground darkness")
 		building.update_rooftop()
-		var/datum/exterior_cutaway/cut = new(building, outside, 8, exterior)
 		var/mob/living/carbon/human/occupant = allocate(/mob/living/carbon/human)
 		occupant.forceMove(roof)
 		var/obj/vis_melt_fire/fire = allocate(/obj/vis_melt_fire)
+		var/obj/effect/abstract/particle_holder/smoke = new(occupant, /particles/smoke_wave)
 		fire.icon_state = "melting_low_stacks"
 		occupant.vis_contents += fire
 		building.update_rooftop()
@@ -35,6 +54,8 @@
 		TEST_ASSERT(occupant in cut.people, "Doorway hid rooftop occupant")
 		TEST_ASSERT_EQUAL(cut.shot_target(outside, clicked), roof, "Doorway intercepted roof aim")
 		TEST_ASSERT(building.roof_effects[fire], "Missing fire effect")
+		TEST_ASSERT_EQUAL(cut.emitters[occupant], 2, "Missing rooftop particle source")
+		qdel(smoke)
 		var/image/status = occupant.hud_list[STATUS_HUD]
 		status.icon_state = "test"
 		TEST_ASSERT_EQUAL(length(building.status_overlays(list(status), cut)), 1, "Missing authorized HUD icon")
@@ -80,6 +101,20 @@
 		TEST_ASSERT_EQUAL(ghost.loc, GET_TURF_ABOVE(anchor), "Ghost couldn't descend")
 
 		var/datum/hud/test_hud = new(ghost)
+		test_hud.on_eye_change(null, null, ghost)
+		ghost.zMove(target = roof)
+		TEST_ASSERT_EQUAL(test_hud.current_plane_offset, GET_TURF_PLANE_OFFSET(roof), "Ghost ladder left the camera below")
+		ghost.forceMove(anchor)
+		TEST_ASSERT_EQUAL(test_hud.current_plane_offset, GET_TURF_PLANE_OFFSET(anchor), "Ghost camera stayed upstairs")
+		var/obj/structure/ladder/ladder
+		for(var/turf/tile AS in building.floors[1])
+			ladder = locate() in tile
+			if(ladder?.up)
+				break
+		TEST_ASSERT_NOTNULL(ladder?.up, "Missing test roof ladder")
+		ladder.ghost_use(ghost)
+		TEST_ASSERT_EQUAL(ghost.loc, get_turf(ladder.up), "Ghost failed to travel by ladder")
+		TEST_ASSERT_EQUAL(test_hud.current_plane_offset, GET_TURF_PLANE_OFFSET(roof), "Ghost HUD did not follow ladder travel")
 		var/atom/movable/screen/plane_master/plate = test_hud.get_plane_master(RENDER_PLANE_TRANSPARENT)
 		var/single_lighting_pass = plate.get_relay_to(RENDER_PLANE_MASTER) && !plate.get_relay_to(RENDER_PLANE_GAME) && !plate.color
 		qdel(test_hud)
@@ -124,6 +159,11 @@
 			var/turf/support = get_step(edge, edges[edge])
 			var/half_height = crawler.get_cached_height() / 2
 			var/half_tile = world.icon_size / 2
+			var/obj/effect/overlay/wall_shadow/shadow = crawler.wall_shadow
+			TEST_ASSERT_NOTNULL(shadow, "Missing shadow at [edges[edge]]")
+			TEST_ASSERT_EQUAL(shadow.pixel_x + shadow.transform.c, crawler.pixel_x + pose.c, "Shadow detached horizontally")
+			TEST_ASSERT_EQUAL(shadow.transform.b, pose.b * 0.8, "Shadow lost the side-facing grip")
+			TEST_ASSERT_EQUAL(shadow.transform.e, pose.e * 0.35, "Shadow lost the vertical grip")
 			TEST_ASSERT_EQUAL(crawler.pixel_x + crawler.get_cached_width() / 2 + pose.c - pose.b * half_height, half_tile + (support.x - edge.x) * (half_tile + 1), "Claws missed wall horizontally")
 			TEST_ASSERT_EQUAL(crawler.pixel_y + half_height + pose.f - pose.e * half_height, half_tile + (support.y - edge.y) * (half_tile + 1), "Claws missed wall vertically")
 			crawler.down()

@@ -269,9 +269,11 @@
 		return
 
 	var/turf/target = get_turf(ladder)
-	user.zMove(target = target, z_move_flags = ZMOVE_CHECK_PULLEDBY|ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)
-
-	if(!is_ghost)
+	if(is_ghost && isobserver(user))
+		var/mob/dead/observer/ghost = user
+		ghost.change_ghost_floor(target)
+	else
+		user.zMove(target = target, z_move_flags = ZMOVE_CHECK_PULLEDBY|ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)
 		show_final_fluff_message(user, ladder, going_up)
 
 	// to avoid having players hunt for the pixels of a ladder that goes through several stories and is

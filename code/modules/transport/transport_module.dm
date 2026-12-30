@@ -133,7 +133,7 @@
 /obj/structure/transport/linear/proc/add_item_on_transport(datum/source, atom/movable/new_transport_contents)
 	SIGNAL_HANDLER
 	var/static/list/blacklisted_types = typecacheof(list(/obj/structure/fluff/tram_rail, /obj/effect/decal/cleanable, /obj/structure/transport/linear, /mob/camera, /obj/hitbox))
-	if(is_type_in_typecache(new_transport_contents, blacklisted_types) || new_transport_contents.invisibility == INVISIBILITY_ABSTRACT || level == 1) //prevents the tram from stealing things like landmarks
+	if(isobserver(new_transport_contents) || is_type_in_typecache(new_transport_contents, blacklisted_types) || new_transport_contents.invisibility == INVISIBILITY_ABSTRACT || level == 1) //prevents the tram from stealing things like landmarks
 		return FALSE
 	// how many layers of riding can we fit
 	if(HAS_TRAIT(new_transport_contents, TRAIT_TANK_DESANT))
@@ -317,6 +317,17 @@
 
 	var/list/entering_locs = dest_locs - locs
 	var/list/exited_locs = locs - dest_locs
+
+	// Ghosts use abstract_move and bypass Entered/Exited. Include only those
+	// currently on the lift, without retaining them after they float away.
+	if(travel_direction == UP || travel_direction == DOWN)
+		for(var/turf/platform_tile AS in locs)
+			for(var/mob/dead/observer/ghost in platform_tile)
+				if(ghost.orbiting || ghost.observetarget)
+					continue
+				if(things_to_move == transport_contents)
+					things_to_move = transport_contents.Copy()
+				things_to_move |= ghost
 
 	if(travel_direction == DOWN)
 		for(var/turf/dest_turf as anything in entering_locs)

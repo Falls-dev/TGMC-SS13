@@ -969,6 +969,24 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	if(target)
 		original_target = target
 		original_target_turf = get_turf(target)
+		if(original_target_turf && original_target_turf.z != z)
+			var/turf/shot_origin = get_multiz_shot_origin(src, original_target_turf)
+			if(!shot_origin)
+				qdel(src)
+				return
+			forceMove(shot_origin)
+			// A projection supplies a turf instead of the clicked object's ref.
+			// Restore direct aim for low cover only at firing time; never track
+			// a moving occupant or bypass collisions along the beam.
+			if(istype(target, /turf/open/floor/roof))
+				for(var/atom/movable/visible in original_target_turf)
+					if(visible.invisibility || !visible.alpha || HAS_TRAIT(visible, TRAIT_STEALTH) || HAS_TRAIT(visible, TRAIT_BURROWED))
+						continue
+					if(isliving(visible))
+						original_target = target
+						break
+					if(visible.density && (isstructure(visible) || ismachinery(visible) || isvehicle(visible)))
+						original_target = visible
 
 	apx = ABS_COOR(x) //Set the absolute coordinates. Center of a tile is assumed to be (16,16)
 	apy = ABS_COOR(y)

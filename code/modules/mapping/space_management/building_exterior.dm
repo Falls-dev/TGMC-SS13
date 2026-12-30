@@ -38,6 +38,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/roof_effects = list()
 	/// Per-viewer status icons must never be added to the shared roof image.
 	var/list/status_views = list()
+	var/list/particle_views = list()
 	/// Shared exterior appearances, anchored to the near wall so opaque walls don't clip the roof.
 	var/list/images_by_anchor = list()
 	var/list/active_views = list()
@@ -100,6 +101,11 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /obj/effect/landmark/building_exterior/proc/hide_from(client/viewer)
 	SIGNAL_HANDLER
 	viewer.images -= active_views[viewer]
+	if(particle_views[viewer])
+		var/list/holders = particle_views[viewer]
+		for(var/owner in holders)
+			viewer.images -= holders[owner]
+		particle_views -= viewer
 	cutaways -= viewer
 	if(status_views[viewer])
 		viewer.images -= status_views[viewer]
@@ -176,6 +182,16 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			surface.pixel_x = (tile.x - x) * world.icon_size
 			surface.pixel_y = (tile.y - y + level) * world.icon_size
 			surface.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+			// Cover the exposed top bevel of a supporting wall with a recessed
+			// fascia. Keep the floor grid, occupants and aim on the same pixels.
+			var/turf/support = GET_TURF_BELOW(tile)
+			if(tile.y == y && iswallturf(support))
+				var/mutable_appearance/trim = mutable_appearance(support.icon, support.icon_state)
+				trim.dir = support.dir
+				trim.pixel_y = -world.icon_size / 4
+				trim.color = "#a0a0a0"
+				trim.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+				surface.underlays += trim
 			surfaces += surface
 			surface_sources[surface] = tile
 			surface_positions[surface] = locate(tile.x, tile.y + level, z)
@@ -213,7 +229,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		for(var/atom/movable/thing AS in tile)
 			if(!can_project(thing))
 				continue
-			if(isliving(thing))
+			if(isliving(thing) || is_exterior_effect(thing))
 				for(var/atom/movable/effect in thing.vis_contents)
 					if(!can_project_effect(effect))
 						continue
@@ -277,6 +293,36 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		viewer.images += status
 	status.overlays = badges
 
+/// vis_contents belongs to the image itself and isn't part of an overlay's
+/// appearance. Keep each visible emitter attached to a stable per-eye image.
+/obj/effect/landmark/building_exterior/proc/update_particles(client/viewer, datum/exterior_cutaway/cut)
+	var/list/previous = particle_views[viewer]
+	var/list/current = list()
+	for(var/atom/movable/owner AS in cut.emitters)
+		var/image/holder = previous?[owner]
+		if(!holder)
+			holder = image(loc = cut.base.loc, layer = FLY_LAYER + 0.05)
+			holder.plane = cut.base.plane
+			holder.alpha = cut.base.alpha
+			holder.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+			viewer.images += holder
+		holder.pixel_x = cut.base.pixel_x + (owner.x - x) * world.icon_size + owner.pixel_x
+		holder.pixel_y = cut.base.pixel_y + (owner.y - y + cut.emitters[owner]) * world.icon_size + owner.pixel_y
+		var/list/visible = list()
+		for(var/obj/effect/abstract/particle_holder/emitter in owner.vis_contents)
+			if(can_project_effect(emitter))
+				visible += emitter
+		if(length(visible) != length(holder.vis_contents) || length(visible - holder.vis_contents))
+			holder.vis_contents = visible
+		current[owner] = holder
+	for(var/owner in previous)
+		if(!current[owner])
+			viewer.images -= previous[owner]
+	if(length(current))
+		particle_views[viewer] = current
+	else
+		particle_views -= viewer
+
 /obj/effect/landmark/building_exterior/proc/exterior_image(turf/anchor, faded)
 	var/key = "[anchor.x],[anchor.y],[faded]"
 	if(images_by_anchor[key])
@@ -332,6 +378,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 				RegisterSignal(viewer, COMSIG_CLIENT_MOB_LOGOUT, PROC_REF(hide_from))
 		if(desired)
 			cutaways[viewer] = cut
+			if(length(cut.emitters) || particle_views[viewer])
+				update_particles(viewer, cut)
 			if(length(cut.people) || status_views[viewer])
 				update_status_view(viewer, desired)
 
@@ -342,7 +390,19 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 
 /// Only public world effects; never project targeting markers or camera helpers.
 /obj/effect/landmark/building_exterior/proc/is_exterior_effect(atom/movable/thing)
-	return istype(thing, /obj/fire) || istype(thing, /obj/effect/particle_effect/smoke) || istype(thing, /obj/effect/particle_effect/sparks) || istype(thing, /obj/effect/temp_visual/explosion)
+	var/static/list/public_effects = typecacheof(list(
+		/obj/fire,
+		/obj/effect/particle_effect/smoke,
+		/obj/effect/particle_effect/sparks,
+		/obj/effect/temp_visual/explosion,
+		/obj/effect/temp_visual/xeno_fireball_explosion,
+		/obj/effect/temp_visual/dir_setting/bloodsplatter,
+		/obj/effect/temp_visual/gib_particles,
+		/obj/effect/temp_visual/leap_dust,
+		/obj/effect/temp_visual/warrior/impact,
+		/atom/movable/projectile,
+	))
+	return is_type_in_typecache(thing, public_effects) && !istype(thing, /atom/movable/projectile/hitscan)
 
 /obj/effect/landmark/building_exterior/proc/can_project_effect(atom/movable/effect)
 	return (effect.vis_flags & VIS_INHERIT_PLANE) && !(effect.vis_flags & VIS_HIDE) && !effect.invisibility && effect.alpha && !effect.render_source
@@ -356,11 +416,14 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	copy.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	copy.pixel_x += (thing.x - x) * world.icon_size
 	copy.pixel_y += (thing.y - y + level) * world.icon_size
-	if(isliving(thing))
+	if(isliving(thing) || is_exterior_effect(thing))
 		for(var/atom/movable/effect in thing.vis_contents)
 			if(!can_project_effect(effect))
 				continue
+			if(istype(effect, /obj/effect/abstract/particle_holder))
+				continue
 			var/mutable_appearance/visual = new(effect.appearance)
+			visual.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 			visual.plane = FLOAT_PLANE
 			visual.layer = FLOAT_LAYER
 			visual.render_target = null
@@ -385,6 +448,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/columns = list()
 	var/list/opacity_checks = list()
 	var/list/people = list()
+	var/list/emitters = list()
 	var/list/contents_state = list()
 	var/revision = -1
 	var/minimum_red
@@ -397,6 +461,13 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	center_y = isnull(view_y) ? eye.y : view_y
 	view_size = dimensions
 	base = exterior
+	// Leave reachable ground clear even with interior cutaways disabled.
+	// A faded image can still mask the item's pixels in a render relay.
+	var/north_edge = building.y + building.footprint_height
+	if(eye.y >= north_edge - 1 && eye.y <= north_edge + length(building.floors))
+		for(var/turf/nearby in range(1, eye))
+			if(nearby.y >= north_edge && nearby.x >= building.x && nearby.x < building.x + building.footprint_width)
+				tiles[nearby] = nearby
 	var/list/size = getviewsize(dimensions)
 	var/turf/column = eye
 	for(var/level in 0 to length(building.floors))
@@ -452,7 +523,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	if(eye != origin || !target || target == clicked || !valid(eye, view_size, base))
 		return
 	var/turf/start = get_multiz_shot_origin(eye, target)
-	if(start && clear_ray(start, target))
+	if(start && clear_ray(start, target, roof_targets[clicked] == target))
 		return target
 
 /// Trace cardinal crossings so a shallow ray cannot skip a window jamb.
@@ -485,6 +556,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /datum/exterior_cutaway/proc/render(obj/effect/landmark/building_exterior/building, mob/viewer)
 	if(!length(building.dim_tiles) && !length(tiles) && (!roof_eye || !length(building.roof_state)))
 		people.Cut()
+		emitters.Cut()
 		roof_targets.Cut()
 		return base
 	if(!display)
@@ -515,7 +587,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 				current[thing] = list(tile, thing.appearance, thing.dir)
 			else
 				current[thing] = old
-			if(isliving(thing))
+			if(isliving(thing) || building.is_exterior_effect(thing))
 				for(var/atom/movable/effect in thing.vis_contents)
 					if(!building.can_project_effect(effect))
 						continue
@@ -527,6 +599,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	contents_state = current
 	revision = building.roof_revision
 	people.Cut()
+	emitters.Cut()
 	roof_targets.Cut()
 	var/height = length(building.floors)
 	if(roof_eye)
@@ -535,8 +608,13 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			if(abs(thing.x - center_x) > size[1] / 2 || abs(thing.y + height - center_y) > size[2] / 2)
 				continue
 			var/turf/projected = locate(thing.x, thing.y + height, origin.z)
-			if(!projected || (tiles[projected] && !isliving(thing) && !building.is_exterior_effect(thing)))
+			if(!projected)
 				continue
+			if(tiles[projected])
+				if(projected.y >= building.y + building.footprint_height)
+					continue
+				if(!thing.density && !isliving(thing) && !building.is_exterior_effect(thing))
+					continue
 			if(clear_ray(roof_eye, thing.loc, thing.opacity))
 				roof_targets[projected] = thing.loc
 	var/list/visible = list()
@@ -560,6 +638,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		for(var/atom/movable/thing AS in tile)
 			if(!islist(current[thing]))
 				continue
+			if(locate(/obj/effect/abstract/particle_holder) in thing.vis_contents)
+				emitters[thing] = level
 			if(isliving(thing))
 				people[thing] = level
 			else
@@ -575,6 +655,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			if(IS_OPAQUE_TURF(occupied))
 				continue
 			people[thing] = height
+		if(locate(/obj/effect/abstract/particle_holder) in thing.vis_contents)
+			emitters[thing] = height
 		visible += shaded(building.roof_overlays[thing], building.dim_tiles[thing.loc])
 	display.overlays = visible
 	return display

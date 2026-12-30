@@ -2,10 +2,12 @@
 /datum/unit_test/elevator_rider
 	var/floor_changes = 0
 	var/datum/hud/rider_hud
+	var/datum/hud/ghost_hud
 
 /datum/unit_test/elevator_rider/Destroy()
 	// Plane masters clear fullscreen effects on the rider during teardown.
 	QDEL_NULL(rider_hud)
+	QDEL_NULL(ghost_hud)
 	return ..()
 
 /datum/unit_test/elevator_rider/proc/count_floor_change()
@@ -29,6 +31,10 @@
 	rider.forceMove(start)
 	TEST_ASSERT(rider in platform.transport_contents, "Passenger did not board")
 	var/obj/item/carried = allocate(/obj/item, rider)
+	var/mob/dead/observer/ghost = allocate(/mob/dead/observer)
+	ghost.forceMove(start)
+	ghost_hud = new(ghost)
+	ghost_hud.on_eye_change(null, null, ghost)
 	// Bind the HUD to its eye as login would, without requiring a connected client.
 	rider_hud = new(rider)
 	rider_hud.on_eye_change(null, null, rider)
@@ -37,6 +43,8 @@
 		floor_changes = 0
 		TEST_ASSERT(lift.move_to_zlevel(destination.z), "Elevator failed to move")
 		TEST_ASSERT_EQUAL(rider.loc, destination, "Passenger left behind")
+		TEST_ASSERT_EQUAL(ghost.loc, destination, "Ghost left behind")
+		TEST_ASSERT_EQUAL(ghost_hud.current_plane_offset, GET_TURF_PLANE_OFFSET(destination), "Ghost camera stayed on the previous floor")
 		TEST_ASSERT_EQUAL(floor_changes, 1, "Expected one z-change notification per floor")
 		TEST_ASSERT_EQUAL(rider_hud.current_plane_offset, GET_TURF_PLANE_OFFSET(destination), "HUD stayed on the previous floor")
 		TEST_ASSERT_EQUAL(rider.plane, MUTATE_PLANE(initial(rider.plane), destination), "Passenger rendered on the wrong plane")

@@ -10,7 +10,6 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	layer = LOW_OBJ_LAYER
 	color = "#000000"
-	transform = matrix(0.8, 0, 0, 0, 0.35, 0)
 
 /mob/living/carbon/xenomorph/proc/can_climb_walls()
 	return isxenofacehugger(src) || isxenorunner(src) || isxenodrone(src) || isxenohunter(src) || isxenosentinel(src) || isxenospitter(src)
@@ -99,8 +98,15 @@
 	wall_shadow.icon = icon
 	wall_shadow.icon_state = icon_state
 	wall_shadow.dir = dir
-	wall_shadow.pixel_x = pixel_x
-	wall_shadow.pixel_y = pixel_y - 6
+	// Flatten the actual grip pose about the tile center. DMI origins vary
+	// between castes and the normal standing offsets no longer apply here.
+	var/matrix/pose = transform
+	var/half_tile = world.icon_size / 2
+	wall_shadow.pixel_x = half_tile - get_cached_width() / 2
+	wall_shadow.pixel_y = half_tile - get_cached_height() / 2
+	var/center_x = pixel_x - wall_shadow.pixel_x + pose.c
+	var/center_y = pixel_y - wall_shadow.pixel_y + pose.f
+	wall_shadow.transform = matrix(0.8 * pose.a, 0.8 * pose.b, center_x, 0.35 * pose.d, 0.35 * pose.e, center_y * 0.35 - 4)
 	wall_shadow.alpha = round(alpha * 0.45)
 
 /mob/living/carbon/xenomorph/proc/crawl_vertical(direction)
