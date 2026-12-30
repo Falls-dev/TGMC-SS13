@@ -23,6 +23,7 @@
 			handle_pain_levels()
 
 			handle_pain()
+			process_eyelids()
 
 			//In case we want them to do something unique every life cycle, like twitch or moan, or whatever.
 			species.handle_unique_behavior(src)

@@ -395,6 +395,8 @@
 
 /mob/living/carbon/human/set_stat(new_stat) //registers/unregisters critdragging signals
 	. = ..()
+	if(!isnull(.))
+		sync_eyelids()
 	if(new_stat == UNCONSCIOUS)
 		RegisterSignal(src, COMSIG_MOVABLE_PULL_MOVED, TYPE_PROC_REF(/mob/living/carbon/human, oncritdrag))
 		return

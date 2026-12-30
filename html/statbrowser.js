@@ -645,6 +645,51 @@ function make_verb_onclick(command) {
 	};
 }
 
+var emoteLabels = {
+	"Blush": "Покраснеть",
+	"Bow": "Поклониться",
+	"Chuckle": "Усмехнуться",
+	"Cross": "Скрестить руки",
+	"Drool": "Пустить слюни",
+	"Eyebrow": "Поднять бровь",
+	"Frown": "Нахмуриться",
+	"Wave": "Помахать",
+	"Twitch": "Дёрнуться",
+	"Smile": "Улыбнуться",
+	"Smug": "Ухмыльнуться",
+	"Stretch": "Потянуться",
+	"Sulk": "Надуться",
+	"Sniff": "Шмыгнуть носом",
+	"Shiver": "Поёжиться",
+	"Scowl": "Насупиться",
+	"Sit": "Сесть",
+	"Shrug": "Пожать плечами",
+	"Shakehead": "Покачать головой",
+	"Nod": "Кивнуть",
+	"Gag": "Подавиться",
+	"Grin": "Широко улыбнуться",
+	"Grimace": "Поморщиться",
+	"Grumble": "Проворчать",
+	"Kiss": "Воздушный поцелуй",
+	"Mumble": "Пробормотать",
+	"Hug": "Обнять",
+	"Look": "Взглянуть",
+	"Pout": "Надуть губы",
+	"Jump": "Подпрыгнуть",
+	"Blink": "Моргнуть",
+	"Blink Rapidly": "Часто моргать",
+	"Close Eyes": "Закрыть глаза",
+	"Open Eyes": "Открыть глаза",
+	"Take a Nap": "Вздремнуть",
+	"Fall Asleep": "Заснуть",
+	"Wake Up": "Проснуться",
+	"Glare": "Сверкнуть глазами",
+	"Stare": "Пристально смотреть",
+	"Snore": "Храпеть",
+	"Sneeze": "Чихнуть",
+	"Pain": "Вскрикнуть от боли"
+};
+
 function draw_verbs(cat) {
 	statcontentdiv.textContent = "";
 	var table = document.createElement("div");
@@ -680,7 +725,8 @@ function draw_verbs(cat) {
 			a.onclick = make_verb_onclick(command.replace(/\s/g, "-"));
 			a.className = "grid-item";
 			var t = document.createElement("span");
-			t.textContent = command;
+			t.textContent = name.indexOf("Emotes.") === 0 && emoteLabels.hasOwnProperty(command)
+				? emoteLabels[command] : command;
 			t.className = "grid-item-text";
 			a.appendChild(t);
 			(subCat ? additions[subCat] : table).appendChild(a);

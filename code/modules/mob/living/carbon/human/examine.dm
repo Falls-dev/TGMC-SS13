@@ -158,6 +158,9 @@
 			msg += "[t_He] [t_has] [icon2html(wear_mask, user)] \a [wear_mask] on [t_his] face.\n"
 
 	//eyes
+	if(eyes_held_closed && !skipeyes && !(wear_mask?.inv_hide_flags & HIDEEYES) && !(glasses?.inventory_flags & COVEREYES))
+		msg += "Глаза закрыты.\n"
+
 	if(glasses && !skipeyes)
 		if(glasses.blood_overlay)
 			msg += "[span_alert("[t_He] [t_has] [icon2html(glasses, user)] [glasses.gender==PLURAL?"some":"a"] [(glasses.blood_color != "#030303") ? "blood" : "oil"]-stained [glasses] covering [t_his] eyes!")]\n"

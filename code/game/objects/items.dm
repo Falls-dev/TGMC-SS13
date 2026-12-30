@@ -1011,6 +1011,8 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	var/safety = user.get_eye_protection()
 	var/mob/living/carbon/human/H = user
 	var/datum/internal_organ/eyes/E = H.get_organ_slot(ORGAN_SLOT_EYES)
+	if(H.eyes_held_closed)
+		safety = max(safety, 1)
 	switch(safety)
 		if(1)
 			E.take_damage(rand(1, 2), TRUE)
@@ -1021,19 +1023,19 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 			E.take_damage(rand(12, 16), TRUE)
 	if(safety<2)
 		if(E.damage >= E.min_broken_damage)
-			to_chat(H, span_danger("You can't see anything!"))
+			to_chat(H, span_danger("Вы ничего не видите!"))
 			H.blind_eyes(1)
 		else if (E.damage >= E.min_bruised_damage)
-			to_chat(H, span_warning("Your eyes are really starting to hurt. This can't be good for you!"))
+			to_chat(H, span_warning("Глаза сильно болят!"))
 			H.blind_eyes(5)
 		else
 			switch(safety)
 				if(1)
-					to_chat(user, span_warning("Your eyes sting a little."))
+					to_chat(user, span_warning("Глаза слегка щиплет."))
 				if(0)
-					to_chat(user, span_warning("Your eyes burn."))
+					to_chat(user, span_warning("Глаза жжёт."))
 				if(-1)
-					to_chat(user, span_danger("Your eyes itch and burn severely."))
+					to_chat(user, span_danger("Глаза сильно зудят и горят!"))
 
 //This proc is here to prevent Xenomorphs from picking up objects (default attack_hand behaviour)
 //Note that this is overriden by every proc concerning a child of obj unless inherited

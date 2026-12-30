@@ -22,6 +22,31 @@
 	set category = "Emotes.Simple"
 	usr.emote("blinkr", intentional = TRUE)
 
+/mob/living/carbon/human/verb/emote_closeeyes()
+	set name = "Close Eyes"
+	set category = "Emotes.Simple"
+	usr.emote("closeeyes", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_openeyes()
+	set name = "Open Eyes"
+	set category = "Emotes.Simple"
+	usr.emote("openeyes", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_nap()
+	set name = "Take a Nap"
+	set category = "Emotes.Simple"
+	usr.emote("nap", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_sleep()
+	set name = "Fall Asleep"
+	set category = "Emotes.Simple"
+	usr.emote("sleep", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_wake()
+	set name = "Wake Up"
+	set category = "Emotes.Simple"
+	usr.emote("wake", intentional = TRUE)
+
 /mob/living/carbon/human/verb/emote_bow()
 	set name = "Bow"
 	set category = "Emotes.Simple"

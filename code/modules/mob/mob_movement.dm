@@ -88,6 +88,11 @@
 	if(L.remote_control) //we're controlling something, our movement is relayed to it
 		return L.remote_control.relaymove(L, direction)
 
+	if(ishuman(L) && L.stat == CONSCIOUS)
+		var/mob/living/carbon/human/sleeper = L
+		if(sleeper.eye_nap)
+			sleeper.release_eyes()
+
 	if(isAI(L))
 		return AIMove(newloc, direction, L)
 

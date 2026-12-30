@@ -5,39 +5,67 @@
 	var/paygrade = user.get_paygrade()
 	if(paygrade)
 		prefix = "<b>[paygrade]</b> "
-	return ..()
+	if(key in list("closeeyes", "openeyes", "nap", "sleep", "wake"))
+		if(!user.has_eyelids() || user.stat != CONSCIOUS)
+			return FALSE
+		if(key == "wake" && !user.eye_nap)
+			return FALSE
+		if(key == "openeyes" && !user.eyes_held_closed)
+			return FALSE
+	. = ..()
+	if(!. || (!intentional && issynth(user)))
+		return
+	switch(key)
+		if("blink")
+			user.animate_lids(TRUE, 2)
+		if("blinkr", "rapidblink")
+			user.animate_lids(TRUE, 1, 8)
+		if("glare", "stare")
+			user.animate_lids(FALSE, 5 SECONDS)
+		if("pain")
+			user.animate_lids(TRUE, 1, 4)
+		if("sneeze")
+			user.animate_lids(TRUE, 5)
+		if("snore")
+			user.animate_lids(TRUE, 5 SECONDS)
+		if("closeeyes")
+			user.hold_eyes(FALSE)
+		if("sleep", "nap")
+			user.hold_eyes(TRUE)
+		if("openeyes", "wake")
+			user.release_eyes()
 
 /datum/emote/living/carbon/human/blush
 	key = "blush"
 	key_third_person = "blushes"
-	message = "blushes."
+	message = "краснеет."
 
 /datum/emote/living/carbon/human/blink
 	key = "blink"
 	key_third_person = "blinks"
-	message = "blinks."
+	message = "моргает."
 
 /datum/emote/living/carbon/human/blink_r
 	key = "blinkr"
-	message = "blinks rapidly."
+	message = "часто моргает."
 
 /datum/emote/living/carbon/human/bow
 	key = "bow"
 	key_third_person = "bows"
-	message = "bows."
-	message_param = "bows to %t."
+	message = "кланяется."
+	message_param = "кланяется в сторону %t."
 	emote_flags = EMOTE_RESTRAINT_CHECK
 
 /datum/emote/living/carbon/human/chuckle
 	key = "chuckle"
 	key_third_person = "chuckles"
-	message = "chuckles."
+	message = "усмехается."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/cross
 	key = "cross"
 	key_third_person = "crosses"
-	message = "crosses their arms."
+	message = "скрещивает руки на груди."
 	emote_flags = EMOTE_RESTRAINT_CHECK
 
 /datum/emote/living/carbon/human/clap
@@ -83,11 +111,11 @@
 /datum/emote/living/carbon/human/drool
 	key = "drool"
 	key_third_person = "drools"
-	message = "drools."
+	message = "пускает слюни."
 
 /datum/emote/living/carbon/human/eyebrow
 	key = "eyebrow"
-	message = "raises an eyebrow."
+	message = "приподнимает бровь."
 
 /datum/emote/living/carbon/human/faint
 	key = "faint"
@@ -103,7 +131,7 @@
 /datum/emote/living/carbon/human/frown
 	key = "frown"
 	key_third_person = "frowns"
-	message = "frowns."
+	message = "хмурится."
 
 /datum/emote/living/carbon/human/gasp
 	key = "gasp"
@@ -129,8 +157,8 @@
 /datum/emote/living/carbon/human/glare
 	key = "glare"
 	key_third_person = "glares"
-	message = "glares."
-	message_param = "glares at %t."
+	message = "сердито сверкает глазами."
+	message_param = "сердито смотрит на %t."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/yawn
@@ -142,45 +170,45 @@
 /datum/emote/living/carbon/human/wave
 	key = "wave"
 	key_third_person = "waves"
-	message = "waves."
+	message = "машет рукой."
 
 /datum/emote/living/carbon/human/twitch
 	key = "twitch"
 	key_third_person = "twitches"
-	message = "twitches."
+	message = "вздрагивает."
 
 /datum/emote/living/carbon/human/snore
 	key = "snore"
 	key_third_person = "snores"
-	message = "snores."
+	message = "храпит."
 	emote_type = EMOTE_AUDIBLE
 	stat_allowed = UNCONSCIOUS
 
 /datum/emote/living/carbon/human/smile
 	key = "smile"
 	key_third_person = "smiles"
-	message = "smiles."
+	message = "улыбается."
 
 /datum/emote/living/carbon/human/smug
 	key = "smug"
 	key_third_person = "smugs"
-	message = "grins smugly."
+	message = "самодовольно ухмыляется."
 
 /datum/emote/living/carbon/human/stare
 	key = "stare"
 	key_third_person = "stares"
-	message = "stares."
-	message_param = "stares at %t."
+	message = "пристально смотрит перед собой."
+	message_param = "пристально смотрит на %t."
 
 /datum/emote/living/carbon/human/strech
 	key = "stretch"
 	key_third_person = "stretches"
-	message = "stretches their arms."
+	message = "потягивается."
 
 /datum/emote/living/carbon/human/sulk
 	key = "sulk"
 	key_third_person = "sulks"
-	message = "sulks down sadly."
+	message = "обиженно понуряет голову."
 
 /datum/emote/living/carbon/human/surrender
 	key = "surrender"
@@ -200,25 +228,25 @@
 /datum/emote/living/carbon/human/sneeze
 	key = "sneeze"
 	key_third_person = "sneezes"
-	message = "sneezes."
+	message = "чихает."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/sniff
 	key = "sniff"
 	key_third_person = "sniffs"
-	message = "sniffs."
+	message = "шмыгает носом."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/shiver
 	key = "shiver"
 	key_third_person = "shiver"
-	message = "shivers."
+	message = "ёжится."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/scowl
 	key = "scowl"
 	key_third_person = "scowls"
-	message = "scowls."
+	message = "сердито хмурится."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/sigh
@@ -230,59 +258,59 @@
 /datum/emote/living/carbon/human/sit
 	key = "sit"
 	key_third_person = "sits"
-	message = "sits down."
+	message = "садится."
 
 /datum/emote/living/carbon/human/shrug
 	key = "shrug"
 	key_third_person = "shrugs"
-	message = "shrugs."
+	message = "пожимает плечами."
 
 /datum/emote/living/carbon/human/shakehead
 	key = "shakehead"
 	key_third_person = "shakeheads"
-	message = "shakes their head."
+	message = "качает головой."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/nod
 	key = "nod"
 	key_third_person = "nods"
-	message = "nods."
-	message_param = "nods at %t."
+	message = "кивает."
+	message_param = "кивает в сторону %t."
 
 /datum/emote/living/carbon/human/gag
 	key = "gag"
 	key_third_person = "gags"
-	message = "gags."
+	message = "давится."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/glare
 	key = "glare"
 	key_third_person = "glares"
-	message = "glares."
-	message_param = "glares at %t."
+	message = "сердито сверкает глазами."
+	message_param = "сердито смотрит на %t."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/grin
 	key = "grin"
 	key_third_person = "grins"
-	message = "grins."
+	message = "широко улыбается."
 
 /datum/emote/living/carbon/human/grimace
 	key = "grimace"
 	key_third_person = "grimaces"
-	message = "grimaces."
+	message = "морщится."
 
 /datum/emote/living/carbon/human/grumble
 	key = "grumble"
 	key_third_person = "grumbles"
-	message = "grumbles!"
+	message = "недовольно ворчит!"
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/kiss
 	key = "kiss"
 	key_third_person = "kisses"
-	message = "blows a kiss."
-	message_param = "blows a kiss to %t."
+	message = "посылает воздушный поцелуй."
+	message_param = "посылает воздушный поцелуй в сторону %t."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/signal
@@ -301,7 +329,7 @@
 /datum/emote/living/carbon/human/mumble
 	key = "mumble"
 	key_third_person = "mumbles"
-	message = "mumbles!"
+	message = "бормочет что-то невнятное."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/moan
@@ -356,16 +384,16 @@
 /datum/emote/living/carbon/human/hug
 	key = "hug"
 	key_third_person = "hugs"
-	message = "hugs themself"
-	message_param = "hugs %t."
+	message = "обнимает себя."
+	message_param = "обнимает %t."
 	emote_flags = EMOTE_RESTRAINT_CHECK
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/look
 	key = "look"
 	key_third_person = "looks"
-	message = "looks."
-	message_param = "looks at %t."
+	message = "оглядывается."
+	message_param = "смотрит на %t."
 
 /datum/emote/living/carbon/human/handshake
 	key = "handshake"
@@ -392,7 +420,7 @@
 /datum/emote/living/carbon/human/pout
 	key = "pout"
 	key_third_person = "pouts"
-	message = "pouts."
+	message = "надувает губы."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/scream
@@ -450,7 +478,7 @@
 
 /datum/emote/living/carbon/human/pain
 	key = "pain"
-	message = "cries out in pain!"
+	message = "вскрикивает от боли!"
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/human/pain/get_sound(mob/living/carbon/human/user)
@@ -606,3 +634,27 @@
 	else
 		to_chat(user, span_warning("You don't have any free hands to make a circle with."))
 
+
+/datum/emote/living/carbon/human/rapidblink_eyes
+	key = "rapidblink"
+	message = "часто моргает."
+
+/datum/emote/living/carbon/human/closeeyes_eyes
+	key = "closeeyes"
+	message = "закрывает глаза."
+
+/datum/emote/living/carbon/human/openeyes_eyes
+	key = "openeyes"
+	message = "открывает глаза."
+
+/datum/emote/living/carbon/human/nap_eyes
+	key = "nap"
+	message = "устраивается поудобнее, чтобы вздремнуть."
+
+/datum/emote/living/carbon/human/sleep_eyes
+	key = "sleep"
+	message = "засыпает."
+
+/datum/emote/living/carbon/human/wake_eyes
+	key = "wake"
+	message = "просыпается."
