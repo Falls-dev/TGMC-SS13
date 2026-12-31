@@ -76,7 +76,7 @@
 /datum/species/synthetic/engineer // Worse at medical, better at engineering. Tougher in general than later synthetics.
 	name = "Engineer Synthetic"
 	slowdown = 1.15 //Slower than Late Synths.
-	total_health = 200 //Tough boys, very tough boys.
+	total_health = 175 //Tough boys, very tough boys.
 	brute_mod = 0.6
 	burn_mod = 0.6
 
