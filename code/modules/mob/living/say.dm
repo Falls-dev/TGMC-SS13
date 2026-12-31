@@ -232,14 +232,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	var/human_voice_volume = client?.prefs ? client.prefs.volume_human_voice : 70
 	var/sound/human_voice_sound
 	if(ishuman(src))
-		var/speech_ending = copytext(message_raw, length(message_raw))
-		var/voice_gender = gender == FEMALE ? "female" : "male"
-		if(speech_ending == "!")
-			human_voice_sound = sound("sound/voice/human/human_[voice_gender]_speak_exclaim.ogg")
-		else if(speech_ending == "?")
-			human_voice_sound = sound("sound/voice/human/human_[voice_gender]_speak_ask.ogg")
-		else
-			human_voice_sound = sound("sound/voice/human/human_[voice_gender]_speak.ogg")
+		var/mob/living/carbon/human/speaker = src
+		human_voice_sound = sound(speaker.get_speech_blip(copytext_char(message_raw, -1)))
 	for(var/atom/movable/listening_movable as anything in listening)
 		if(!listening_movable)
 			stack_trace("somehow theres a null returned from get_hearers_in_view() in send_speech!")
@@ -254,6 +248,24 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				listening_mob.playsound_local(src_turf, human_voice_sound, human_voice_volume, TRUE, sound_to_use = human_voice_sound)
 
 	show_speech_bubble(listening, "[bubble_type || get_bubble_icon()][say_test(message_raw)]")
+
+/// Robots and synthetics share a voice set. Keep file references static for the resource bundle.
+/mob/living/carbon/human/proc/get_speech_blip(ending)
+	var/female_voice = gender == FEMALE
+	if(isrobot(src) || issynth(src))
+		switch(ending)
+			if("?")
+				return female_voice ? 'sound/voice/robotic/female_speak_ask.ogg' : 'sound/voice/robotic/male_speak_ask.ogg'
+			if("!")
+				return female_voice ? 'sound/voice/robotic/female_speak_exclaim.ogg' : 'sound/voice/robotic/male_speak_exclaim.ogg'
+		return female_voice ? 'sound/voice/robotic/female_speak.ogg' : 'sound/voice/robotic/male_speak.ogg'
+
+	switch(ending)
+		if("?")
+			return female_voice ? 'sound/voice/human/human_female_speak_ask.ogg' : 'sound/voice/human/human_male_speak_ask.ogg'
+		if("!")
+			return female_voice ? 'sound/voice/human/human_female_speak_exclaim.ogg' : 'sound/voice/human/human_male_speak_exclaim.ogg'
+	return female_voice ? 'sound/voice/human/human_female_speak.ogg' : 'sound/voice/human/human_male_speak.ogg'
 
 /mob/living/proc/get_bubble_icon()
 	return bubble_icon
