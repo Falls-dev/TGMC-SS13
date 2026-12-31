@@ -72,6 +72,18 @@
 		surface = below
 	return surface
 
+/// Return the aiming tile on the launch floor only for an unobstructed
+/// column down to the requested floor. Movement still checks each step.
+/proc/open_descent_target(atom/source, turf/destination)
+	if(!destination || destination.z >= source.z)
+		return
+	var/turf/column = locate(destination.x, destination.y, source.z)
+	var/turf/current = column
+	while(current && current.z > destination.z)
+		current = get_multiz_shot_step(current, DOWN)
+	if(current == destination)
+		return column
+
 /**
  * Returns the turf on the target's z level that a projectile fired from source will start from.
  * Returns source's turf if they are on the same z level, or null if the projectile can't reach the target's z level.

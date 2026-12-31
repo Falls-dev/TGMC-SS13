@@ -495,6 +495,7 @@
 	carbon_victim.apply_damage(20, BURN, null, ACID)
 
 /datum/action/ability/activable/xeno/acidic_missile
+	target_flags = ABILITY_MULTIZ_AIM
 	name = "Acidic Missile"
 	action_icon_state = "pounce"
 	action_icon = 'icons/Xeno/actions/runner.dmi'

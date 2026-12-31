@@ -11,6 +11,7 @@
 // ***************************************
 
 /datum/action/ability/activable/xeno/pounce_hugger
+	target_flags = ABILITY_MULTIZ_AIM
 	name = "Pounce"
 	desc = "Leap at your target and knock them down, if you jump close you will hug the target."
 	action_icon_state = "pounce"

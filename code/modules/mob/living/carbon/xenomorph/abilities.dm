@@ -732,6 +732,7 @@
 	acid_type = /obj/effect/xenomorph/acid/strong
 
 /datum/action/ability/activable/xeno/spray_acid
+	target_flags = ABILITY_MULTIZ_AIM
 	action_icon = 'icons/Xeno/actions/boiler.dmi'
 	action_icon_state = "spray_acid"
 	keybinding_signals = list(
@@ -748,6 +749,8 @@
 
 	var/turf/T = get_turf(owner)
 	var/turf/T2 = get_turf(A)
+	if(!T2 || (T2.z != T.z && !open_descent_target(T, T2)))
+		return FALSE
 	if(T == T2)
 		if(!silent)
 			to_chat(owner, span_warning("That's far too close!"))
@@ -757,6 +760,17 @@
 	playsound(owner.loc, 'sound/voice/alien/drool1.ogg', 50, 1)
 	to_chat(owner, span_xenodanger("We feel our acid glands refill. We can spray acid again."))
 	return ..()
+
+/// Trace each spray step down through open air. Check obstructions in
+/// the shaft as well as on the landing (handled by the spray itself).
+/datum/action/ability/activable/xeno/spray_acid/proc/spray_surface(turf/tile)
+	while(isopenspaceturf(tile))
+		for(var/obj/obstacle in tile)
+			if(obstacle.density && !(obstacle.allow_pass_flags & PASS_PROJECTILE))
+				obstacle.acid_spray_act(owner)
+				return
+		tile = get_multiz_shot_step(tile, DOWN)
+	return tile
 
 /datum/action/ability/activable/xeno/spray_acid/proc/acid_splat_turf(turf/T)
 	. = locate(/obj/effect/xenomorph/spray) in T

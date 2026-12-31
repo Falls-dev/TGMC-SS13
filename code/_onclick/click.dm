@@ -77,12 +77,12 @@
 	if(modifiers["ctrl"] && modifiers["middle"])
 		CtrlMiddleClickOn(A)
 		return
-	if(modifiers["middle"] && MiddleClickOn(A))
+	if(modifiers["middle"] && MiddleClickOn(A, params))
 		return
 	if(modifiers["shift"] && modifiers["right"])
 		ShiftRightClickOn(A)
 		return
-	if(modifiers["shift"] && ShiftClickOn(A))
+	if(modifiers["shift"] && ShiftClickOn(A, params))
 		return
 	if(modifiers["alt"] && modifiers["right"])
 		AltRightClickOn(A)
@@ -92,7 +92,7 @@
 	if(modifiers["ctrl"])
 		CtrlClickOn(A)
 		return
-	if(modifiers["right"] && RightClickOn(A))
+	if(modifiers["right"] && RightClickOn(A, params))
 		return
 
 	if(incapacitated(TRUE))
@@ -297,7 +297,7 @@
 	Middle click
 	Only used for swapping hands
 */
-/mob/proc/MiddleClickOn(atom/A)
+/mob/proc/MiddleClickOn(atom/A, params)
 	switch(SEND_SIGNAL(src, COMSIG_MOB_MIDDLE_CLICK, A))
 		if(COMSIG_MOB_CLICK_CANCELED)
 			return FALSE
@@ -306,7 +306,7 @@
 	return TRUE
 
 
-/mob/living/carbon/human/MiddleClickOn(atom/A)
+/mob/living/carbon/human/MiddleClickOn(atom/A, params)
 	. = ..()
 	if(!(client.prefs.toggles_gameplay & MIDDLESHIFTCLICKING))
 		return
@@ -316,7 +316,7 @@
 
 	if(!selected_ability)
 		return FALSE
-	A = ability_target(A)
+	A = ability_target(A, params)
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 
@@ -326,24 +326,37 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 	if(.){\
 		return;}}
 
-/mob/living/carbon/proc/ability_target(atom/A)
+/mob/living/carbon/proc/ability_target(atom/A, params)
+	if(selected_ability.target_flags & ABILITY_MULTIZ_AIM)
+		var/list/modifiers = params2list(params)
+		if(selected_ability.target_flags & ABILITY_PROJECTED_AIM)
+			var/turf/roof = get_projected_exterior_target(A, src, modifiers)
+			if(roof)
+				return roof
+		A = resolve_mouse_aim(A, src, modifiers["screen-loc"])
+		if(selected_ability.target_flags & ABILITY_MOB_TARGET && A?.z != z && !isliving(A))
+			for(var/mob/living/occupant in get_turf(A))
+				if(occupant.invisibility || !occupant.alpha || HAS_TRAIT(occupant, TRAIT_STEALTH) || HAS_TRAIT(occupant, TRAIT_BURROWED))
+					continue
+				return occupant
+			return A
 	TARGET_MACRO_flags(ABILITY_MOB_TARGET, /mob/living)
 	if(selected_ability.target_flags & ABILITY_TURF_TARGET)
 		return get_turf(A)
 	return A
 
-/mob/living/carbon/xenomorph/MiddleClickOn(atom/A)
+/mob/living/carbon/xenomorph/MiddleClickOn(atom/A, params)
 	. = ..()
 	if(!(client.prefs.toggles_gameplay & MIDDLESHIFTCLICKING) || !selected_ability)
 		return FALSE
-	A = ability_target(A)
+	A = ability_target(A, params)
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 
-/mob/living/carbon/xenomorph/RightClickOn(atom/A)
+/mob/living/carbon/xenomorph/RightClickOn(atom/A, params)
 	. = ..()
 	if(selected_ability) //If we have a selected ability that we can use, return TRUE
-		A = ability_target(A)
+		A = ability_target(A, params)
 		if(selected_ability.can_use_ability(A))
 			selected_ability.use_ability(A)
 			return !CHECK_BITFIELD(selected_ability.use_state_flags, ABILITY_DO_AFTER_ATTACK)
@@ -354,7 +367,7 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 
 
 ///Called when a owner mob Rightmouseclicks an atom
-/mob/proc/RightClickOn(atom/A)
+/mob/proc/RightClickOn(atom/A, params)
 	switch(SEND_SIGNAL(src, COMSIG_MOB_CLICK_RIGHT, A))
 		if(COMSIG_MOB_CLICK_CANCELED)
 			return FALSE
@@ -405,7 +418,7 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 	For most mobs, examine.
 	This is overridden in ai.dm
 */
-/mob/proc/ShiftClickOn(atom/A)
+/mob/proc/ShiftClickOn(atom/A, params)
 	switch(SEND_SIGNAL(src, COMSIG_MOB_CLICK_SHIFT, A))
 		if(COMSIG_MOB_CLICK_CANCELED)
 			return FALSE
@@ -414,11 +427,11 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 	return A.ShiftClick(src)
 
 
-/mob/living/carbon/human/ShiftClickOn(atom/A)
+/mob/living/carbon/human/ShiftClickOn(atom/A, params)
 	if(client.prefs.toggles_gameplay & MIDDLESHIFTCLICKING)
 		return ..()
 	if(selected_ability)
-		A = ability_target(A)
+		A = ability_target(A, params)
 		if(selected_ability.can_use_ability(A))
 			selected_ability.use_ability(A)
 		return TRUE
@@ -429,10 +442,10 @@ if(selected_ability.target_flags & flagname && !istype(A, typepath)){\
 	return ..()
 
 
-/mob/living/carbon/xenomorph/ShiftClickOn(atom/A)
+/mob/living/carbon/xenomorph/ShiftClickOn(atom/A, params)
 	if(!selected_ability || (client.prefs.toggles_gameplay & MIDDLESHIFTCLICKING))
 		return ..()
-	A = ability_target(A)
+	A = ability_target(A, params)
 	if(selected_ability.can_use_ability(A))
 		selected_ability.use_ability(A)
 	return TRUE

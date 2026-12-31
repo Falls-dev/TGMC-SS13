@@ -261,6 +261,8 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(
 	var/puddle_duration = 1 SECONDS //Lasts 1-3 seconds
 	///Damage dealt by acid puddles
 	var/puddle_acid_damage = XENO_DEFAULT_ACID_PUDDLE_DAMAGE
+	/// Direct acid variants without their own ground impact handler.
+	var/land_on_descent = FALSE
 
 /datum/ammo/xeno/acid/on_shield_block(mob/victim, atom/movable/projectile/proj)
 	airburst(victim, proj)
@@ -271,6 +273,7 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(
 	new /obj/effect/xenomorph/spray/weak(target_turf, puddle_duration, puddle_acid_damage)
 
 /datum/ammo/xeno/acid/medium
+	land_on_descent = TRUE
 	name = "acid spatter"
 	damage = 30
 	ammo_behavior_flags = AMMO_XENO
@@ -306,6 +309,7 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(
 	drop_nade(target_turf.density ? get_step_towards(target_turf, proj) : get_turf(target_turf))
 
 /datum/ammo/xeno/acid/passthrough
+	land_on_descent = TRUE
 	name = "acid spittle"
 	damage = 20
 	ammo_behavior_flags = AMMO_XENO|AMMO_SKIPS_ALIENS
@@ -324,6 +328,7 @@ GLOBAL_LIST_INIT(no_sticky_resin, typecacheof(list(
 	new /obj/effect/xenomorph/spray/strong(target_turf, puddle_duration, puddle_acid_damage)
 
 /datum/ammo/xeno/acid/heavy/passthrough //Praetorian
+	land_on_descent = TRUE
 	ammo_behavior_flags = AMMO_XENO|AMMO_SKIPS_ALIENS
 
 /datum/ammo/xeno/acid/heavy/turret

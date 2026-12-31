@@ -182,6 +182,7 @@
 			/obj/item/ammo_magazine/flamer_tank/water = -1,
 			/obj/item/weapon/gun/flamer/hydro_cannon = -1,
 			/obj/item/jetpack_marine = 3,
+			/obj/item/climbing_rope = 10,
 			/obj/item/bodybag/tarp = 10,
 			/obj/item/mortar_kit/knee = 4,
 			/obj/item/mortal_shell/knee = 40,
@@ -418,6 +419,7 @@
 			/obj/item/ammo_magazine/flamer_tank/water = -1,
 			/obj/item/weapon/gun/flamer/hydro_cannon = -1,
 			/obj/item/jetpack_marine = 3,
+			/obj/item/climbing_rope = 10,
 		),
 		"Модули" = list(
 			/obj/item/attachable/bayonet = -1,
@@ -674,6 +676,7 @@
 			/obj/item/weapon/gun/flamer/hydro_cannon = -1,
 			/obj/item/ammo_magazine/flamer_tank/water = -1,
 			/obj/item/jetpack_marine = -1,
+			/obj/item/climbing_rope = -1,
 			/obj/item/bodybag/tarp = -1,
 			/obj/item/mortar_kit/knee = -1,
 			/obj/item/mortal_shell/knee = -1,

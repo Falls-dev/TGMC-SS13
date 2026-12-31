@@ -287,6 +287,7 @@
 #define XENO_POUNCE_SHIELD_STUN_DURATION 6 SECONDS
 
 /datum/action/ability/activable/xeno/pounce
+	target_flags = ABILITY_MULTIZ_AIM
 	name = "Pounce"
 	desc = "Leap at your target, tackling and disarming them."
 	action_icon_state = "pounce"
@@ -319,17 +320,9 @@
 	return ..()
 
 /datum/action/ability/activable/xeno/pounce/use_ability(atom/A)
-	// Travel horizontally to the open column above a lower click. The throw
-	// still checks every obstruction and stops at the normal range limit.
-	var/turf/destination = get_turf(A)
-	if(destination && destination.z != owner.z)
-		var/turf/column = locate(destination.x, destination.y, owner.z)
-		var/turf/landing = column
-		while(isopenspaceturf(landing) && landing != destination)
-			landing = get_multiz_shot_step(landing, DOWN)
-		if(landing != destination)
-			return
-		A = column
+	var/turf/destination = get_turf(resolve_open_aim(A, get_turf(owner)))
+	if(!destination || (destination.z != owner.z && !open_descent_target(owner, destination)))
+		return
 	if(owner.buckled)
 		owner.buckled.unbuckle_mob(owner)
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(movement_fx))
@@ -339,7 +332,7 @@
 	SEND_SIGNAL(owner, COMSIG_XENOMORPH_POUNCE)
 	xeno_owner.xeno_flags |= XENO_LEAPING
 	xeno_owner.add_pass_flags(leap_pass_flags, type)
-	xeno_owner.throw_at(A, pounce_range, XENO_POUNCE_SPEED, xeno_owner)
+	xeno_owner.throw_at(destination, pounce_range, XENO_POUNCE_SPEED, xeno_owner)
 	succeed_activate()
 	add_cooldown()
 	var/datum/action/ability/activable/xeno/hunter_blink = xeno_owner.actions_by_path[/datum/action/ability/activable/xeno/hunter_blink]

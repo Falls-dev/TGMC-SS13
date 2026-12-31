@@ -761,7 +761,7 @@
 			return FALSE
 	return TRUE
 
-/atom/movable/proc/throw_at(atom/target, range, speed = 5, thrower, spin, flying = FALSE, targetted_throw = TRUE)
+/atom/movable/proc/throw_at(atom/target, range, speed = 5, thrower, spin, flying = FALSE, targetted_throw = TRUE, powered_flight = FALSE)
 	set waitfor = FALSE
 	if(!target || !src)
 		return FALSE
@@ -777,7 +777,9 @@
 
 	var/turf/origin = get_turf(src)
 	var/landing_z
-	if(isitem(src) && iscarbon(thrower) && origin)
+	// Self-propelled charges and leaps must still be throwing when they
+	// encounter a victim below the edge, so their impact handlers run.
+	if(origin && ((isitem(src) && iscarbon(thrower)) || (src == thrower && isxeno(src)) || powered_flight))
 		target = resolve_open_aim(target, origin)
 		var/turf/destination = get_turf(target)
 		if(destination && destination.z < origin.z && (destination.z in SSmapping.get_connected_levels(origin.z)))
@@ -811,6 +813,12 @@
 	var/original_layer = layer
 	if(flying)
 		set_flying(TRUE, FLY_LAYER)
+	if(powered_flight)
+		while(throwing && z < target.z)
+			var/turf/above = can_z_move(UP, z_move_flags = ZMOVE_INCAPACITATED_CHECKS)
+			if(!above || !Move(above, UP) || loc != above)
+				stop_throw(flying, original_layer)
+				return FALSE
 
 	var/originally_dir_locked = atom_flags & DIRLOCK
 	if(!originally_dir_locked)

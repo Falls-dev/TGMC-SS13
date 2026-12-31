@@ -226,7 +226,7 @@
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_LUNGE,
 	)
-	target_flags = ABILITY_MOB_TARGET
+	target_flags = ABILITY_MOB_TARGET|ABILITY_MULTIZ_AIM
 	/// The target of our lunge, we keep it to check if we are adjacent every time we move.
 	var/atom/lunge_target
 
@@ -251,7 +251,10 @@
 		if(!silent)
 			owner.balloon_alert(owner, "Dead")
 		return FALSE
-	if(get_dist_euclidean_square(living_target, owner) > WARRIOR_LUNGE_RANGE * 5)
+	var/turf/aim = get_turf(living_target)
+	if(aim?.z != owner.z)
+		aim = open_descent_target(owner, aim)
+	if(!aim || get_dist_euclidean_square(aim, owner) > WARRIOR_LUNGE_RANGE ** 2)
 		if(!silent)
 			owner.balloon_alert(owner, "Too far")
 		return FALSE
@@ -264,18 +267,20 @@
 	lunge_target = A
 	succeed_activate()
 	add_cooldown()
-	if(lunge_target.Adjacent(xeno_owner)) // They're already in range, neck grab without lunging.
+	if(lunge_target.z == owner.z && lunge_target.Adjacent(xeno_owner)) // They're already in range, neck grab without lunging.
 		lunge_grab(lunge_target)
 		return
 	RegisterSignal(lunge_target, COMSIG_QDELETING, PROC_REF(clean_lunge_target))
 	RegisterSignal(xeno_owner, COMSIG_MOVABLE_MOVED, PROC_REF(check_if_lunge_possible))
 	RegisterSignal(xeno_owner, COMSIG_MOVABLE_POST_THROW, PROC_REF(clean_lunge_target))
-	xeno_owner.throw_at(get_step_towards(A, xeno_owner), WARRIOR_LUNGE_RANGE, 2, xeno_owner)
+	// A cross-floor get_step_towards can stop above the ledge. Aim at
+	// the victim and let the movement signal stop us at first adjacency.
+	xeno_owner.throw_at(A.z == owner.z ? get_step_towards(A, xeno_owner) : get_turf(A), WARRIOR_LUNGE_RANGE, 2, xeno_owner)
 
 /// Check if we are close enough to grab.
 /datum/action/ability/activable/xeno/warrior/lunge/proc/check_if_lunge_possible(datum/source)
 	SIGNAL_HANDLER
-	if(lunge_target.Adjacent(source))
+	if(lunge_target?.z == owner.z && lunge_target.Adjacent(source))
 		INVOKE_ASYNC(src, PROC_REF(lunge_grab), lunge_target)
 
 /// Null lunge target and reset related vars.

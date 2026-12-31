@@ -7,6 +7,7 @@
 	action_icon_state = "spray_acid_line"
 	ability_cost = 250
 	cooldown_duration = 30 SECONDS
+	var/spray_length = 8
 
 /datum/action/ability/activable/xeno/spray_acid/line/use_ability(atom/A)
 	var/turf/target = get_turf(A)
@@ -35,7 +36,7 @@
 /datum/action/ability/activable/xeno/spray_acid/line/proc/spray_turfs(list/turflist)
 	set waitfor = FALSE
 
-	if(isnull(turflist))
+	if(length(turflist) < 2)
 		return
 
 	var/turf/prev_turf
@@ -44,9 +45,14 @@
 	for(var/X in turflist)
 		var/turf/T = X
 
-		if(!prev_turf && length(turflist) > 1)
-			prev_turf = get_turf(owner)
+		if(!prev_turf)
+			prev_turf = T
 			continue //So we don't burn the tile we be standin on
+
+		// The traversal list is planar. Continue on the actual floor
+		// reached by the previous step, even after leaving a roof.
+		if(prev_turf && prev_turf.z != T.z)
+			T = locate(T.x, T.y, prev_turf.z)
 
 		for(var/obj/structure/barricade/B in prev_turf)
 			if(get_dir(prev_turf, T) & B.dir)
@@ -54,6 +60,13 @@
 
 		if(T.density || isspaceturf(T))
 			break
+
+		if(isopenspaceturf(T))
+			if(!prev_turf.Adjacent(T))
+				break
+			T = spray_surface(T)
+			if(!T || T.density || isspaceturf(T))
+				break
 
 		var/blocked = FALSE
 		for(var/obj/O in T)
@@ -64,7 +77,7 @@
 				break
 
 		var/turf/TF
-		if(!prev_turf.Adjacent(T) && (T.x != prev_turf.x || T.y != prev_turf.y)) //diagonally blocked, it will seek for a cardinal turf by the former target.
+		if(prev_turf.z == T.z && !prev_turf.Adjacent(T) && (T.x != prev_turf.x || T.y != prev_turf.y)) //diagonally blocked, it will seek for a cardinal turf by the former target.
 			blocked = TRUE
 			var/turf/Ty = locate(prev_turf.x, T.y, prev_turf.z)
 			var/turf/Tx = locate(T.x, prev_turf.y, prev_turf.z)
@@ -84,7 +97,7 @@
 		acid_splat_turf(TF)
 
 		distance++
-		if(distance > 7 || blocked)
+		if(distance >= spray_length || blocked)
 			break
 
 		prev_turf = T
@@ -99,6 +112,7 @@
 // *********** Scatterspit
 // ***************************************
 /datum/action/ability/activable/xeno/scatter_spit
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Scatter Spit"
 	desc = "Spits a spread of acid projectiles that splatter on the ground."
 	action_icon_state = "scatter_spit"
@@ -164,6 +178,7 @@ GLOBAL_LIST_INIT(globadier_images_list, list(
 ))
 
 /datum/action/ability/activable/xeno/toss_grenade
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Toss Grenade"
 	action_icon_state = "glob_grenade"
 	action_icon = 'icons/Xeno/actions/spitter.dmi'
@@ -239,7 +254,7 @@ GLOBAL_LIST_INIT(globadier_images_list, list(
 	if(xeno_owner == target && bonus_self_detonation_time)
 		nade.det_time = max(0.5 SECONDS, nade.det_time + bonus_self_detonation_time)
 	nade.activate(owner)
-	nade.throw_at(target,GLOBADIER_GRENADE_THROW_RANGE,GLOBADIER_GRENADE_THROW_SPEED)
+	nade.throw_at(target, GLOBADIER_GRENADE_THROW_RANGE, GLOBADIER_GRENADE_THROW_SPEED, xeno_owner)
 	owner.visible_message(span_xenowarning("\The [owner] throws something towards \the [target]!"), \
 	span_xenowarning("We throw a grenade towards \the [target]!"))
 	current_grenades--
@@ -566,6 +581,7 @@ GLOBAL_LIST_INIT(globadier_images_list, list(
 // ***************************************
 #define GLOBADIER_XADAR_PERCENT_HEALTH_PLAS_COST 0.3 // 30%
 /datum/action/ability/activable/xeno/acid_rocket
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Acid Rocket"
 	action_icon_state = "xadar"
 	action_icon = 'icons/Xeno/actions/spitter.dmi'

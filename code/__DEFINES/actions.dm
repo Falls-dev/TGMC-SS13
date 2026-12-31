@@ -17,6 +17,8 @@
 
 #define ABILITY_TURF_TARGET (1 << 0) // ability targets turfs
 #define ABILITY_MOB_TARGET (1 << 1) // ability targets mobs
+#define ABILITY_MULTIZ_AIM (1 << 2) // resolve open-air clicks before selecting a turf or occupant
+#define ABILITY_PROJECTED_AIM (1 << 3) // also accept visible exterior projections above the user
 
 #define ABILITY_KEYBIND_USE_ABILITY (1 << 0) // immediately activate even if selectable
 

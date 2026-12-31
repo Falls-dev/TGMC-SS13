@@ -75,7 +75,7 @@
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_ADRENALINE_JUMP,
 	)
-	target_flags = ABILITY_MOB_TARGET
+	target_flags = ABILITY_MOB_TARGET|ABILITY_MULTIZ_AIM
 	/// The target of our lunge, we keep it to check if we are adjacent everytime we move
 	var/atom/lunge_target
 
@@ -89,12 +89,15 @@
 	if(!.)
 		return FALSE
 
-	if(get_dist_euclidean_square(A, owner) > 64) //8 tiles range
+	var/turf/aim = get_turf(A)
+	if(aim?.z != owner.z)
+		aim = open_descent_target(owner, aim)
+	if(!aim || get_dist_euclidean_square(aim, owner) > 64) //8 tiles range
 		if(!silent)
 			to_chat(owner, span_xenonotice("You are too far!"))
 		return FALSE
 
-	if(!line_of_sight(A, owner))
+	if(!line_of_sight(aim, owner))
 		if(!silent)
 			owner.balloon_alert(owner, "We need clear jump line!")
 		return FALSE
@@ -121,13 +124,13 @@
 	RegisterSignal(xeno_owner, COMSIG_MOVABLE_MOVED, PROC_REF(check_if_lunge_possible))
 	RegisterSignal(xeno_owner, COMSIG_MOVABLE_POST_THROW, PROC_REF(clean_lunge_target))
 
-	if(lunge_target.Adjacent(xeno_owner)) //They're already in range, pat their head, we messed up.
+	if(lunge_target.z == owner.z && lunge_target.Adjacent(xeno_owner)) //They're already in range, pat their head, we messed up.
 		to_chat(xeno_owner, span_xenodanger("We lost some of the adrenaline due to failed jump!."))
 		playsound(xeno_owner,'sound/weapons/thudswoosh.ogg', 75, 1)
 		xeno_owner.use_plasma(50, TRUE)
 		clean_lunge_target()
 	else
-		xeno_owner.throw_at(get_step_towards(targeted_atom, xeno_owner), 6, 2, xeno_owner)
+		xeno_owner.throw_at(targeted_atom.z == owner.z ? get_step_towards(targeted_atom, xeno_owner) : get_turf(targeted_atom), 6, 2, xeno_owner)
 
 	succeed_activate()
 	add_cooldown()
@@ -136,7 +139,7 @@
 ///Check if we are close enough to lunge, and if yes, fling them
 /datum/action/ability/activable/xeno/adrenalinejump/proc/check_if_lunge_possible(datum/source)
 	SIGNAL_HANDLER
-	if(!lunge_target.Adjacent(source))
+	if(lunge_target?.z != owner.z || !lunge_target.Adjacent(source))
 		return
 	pantherfling(lunge_target)
 

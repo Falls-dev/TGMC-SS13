@@ -527,6 +527,7 @@
 // *********** Psyblast
 // ***************************************
 /datum/action/ability/activable/xeno/psy_blast
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Psychic Blast"
 	desc = "Launch a blast of psychic energy that deals light damage and knocks back enemies in its AOE. Must remain stationary for a few seconds to use."
 	action_icon_state = "psy_blast"

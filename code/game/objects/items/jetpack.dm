@@ -72,6 +72,11 @@
 		return FALSE
 	if(!do_after(human_user, 0.3 SECONDS, IGNORE_HELD_ITEM|IGNORE_LOC_CHANGE, A))
 		return FALSE
+	var/powered_flight = istype(src, /obj/item/jetpack_marine/heavy)
+	if(powered_flight)
+		A = get_turf(resolve_open_aim(A, get_turf(human_user)))
+		if(human_user.back != src || !can_reach_floor(human_user, A))
+			return FALSE
 	S_TIMER_COOLDOWN_START(src, COOLDOWN_JETPACK, cooldown_time)
 	lit = TRUE
 	playsound(human_user,'sound/items/jetpack_sound.ogg',45)
@@ -81,8 +86,21 @@
 	update_icon()
 	new /obj/effect/temp_visual/smoke(get_turf(human_user))
 	RegisterSignal(human_user, COMSIG_MOVABLE_POST_THROW, PROC_REF(reset_flame))
-	human_user.fly_at(A, calculate_range(human_user), speed)
+	human_user.throw_at(A, calculate_range(human_user), speed, flying = TRUE, powered_flight = powered_flight)
 	return TRUE
+
+/// Ascend in the launch column, descend over a ledge. Reject impossible
+/// vertical trips before spending fuel, including during the wind-up.
+/obj/item/jetpack_marine/proc/can_reach_floor(mob/living/carbon/human/user, turf/landing)
+	if(!landing || !isturf(user.loc))
+		return FALSE
+	if(landing.z == user.z)
+		return TRUE
+	if(landing.density || isopenspaceturf(landing) || (landing.x - user.x)**2 + (landing.y - user.y)**2 > calculate_range(user)**2)
+		return FALSE
+	if(landing.z > user.z)
+		return !!get_multiz_shot_origin(user, landing)
+	return !!open_descent_target(user, landing)
 
 ///Calculate the max range of the jetpack, changed by some item slowdown
 /obj/item/jetpack_marine/proc/calculate_range(mob/living/carbon/human/human_user)
@@ -179,12 +197,18 @@
 	. = ..()
 	var/obj/item/jetpack_marine/jetpack = Target
 	cooldown_duration = jetpack.cooldown_time
+	if(istype(jetpack, /obj/item/jetpack_marine/heavy))
+		target_flags |= ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 
 /datum/action/ability/activable/item_toggle/jetpack/can_use_ability(atom/A, silent = FALSE, override_flags)
 	var/mob/living/carbon/carbon_owner = owner
 	if(carbon_owner.incapacitated() || carbon_owner.lying_angle)
 		return FALSE
 	var/obj/item/jetpack_marine/jetpack = holder_item
+	if(istype(jetpack, /obj/item/jetpack_marine/heavy) && !jetpack.can_reach_floor(owner, get_turf(resolve_open_aim(A, get_turf(owner)))))
+		if(!silent)
+			owner.balloon_alert(owner, "No clear flight path")
+		return FALSE
 	if(jetpack.fuel_left < FUEL_USE)
 		carbon_owner.balloon_alert(carbon_owner, "No fuel")
 		return
@@ -210,7 +234,7 @@
 
 /obj/item/jetpack_marine/heavy
 	name = "heavy lift jetpack"
-	desc = "An upgraded jetpack with enough fuel to send a person flying for a short while with extreme force. It provides better mobility for heavy users and enough thrust to be used in an aggressive manner. <b>Alt right click or middleclick to fly to a destination when the jetpack is equipped. Will collide with hostiles</b>"
+	desc = "An upgraded jetpack with enough thrust to carry heavy users and ram hostiles. Select Use jetpack and aim at a visible roof with clear air overhead, or aim through open space to fly down."
 	cooldown_time = 5 SECONDS
 	speed = 2
 

@@ -659,6 +659,13 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		entered = below
 		if(scan_a_turf(entered, cardinal_move))
 			return TRUE
+	// A downward acid shot intersects the ground at the aimed tile.
+	// Keep normal mob/cover hits and special ammo callbacks ahead of this.
+	if(descending_to && entered == original_target_turf && !isopenspaceturf(entered) && istype(ammo, /datum/ammo/xeno/acid))
+		var/datum/ammo/xeno/acid/acid = ammo
+		if(acid.land_on_descent)
+			acid.drop_nade(entered)
+			return TRUE
 	return FALSE
 
 /atom/movable/projectile/proc/scan_a_turf(turf/turf_to_scan, cardinal_move)

@@ -501,6 +501,14 @@
 			to_chat(src, span_danger("Your previous click was ignored because you've done too many in a second"))
 			return
 
+	// MouseDown recovers empty map pixels for guns and spit. Selected
+	// abilities use Click instead, which can receive the same plane proxy.
+	if(iscarbon(mob) && (modifiers["middle"] || modifiers["right"] || modifiers["shift"]))
+		var/mob/living/carbon/user = mob
+		if(user.selected_ability?.target_flags & ABILITY_MULTIZ_AIM)
+			var/atom/aim = user.open_space_mouse_target(object, control, params)
+			if(aim && aim != object)
+				return aim.Click(location, control, params)
 	return ..()
 
 ///checks if a client is afk, 3000 frames = 5 minutes

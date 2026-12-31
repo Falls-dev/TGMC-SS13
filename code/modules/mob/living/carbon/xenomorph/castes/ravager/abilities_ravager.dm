@@ -2,6 +2,7 @@
 // *********** Charge
 // ***************************************
 /datum/action/ability/activable/xeno/charge
+	target_flags = ABILITY_MULTIZ_AIM
 	name = "Eviscerating Charge"
 	desc = "Charge up to 4 tiles and viciously attack your target."
 	action_icon_state = "pounce"

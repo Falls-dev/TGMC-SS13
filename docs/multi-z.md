@@ -37,6 +37,8 @@ Looking changes the camera. Your body, weapon and exposure stay on your actual f
 
 #### Moving and fighting
 
+- **Marine equipment:** find climbing ropes under **Специализированное** in the marine weapons vendor. With a **heavy lift jetpack** equipped on your back, select **Use jetpack** and use your ability click on a visible roof or upper landing. You need open air directly overhead. To descend, aim through open space at a lower surface. Fuel, cooldown, armor-dependent range and collisions still apply. The standard pack lacks powered ascent.
+- **Xeno attacks from above:** aim through an opening at the lower landing for Pounce or Charge. For Warrior Lunge or Panther Adrenaline Jump, aim at a visible victim and leave room to land beside them. Line and cone acid sprays run down open ledges. Standard Spitter acid can leave a pool on the lower tile if it reaches the ground without hitting anything first.
 - **Stairs:** walk along the flight toward the upper landing. To descend, step back onto the stair opening. An unprotected opening can cause a fall.
 - **Ladder:** left-click to ascend, right-click to descend. With an item in hand these clicks can send the item up/down. Drag the ladder onto yourself to look through it.
 - **Climbing rope:** stand beside the building, face the edge in a cardinal direction, hold `/obj/item/climbing_rope` in the active hand and use it. It needs clear air above you and a free `/turf/open/floor/roof` ledge. Maximum two floors, two seconds per floor. Movement or a newly blocked landing interrupts the climb.
@@ -258,6 +260,8 @@ Before deploying, test with two live clients on different floors. Check cursor a
 
 #### Перемещение и бой
 
+- **Снаряжение морпеха:** верёвки есть в разделе **Специализированное** оружейного автомата. Наденьте **heavy lift jetpack** на спину, выберите **Use jetpack** и примените способность к видимой крыше или площадке выше. Прямо над вами должен быть свободный воздух. Для спуска цельтесь через проём в поверхность нижнего этажа. Учитываются запас топлива, перезарядка, дальность с учётом брони и столкновения. Обычный ранец не даёт тяги для подъёма.
+- **Атака ксеноморфов сверху:** для Pounce или Charge цельтесь через проём в место приземления. Для Lunge у Warrior или Adrenaline Jump у Panther выберите видимую жертву, рядом с которой можно приземлиться. Струя и конус кислоты стекают с открытых краёв. Если обычный плевок Spitter достигнет выбранной клетки внизу, ни во что не попав по пути, там останется лужа кислоты.
 - **Лестничный марш:** идите вдоль ступеней к верхней площадке. Для спуска шагните обратно в лестничный проём. В незащищённую шахту можно упасть.
 - **Вертикальная лестница:** ЛКМ — подняться, ПКМ — спуститься. С предметом в руке те же кнопки позволяют перебросить его вверх или вниз. Перетащите лестницу на своего персонажа, чтобы заглянуть на другой этаж.
 - **Верёвка:** встаньте рядом со зданием, повернитесь к краю крыши строго по одной из четырёх сторон света, возьмите `/obj/item/climbing_rope` в активную руку и используйте её. Над персонажем нужен свободный столб воздуха, а сбоку — незанятый край `/turf/open/floor/roof`. Максимум два этажа, по две секунды на этаж. Перемещение или блокировка места подъёма прерывает действие.

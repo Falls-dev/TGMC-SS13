@@ -150,6 +150,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 // *********** Gas cloud bombs
 // ***************************************
 /datum/action/ability/activable/xeno/bombard
+	target_flags = ABILITY_MULTIZ_AIM
 	name = "Bombard"
 	desc = "Launch a glob of acid."
 	action_icon_state = "bombard"
@@ -171,6 +172,7 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 /// Signal proc for clicking at a distance
 /datum/action/ability/activable/xeno/bombard/proc/on_ranged_attack(mob/living/carbon/xenomorph/xeno_owner, atom/A, params)
 	SIGNAL_HANDLER
+	A = xeno_owner.ability_target(A, params)
 	if(can_use_ability(A, TRUE))
 		INVOKE_ASYNC(src, PROC_REF(use_ability), A)
 
@@ -185,7 +187,9 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 		xeno_owner.balloon_alert(xeno_owner, "No corrosive globules.")
 		return FALSE
 
-	if(!isturf(T) || T.z != S.z)
+	if(T && T.z != S.z)
+		T = open_descent_target(S, T)
+	if(!T)
 		if(!silent)
 			xeno_owner.balloon_alert(xeno_owner, "Invalid target.")
 		return FALSE
@@ -663,6 +667,8 @@ GLOBAL_LIST_INIT(boiler_glob_image_list, list(
 /// Drops an acid puddle on the current owner's tile which uses the owner caste's acid_spray_damage. Creates opaque gas if gas_trail_duration is set.
 /datum/action/ability/activable/xeno/charge/sizzler_acid_dash/proc/acid_steps(atom/A, atom/OldLoc, Dir, Forced)
 	SIGNAL_HANDLER
+	if(isopenspaceturf(xeno_owner.loc))
+		return
 	xenomorph_spray(get_turf(xeno_owner), 5 SECONDS, xeno_owner.xeno_caste.acid_spray_damage, xeno_owner, FALSE, do_acid_spray_act)
 	if(!gas_trail_duration || xeno_owner.stat != CONSCIOUS)
 		return
