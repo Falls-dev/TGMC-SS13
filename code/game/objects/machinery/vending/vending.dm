@@ -671,7 +671,7 @@
 		var/obj/item/storage/pill_bottle/bottle = item_to_stock
 		if(QDELETED(bottle) || !bottle.has_factory_contents())
 			if(show_feedback)
-				user?.balloon_alert(user, "Нужна полная баночка с исходными таблетками!")
+				user?.balloon_alert(user, "Нужна полная банка с исходными таблетками!")
 			return FALSE
 
 	if(item_to_stock.storage_datum && !is_bottle)
