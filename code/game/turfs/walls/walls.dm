@@ -249,7 +249,13 @@
 /turf/closed/wall/ex_act(severity, explosion_direction)
 	if(resistance_flags & INDESTRUCTIBLE)
 		return
+	var/breach = severity >= EXPLODE_HEAVY && is_exterior_upper_floor()
 	take_damage(severity * EXPLOSION_DAMAGE_MULTIPLIER_WALL, BRUTE, BOMB)
+	// ScrapeAway replaces an ordinary wall with plating during take_damage.
+	// A blast that destroyed the wall must also reach this new surface.
+	if(breach && type == /turf/open/floor/plating)
+		var/turf/open/floor/plating/base = src
+		base.collapse_roof()
 
 /turf/closed/wall/get_explosion_resistance()
 	if(CHECK_BITFIELD(resistance_flags, INDESTRUCTIBLE))

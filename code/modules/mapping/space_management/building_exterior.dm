@@ -90,6 +90,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/surfaces = list()
 	var/list/surface_positions = list()
 	var/list/surface_sources = list()
+	/// Keep a backdrop only where a real surface was removed, not over mapped courtyards.
+	var/list/breaches = list()
 	/// Only dim upper tiles need an override on the projected image.
 	var/list/dim_tiles = list()
 	var/next_light_sample = 0
@@ -173,9 +175,14 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	RegisterSignals(tile, list(COMSIG_ATOM_SMOOTHED_ICON, COMSIG_ATOM_UPDATE_ICON_STATE), PROC_REF(mark_dirty))
 	RegisterSignal(tile, COMSIG_TURF_CHANGE, PROC_REF(on_tile_change))
 
-/obj/effect/landmark/building_exterior/proc/on_tile_change(turf/tile)
+/obj/effect/landmark/building_exterior/proc/on_tile_change(turf/tile, new_type)
 	SIGNAL_HANDLER
 	dirty = TRUE
+	if(tile.z > z)
+		if(ispath(new_type, /turf/open/openspace) && !isgroundlessturf(tile))
+			breaches[tile] = TRUE
+		else if(!ispath(new_type, /turf/open/openspace))
+			breaches -= tile
 	if(roof_support_range > 0 && tile.z >= z + length(floors) - 1)
 		addtimer(CALLBACK(src, PROC_REF(check_supports)), 2, TIMER_UNIQUE)
 
@@ -348,7 +355,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			// The landmark defines the roof level. Replacing a roof tile with
 			// plating or building a wall on it must keep that level visible.
 			var/top_surface = level == length(floors) && !isgroundlessturf(tile)
-			if(!top_surface && !iswallturf(tile) && !istype(tile, /turf/open/floor/roof))
+			var/breach = breaches[tile] && isopenspaceturf(tile) && (level == length(floors) || is_south_edge(tile))
+			if(!breach && !top_surface && !iswallturf(tile) && !istype(tile, /turf/open/floor/roof))
 				continue
 			if(top_surface && isopenturf(tile))
 				roof_tiles += tile
@@ -358,6 +366,12 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 				surface.icon = 'icons/turf/walls/exterior_metal.dmi'
 				surface.icon_state = face
 			surface.color = tile.color
+			if(breach)
+				// Air is transparent. Without a backdrop it exposes unrelated
+				// ground tiles north of the actual hole to street viewers.
+				surface.icon = 'icons/turf/floors.dmi'
+				surface.icon_state = "platingdmg1"
+				surface.color = "#474747"
 			surface.dir = tile.dir
 			surface.pixel_x = (tile.x - x) * world.icon_size
 			surface.pixel_y = (tile.y - y + level) * world.icon_size

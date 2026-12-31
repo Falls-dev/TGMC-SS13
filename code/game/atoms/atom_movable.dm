@@ -461,6 +461,11 @@
 	if(oldarea != newarea)
 		oldarea.Exited(src, direction)
 
+	// Collision-checked vertical steps (pounces, flight and throws) bypass
+	// doMove(). Update planes, the client eye and contents before Entered.
+	if(oldloc.z != newloc.z && loc == newloc && isturf(oldloc) && isturf(newloc))
+		on_changed_z_level(oldloc, newloc, GET_TURF_PLANE_OFFSET(oldloc) == GET_TURF_PLANE_OFFSET(newloc))
+
 	newloc.Entered(src, oldloc)
 
 	if(oldarea != newarea)

@@ -15,19 +15,36 @@
 	canSmoothWith = list(SMOOTH_GROUP_ROOF_NORMAL, SMOOTH_GROUP_WALLS, SMOOTH_GROUP_OPEN_FLOOR)
 
 /turf/open/floor/roof/ex_act(severity)
-	if(!structural)
+	if(!structural && !(severity >= EXPLODE_HEAVY && is_exterior_upper_floor()))
 		return ..()
 	if(severity >= EXPLODE_HEAVY)
 		collapse_roof()
 	else if(severity >= EXPLODE_WEAK)
 		break_tile()
 
-/turf/open/floor/roof/proc/collapse_roof()
-	if(hull_floor || !GET_TURF_BELOW(src))
+/// Restrict breaches to upper storeys of actual buildings. Connected maps
+/// can also contain underground terrain, ships and protected admin areas.
+/turf/proc/is_exterior_upper_floor()
+	if(!GET_TURF_BELOW(src))
+		return FALSE
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		var/height = z - building.z
+		if(height < 1 || height > length(building.floors))
+			continue
+		if(x < building.x || x >= building.x + building.footprint_width || y < building.y || y >= building.y + building.footprint_height)
+			continue
+		if(!building.footprint_mask || building.footprint_mask[locate(x, y, building.z)])
+			return TRUE
+	return FALSE
+
+/turf/open/floor/proc/collapse_roof()
+	if(hull_floor || (resistance_flags & INDESTRUCTIBLE) || !GET_TURF_BELOW(src))
 		return
 	var/turf/open/openspace/hole = ChangeTurf(/turf/open/openspace, list(/turf/open/openspace))
 	if(!istype(hole))
 		return
+	for(var/obj/structure/girder/frame in hole)
+		frame.deconstruct(FALSE)
 	for(var/atom/movable/occupant in hole.contents.Copy())
 		hole.zfall_if_on_turf(occupant)
 

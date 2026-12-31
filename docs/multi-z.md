@@ -37,7 +37,7 @@ Looking changes the camera. Your body, weapon and exposure stay on your actual f
 
 #### Moving and fighting
 
-- **Marine equipment:** find climbing ropes under **Специализированное** in the marine weapons vendor. With a **heavy lift jetpack** equipped on your back, select **Use jetpack** and use your ability click on a visible roof or upper landing. You need open air directly overhead. To descend, aim through open space at a lower surface. Fuel, cooldown, armor-dependent range and collisions still apply. The standard pack lacks powered ascent.
+- **Marine equipment:** find climbing ropes under **Специализированное** in the marine weapons vendor. Equip a standard or heavy marine jetpack on your back. Face a ledge with open air overhead and press **Page Up** to fly to the first landing ahead. At the edge, face outward and press **Page Down** to fly down. Ladders take priority. For a specific landing, select **Use jetpack** and aim at a visible roof or through open space at a lower surface. Fuel, cooldown, armor-dependent range and collisions still apply.
 - **Xeno attacks from above:** aim through an opening at the lower landing for Pounce or Charge. For Warrior Lunge or Panther Adrenaline Jump, aim at a visible victim and leave room to land beside them. Line and cone acid sprays run down open ledges. Standard Spitter acid can leave a pool on the lower tile if it reaches the ground without hitting anything first.
 - **Stairs:** walk along the flight toward the upper landing. To descend, step back onto the stair opening. An unprotected opening can cause a fall.
 - **Ladder:** left-click to ascend, right-click to descend. With an item in hand these clicks can send the item up/down. Drag the ladder onto yourself to look through it.
@@ -157,7 +157,9 @@ Solid floors and directional Z blockers stop these paths. Transparent glass alon
 
 **Structural roofs are opt-in.** Paint `/area/building_exterior/structural` for a three-tile span, or set a positive `roof_support_range` on the area or manual landmark. Only top-layer `/turf/open/floor/roof` tiles participate. Each wall immediately below a roof tile is a support. Count horizontal cardinal steps along intact roofing from any support. With range `3`, tiles at distances `0–3` are supported.
 
-After a wall or roof changes, the system recomputes support. Previously supported tiles that lose it become open space and movable contents undergo normal falling checks. Initially unsupported tiles stay in place; map the intended supports before testing. Heavy blasts (`EXPLODE_HEAVY`, 200) can breach structural roofing directly. Hull floors are protected. This does not simulate the collapse of every storey.
+After a wall or roof changes, the system recomputes support. Previously supported tiles that lose it become open space and movable contents undergo normal falling checks. Initially unsupported tiles stay in place; map the intended supports before testing.
+
+**Direct blast damage** also works without support simulation. Within an exterior footprint, heavy blasts (`EXPLODE_HEAVY`, 200) can breach upper roofing and ordinary `/turf/open/floor/plating`, including plating left by a wall destroyed in that blast. Hull floors are protected. From the street, a dark recess marks the opening. The actual hole remains open on the upper floor.
 
 ### Administration
 
@@ -260,7 +262,7 @@ Before deploying, test with two live clients on different floors. Check cursor a
 
 #### Перемещение и бой
 
-- **Снаряжение морпеха:** верёвки есть в разделе **Специализированное** оружейного автомата. Наденьте **heavy lift jetpack** на спину, выберите **Use jetpack** и примените способность к видимой крыше или площадке выше. Прямо над вами должен быть свободный воздух. Для спуска цельтесь через проём в поверхность нижнего этажа. Учитываются запас топлива, перезарядка, дальность с учётом брони и столкновения. Обычный ранец не даёт тяги для подъёма.
+- **Снаряжение морпеха:** верёвки есть в разделе **Специализированное** оружейного автомата. Наденьте на спину обычный или тяжёлый реактивный ранец. Встаньте под открытым небом, повернитесь к выступу и нажмите **Page Up**, чтобы взлететь на первую доступную площадку впереди. Для спуска встаньте на краю, повернитесь наружу и нажмите **Page Down**. Лестница имеет приоритет. Чтобы выбрать конкретное место, используйте **Use jetpack** и цельтесь в видимую крышу или через проём в поверхность внизу. Учитываются запас топлива, перезарядка, дальность с учётом брони и столкновения.
 - **Атака ксеноморфов сверху:** для Pounce или Charge цельтесь через проём в место приземления. Для Lunge у Warrior или Adrenaline Jump у Panther выберите видимую жертву, рядом с которой можно приземлиться. Струя и конус кислоты стекают с открытых краёв. Если обычный плевок Spitter достигнет выбранной клетки внизу, ни во что не попав по пути, там останется лужа кислоты.
 - **Лестничный марш:** идите вдоль ступеней к верхней площадке. Для спуска шагните обратно в лестничный проём. В незащищённую шахту можно упасть.
 - **Вертикальная лестница:** ЛКМ — подняться, ПКМ — спуститься. С предметом в руке те же кнопки позволяют перебросить его вверх или вниз. Перетащите лестницу на своего персонажа, чтобы заглянуть на другой этаж.
@@ -380,7 +382,9 @@ roof_support_range = 0
 
 **Обрушение крыши включается отдельно.** Для дальности в три клетки используйте `/area/building_exterior/structural`. Можно также задать положительный `roof_support_range` у зоны или ручного маркера. В расчёте участвуют только клетки `/turf/open/floor/roof` на верхнем слое. Стена непосредственно под кровлей служит опорой. Расстояние считается от любой опоры по целым клеткам крыши, без диагоналей. При значении `3` поддерживаются клетки на расстоянии `0–3`.
 
-После изменения стены или крыши система пересчитывает опоры. Клетки, которые раньше имели опору и потеряли её, превращаются в открытый воздух. Для находящихся на них объектов выполняется обычная проверка падения. Изначально неподдерживаемые клетки остаются на месте, поэтому заранее разметьте опоры. Сильный взрыв (`EXPLODE_HEAVY`, 200) может напрямую пробить такую крышу. Полы с `hull_floor` защищены. Обрушение всех этажей здания целиком не моделируется.
+После изменения стены или крыши система пересчитывает опоры. Клетки, которые раньше имели опору и потеряли её, превращаются в открытый воздух. Для находящихся на них объектов выполняется обычная проверка падения. Изначально неподдерживаемые клетки остаются на месте, поэтому заранее разметьте опоры.
+
+**Прямой урон от взрыва** действует и без расчёта опор. В пределах контура здания сильный взрыв (`EXPLODE_HEAVY`, 200) может пробить кровлю и обычный настил `/turf/open/floor/plating` на верхних этажах, включая настил под разрушенной тем же взрывом стеной. Полы с `hull_floor` защищены. С улицы пролом выглядит как тёмное углубление. На самом этаже проём остаётся открытым.
 
 ### Администрирование
 

@@ -17,6 +17,12 @@
 /turf/open/floor/plating/make_plating()
 	return //we don't dig past plating
 
+/turf/open/floor/plating/ex_act(severity)
+	if(type == /turf/open/floor/plating && severity >= EXPLODE_HEAVY && is_exterior_upper_floor())
+		collapse_roof()
+		return
+	return ..()
+
 /turf/open/floor/plating/fire_act(burn_level, flame_color)
 	if(hull_floor)
 		return

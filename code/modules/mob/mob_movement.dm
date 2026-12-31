@@ -372,6 +372,12 @@
 		current_ladder.use(src, TRUE)
 		return
 
+	if(ishuman(src))
+		var/mob/living/carbon/human/pilot = src
+		var/obj/item/jetpack_marine/pack = pilot.back
+		if(istype(pack))
+			return pack.fly_to_ledge(pilot, UP)
+
 	if(!can_z_move(UP, current_turf, null, ZMOVE_CAN_FLY_CHECKS|ZMOVE_FEEDBACK))
 		return
 	balloon_alert(src, "moving up...")
@@ -399,6 +405,12 @@
 	if(current_ladder)
 		current_ladder.use(src, FALSE)
 		return
+
+	if(ishuman(src))
+		var/mob/living/carbon/human/pilot = src
+		var/obj/item/jetpack_marine/pack = pilot.back
+		if(istype(pack))
+			return pack.fly_to_ledge(pilot, DOWN)
 
 	if(!can_z_move(DOWN, current_turf, null, ZMOVE_CAN_FLY_CHECKS|ZMOVE_FEEDBACK))
 		return
