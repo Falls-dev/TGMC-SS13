@@ -13,7 +13,7 @@
 		to_chat(src, span_notice("Эмоция «*[act]» недоступна. Введите *help, чтобы увидеть список эмоций."))
 		return
 	if(!E.check_cooldown(src, intentional))
-		to_chat(src, span_notice("Вы только что использовали эту эмоцию. Попробуйте чуть позже."))
+		to_chat(src, span_notice("Вы только что использовали эмоцию. Попробуйте чуть позже."))
 		return
 	E.run_emote(src, param, m_type, intentional)
 
