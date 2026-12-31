@@ -32,6 +32,7 @@
 	set category = "Emotes.Simple"
 	usr.emote("openeyes", intentional = TRUE)
 
+/mob/living/carbon/human/verb/emote_bow()
 	set name = "Bow"
 	set category = "Emotes.Simple"
 	usr.emote("bow", intentional = TRUE)
