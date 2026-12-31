@@ -757,27 +757,53 @@
 	no_panel = TRUE
 	not_weldable = TRUE
 
+	/// A close can be delayed by the safety sensor or an opening animation.
+	var/lock_on_close = FALSE
+
+/obj/machinery/door/airlock/dropship_hatch/handle_multidoor()
+	// Both side sprites extend north from the lower tile, regardless of facing.
+	..(NORTH)
+
 /obj/machinery/door/airlock/dropship_hatch/proc/lockdown()
-	unlock()
-	close()
-	lock()
+	lock_on_close = TRUE
+	if(operating)
+		return
+	if(density)
+		lock()
+	else
+		close()
+
+/obj/machinery/door/airlock/dropship_hatch/finish_open()
+	..()
+	if(lock_on_close)
+		close()
+
+/obj/machinery/door/airlock/dropship_hatch/finish_close()
+	..()
+	if(lock_on_close)
+		lock()
 
 /obj/machinery/door/airlock/dropship_hatch/proc/release()
+	lock_on_close = FALSE
 	unlock()
 
 /obj/machinery/door/airlock/dropship_hatch/ex_act(severity)
 	return
 
-/obj/machinery/door/airlock/dropship_hatch/close(forced=0)
-	if(forced)
-		for(var/mob/living/L in loc)
-			step(L, pick(EAST,WEST)) // bump them off the tile
-		safe = 0 // in case anyone tries to run into the closing door~
-		..()
-		safe = 1 // without having to rewrite closing proc~spookydonut
-	else
-		..()
-
+/obj/machinery/door/airlock/dropship_hatch/close(forced = FALSE)
+	if(width > 1)
+		for(var/turf/tile AS in locs)
+			if(locate(/obj/hitbox) in tile)
+				return FALSE
+	if(!forced)
+		return ..()
+	for(var/turf/tile AS in locs)
+		for(var/mob/living/occupant in tile)
+			step(occupant, pick(EAST, WEST))
+	var/was_safe = safe
+	safe = FALSE
+	. = ..()
+	safe = was_safe
 
 /obj/machinery/door/airlock/dropship_hatch/left
 	dir = EAST
@@ -792,6 +818,34 @@
 /obj/machinery/door/airlock/dropship_hatch/right/two
 	icon = 'icons/obj/doors/mainship/dropship2_side.dmi' //Tiles with is here FOR SAFETY PURPOSES
 	id = "sh_dropship2"
+
+/obj/machinery/door/airlock/dropship_hatch/left/wide
+	name = "\improper Alamo crew hatch"
+	icon = 'icons/obj/doors/mainship/dropship1_side2.dmi'
+	dir = SOUTH
+	width = 2
+	openspeed = 6
+
+/obj/machinery/door/airlock/dropship_hatch/right/wide
+	name = "\improper Alamo crew hatch"
+	icon = 'icons/obj/doors/mainship/dropship1_side2.dmi'
+	dir = NORTH
+	width = 2
+	openspeed = 6
+
+/obj/machinery/door/airlock/dropship_hatch/left/two/wide
+	name = "\improper Normandy crew hatch"
+	icon = 'icons/obj/doors/mainship/dropship2_side2.dmi'
+	dir = SOUTH
+	width = 2
+	openspeed = 6
+
+/obj/machinery/door/airlock/dropship_hatch/right/two/wide
+	name = "\improper Normandy crew hatch"
+	icon = 'icons/obj/doors/mainship/dropship2_side2.dmi'
+	dir = NORTH
+	width = 2
+	openspeed = 6
 
 /obj/machinery/door/airlock/hatch/cockpit
 	icon = 'icons/obj/doors/mainship/dropship1_pilot.dmi'
