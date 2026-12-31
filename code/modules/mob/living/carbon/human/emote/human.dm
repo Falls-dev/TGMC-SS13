@@ -5,10 +5,8 @@
 	var/paygrade = user.get_paygrade()
 	if(paygrade)
 		prefix = "<b>[paygrade]</b> "
-	if(key in list("closeeyes", "openeyes", "nap", "sleep", "wake"))
+	if(key == "closeeyes" || key == "openeyes")
 		if(!user.has_eyelids() || user.stat != CONSCIOUS)
-			return FALSE
-		if(key == "wake" && !user.eye_nap)
 			return FALSE
 		if(key == "openeyes" && !user.eyes_held_closed)
 			return FALSE
@@ -30,9 +28,7 @@
 			user.animate_lids(TRUE, 5 SECONDS)
 		if("closeeyes")
 			user.hold_eyes(FALSE)
-		if("sleep", "nap")
-			user.hold_eyes(TRUE)
-		if("openeyes", "wake")
+		if("openeyes")
 			user.release_eyes()
 
 /datum/emote/living/carbon/human/blush
@@ -339,13 +335,6 @@
 	label = "Поморщиться"
 	key_third_person = "grimaces"
 	message = "морщится."
-
-/datum/emote/living/carbon/human/jump
-	key = "jump"
-	label = "Подпрыгнуть"
-	key_third_person = "jumps"
-	message = "подпрыгивает на месте."
-	emote_flags = EMOTE_RESTRAINT_CHECK
 
 /datum/emote/living/carbon/human/grumble
 	key = "grumble"
@@ -719,18 +708,3 @@
 	key = "openeyes"
 	label = "Открыть глаза"
 	message = "открывает глаза."
-
-/datum/emote/living/carbon/human/nap_eyes
-	key = "nap"
-	label = "Вздремнуть"
-	message = "устраивается поудобнее, чтобы вздремнуть."
-
-/datum/emote/living/carbon/human/sleep_eyes
-	key = "sleep"
-	label = "Заснуть"
-	message = "засыпает."
-
-/datum/emote/living/carbon/human/wake_eyes
-	key = "wake"
-	label = "Проснуться"
-	message = "просыпается."

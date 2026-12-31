@@ -27,6 +27,9 @@
 	var/list/entries = list()
 	for(var/command in emote_list)
 		var/datum/emote/entry = emote_list[command]
+		// The registry also contains third-person aliases for the same emote.
+		if(!command || command != entry.key)
+			continue
 		if(entry.can_run_emote(user, status_check = FALSE, intentional = FALSE))
 			entries += "[entry.label || entry.key] (*[entry.key])"
 
