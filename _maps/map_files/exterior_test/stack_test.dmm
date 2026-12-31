@@ -1,0 +1,28 @@
+"a" = (/turf/open/floor/iron,/area/exterior_test)
+"b" = (/turf/open/floor/iron,/area/building_exterior/structural)
+"w" = (/turf/closed/wall,/area/building_exterior/structural)
+"r" = (/turf/open/floor/roof,/area/exterior_test/roof)
+"o" = (/turf/open/openspace,/area/exterior_test)
+"s" = (/obj/effect/landmark/deathmatch,/turf/open/floor/iron,/area/exterior_test)
+
+(1,1,1) = {"
+aaaaa
+abaaa
+abaaa
+awbba
+saaaa
+"}
+(1,1,2) = {"
+ooooo
+orooo
+orooo
+orrro
+ooooo
+"}
+(1,1,3) = {"
+ooooo
+ooooo
+ooooo
+ooooo
+ooooo
+"}

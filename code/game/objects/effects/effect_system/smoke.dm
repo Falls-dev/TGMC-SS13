@@ -149,13 +149,20 @@
 		reagents.copy_to(C, reagents.total_volume, fraction / LAZYLEN(cloud.smoked_mobs))
 	LAZYCLEARLIST(cloud.smoked_mobs)
 
-///Attempts to spread smoke to the surrounding cardinal turfs
+/// Vertical steps consume the same cloud radius and use the same blockers as horizontal spread.
 /obj/effect/particle_effect/smoke/proc/spread_smoke()
 	var/turf/t_loc = get_turf(src)
 	if(!t_loc)
 		return
 	var/list/newsmokes = list()
-	for(var/a in get_adjacent_open_turfs(src))
+	var/list/adjacent = get_adjacent_open_turfs(src)
+	var/turf/above = get_multiz_shot_step(t_loc, UP)
+	var/turf/below = get_multiz_shot_step(t_loc, DOWN)
+	if(above)
+		adjacent += above
+	if(below)
+		adjacent += below
+	for(var/a in adjacent)
 		var/turf/T = a
 		var/obj/effect/particle_effect/smoke/new_smoke
 		var/can_spread = TRUE

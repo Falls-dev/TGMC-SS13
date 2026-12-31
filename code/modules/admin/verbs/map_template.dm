@@ -6,6 +6,20 @@ ADMIN_VERB(map_template_load, R_FUN, "Map template - Place", "Place an existing 
 		return
 
 	template = SSmapping.map_templates[map]
+	if(template.depth > 1)
+		if(istype(template, /datum/map_template/shuttle) || template.depth > MAX_EXPECTED_Z_DEPTH + 1 || template.width > world.maxx || template.height > world.maxy)
+			to_chat(user, span_warning("Use a Normal template with 2-[MAX_EXPECTED_Z_DEPTH + 1] floors no larger than [world.maxx]x[world.maxy]."))
+			return
+		if(alert(user, "Create [template.depth] connected away levels for [template.name] ([template.width]x[template.height])? These levels stay until restart.", "Spawn Multi-Z Map", "Cancel", "Spawn") != "Spawn")
+			return
+		var/datum/space_level/base = template.load_new_z()
+		if(!base)
+			to_chat(user, span_warning("Could not load the map. Check for consecutive floors starting at Z1."))
+			return
+		var/turf/center = locate(round((world.maxx - template.width) / 2) + 1 + round(template.width / 2), round((world.maxy - template.height) / 2) + 1 + round(template.height / 2), base.z_value)
+		log_admin("[key_name(user)] spawned [template.name] on Z [base.z_value]-[base.z_value + template.depth - 1].")
+		message_admins("[ADMIN_TPMONTY(user.mob)] spawned [template.name] on [template.depth] floors at [ADMIN_VERBOSEJMP(center)].")
+		return
 
 	var/turf/T = get_turf(user.mob)
 	if(!T)

@@ -1,6 +1,7 @@
 // Roofing adapted from tgstation/TerraGov-Marine-Corps#18115 (Mojave Sun).
 
 /turf/open/floor/roof
+	var/structural = FALSE
 	name = "roof"
 	desc = "Old roofing."
 	mediumxenofootstep = FOOTSTEP_ROOF
@@ -12,6 +13,23 @@
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_ROOF_NORMAL)
 	canSmoothWith = list(SMOOTH_GROUP_ROOF_NORMAL, SMOOTH_GROUP_WALLS, SMOOTH_GROUP_OPEN_FLOOR)
+
+/turf/open/floor/roof/ex_act(severity)
+	if(!structural)
+		return ..()
+	if(severity >= EXPLODE_HEAVY)
+		collapse_roof()
+	else if(severity >= EXPLODE_WEAK)
+		break_tile()
+
+/turf/open/floor/roof/proc/collapse_roof()
+	if(hull_floor || !GET_TURF_BELOW(src))
+		return
+	var/turf/open/openspace/hole = ChangeTurf(/turf/open/openspace, list(/turf/open/openspace))
+	if(!istype(hole))
+		return
+	for(var/atom/movable/occupant in hole.contents.Copy())
+		hole.zfall_if_on_turf(occupant)
 
 /turf/open/floor/roof/normal_states()
 	return "roof-[smoothing_junction]"

@@ -49,6 +49,8 @@
 	var/direction = null
 	/// Whether or not the explosion should merge with other explosions
 	var/should_merge = TRUE
+	/// Shared by the wave. Only the first opening seeds a new front per floor.
+	var/list/reached_levels
 	/// Workaround to account for the fact that this is subsystemized
 	/// See on_turf_entered
 	var/list/atom/exploded_atoms = list()
@@ -159,6 +161,11 @@
 		qdel(src)
 		return
 
+	if(!reached_levels)
+		reached_levels = list(in_turf.z)
+	if(!reflected && power > power_falloff)
+		spread_vertical(UP)
+		spread_vertical(DOWN)
 	var/turf/old_turf = in_turf
 	// Propagate the explosion
 	var/list/to_spread = get_propagation_dirs(reflected)
@@ -194,6 +201,7 @@
 		else
 			var/datum/automata_cell/explosion/our_explosion = propagate(our_dir, old_turf)
 			if(our_explosion)
+				our_explosion.reached_levels = reached_levels
 				our_explosion.power = new_power
 				our_explosion.power_falloff = new_falloff
 				our_explosion.falloff_shape = falloff_shape
@@ -203,6 +211,21 @@
 				setup_new_cell(our_explosion)
 	if(isnull(direction) || old_turf == in_turf)
 		qdel(src)
+
+/datum/automata_cell/explosion/proc/spread_vertical(travel)
+	if((in_turf.z + (travel == UP ? 1 : -1)) in reached_levels)
+		return
+	var/turf/next = get_multiz_shot_step(in_turf, travel)
+	if(!next || (next.z in reached_levels) || next.get_cell(type))
+		return
+	reached_levels += next.z
+	var/datum/automata_cell/explosion/front = new(next)
+	front.reached_levels = reached_levels
+	front.power = (power - power_falloff) * 0.6
+	front.power_falloff = power_falloff
+	front.falloff_shape = falloff_shape
+	setup_new_cell(front)
+	return front
 
 /datum/automata_cell/explosion/propagate(dir, turf/start_turf)
 	if(!dir)

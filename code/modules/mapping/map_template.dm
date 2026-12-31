@@ -2,6 +2,7 @@
 	var/name = "Default Template Name"
 	var/width = 0
 	var/height = 0
+	var/depth = 1
 	var/mappath = null
 	/// Times loaded this round
 	var/loaded = 0
@@ -32,8 +33,9 @@
 	var/datum/parsed_map/parsed = new(file(path))
 	var/bounds = parsed?.bounds
 	if(bounds)
-		width = bounds[MAP_MAXX] // Assumes all templates are rectangular, have a single Z level, and begin at 1,1,1
+		width = bounds[MAP_MAXX]
 		height = bounds[MAP_MAXY]
+		depth = bounds[MAP_MAXZ]
 		if(cache)
 			cached_map = parsed
 	return bounds
@@ -90,6 +92,8 @@
 	SSmachines.setup_template_powernets(cables)
 
 /datum/map_template/proc/load_new_z(minimap = TRUE, list/traits = list(ZTRAIT_AWAY = TRUE))
+	if(depth > 1)
+		return load_connected_stack(minimap, traits)
 	var/x = round((world.maxx - width) * 0.5) + 1
 	var/y = round((world.maxy - height) * 0.5) + 1
 
@@ -122,7 +126,42 @@
 
 	return level
 
+/// Only load a multi-floor template onto freshly allocated, isolated levels.
+/datum/map_template/proc/load_connected_stack(minimap, list/traits)
+	if(width > world.maxx || height > world.maxy || depth < 2 || depth > MAX_EXPECTED_Z_DEPTH + 1)
+		return FALSE
+	var/datum/parsed_map/parsed = cached_map ? cached_map.copy() : new(file(mappath))
+	if(!parsed.bounds || parsed.bounds[MAP_MINZ] != 1 || parsed.bounds[MAP_MAXZ] != depth || parsed.bounds[MAP_MAXX] != width || parsed.bounds[MAP_MAXY] != height)
+		return FALSE
+	var/datum/map_report/report = parsed.check_for_errors()
+	if(report && !report.loadable)
+		return FALSE
+	var/list/present = list()
+	for(var/datum/grid_set/grid AS in parsed.gridSets)
+		present["[grid.zcrd]"] = TRUE
+	if(length(present) != depth)
+		return FALSE
+	var/list/levels = SSmapping.add_connected_levels(name, depth, traits)
+	var/datum/space_level/base = levels[1]
+	var/x_offset = round((world.maxx - width) * 0.5) + 1
+	var/y_offset = round((world.maxy - height) * 0.5) + 1
+	if(!parsed.load(x_offset, y_offset, base.z_value, new_z = TRUE))
+		return FALSE
+	require_area_resort()
+	initTemplateBounds(parsed.bounds)
+	SSmodularmapping.load_modular_maps()
+	SSair.setup_atmos_machinery()
+	SSair.setup_pipenets()
+	for(var/datum/space_level/level AS in levels)
+		SSweather.load_late_z(level.z_value)
+		smooth_zlevel(level.z_value)
+		if(minimap)
+			SSminimaps.load_new_z(null, level)
+	return base
+
 /datum/map_template/proc/load(turf/T, centered = FALSE)
+	if(depth > 1)
+		return FALSE
 	if(centered)
 		T = locate(T.x - round(width * 0.5), T.y - round(height * 0.5), T.z)
 	if(!T)

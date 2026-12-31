@@ -155,16 +155,34 @@
 /obj/fire/flamer
 	icon_state = "red_2"
 	burn_ticks = 12
+	/// A plume can continue along a shaft but cannot ignite its parent again.
+	var/vertical_direction
+	var/spread_vertically = FALSE
 
 /obj/fire/flamer/affect_atom(atom/affected)
 	affected.fire_act(burn_level, flame_color)
 
 /obj/fire/flamer/process()
 	. = ..()
+	if(QDELETED(src))
+		return PROCESS_KILL
+	if(!spread_vertically && burn_ticks >= 2 && burn_level >= 6)
+		spread_vertically = TRUE
+		if(vertical_direction != DOWN)
+			spread_flame_vertical(UP)
+		if(vertical_direction != UP)
+			spread_flame_vertical(DOWN)
 	burn_level -= 2
 	if(burn_level <= 0)
 		qdel(src)
 		return PROCESS_KILL
+
+/obj/fire/flamer/proc/spread_flame_vertical(travel)
+	var/turf/next = get_multiz_shot_step(get_turf(src), travel)
+	if(!next || (locate(/obj/fire) in next))
+		return
+	var/obj/fire/flamer/plume = new(next, round(burn_ticks / 2), round(burn_level * 0.6), flame_color)
+	plume.vertical_direction = travel
 
 ///Reduces duration of fire
 /obj/fire/proc/reduce_fire(amount = 1)

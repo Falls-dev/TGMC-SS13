@@ -1,0 +1,48 @@
+# Connected buildings
+
+`exterior_test.dmm` shows manual exterior landmarks. `stack_test.dmm` is a
+small runtime test with an L-shaped building, a structural roof and open sky.
+
+## Mapping without a landmark
+
+Paint `/area/building_exterior` on the **lowest storey**, including the
+perimeter walls. Use normal areas above it. Each cardinally connected patch
+of the same area produces one exterior. Leave courtyards outside the patch.
+An existing exterior landmark in the patch takes precedence.
+
+To keep a custom area's lighting, power, weather and minimap properties, set
+`exterior_levels = -1` on its DM definition. This finds the tallest continuous
+stack of solid turfs above the patch. Set a positive number instead to specify
+the number of levels above ground, including the roof. Zero disables detection.
+Use separate areas for buildings of different heights. Detection runs on map
+load; it does not repartition a building during construction.
+
+## Roof damage
+
+Use `/area/building_exterior/structural` for a three-tile support range, or
+set `roof_support_range` on the generating area or manual landmark. Zero
+disables structural damage. The top layer must use `/turf/open/floor/roof`.
+Walls directly below support the roof. Support travels across contiguous
+roofing by cardinal steps up to the configured range. Removing a wall or
+breaking a span drops tiles that lose support. Initially unsupported tiles
+are left in place. Heavy explosions can punch holes directly. Hull floors
+are protected. Check that the mapped roof spans are supported.
+
+## Loading during a round
+
+1. Use **Debug → Map template - Upload → Normal** with a single `.dmm`.
+2. Select it in **Debug → Map template - Place** and confirm **Spawn**.
+3. Use the admin message's jump link to inspect the bottom floor.
+
+Use consecutive floors starting at Z1, two to four floors total, within
+the running world's width and height. The loader allocates connected away
+levels until restart. This does not replace the round's EORD arena. Only
+use trusted event maps: machinery, scripted landmarks and other objects
+still run their normal initialization.
+
+## Open shafts
+
+Use `/turf/open/openspace` above the landing. Vertical blockers and solid
+floors stop propagation. Each smoke or gas step costs one tile of radius.
+Flamer fire produces shorter, weaker flames along the shaft. A blast seeds
+one weaker wave per connected floor through the first reachable opening.

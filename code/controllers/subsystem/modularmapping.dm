@@ -13,4 +13,7 @@ SUBSYSTEM_DEF(modularmapping)
 	for(var/obj/effect/spawner/modularmap/map AS in markers)
 		map.load_modularmap()
 	markers.Cut()
+	for(var/area/zone AS in GLOB.areas)
+		if(zone.exterior_levels)
+			zone.detect_exteriors()
 	require_area_resort() //adds all the modular map areas to the list

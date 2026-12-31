@@ -137,7 +137,8 @@
 
 /obj/effect/landmark/deathmatch/Initialize(mapload)
 	. = ..()
-	GLOB.deathmatch += loc
+	if(is_centcom_level(z))
+		GLOB.deathmatch += loc
 	return INITIALIZE_HINT_QDEL
 
 /obj/effect/landmark/distress
@@ -504,7 +505,8 @@
 
 /obj/effect/landmark/eord_roomba/Initialize(mapload)
 	. = ..()
-	GLOB.eord_roomba_spawns += src
+	if(is_centcom_level(z))
+		GLOB.eord_roomba_spawns += src
 
 /obj/effect/landmark/eord_roomba/Destroy()
 	GLOB.eord_roomba_spawns -= src

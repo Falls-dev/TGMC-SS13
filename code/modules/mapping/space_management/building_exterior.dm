@@ -1,5 +1,61 @@
 GLOBAL_LIST_EMPTY(building_exteriors)
 
+/// Paint only the lowest storey, including walls. -1 finds the highest solid floor.
+/area/var/exterior_levels = 0
+/area/var/roof_support_range = 0
+
+/area/building_exterior
+	name = "Building interior"
+	icon_state = "blue"
+	outside = FALSE
+	ceiling = CEILING_METAL
+	exterior_levels = -1
+
+/area/building_exterior/structural
+	roof_support_range = 3
+
+/// Each cardinally connected region gets its own projection. Never replace a mapped landmark.
+/area/proc/detect_exteriors()
+	var/list/seen = list()
+	for(var/turf/start AS in get_turfs_from_all_zlevels())
+		if(seen[start] || !GET_TURF_ABOVE(start))
+			continue
+		var/list/region = list(start)
+		seen[start] = TRUE
+		var/left = start.x
+		var/bottom = start.y
+		var/right = left
+		var/top = bottom
+		var/has_landmark = FALSE
+		var/height = max(0, exterior_levels)
+		var/index = 1
+		while(index <= length(region))
+			var/turf/tile = region[index++]
+			left = min(left, tile.x)
+			right = max(right, tile.x)
+			bottom = min(bottom, tile.y)
+			top = max(top, tile.y)
+			if(locate(/obj/effect/landmark/building_exterior) in tile)
+				has_landmark = TRUE
+			if(exterior_levels < 0)
+				var/turf/column = GET_TURF_ABOVE(tile)
+				while(column && !isgroundlessturf(column))
+					height = max(height, column.z - start.z)
+					column = GET_TURF_ABOVE(column)
+			for(var/direction in GLOB.cardinals)
+				var/turf/neighbor = get_step(tile, direction)
+				if(neighbor?.loc == src && !seen[neighbor])
+					seen[neighbor] = TRUE
+					region += neighbor
+		if(!height || has_landmark)
+			continue
+		var/turf/corner = locate(left, bottom, start.z)
+		for(var/obj/effect/landmark/building_exterior/existing in corner)
+			if(existing.footprint_mask?[start])
+				has_landmark = TRUE
+		if(!has_landmark)
+			new /obj/effect/landmark/building_exterior(corner, region, right - left + 1, top - bottom + 1, height, roof_support_range)
+
 /client/var/show_building_interiors = FALSE
 
 /mob/verb/toggle_building_cutaways()
@@ -24,6 +80,11 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/footprint_width = 1
 	var/footprint_height = 1
 	var/upper_levels = 2
+	var/list/footprint_mask
+	var/list/nearest_edges
+	/// Maximum cardinal span from an intact wall directly under the roof. Zero disables collapse.
+	var/roof_support_range = 0
+	var/list/supported_roof
 	/// Upper turfs in drawing order, indexed by height above the viewer.
 	var/list/floors = list()
 	var/list/surfaces = list()
@@ -49,8 +110,20 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/active_views = list()
 	var/dirty = TRUE
 
-/obj/effect/landmark/building_exterior/Initialize(mapload)
+/obj/effect/landmark/building_exterior/Initialize(mapload, list/region, width, height, levels, span)
 	. = ..()
+	if(region)
+		footprint_width = width
+		footprint_height = height
+		upper_levels = levels
+		roof_support_range = span
+		footprint_mask = list()
+		for(var/turf/tile AS in region)
+			footprint_mask[tile] = TRUE
+		if(length(region) == width * height)
+			footprint_mask = null
+		else
+			nearest_edges = list()
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/effect/landmark/building_exterior/LateInitialize()
@@ -58,9 +131,9 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/turf/far_corner = locate(x + footprint_width - 1, y + footprint_height - 1, z)
 	if(!far_corner)
 		return
-	ground_tiles = block(corner, far_corner)
+	ground_tiles = footprint_mask || block(corner, far_corner)
 	for(var/turf/tile AS in ground_tiles)
-		RegisterSignals(tile, list(COMSIG_TURF_CHANGE, COMSIG_ATOM_SMOOTHED_ICON, COMSIG_ATOM_UPDATE_ICON_STATE), PROC_REF(mark_dirty))
+		watch_tile(tile)
 	for(var/level in 1 to upper_levels)
 		corner = GET_TURF_ABOVE(corner)
 		if(!corner)
@@ -68,12 +141,20 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		var/turf/opposite = locate(x + footprint_width - 1, y + footprint_height - 1, corner.z)
 		if(!opposite)
 			break
-		var/list/tiles = block(corner, opposite)
+		var/list/tiles
+		if(footprint_mask)
+			tiles = list()
+			for(var/turf/base AS in ground_tiles)
+				tiles += locate(base.x, base.y, corner.z)
+		else
+			tiles = block(corner, opposite)
 		floors += list(tiles)
 		// Turf signals persist through ChangeTurf. Refresh once after the changes settle.
 		for(var/turf/tile AS in tiles)
-			RegisterSignals(tile, list(COMSIG_TURF_CHANGE, COMSIG_ATOM_SMOOTHED_ICON, COMSIG_ATOM_UPDATE_ICON_STATE), PROC_REF(mark_dirty))
+			watch_tile(tile)
 	if(length(floors))
+		if(roof_support_range > 0)
+			check_supports()
 		GLOB.building_exteriors += src
 		START_PROCESSING(SSfastprocess, src)
 
@@ -87,6 +168,44 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /obj/effect/landmark/building_exterior/proc/mark_dirty()
 	SIGNAL_HANDLER
 	dirty = TRUE
+
+/obj/effect/landmark/building_exterior/proc/watch_tile(turf/tile)
+	RegisterSignals(tile, list(COMSIG_ATOM_SMOOTHED_ICON, COMSIG_ATOM_UPDATE_ICON_STATE), PROC_REF(mark_dirty))
+	RegisterSignal(tile, COMSIG_TURF_CHANGE, PROC_REF(on_tile_change))
+
+/obj/effect/landmark/building_exterior/proc/on_tile_change(turf/tile)
+	SIGNAL_HANDLER
+	dirty = TRUE
+	if(roof_support_range > 0 && tile.z >= z + length(floors) - 1)
+		addtimer(CALLBACK(src, PROC_REF(check_supports)), 2, TIMER_UNIQUE)
+
+/// Flood from supports over real roofing. Only tiles which lose support collapse.
+/obj/effect/landmark/building_exterior/proc/check_supports()
+	var/list/roof = list()
+	var/list/reachable = list()
+	var/list/front = list()
+	for(var/turf/open/floor/roof/tile in floors[length(floors)])
+		tile.structural = TRUE
+		roof[tile] = TRUE
+		if(iswallturf(GET_TURF_BELOW(tile)))
+			front += tile
+			reachable[tile] = TRUE
+	for(var/distance in 1 to roof_support_range)
+		if(!length(front))
+			break
+		var/list/next = list()
+		for(var/turf/tile AS in front)
+			for(var/direction in GLOB.cardinals)
+				var/turf/neighbor = get_step(tile, direction)
+				if(neighbor && roof[neighbor] && !reachable[neighbor])
+					reachable[neighbor] = TRUE
+					next += neighbor
+		front = next
+	var/list/previous = supported_roof
+	supported_roof = reachable
+	for(var/turf/open/floor/roof/tile in previous)
+		if(!reachable[tile])
+			tile.collapse_roof()
 
 /obj/effect/landmark/building_exterior/proc/clear_views()
 	for(var/client/viewer in active_views)
@@ -127,7 +246,23 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/near_x = clamp(eye.x, x, x + footprint_width - 1)
 	var/near_y = clamp(eye.y, y, y + footprint_height - 1)
 	if(near_x == eye.x && near_y == eye.y)
-		return
+		if(!footprint_mask || footprint_mask[eye])
+			return
+	if(footprint_mask)
+		var/turf/boundary = locate(near_x, near_y, z)
+		if(footprint_mask[boundary])
+			return boundary
+		if(nearest_edges[boundary])
+			return nearest_edges[boundary]
+		var/turf/nearest
+		var/distance = INFINITY
+		for(var/turf/tile AS in ground_tiles)
+			var/offset = get_dist(boundary, tile)
+			if(offset < distance)
+				nearest = tile
+				distance = offset
+		nearest_edges[boundary] = nearest
+		return nearest
 	return locate(near_x, near_y, z)
 
 /// Reverse the northward offset used by build_surfaces. Aim at a turf, never
@@ -139,6 +274,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	if(clicked.x < x || clicked.x >= x + footprint_width || roof_y < y || roof_y >= y + footprint_height)
 		return
 	var/turf/target = locate(clicked.x, roof_y, anchor.z)
+	if(footprint_mask && !footprint_mask[target])
+		return
 	for(var/level in 1 to length(floors))
 		target = GET_TURF_ABOVE(target)
 		if(!target)
@@ -176,10 +313,15 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			result = eye
 	return result
 
+/obj/effect/landmark/building_exterior/proc/is_south_edge(turf/tile)
+	if(tile.y == y)
+		return TRUE
+	return footprint_mask && !footprint_mask[locate(tile.x, tile.y - 1, z)]
+
 /// Only stacked, front-facing regular walls share a continuous vertical face.
 /// A window, other wall material or end of the mapped stack breaks the run.
 /obj/effect/landmark/building_exterior/proc/wall_face(turf/tile, level)
-	if(tile.y != y || !iswallturf(tile) || tile.icon != 'icons/turf/walls/regular_wall.dmi')
+	if(!iswallturf(tile) || tile.icon != 'icons/turf/walls/regular_wall.dmi' || !is_south_edge(tile))
 		return
 	var/turf/above = level < length(floors) ? GET_TURF_ABOVE(tile) : null
 	var/turf/below = level ? GET_TURF_BELOW(tile) : null
@@ -370,32 +512,62 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	images_by_anchor[key] = exterior
 	return exterior
 
+/// Share expensive client eye and viewport lookups across buildings in a tick.
+/client/var/turf/exterior_eye
+/client/var/list/exterior_dimensions
+/client/var/exterior_center_x
+/client/var/exterior_center_y
+
+/proc/exterior_viewers_on_level(level)
+	var/static/last_update = -1
+	var/static/list/by_level = list()
+	if(last_update != world.time)
+		last_update = world.time
+		by_level = list()
+		for(var/client/viewer AS in GLOB.clients)
+			var/turf/eye = get_turf(viewer.eye)
+			viewer.exterior_eye = eye
+			if(!eye)
+				continue
+			viewer.exterior_dimensions = getviewsize(viewer.view)
+			viewer.exterior_center_x = eye.x + round(viewer.pixel_x / world.icon_size)
+			viewer.exterior_center_y = eye.y + round(viewer.pixel_y / world.icon_size)
+			LAZYADD(by_level["[eye.z]"], viewer)
+	return by_level["[level]"]
+
 /obj/effect/landmark/building_exterior/process()
 	if(dirty)
 		clear_views()
 		dirty = FALSE
 	var/updated_roof = FALSE
-	for(var/client/viewer AS in GLOB.clients)
-		var/turf/eye = get_turf(viewer.eye)
+	var/list/viewers = exterior_viewers_on_level(z)
+	for(var/client/viewer in active_views)
+		if(viewer.exterior_eye?.z != z)
+			hide_from(viewer)
+	for(var/client/viewer in viewers)
+		var/turf/eye = viewer.exterior_eye
+		var/list/dimensions = viewer.exterior_dimensions
+		var/center_x = viewer.exterior_center_x
+		var/center_y = viewer.exterior_center_y
+		if(abs(clamp(center_x, x, x + footprint_width - 1) - center_x) > dimensions[1] / 2 || abs(clamp(center_y, y, y + footprint_height - 1 + length(floors)) - center_y) > dimensions[2] / 2)
+			if(active_views[viewer])
+				hide_from(viewer)
+			continue
 		var/turf/anchor = view_anchor(eye)
 		var/image/desired
 		var/datum/exterior_cutaway/cut
 		if(anchor)
-			var/list/dimensions = getviewsize(viewer.view)
-			var/center_x = eye.x + round(viewer.pixel_x / world.icon_size)
-			var/center_y = eye.y + round(viewer.pixel_y / world.icon_size)
-			if(abs(clamp(center_x, x, x + footprint_width - 1) - center_x) <= dimensions[1] / 2 && abs(clamp(center_y, y, y + footprint_height - 1 + length(floors)) - center_y) <= dimensions[2] / 2)
-				// Fade the overhang when standing immediately behind the north wall.
-				var/faded = eye.y > anchor.y && eye.y <= anchor.y + length(floors)
-				desired = exterior_image(anchor, faded)
-				if(!updated_roof)
-					sample_lighting()
-					update_rooftop()
-					updated_roof = TRUE
-				cut = cutaways[viewer]
-				if(!cut || cut.center_x != center_x || cut.center_y != center_y || !cut.valid(eye, viewer.view, desired))
-					cut = new(src, eye, viewer.view, desired, center_x, center_y, viewer.show_building_interiors)
-				desired = cut.render(src, viewer.mob)
+			// Fade the overhang when standing immediately behind the north wall.
+			var/faded = eye.y > anchor.y && eye.y <= anchor.y + length(floors)
+			desired = exterior_image(anchor, faded)
+			if(!updated_roof)
+				sample_lighting()
+				update_rooftop()
+				updated_roof = TRUE
+			cut = cutaways[viewer]
+			if(!cut || cut.center_x != center_x || cut.center_y != center_y || !cut.valid(eye, viewer.view, desired))
+				cut = new(src, eye, viewer.view, desired, center_x, center_y, viewer.show_building_interiors)
+			desired = cut.render(src, viewer.mob)
 		var/image/current = active_views[viewer]
 		if(current != desired || (desired && !(desired in viewer.images)))
 			if(current)
@@ -518,7 +690,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		for(var/turf/tile AS in candidates)
 			// Keep the window itself on the facade without cutting a strip
 			// through the roof to show the room behind it.
-			if(!show_interiors && tile.y != building.y)
+			if(!show_interiors && !building.is_south_edge(tile))
 				continue
 			if(!isfloorturf(tile) || istype(tile, /turf/open/floor/roof))
 				continue
