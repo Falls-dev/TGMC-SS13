@@ -45,6 +45,7 @@
 		/obj/item/storage/box,
 		/obj/item/storage/pouch/magazine,
 		/obj/item/flashlight,
+		/obj/item/implanter/skill/firearms,
 	)
 	looks = list(
 		"officer" = 'icons/mob/clothing/uniforms/uniform_0.dmi',
@@ -63,6 +64,7 @@
 		/obj/item/reagent_containers,
 		/obj/item/storage/pouch/medkit,
 		/obj/item/healthanalyzer,
+		/obj/item/implanter/skill/medical,
 	)
 	looks = list(
 		"medical" = 'icons/mob/clothing/uniforms/uniform_0.dmi',
@@ -122,9 +124,9 @@
 
 /obj/structure/raid_trader/sapper
 	name = "Фитиль"
-	desc = "Подрывник. Гранаты, ракеты и всё, что не унести в одиночку. Щёлкните пустой рукой."
+	desc = "Инженер-подрывник. Гранаты, ракеты, турели и материалы для укреплений. Щёлкните пустой рукой."
 	id = "sapper"
-	role = "Взрывчатка и тяжёлое оружие"
+	role = "Взрывчатка, турели и укрепления"
 	farewell = "Всё, что я хотел взорвать, уже взорвано. Но если появятся идеи, заходи."
 	theme = list(
 		/obj/item/weapon/gun/launcher,
@@ -135,6 +137,12 @@
 		/obj/item/ammo_magazine/hmg08,
 		/obj/item/ammo_magazine/heavy_minigun,
 		/obj/item/explosive,
+		/obj/item/weapon/gun/sentry,
+		/obj/item/ammo_magazine/sentry,
+		/obj/item/ammo_magazine/minisentry,
+		/obj/item/stack/sheet,
+		/obj/item/stack/sandbags,
+		/obj/item/implanter/skill/engineer,
 	)
 	looks = list(
 		"engine" = 'icons/mob/clothing/uniforms/uniform_0.dmi',
@@ -158,6 +166,10 @@
 		"detective" = 'icons/mob/clothing/suits/suit_0.dmi',
 		"hair_ponytail4_s" = 'icons/mob/human_face.dmi',
 	)
+
+/// Shoots at people of other crews, the common model spares humans.
+/obj/item/weapon/gun/sentry/basic/raid
+	turret_flags = TURRET_HAS_CAMERA|TURRET_ALERTS
 
 /obj/structure/raid_trader/interact(mob/living/user)
 	ui_interact(user)

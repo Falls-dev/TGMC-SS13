@@ -6,6 +6,8 @@
 /turf
 	///hybrid lights affecting this turf
 	var/tmp/list/atom/movable/lighting_mask/hybrid_lights_affecting
+	///Fading daylight of an Extraction location, kept when the turf is replaced
+	var/tmp/mutable_appearance/daylight_overlay
 
 /turf/Destroy(force)
 	if(!hybrid_lights_affecting)

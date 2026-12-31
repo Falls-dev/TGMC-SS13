@@ -33,6 +33,14 @@
 	idle_inside_loop = null
 	drive_inside_loop = null
 	horn_sound = 'sound/vehicles/warthog/hog_horn.ogg'
+	light_mask_type = /atom/movable/lighting_mask/conical/headlights
+	///Origin of the headlights by vehicle dir: list(light_pixel_x, light_pixel_y). Light masks swap and invert these depending on dir
+	var/static/list/headlight_offsets = list(
+		TEXT_NORTH = list(-16, -12),
+		TEXT_SOUTH = list(16, -44),
+		TEXT_EAST = list(21, -44),
+		TEXT_WEST = list(-21, -12),
+	)
 	///Seat positions by vehicle dir: list(pixel_w, pixel_z, layer above the vehicle)
 	var/static/list/driver_seat = list(
 		TEXT_NORTH = list(6, -18, 0.1),
@@ -59,6 +67,7 @@
 	var/obj/item/armored_weapon/vulcan/gun = new(src)
 	gun.attach(src, TRUE)
 	update_appearance(UPDATE_OVERLAYS)
+	update_headlights()
 
 /obj/vehicle/sealed/armored/multitile/warthog/update_overlays()
 	. = ..()
@@ -72,6 +81,13 @@
 /obj/vehicle/sealed/armored/multitile/warthog/setDir(newdir)
 	. = ..()
 	update_crew()
+	update_headlights()
+
+/obj/vehicle/sealed/armored/multitile/warthog/proc/update_headlights()
+	var/list/offsets = headlight_offsets["[dir]"]
+	light_pixel_x = offsets[1]
+	light_pixel_y = offsets[2]
+	light?.our_mask?.rotate_mask_on_holder_turn(dir)
 
 /obj/vehicle/sealed/armored/multitile/warthog/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()

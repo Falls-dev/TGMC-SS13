@@ -263,6 +263,7 @@
 	//hybrid lighting
 	var/list/old_hybrid_lights_affecting = hybrid_lights_affecting?.Copy()
 	var/old_directional_opacity = directional_opacity
+	var/old_daylight_overlay = daylight_overlay
 
 	var/list/old_baseturfs = baseturfs
 
@@ -297,6 +298,9 @@
 
 	W.hybrid_lights_affecting = old_hybrid_lights_affecting
 	W.dynamic_lumcount = dynamic_lumcount
+	if(old_daylight_overlay)
+		W.daylight_overlay = old_daylight_overlay
+		W.add_overlay(old_daylight_overlay)
 
 	lighting_corner_NE = old_lighting_corner_NE
 	lighting_corner_SE = old_lighting_corner_SE

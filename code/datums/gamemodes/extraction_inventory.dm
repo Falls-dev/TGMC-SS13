@@ -97,7 +97,7 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 /datum/raid_inventory/proc/is_open(datum/storage/storage, mob/user)
 	if(user.active_storage == storage)
 		return TRUE
-	if(corpse_of(storage))
+	if(corpse_of(storage, user))
 		return !istype(storage, /datum/storage/lockbox) && !istype(storage.parent, /obj/item/storage/secure)
 	var/static/list/opened_by_hand = typecacheof(list(
 		/datum/storage/backpack/duffelbag,
@@ -110,11 +110,11 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	return !opened_by_hand[storage.type] && !istype(storage.parent, /obj/item/storage/secure)
 
 /// Items of a lootable container or a body's bag that are not identified yet.
-/datum/raid_inventory/proc/unseen_items(datum/storage/storage)
+/datum/raid_inventory/proc/unseen_items(datum/storage/storage, mob/user)
 	var/obj/structure/raid_container/container = storage.parent
 	if(istype(container))
 		return container.unseen
-	var/list/hidden = corpse_of(storage)?.raid_unseen
+	var/list/hidden = corpse_of(storage, user)?.raid_unseen
 	if(!length(hidden))
 		return
 	. = list()
@@ -147,9 +147,9 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	if(isturf(item.loc))
 		return (item in ground_items(user)) ? item : null
 	var/datum/storage/storage = item.loc?.storage_datum
-	if(!storage || !(item.item_flags & IN_STORAGE) || !is_open(storage, user) || (item in unseen_items(storage)))
+	if(!storage || !(item.item_flags & IN_STORAGE) || !is_open(storage, user) || (item in unseen_items(storage, user)))
 		return
-	if((storage in worn_storages(user)) || (storage == user.active_storage && user.CanReach(storage.parent)) || (corpse && (storage in worn_storages(corpse))))
+	if((storage in worn_storages(user)) || (storage == user.active_storage && user.CanReach(storage.parent)) || (corpse && (storage in body_storages(corpse))))
 		return item
 
 /// Moves an item to a slot key, a container reference or "ground".
@@ -181,6 +181,10 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 				if(holder == item)
 					return
 	else if(isturf(item.loc))
+		return
+
+	var/mob/living/carbon/human/victim = looted_corpse(user)
+	if(victim && (item.loc == victim || (item.loc.storage_datum in body_storages(victim))) && !strip_item(user, victim, item))
 		return
 
 	if(slot && !target && slot != SLOT_L_HAND && slot != SLOT_R_HAND && item.equip_delay_self)
@@ -229,7 +233,7 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	var/obj/item/item = find_item(user, ref)
 	if(!item)
 		return
-	if(!params["shift"] && (item.loc == looted_corpse(user) || (item.loc.storage_datum && corpse_of(item.loc.storage_datum))))
+	if(!params["shift"] && (item.loc == looted_corpse(user) || (item.loc.storage_datum && corpse_of(item.loc.storage_datum, user))))
 		take_from_corpse(user, item)
 		return
 	var/list/modifiers = list()
@@ -260,7 +264,7 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	if(!.)
 		if(length(icons) >= 2000)
 			icons.Cut()
-		. = icon2base64(plain ? icon(item.icon, item.icon_state, SOUTH, 1) : getFlatIcon(item))
+		. = icon2base64(plain ? icon(item.icon, item.icon_state, SOUTH, 1) : icon(getFlatIcon(item), "", SOUTH, 1))
 		icons[key] = .
 
 /datum/raid_inventory/proc/item_data(obj/item/item)
@@ -283,7 +287,7 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 	var/open = is_open(storage, user)
 	var/list/items = list()
 	var/used = 0
-	var/list/unseen = unseen_items(storage)
+	var/list/unseen = unseen_items(storage, user)
 	if(open)
 		for(var/obj/item/item in storage.parent)
 			if(!(item in unseen))
@@ -310,7 +314,10 @@ GLOBAL_DATUM_INIT(raid_inventory, /datum/raid_inventory, new)
 		var/mutable_appearance/body = new(user.appearance)
 		body.dir = SOUTH
 		body.transform = matrix() //upright, also when dead
-		user.raid_doll = icon2base64(getFlatIcon(body))
+		for(var/image/overlay AS in body.overlays)
+			if(overlay.icon == 'icons/mob/OnFire.dmi')
+				body.overlays -= overlay
+		user.raid_doll = icon2base64(icon(getFlatIcon(body), "", SOUTH, 1)) //the browser shows all frames of an animation side by side
 		user.raid_doll_key = key
 	return user.raid_doll
 

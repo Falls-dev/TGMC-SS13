@@ -68,6 +68,9 @@
 		/obj/item/attachable/bayonetknife = 15,
 		/obj/item/attachable/compensator = 20,
 		/obj/item/explosive/grenade/incendiary/molotov = 20,
+		/obj/item/stack/sheet/metal/large_stack = 50,
+		/obj/item/stack/sandbags/large_stack = 40,
+		/obj/item/storage/backpack/marine/standard = 40,
 	)
 	var/list/tier_two = list(
 		/obj/item/weapon/gun/rifle/ar12 = 150,
@@ -101,6 +104,10 @@
 		/obj/item/explosive/grenade = 45,
 		/obj/item/explosive/grenade/flashbang = 25,
 		/obj/item/explosive/grenade/smokebomb = 20,
+		/obj/item/stack/sheet/plasteel/medium_stack = 90,
+		/obj/item/weapon/gun/sentry/mini/combat_patrol = 220,
+		/obj/item/ammo_magazine/minisentry = 40,
+		/obj/item/storage/backpack/marine/tech = 70,
 	)
 	var/list/tier_three = list(
 		/obj/item/weapon/gun/rifle/sr81 = 300,
@@ -133,6 +140,13 @@
 		/obj/item/attachable/scope = 90,
 		/obj/item/attachable/lasersight = 40,
 		/obj/item/weapon/gun/grenade_launcher/underslung = 100,
+		/obj/item/weapon/gun/sentry/basic/raid = 400,
+		/obj/item/ammo_magazine/sentry = 60,
+		/obj/item/implanter/skill/engineer = 150,
+		/obj/item/implanter/skill/medical = 150,
+		/obj/item/implanter/skill/firearms = 200,
+		/obj/item/reagent_containers/hypospray/autoinjector/neuraline = 90,
+		/obj/item/storage/backpack/commando = 160,
 	)
 	var/list/tier_rep = list(0, 2, 5)
 	var/list/cache_pools

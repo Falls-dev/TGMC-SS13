@@ -16,11 +16,72 @@ GLOBAL_DATUM_INIT(raid_map, /datum/raid_map, new)
 	src.name = name
 	src.z = z
 
+/// How many tiles daylight reaches into dark areas.
+#define DAYLIGHT_REACH 6
+#define DAYLIGHT_ALPHA 190
+
 /// Lights everything under the open sky. Without it these maps are dark.
 /datum/raid_location/proc/daylight()
+	var/list/zones = list()
+	var/color = name == "LV624" ? "#f0f5dc" : "#ffd9b8"
 	for(var/area/zone AS in GLOB.areas)
 		if(zone.ceiling <= CEILING_GLASS && !isspacearea(zone) && length(zone.get_turfs_by_zlevel(z)))
-			zone.set_base_lighting(name == "LV624" ? "#f0f5dc" : "#ffd9b8", 190)
+			zone.set_base_lighting(color, DAYLIGHT_ALPHA)
+			zones[zone] = TRUE
+	soften_daylight(zones, color)
+
+/// Fades daylight out over the dark tiles around the lit zones, area lighting alone ends in a hard edge.
+/// shortcut: done once, doors opened and walls broken later let no more light in. Redo it around them if that is ever wanted.
+/datum/raid_location/proc/soften_daylight(list/zones, color)
+	var/list/levels = list() //turf = brightness from 0 to 1, walls are 0: they are lit but let nothing through
+	var/list/edge = list()
+	for(var/area/zone AS in zones)
+		for(var/turf/lit AS in zone.get_turfs_by_zlevel(z))
+			if(!IS_OPAQUE_TURF(lit))
+				edge += lit
+	var/list/reached = list()
+	for(var/depth in 1 to DAYLIGHT_REACH)
+		var/list/next_edge = list()
+		for(var/turf/source AS in edge)
+			for(var/direction in GLOB.cardinals)
+				var/turf/target = get_step(source, direction)
+				if(!target || !isnull(levels[target]) || zones[target.loc])
+					continue
+				var/area/zone = target.loc
+				if(zone.base_lighting_alpha)
+					continue
+				reached += target
+				if(IS_OPAQUE_TURF(target))
+					levels[target] = 0
+					continue
+				levels[target] = 1 - depth / DAYLIGHT_REACH
+				next_edge += target
+		edge = next_edge
+
+	var/list/channels = rgb2num(color)
+	var/red = channels[1] / 255 * DAYLIGHT_ALPHA / 255
+	var/green = channels[2] / 255 * DAYLIGHT_ALPHA / 255
+	var/blue = channels[3] / 255 * DAYLIGHT_ALPHA / 255
+	for(var/turf/target AS in reached)
+		var/list/corners = list()
+		for(var/corner in list(SOUTHWEST, SOUTHEAST, NORTHWEST, NORTHEAST)) //the order of channels in LIGHTING_ICON
+			var/level = levels[target]
+			for(var/direction in list(corner, corner & (NORTH|SOUTH), corner & (EAST|WEST)))
+				var/turf/neighbor = get_step(target, direction)
+				if(neighbor)
+					level = max(level, zones[neighbor.loc] ? !IS_OPAQUE_TURF(neighbor) : levels[neighbor])
+			corners += list(level * red, level * green, level * blue, 0)
+		corners += list(0, 0, 0, 1)
+		var/mutable_appearance/light = mutable_appearance(LIGHTING_ICON, null, LIGHTING_PRIMARY_LAYER, appearance_flags = RESET_TRANSFORM|RESET_ALPHA|RESET_COLOR)
+		light.blend_mode = BLEND_ADD
+		light.color = corners
+		SET_PLANE_EXPLICIT(light, LIGHTING_PLANE, target)
+		target.daylight_overlay = light
+		target.luminosity = 1
+		target.add_overlay(light)
+
+#undef DAYLIGHT_REACH
+#undef DAYLIGHT_ALPHA
 
 /datum/raid_location/proc/picture()
 	if(!picture)

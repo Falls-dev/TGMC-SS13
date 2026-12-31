@@ -134,6 +134,20 @@
 	icon_state = "light_conical"
 	is_directional = TRUE
 
+///Beam that turns around its own origin, light_pixel_x and light_pixel_y of the owner place that origin
+/atom/movable/lighting_mask/conical/headlights
+	is_directional = FALSE //the parent would turn the offsets as well
+
+/atom/movable/lighting_mask/conical/headlights/get_matrix(radius = 1)
+	. = ..()
+	var/matrix/beam = matrix()
+	beam.Turn(current_angle)
+	return beam * .
+
+/atom/movable/lighting_mask/conical/headlights/rotate(angle = 0)
+	current_angle = angle
+	set_radius(radius)
+
 ///Rotating Light mask
 /atom/movable/lighting_mask/rotating
 	icon_state = "light_rotating-1"

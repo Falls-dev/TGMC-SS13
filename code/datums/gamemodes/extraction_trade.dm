@@ -48,6 +48,9 @@
 		/obj/item/reagent_containers/hypospray/autoinjector/russian_red = "Russian Red autoinjector",
 		/obj/item/attachable/scope/mini = "2x mini rail scope",
 		/obj/item/storage/belt/utility/full = "Stocked tool belt",
+		/obj/item/stack/sheet/metal/large_stack = "Metal (50)",
+		/obj/item/stack/sheet/plasteel/medium_stack = "Plasteel (30)",
+		/obj/item/stack/sandbags/large_stack = "Sandbags (25)",
 	)
 	var/list/contracts = list(/obj/item/binoculars, /obj/item/cell/high, /obj/item/disk/colony_records, /obj/item/weapon/gun/pistol/m1911, /obj/item/weapon/gun/smg/uzi, /obj/item/clothing/suit/armor/bulletproof, /obj/item/reagent_containers/hypospray/autoinjector/combat)
 	var/mob/living/carbon/human/officer
@@ -333,6 +336,9 @@
 			child.forceMove(item)
 	for(var/obj/item/extra AS in defaults)
 		qdel(extra)
+	if(istype(item, /obj/item/implanter)) //a used one comes back empty
+		var/obj/item/implanter/implanter = item
+		implanter.internal_implant = locate(/obj/item/implant) in item
 	if(isgun(item))
 		var/obj/item/weapon/gun/gun = item
 		gun.chamber_items = list()

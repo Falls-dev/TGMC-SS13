@@ -99,5 +99,5 @@ GLOBAL_LIST_EMPTY(default_lighting_underlays_by_z)
 		return
 	var/area/turf_area = affected_turf.loc
 	//We are not lit by static light OR dynamic light.
-	if(!LAZYLEN(affected_turf.hybrid_lights_affecting) && !turf_area.base_lighting_alpha)
+	if(!LAZYLEN(affected_turf.hybrid_lights_affecting) && !turf_area.base_lighting_alpha && !affected_turf.daylight_overlay)
 		affected_turf.luminosity = 0
