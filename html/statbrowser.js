@@ -64,7 +64,7 @@ function createStatusTab(name) {
 		statcontentdiv.focus();
 	};
 	button.id = name;
-	button.textContent = name;
+	button.textContent = name === "Emotes" ? "Эмоции" : name;
 	button.className = "button";
 	//ORDERING ALPHABETICALLY
 	button.style.order = ({"Status": 1, "MC": 2, "Tickets": 3})[name] || name.charCodeAt(0);
@@ -687,10 +687,98 @@ var emoteLabels = {
 	"Stare": "Пристально смотреть",
 	"Snore": "Храпеть",
 	"Sneeze": "Чихнуть",
-	"Pain": "Вскрикнуть от боли"
+	"Pain": "Вскрикнуть от боли",
+	"Spin": "Крутиться",
+	"Clap": "Аплодировать",
+	"Collapse": "Рухнуть на пол",
+	"Cough": "Кашлянуть",
+	"Cry": "Заплакать",
+	"Faint": "Упасть в обморок",
+	"Gasp": "Ахнуть",
+	"Giggle": "Хихикнуть",
+	"Yawn": "Зевнуть",
+	"Surrender": "Сдаться",
+	"Sigh": "Вздохнуть",
+	"Moan": "Застонать",
+	"Laugh": "Рассмеяться",
+	"Warcry": "Боевой клич",
+	"Snap": "Щёлкнуть пальцами",
+	"Handshake": "Пожать руку",
+	"Salute": "Отдать честь",
+	"Golfclap": "Вяло похлопать",
+	"Scream": "Закричать",
+	"Medic": "Позвать медика",
+	"Whistle": "Свистнуть",
+	"Crack": "Хрустнуть пальцами",
+	"Signal1": "1 палец",
+	"Signal2": "2 пальца",
+	"Signal3": "3 пальца",
+	"Signal4": "4 пальца",
+	"Signal5": "5 пальцев",
+	"Signal6": "6 пальцев",
+	"Signal7": "7 пальцев",
+	"Signal8": "8 пальцев",
+	"Signal9": "9 пальцев",
+	"SignalX": "10 пальцев",
+	"Trick": "Показать трюк",
+	"Circle": "Кольцо пальцами",
+	"Growl": "Рычание",
+	"Growl1": "Рычание 1",
+	"Growl2": "Рычание 2",
+	"Growl3": "Рычание 3",
+	"Hiss": "Шипение",
+	"Hiss1": "Шипение 1",
+	"Hiss2": "Шипение 2",
+	"Hiss3": "Шипение 3",
+	"Needhelp": "Зов о помощи",
+	"Needhelp1": "Зов о помощи 1",
+	"Needhelp2": "Зов о помощи 2",
+	"Roar": "Рёв",
+	"Roar1": "Рёв 1",
+	"Roar2": "Рёв 2",
+	"Roar3": "Рёв 3",
+	"Roar4": "Рёв 4",
+	"Roar5": "Рёв 5",
+	"Roar6": "Рёв 6",
+	"tail": "Взмах хвостом",
+	"tail1": "Взмах хвостом 1",
+	"tail2": "Взмах хвостом 2",
+	"tail3": "Взмах хвостом 3",
+	"Mudamuda": "Муда-муда",
+	"Bubu": "Бу-бу",
+	"Dori": "Дори-дори",
+	"Sayesa": "Са йеса",
+	"Sayesa2": "Са йеса 2",
+	"Yanyan": "Ян-ян",
+	"Nya": "Ня",
+	"Isa": "Иса",
+	"Qahu": "Каху",
+	"Dwoop": "Радостный писк",
+	"Yes": "Подтверждение",
+	"No": "Отказ",
+	"Buzz": "Жужжание",
+	"Buzz2": "Двойное жужжание",
+	"Beep": "Резкий писк",
+	"Chime": "Перезвон",
+	"Honk": "Гудок",
+	"Ping": "Звонкий сигнал",
+	"Sad": "Грустный тромбон",
+	"Warn": "Сигнал тревоги",
+	"Laughtrack": "Закадровый смех"
+};
+
+var emoteCategories = {
+	"Action": "Действия",
+	"Audible": "Звуки",
+	"Signal": "Жесты",
+	"Simple": "Простые эмоции",
+	"Synthetic": "Синтетики и роботы",
+	"Xeno": "Ксеноморфы",
+	"Neco": "Неко-Арк"
 };
 
 function draw_verbs(cat) {
+	var isEmotes = cat === "Emotes";
 	statcontentdiv.textContent = "";
 	var table = document.createElement("div");
 	var additions = {}; // additional sub-categories to be rendered
@@ -728,6 +816,7 @@ function draw_verbs(cat) {
 			t.textContent = name.indexOf("Emotes.") === 0 && emoteLabels.hasOwnProperty(command)
 				? emoteLabels[command] : command;
 			t.className = "grid-item-text";
+			if (isEmotes) a.title = t.textContent;
 			a.appendChild(t);
 			(subCat ? additions[subCat] : table).appendChild(a);
 		}
@@ -742,7 +831,7 @@ function draw_verbs(cat) {
 		if (additions.hasOwnProperty(cat)) {
 			// do addition here
 			var header = document.createElement("h3");
-			header.textContent = cat;
+			header.textContent = isEmotes && emoteCategories.hasOwnProperty(cat) ? emoteCategories[cat] : cat;
 			content.appendChild(header);
 			content.appendChild(additions[cat]);
 		}

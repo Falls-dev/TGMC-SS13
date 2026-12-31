@@ -1,4 +1,5 @@
 /datum/emote
+	var/label // Отображаемое на русском языке название
 	var/key = "" //What calls the emote
 	var/key_third_person = "" //This will also call the emote
 	var/message = "" //Message displayed when emote is used
@@ -105,7 +106,7 @@
 /datum/emote/proc/select_message_type(mob/user)
 	. = message
 	if(!(emote_flags & EMOTE_MUZZLE_IGNORE) && user.is_muzzled() && emote_type == EMOTE_AUDIBLE)
-		return "makes a [pick("strong ", "weak ", "")]noise."
+		return "издаёт [pick("громкий ", "тихий ", "")]приглушённый звук."
 	if(isxeno(user) && message_alien)
 		. = message_alien
 	else if(isxenolarva(user) && message_larva)

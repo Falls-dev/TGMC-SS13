@@ -278,9 +278,9 @@
 	usr.emote("look", intentional = TRUE)
 
 /mob/living/carbon/human/verb/emote_handshake()
-	set name = "Look"
+	set name = "Handshake"
 	set category = "Emotes.Simple"
-	usr.emote("look", intentional = TRUE)
+	usr.emote("handshake", intentional = TRUE)
 
 /mob/living/carbon/human/verb/emote_salute()
 	set name = "Salute"
@@ -501,7 +501,7 @@
 /mob/living/carbon/human/species/necoarc/verb/emote_mudamuda()
 	set name = "Mudamuda"
 	set category = "Emotes.Neco"
-	usr.emote("mudamuda", intentional = TRUE)
+	usr.emote("muda", intentional = TRUE)
 
 /mob/living/carbon/human/species/necoarc/verb/emote_bubu()
 	set name = "Bubu"
