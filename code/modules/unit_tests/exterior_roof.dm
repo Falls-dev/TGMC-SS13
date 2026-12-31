@@ -1,6 +1,10 @@
+/obj/effect/landmark/building_exterior/proc/is_test_yard_building()
+	// EORD Mansion also uses the yard areas and an 11x9 exterior.
+	return is_ground_level(z) && istype(get_area(src), /area/exterior_test) && footprint_width == 11 && footprint_height == 9
+
 /datum/unit_test/exterior_mouse_fire/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
+		if(!building.is_test_yard_building())
 			continue
 		var/turf/ground = locate(building.x + 5, building.y - 4, building.z)
 		var/turf/air = get_highest_turf(ground)
@@ -35,7 +39,7 @@
 
 /datum/unit_test/exterior_downward/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
+		if(!building.is_test_yard_building())
 			continue
 		var/turf/ground = locate(building.x + 5, building.y - 4, building.z)
 		var/turf/first = locate(ground.x, building.y - 1, ground.z)
@@ -140,7 +144,7 @@
 /// Exercise the projected south edge on the three-level Exterior Test Yard.
 /datum/unit_test/exterior_roof/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
+		if(!building.is_test_yard_building())
 			continue
 		var/turf/anchor = locate(building.x + 5, building.y, building.z)
 		var/turf/outside = locate(anchor.x, anchor.y - 4, anchor.z)
@@ -356,7 +360,7 @@
 	TEST_ASSERT_EQUAL(length(custom), 2, "Overrode a custom descent binding")
 	TEST_ASSERT_EQUAL(custom["Northeast"][1], "custom", "Overrode a custom Page Up binding")
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
+		if(!building.is_test_yard_building())
 			continue
 		var/turf/corner = locate(building.x + building.footprint_width - 1, building.y, building.z)
 		var/turf/base = get_step(corner, SOUTH)
@@ -432,7 +436,7 @@
 /// Check the Test Yard's upper window and the separate ground doorway.
 /datum/unit_test/exterior_opening/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
-		if(!istype(get_area(building), /area/exterior_test) || building.footprint_width != 11 || building.footprint_height != 9)
+		if(!building.is_test_yard_building())
 			continue
 		var/turf/anchor = locate(building.x + 7, building.y, building.z)
 		var/turf/outside = locate(anchor.x, anchor.y - 4, anchor.z)

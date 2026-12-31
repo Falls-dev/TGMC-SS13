@@ -380,33 +380,37 @@ SUBSYSTEM_DEF(mapping)
 		msg += ". Yell at your server host!"
 		INIT_ANNOUNCE(msg)
 
+/// Discover multi-floor arenas without parsing maps that won't be used this round.
+/datum/controller/subsystem/mapping/proc/multiz_eord_maps()
+	var/list/arenas = list()
+	var/path = "modularmaps/EORG"
+	for(var/filename in flist("_maps/[path]/"))
+		if(copytext(filename, -6) == "_z.dmm")
+			arenas += "[path]/[filename]"
+	for(var/filename in flist("_maps/[path]/multiz/"))
+		if(copytext(filename, -4) == ".dmm")
+			arenas += "[path]/multiz/[filename]"
+	return arenas
+
 /// Give each multi-floor arena the same chance as one eligible Admin Level template.
 /// Load before atom initialization so stairs, exterior landmarks and spawn points
 /// see the complete stack. The Admin Level marker handles the single-floor draw.
 /datum/controller/subsystem/mapping/proc/load_multiz_eord()
-	var/path = "modularmaps/EORG/multiz"
-	var/list/arenas = list()
-	var/arena
 	var/configured_map = CONFIG_GET(string/eord_multiz_map)
-	if(configured_map)
-		var/last_slash = findlasttext(configured_map, "/")
-		if(!last_slash || copytext(configured_map, -4) != ".dmm")
-			INIT_ANNOUNCE("Invalid EORD_MULTIZ_MAP '[configured_map]': expected a .dmm path relative to _maps/.")
+	if(!configured_map)
+		var/list/arenas = multiz_eord_maps()
+		var/draw = rand(1, length(arenas) + length(modular_templates["EORG"]))
+		if(draw > length(arenas))
 			return
-		path = copytext(configured_map, 1, last_slash)
-		arena = copytext(configured_map, last_slash + 1)
-		if(!fexists("_maps/[path]/[arena]"))
-			INIT_ANNOUNCE("Configured EORD multiz arena '_maps/[configured_map]' does not exist.")
-			return
-	else
-		for(var/filename in flist("_maps/[path]/"))
-			if(copytext(filename, -4) == ".dmm")
-				arenas += filename
-		if(!length(arenas) || rand(1, length(arenas) + length(modular_templates["EORG"])) > length(arenas))
-			return
-		arena = pick(arenas)
+		configured_map = arenas[draw]
 
-	var/datum/parsed_map/parsed = new(file("_maps/[path]/[arena]"))
+	var/last_slash = findlasttext(configured_map, "/")
+	if(!last_slash || copytext(configured_map, -4) != ".dmm" || !fexists("_maps/[configured_map]"))
+		INIT_ANNOUNCE("Invalid EORD arena '[configured_map]': expected an existing .dmm relative to _maps/.")
+		return
+	var/path = copytext(configured_map, 1, last_slash)
+	var/arena = copytext(configured_map, last_slash + 1)
+	var/datum/parsed_map/parsed = new(file("_maps/[configured_map]"))
 	var/list/levels = list()
 	for(var/datum/grid_set/grid AS in parsed.gridSets)
 		levels["[grid.zcrd]"] = TRUE

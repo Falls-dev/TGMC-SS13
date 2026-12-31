@@ -25,6 +25,9 @@
 
 /// Respawns must never mix the Admin Level arena with a separate EORD stack.
 /datum/unit_test/eord_spawns/Run()
+	var/list/arenas = SSmapping.multiz_eord_maps()
+	TEST_ASSERT("modularmaps/EORG/cs_mansion_z.dmm" in arenas, "Multi-Z Mansion is missing from EORD rotation")
+	TEST_ASSERT(!("modularmaps/EORG/cs_mansion.dmm" in arenas), "Single-floor Mansion entered the multi-Z pool")
 	TEST_ASSERT(length(GLOB.deathmatch), "EORD has no spawn points")
 	var/turf/first = GLOB.deathmatch[1]
 	for(var/turf/spawn_point AS in GLOB.deathmatch)

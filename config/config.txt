@@ -109,8 +109,9 @@ LOG_MANIFEST
 
 ## Gameplay options
 
-# Force a specific multiz EORG map at startup. Path is relative to _maps/.
-EORD_MULTIZ_MAP modularmaps/EORG/cs_mansion_z.dmm
+# EORD rotates single-floor arenas, EORG/*_z.dmm and EORG/multiz/*.dmm.
+# Uncomment only to force a multi-floor arena for testing (relative to _maps/).
+# EORD_MULTIZ_MAP modularmaps/EORG/cs_mansion_z.dmm
 
 ALLOW_AI
 ALLOW_AI_MULTICAM
