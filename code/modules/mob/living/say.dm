@@ -207,7 +207,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	return message
 
 
-/mob/living/send_speech(message_raw, message_range = 6, obj/source = src, bubble_type = bubble_icon, list/spans, datum/language/message_language=null, message_mode)
+/mob/living/send_speech(message_raw, message_range = 6, obj/source = src, bubble_type = null, list/spans, datum/language/message_language=null, message_mode)
 	var/static/list/eavesdropping_modes = list(MODE_WHISPER = TRUE, MODE_WHISPER_CRIT = TRUE)
 	var/eavesdrop_range = 0
 	if(eavesdropping_modes[message_mode])
@@ -253,19 +253,37 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			if(listening_mob.client?.prefs?.hear_human_speech)
 				listening_mob.playsound_local(src_turf, human_voice_sound, human_voice_volume, TRUE, sound_to_use = human_voice_sound)
 
-	//speech bubble
-	var/list/speech_bubble_recipients = list()
-	for(var/mob/M in listening)
-		if(M.client)
-			speech_bubble_recipients.Add(M.client)
-	var/image/say_popup = image('icons/mob/effects/talk.dmi', src, "[bubble_type][say_test(message_raw)]", FLY_LAYER)
-	SET_PLANE_EXPLICIT(say_popup, ABOVE_GAME_PLANE, src)
-	say_popup.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
-	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), say_popup, speech_bubble_recipients, 30)
-	LAZYADD(update_on_z, say_popup)
-	addtimer(CALLBACK(src, PROC_REF(clear_saypopup), say_popup), 3.5 SECONDS)
+	show_speech_bubble(listening, "[bubble_type || get_bubble_icon()][say_test(message_raw)]")
 
-/mob/living/proc/clear_saypopup(image/say_popup)
+/mob/living/proc/get_bubble_icon()
+	return bubble_icon
+
+/mob/living/carbon/human/get_bubble_icon()
+	if(isrobot(src))
+		return "machine"
+	if(issynth(src))
+		return "robot"
+	if(istype(job, /datum/job/terragov/command/military_police) || isspatialagentjob(job))
+		return "lawyer"
+	return ..()
+
+/// Send the animation only to the audience of this speech or emote.
+/atom/movable/proc/show_speech_bubble(list/listeners, bubble_state)
+	var/list/recipients = list()
+	for(var/mob/listener in listeners)
+		if(listener.client)
+			recipients += listener.client
+	if(!length(recipients))
+		return
+
+	var/image/bubble = image('icons/mob/effects/talk.dmi', src, bubble_state, TYPING_LAYER)
+	SET_PLANE_EXPLICIT(bubble, ABOVE_GAME_PLANE, src)
+	bubble.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
+	flick_overlay(bubble, recipients, 3 SECONDS)
+	LAZYADD(update_on_z, bubble)
+	addtimer(CALLBACK(src, PROC_REF(clear_saypopup), bubble), 3.5 SECONDS)
+
+/atom/movable/proc/clear_saypopup(image/say_popup)
 	LAZYREMOVE(update_on_z, say_popup)
 
 /mob/living/GetVoice()

@@ -9,6 +9,8 @@
 	var/message_monkey = "" //Message displayed if the user is a monkey
 	var/message_simple = "" //Message to display if the user is a simple_animal
 	var/message_param = "" //Message to display if a param was given
+	/// Animated speech bubble shown to listeners of audible emotes.
+	var/bubble_state
 	var/emote_type = EMOTE_VISIBLE //Whether the emote is visible or audible
 	var/list/mob_type_allowed_typecache = /mob //Types that are allowed to use that emote
 	var/list/mob_type_blacklist_typecache //Types that are NOT allowed to use that emote
@@ -76,7 +78,9 @@
 			M.show_message("[FOLLOW_LINK(M, user)] [dchatmsg]")
 
 	if(emote_type == EMOTE_AUDIBLE)
-		user.audible_message(msg, audible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
+		var/list/listeners = user.audible_message(msg, audible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
+		if(bubble_state)
+			user.show_speech_bubble(listeners, bubble_state)
 	else
 		user.visible_message(msg, visible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
 

@@ -396,6 +396,7 @@
 
 /datum/emote/living/carbon/human/warcry
 	key = "warcry"
+	bubble_state = "warcry"
 	label = "Боевой клич"
 	key_third_person = "warcries"
 	message = "издаёт воодушевляющий боевой клич!"
@@ -408,13 +409,6 @@
 		return user.species.warcries[user.gender]
 	if(user.species.warcries[NEUTER])
 		return user.species.warcries[NEUTER]
-
-/datum/emote/living/carbon/human/warcry/run_emote(mob/user, params, type_override, intentional = FALSE, prefix)
-	. = ..()
-	if(!.)
-		return
-	var/image/warcry = image('icons/mob/talk.dmi', user, icon_state = "warcry")
-	user.add_emote_overlay(warcry)
 
 /datum/emote/living/carbon/human/snap
 	key = "snap"
@@ -475,6 +469,7 @@
 
 /datum/emote/living/carbon/human/scream
 	key = "scream"
+	bubble_state = "scream"
 	label = "Закричать"
 	key_third_person = "screams"
 	message = "кричит!"
@@ -488,15 +483,9 @@
 	if(user.species.screams[NEUTER])
 		return user.species.screams[NEUTER]
 
-/datum/emote/living/carbon/human/scream/run_emote(mob/user, params, type_override, intentional = FALSE, prefix)
-	. = ..()
-	if(!.)
-		return
-	var/image/scream = image('icons/mob/talk.dmi', user, icon_state = "scream")
-	user.add_emote_overlay(scream)
-
 /datum/emote/living/carbon/human/medic
 	key = "medic"
+	bubble_state = "medic"
 	label = "Позвать медика"
 	message = "зовёт медика!"
 	emote_type = EMOTE_AUDIBLE
@@ -524,12 +513,11 @@
 	. = ..()
 	if(!.)
 		return
-	var/image/medic = image('icons/mob/talk.dmi', user, icon_state = "medic")
-	user.add_emote_overlay(medic)
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MOB_CALL_MEDIC, user)
 
 /datum/emote/living/carbon/human/pain
 	key = "pain"
+	bubble_state = "pain"
 	label = "Вскрикнуть от боли"
 	message = "вскрикивает от боли!"
 	emote_type = EMOTE_AUDIBLE
@@ -542,15 +530,9 @@
 	if(user.species.paincries[NEUTER])
 		return user.species.paincries[NEUTER]
 
-/datum/emote/living/carbon/human/pain/run_emote(mob/user, params, type_override, intentional = FALSE, prefix)
-	. = ..()
-	if(!.)
-		return
-	var/image/pain = image('icons/mob/talk.dmi', user, icon_state = "pain")
-	user.add_emote_overlay(pain)
-
 /datum/emote/living/carbon/human/gored
 	key = "gored"
+	bubble_state = "pain"
 	label = "Захлебнуться от боли"
 	message = "захлёбывается от боли!"
 	emote_type = EMOTE_AUDIBLE
@@ -564,15 +546,9 @@
 	if(user.species.goredcries[NEUTER])
 		return user.species.goredcries[NEUTER]
 
-/datum/emote/living/carbon/human/gored/run_emote(mob/user, params, type_override, intentional = FALSE, prefix)
-	. = ..()
-	if(!.)
-		return
-	var/image/pain = image('icons/mob/talk.dmi', user, icon_state = "pain")
-	user.add_emote_overlay(pain)
-
 /datum/emote/living/carbon/human/burstscream
 	key = "burstscream"
+	bubble_state = "pain"
 	label = "Крик агонии"
 	message = "кричит в агонии!"
 	emote_type = EMOTE_AUDIBLE
@@ -586,13 +562,6 @@
 		return user.species.burstscreams[user.gender]
 	if(user.species.burstscreams[NEUTER])
 		return user.species.burstscreams[NEUTER]
-
-/datum/emote/living/carbon/human/burstscream/run_emote(mob/user, params, type_override, intentional = FALSE, prefix)
-	. = ..()
-	if(!.)
-		return
-	var/image/pain = image('icons/mob/talk.dmi', user, icon_state = "pain")
-	user.add_emote_overlay(pain)
 
 /datum/emote/living/carbon/human/sneeze/get_sound(mob/living/user)
 	if(isrobot(user))

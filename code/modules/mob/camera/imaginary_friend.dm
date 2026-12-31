@@ -184,13 +184,7 @@
 		if(client?.prefs.chat_on_map)
 			create_chat_message(src, get_default_language(), message)
 
-	//speech bubble
-	var/mutable_appearance/bubble = mutable_appearance('icons/mob/talk.dmi', "default[say_test(message)]", FLY_LAYER)
-	SET_PLANE_EXPLICIT(bubble, ABOVE_GAME_PLANE, src)
-	bubble.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
-	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), bubble, owner.client ? list(client, owner.client) : list(client), 3 SECONDS)
-	LAZYADD(update_on_z, bubble)
-	addtimer(CALLBACK(src, PROC_REF(clear_saypopup), bubble), 3.5 SECONDS)
+	show_speech_bubble(list(src, owner), "default[say_test(message)]")
 
 	for(var/i in GLOB.dead_mob_list)
 		var/mob/M = i
@@ -199,9 +193,6 @@
 		var/link = FOLLOW_LINK(M, owner)
 		to_chat(M, "[link] [dead_rendered]")
 
-
-/mob/camera/imaginary_friend/proc/clear_saypopup(image/say_popup)
-	LAZYREMOVE(update_on_z, say_popup)
 
 /mob/camera/imaginary_friend/Move(atom/newloc, direction, glide_size_override)
 	if(world.time < move_delay)
