@@ -249,7 +249,6 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	show_speech_bubble(listening, "[bubble_type || get_bubble_icon()][say_test(message_raw)]")
 
-/// Robots and synthetics share a voice set. Keep file references static for the resource bundle.
 /mob/living/carbon/human/proc/get_speech_blip(ending)
 	var/female_voice = gender == FEMALE
 	if(isrobot(src) || issynth(src))
