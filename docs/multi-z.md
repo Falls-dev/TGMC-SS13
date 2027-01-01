@@ -108,10 +108,10 @@ Paint `/area/building_exterior` on the lowest storey only, or opt a custom area 
     outside = FALSE
     ceiling = CEILING_METAL
     exterior_levels = -1
-    roof_support_range = 3
+    roof_support_range = 4
 ```
 
-Recompile after adding a DM type. A subtype of your existing colony area can retain its lighting and power settings. For a building without structural collapse, omit `roof_support_range`.
+Recompile after adding a DM type. A subtype of your existing colony area can retain its lighting and power settings. Areas inherit `roof_support_range = 4`. To disable collapse, set it to `0` in every participating area.
 
 | Setting | Meaning |
 |---|---|
@@ -172,7 +172,7 @@ For a continuous south-facing facade, stack walls of the same material at matchi
 
 Solid floors and directional Z blockers stop these paths. Transparent glass alone does not open a route. A blast that destroys a roof can expose a new route.
 
-**Building collapse is opt-in.** Use `/area/building_exterior/structural` or set `roof_support_range = 3` on the ground-floor area or manual landmark. This applies to every upper storey. A wall supports the tile directly above it. Support extends up to three steps north, east, south or west through connected floors, walls and roofing. Place load-bearing walls on each storey. Open space interrupts a span.
+**Area-generated buildings default to a four-tile support range.** Enabling `exterior_levels` also enables collapse unless you override the range. Manual landmarks keep their own setting (default `0`). A wall supports the tile directly above it. Support extends up to four steps north, east, south or west through connected floors, walls and roofing. Place load-bearing walls on each storey. Open space interrupts a span.
 
 After damage, support is recalculated from the bottom up. If the last supporting wall is destroyed, the upper deck and its walls can fall away, taking the roof with them. A surviving wall within range can save a section. Players and loose items fall through the new openings. The ground level stays intact. Hull floors and indestructible tiles remain fixed and support their neighbours.
 
@@ -238,7 +238,7 @@ Use **Exterior Test Yard** as the ground map. The [runtime fixture](../_maps/map
 | Roof floats or shifts twice | Align X/Y, include the roof in the height, remove manual visual offsets and check for duplicate landmarks. |
 | Stair drops the player | Check `dir`, the opening above the last piece and the **next** upper tile. |
 | Rope or crawler fails | Check facing, free hands/active rope, wall support, pulling, blocked air and occupied landing. |
-| Roof stays up | Check the opt-in range, roof type, hull protection, remaining support paths and initial support. |
+| Roof stays up | Check the support range, hull protection, remaining support paths and initial support. |
 | Mansion always loads | Check the active server's `EORD_MULTIZ_MAP` override. |
 | Performance drops | Compare the same camera route with cutaways on/off. Check oversized footprints, overlapping projections, many visible effects and repeated tile changes. |
 
@@ -354,10 +354,10 @@ endmap
     outside = FALSE
     ceiling = CEILING_METAL
     exterior_levels = -1
-    roof_support_range = 3
+    roof_support_range = 4
 ```
 
-После добавления нового типа DM перекомпилируйте проект. Если создать подтип существующей зоны колонии, можно унаследовать её настройки освещения и питания. Для здания без обрушения крыши уберите `roof_support_range`.
+После добавления нового типа DM перекомпилируйте проект. Если создать подтип существующей зоны колонии, можно унаследовать её настройки освещения и питания. Зоны наследуют `roof_support_range = 4`. Чтобы отключить обрушение, задайте `0` во всех зонах здания.
 
 | Параметр | Значение |
 |---|---|
@@ -418,7 +418,7 @@ roof_support_range = 0
 
 Сплошные перекрытия и объекты, блокирующие проход по вертикали в соответствующем направлении, останавливают распространение. Прозрачное стекло не открывает проход. Пробитая взрывом крыша может открыть новый путь.
 
-**Обрушение здания включается отдельно.** Используйте `/area/building_exterior/structural` или задайте `roof_support_range = 3` у зоны первого этажа или ручного маркера. Настройка действует на все верхние этажи. Стена поддерживает клетку прямо над ней и ещё до трёх клеток по соседним полам, стенам и кровле без диагоналей. Размещайте несущие стены на каждом этаже. Проёмы прерывают путь до опоры.
+**Для зданий, определяемых по зонам, дальность поддержки по умолчанию — четыре клетки.** При включении `exterior_levels` автоматически включается и обрушение, если дальность не переопределена. У ручных маркеров собственная настройка (по умолчанию `0`). Стена поддерживает клетку прямо над ней и ещё до четырёх клеток по соседним полам, стенам и кровле без диагоналей. Размещайте несущие стены на каждом этаже. Проёмы прерывают путь до опоры.
 
 После разрушения опоры пересчитываются снизу вверх. Если уничтожить последнюю несущую стену, может обрушиться перекрытие вместе со стенами верхнего этажа, а за ними и крыша. Уцелевшая стена в пределах заданного расстояния может удержать часть здания. Игроки и незакреплённые предметы падают в образовавшиеся проёмы. Первый этаж сохраняется. Полы с `hull_floor` и неразрушимые клетки остаются на месте и поддерживают соседние клетки.
 

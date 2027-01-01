@@ -14,7 +14,7 @@
 	TEST_ASSERT(surgery in hospital.ground_tiles, "Surgery did not join medical")
 	TEST_ASSERT(istype(medical.loc, /area/exterior_test/medical) && istype(surgery.loc, /area/exterior_test/surgery), "Room areas were overwritten")
 	TEST_ASSERT_EQUAL(length(hospital.floors), 2, "Height did not include auto-detected surgery roof")
-	TEST_ASSERT_EQUAL(hospital.roof_support_range, 3, "Lost medical support range")
+	TEST_ASSERT_EQUAL(hospital.roof_support_range, 4, "Merged rooms lost the default support range")
 	TEST_ASSERT(hospital.view_anchor(get_step(medical, NORTHEAST)), "Disabled courtyard joined hospital")
 	TEST_ASSERT(locate(/obj/effect/landmark/building_exterior) in garage, "Named garage merged into hospital")
 	TEST_ASSERT(locate(/obj/effect/landmark/building_exterior) in detached, "Detached room lost its exterior")

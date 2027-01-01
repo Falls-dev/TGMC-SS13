@@ -26,9 +26,10 @@ during construction.
 
 ## Building collapse
 
-Use `/area/building_exterior/structural` for a three-tile support range, or
-set `roof_support_range` on the generating area or manual landmark. Zero
-disables structural damage. Walls support the storey directly above them.
+Area-generated buildings default to a four-tile support range. Set
+`roof_support_range = 0` on every participating area to disable collapse.
+Manual landmarks keep their own setting (default zero).
+Walls support the storey directly above them.
 Support travels horizontally through connected walls, floors and roofing
 by cardinal steps. Removing a ground-floor wall can drop the upper wall,
 deck and roof together. A nearby surviving wall can keep the span up.

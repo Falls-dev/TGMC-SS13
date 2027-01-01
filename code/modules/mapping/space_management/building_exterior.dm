@@ -4,7 +4,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /area/var/exterior_levels = 0
 /// Optional boundary between touching buildings. Unnamed rooms join by default.
 /area/var/exterior_group
-/area/var/roof_support_range = 0
+/// Only used by areas with exterior detection enabled. Zero disables collapse.
+/area/var/roof_support_range = 4
 
 /area/building_exterior
 	name = "Building interior"
@@ -13,8 +14,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	ceiling = CEILING_METAL
 	exterior_levels = -1
 
+/// Keep the existing map path; all areas now inherit the same support range.
 /area/building_exterior/structural
-	roof_support_range = 3
 
 /// Join enabled ground-floor rooms for projection only. Never change turf.loc.
 /area/proc/detect_exteriors(list/seen)
@@ -992,7 +993,6 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /area/exterior_test/medical
 	name = "Test medical"
 	exterior_levels = 1
-	roof_support_range = 3
 
 /area/exterior_test/surgery
 	name = "Test surgery"
