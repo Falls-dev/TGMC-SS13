@@ -2,6 +2,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 
 /// Paint only the lowest storey, including walls. -1 finds the highest solid floor.
 /area/var/exterior_levels = 0
+/// Optional boundary between touching buildings. Unnamed rooms join by default.
+/area/var/exterior_group
 /area/var/roof_support_range = 0
 
 /area/building_exterior
@@ -14,9 +16,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /area/building_exterior/structural
 	roof_support_range = 3
 
-/// Each cardinally connected region gets its own projection. Never replace a mapped landmark.
-/area/proc/detect_exteriors()
-	var/list/seen = list()
+/// Join enabled ground-floor rooms for projection only. Never change turf.loc.
+/area/proc/detect_exteriors(list/seen)
 	for(var/turf/start AS in get_turfs_from_all_zlevels())
 		if(seen[start] || !GET_TURF_ABOVE(start))
 			continue
@@ -27,7 +28,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		var/right = left
 		var/top = bottom
 		var/has_landmark = FALSE
-		var/height = max(0, exterior_levels)
+		var/height = 0
+		var/span = 0
 		var/index = 1
 		while(index <= length(region))
 			var/turf/tile = region[index++]
@@ -35,18 +37,30 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			right = max(right, tile.x)
 			bottom = min(bottom, tile.y)
 			top = max(top, tile.y)
-			if(locate(/obj/effect/landmark/building_exterior) in tile)
-				has_landmark = TRUE
-			if(exterior_levels < 0)
+			for(var/obj/effect/landmark/building_exterior/marker in tile)
+				// An irregular footprint's bounding corner can be in a different building.
+				if(!marker.footprint_mask || marker.footprint_mask[tile])
+					has_landmark = TRUE
+			var/area/room = tile.loc
+			// A single projection has one roof height and support span. Resolve
+			// both independently of which room the loader encountered first.
+			span = max(span, room.roof_support_range)
+			if(room.exterior_levels > 0)
+				height = max(height, room.exterior_levels)
+			else
 				var/turf/column = GET_TURF_ABOVE(tile)
 				while(column && !isgroundlessturf(column))
 					height = max(height, column.z - start.z)
 					column = GET_TURF_ABOVE(column)
 			for(var/direction in GLOB.cardinals)
 				var/turf/neighbor = get_step(tile, direction)
-				if(neighbor?.loc == src && !seen[neighbor])
-					seen[neighbor] = TRUE
-					region += neighbor
+				if(!neighbor || seen[neighbor])
+					continue
+				var/area/adjacent_room = neighbor.loc
+				if(!adjacent_room.exterior_levels || adjacent_room.exterior_group != exterior_group)
+					continue
+				seen[neighbor] = TRUE
+				region += neighbor
 		if(!height || has_landmark)
 			continue
 		var/turf/corner = locate(left, bottom, start.z)
@@ -54,7 +68,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			if(existing.footprint_mask?[start])
 				has_landmark = TRUE
 		if(!has_landmark)
-			new /obj/effect/landmark/building_exterior(corner, region, right - left + 1, top - bottom + 1, height, roof_support_range)
+			new /obj/effect/landmark/building_exterior(corner, region, right - left + 1, top - bottom + 1, height, span)
 
 /client/var/show_building_interiors = FALSE
 

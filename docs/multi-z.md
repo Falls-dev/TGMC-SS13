@@ -120,7 +120,19 @@ Recompile after adding a DM type. A subtype of your existing colony area can ret
 | `exterior_levels = 2` | Explicitly include two levels above ground, counting the roof. Useful below an unrelated higher structure. |
 | `roof_support_range = 0` | Disable the support simulation. Positive values set the horizontal support distance. |
 
-Detection groups tiles of **the same area** connected north, south, east or west. Separate patches get separate exteriors. Diagonals do not join. L-shaped regions and courtyard holes follow the painted mask. Keep courtyards outside the area. A mapped exterior landmark in a patch takes precedence. Give sections with different heights separate areas. A ground floor split into many room areas is usually easier to cover with one manual landmark.
+**One building can contain several existing areas.** Set `exterior_levels = -1` on each participating ground-floor area, including corridors and perimeter walls. For example, add these settings to the corresponding room definitions:
+
+```dm
+/area/my_colony/medical
+    exterior_levels = -1
+
+/area/my_colony/surgery
+    exterior_levels = -1
+```
+
+Rooms sharing a north, south, east or west edge now form one exterior. The rooms retain their names, power, lighting and minimap settings. Diagonal contact does not join rooms. Leave courtyards and gaps disabled (`exterior_levels = 0`). A manual exterior landmark in the connected region takes precedence over automatic detection.
+
+The whole building uses the greatest detected or explicit height and the largest `roof_support_range` among its rooms. To separate touching buildings or wings with different roof heights, set `exterior_group = "hospital"` on all rooms of one building and `exterior_group = "garage"` on the other. Unnamed areas join other unnamed areas. Matching names never bridge a gap. Detection runs during map loading.
 
 #### Manual rectangle
 
@@ -348,7 +360,19 @@ endmap
 | `exterior_levels = 2` | Явно включить два уровня над первым этажом, считая крышу. Полезно, если выше есть другая конструкция. |
 | `roof_support_range = 0` | Выключить расчёт опор. Положительное число задаёт дальность поддержки крыши по горизонтали. |
 
-Система объединяет клетки **одной и той же зоны**, соседние по вертикали или горизонтали на плане этажа. Раздельные участки получают отдельные фасады. Соприкосновения по диагонали недостаточно. Г-образные здания и отверстия под дворы повторяют разметку. Не закрашивайте двор зоной здания. Если в участке уже есть ручной маркер фасада, он имеет приоритет. Для частей разной высоты используйте разные зоны. Если первый этаж разбит на множество зон комнат, удобнее охватить его одним ручным маркером.
+**В одном здании может быть несколько существующих зон.** Задайте `exterior_levels = -1` у каждой нужной зоны первого этажа, включая коридоры и наружные стены. Например, добавьте эти настройки в определения соответствующих комнат:
+
+```dm
+/area/my_colony/medical
+    exterior_levels = -1
+
+/area/my_colony/surgery
+    exterior_levels = -1
+```
+
+Комнаты с общей границей на севере, юге, востоке или западе получают один фасад. Названия, питание, освещение и настройки миникарты каждой комнаты сохраняются. Соприкосновения по диагонали недостаточно. Для дворов и промежутков оставьте `exterior_levels = 0`. Ручной маркер фасада в связанном участке имеет приоритет над автоматическим определением.
+
+Для всего здания используются наибольшая из найденных или заданных высот и максимальный `roof_support_range` среди его зон. Чтобы разделить соседние здания или крылья с крышами разной высоты, задайте `exterior_group = "hospital"` во всех комнатах одного здания и `exterior_group = "garage"` в другом. Зоны без имени группы объединяются с другими зонами без группы. Одинаковое имя не соединяет участки через промежуток. Система определяет границы при загрузке карты.
 
 #### Прямоугольник с ручным маркером
 

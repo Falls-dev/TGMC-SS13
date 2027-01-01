@@ -5,17 +5,20 @@ small runtime test with an L-shaped building, a structural roof and open sky.
 
 ## Mapping without a landmark
 
-Paint `/area/building_exterior` on the **lowest storey**, including the
-perimeter walls. Use normal areas above it. Each cardinally connected patch
-of the same area produces one exterior. Leave courtyards outside the patch.
-An existing exterior landmark in the patch takes precedence.
+Enable rendering on the **lowest storey**, including the perimeter walls.
+Keep existing room areas or use `/area/building_exterior`. Enabled areas
+sharing an edge form one exterior by default. Leave courtyards disabled.
+An existing exterior landmark in the connected patch takes precedence.
 
 To keep a custom area's lighting, power, weather and minimap properties, set
 `exterior_levels = -1` on its DM definition. This finds the tallest continuous
 stack of solid turfs above the patch. Set a positive number instead to specify
 the number of levels above ground, including the roof. Zero disables detection.
-Use separate areas for buildings of different heights. Detection runs on map
-load; it does not repartition a building during construction.
+The greatest height and support range apply to the entire connected patch.
+Give touching buildings different `exterior_group` values to keep them
+separate. Use the same group in every room of a building, or leave all
+unnamed. Detection runs on map load; it does not repartition a building
+during construction.
 
 ## Roof damage
 
