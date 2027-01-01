@@ -104,6 +104,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/list/surfaces = list()
 	var/list/surface_positions = list()
 	var/list/surface_sources = list()
+	/// An empty projection is a valid cached result after demolition.
+	var/surfaces_built = FALSE
 	/// Keep a backdrop only where a real surface was removed, not over mapped courtyards.
 	var/list/breaches = list()
 	/// Only dim upper tiles need an override on the projected image.
@@ -234,6 +236,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	active_views.Cut()
 	images_by_anchor.Cut()
 	ground_faces.Cut()
+	surfaces_built = FALSE
 	surfaces.Cut()
 	surface_positions.Cut()
 	surface_sources.Cut()
@@ -392,7 +395,13 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	cache[key] = result
 	return result
 
+/// Only mask a hole framed by real surfaces on this floor. A demolished
+/// section must reveal the level below, even when other wings still stand.
+/obj/effect/landmark/building_exterior/proc/framed_breach(turf/tile, list/intact)
+	return (intact[get_step(tile, EAST)] && intact[get_step(tile, WEST)]) || (intact[get_step(tile, NORTH)] && intact[get_step(tile, SOUTH)])
+
 /obj/effect/landmark/building_exterior/proc/build_surfaces()
+	surfaces_built = TRUE
 	for(var/turf/tile AS in ground_tiles)
 		var/face = wall_face(tile, 0)
 		if(!face)
@@ -407,11 +416,17 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		replacement.override = TRUE
 		ground_faces += replacement
 	for(var/level in 1 to length(floors))
+		var/list/intact
+		if(length(breaches))
+			intact = list()
+			for(var/turf/tile AS in floors[level])
+				if(iswallturf(tile) || istype(tile, /turf/open/floor/roof) || (level == length(floors) && !isgroundlessturf(tile)))
+					intact[tile] = TRUE
 		for(var/turf/tile AS in floors[level])
 			// The landmark defines the roof level. Replacing a roof tile with
 			// plating or building a wall on it must keep that level visible.
 			var/top_surface = level == length(floors) && !isgroundlessturf(tile)
-			var/breach = breaches[tile] && isopenspaceturf(tile) && (level == length(floors) || is_south_edge(tile))
+			var/breach = breaches[tile] && isopenspaceturf(tile) && (level == length(floors) || is_south_edge(tile)) && framed_breach(tile, intact)
 			if(!breach && !top_surface && !iswallturf(tile) && !istype(tile, /turf/open/floor/roof))
 				continue
 			if(top_surface && isopenturf(tile))
@@ -568,7 +583,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/key = "[anchor.x],[anchor.y],[faded]"
 	if(images_by_anchor[key])
 		return images_by_anchor[key]
-	if(!length(surfaces))
+	if(!surfaces_built)
 		build_surfaces()
 	var/image/exterior = image(loc = anchor, layer = FLY_LAYER)
 	// Ground light masks (especially flares) must not multiply the upper floors.
@@ -610,6 +625,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	if(dirty)
 		clear_views()
 		dirty = FALSE
+	if(surfaces_built && !length(surfaces))
+		return
 	var/updated_roof = FALSE
 	var/list/viewers = exterior_viewers_on_level(z)
 	for(var/client/viewer in active_views)
@@ -631,6 +648,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			// Fade the overhang when standing immediately behind the north wall.
 			var/faded = eye.y > anchor.y && eye.y <= anchor.y + length(floors)
 			desired = exterior_image(anchor, faded)
+			if(!length(surfaces))
+				return
 			if(!updated_roof)
 				sample_lighting()
 				update_rooftop()

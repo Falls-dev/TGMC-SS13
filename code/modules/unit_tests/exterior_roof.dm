@@ -106,6 +106,10 @@
 	sleep(4)
 	TEST_ASSERT(istype(GET_TURF_ABOVE(inside), /turf/open/openspace), "Unsupported roof did not fall")
 	TEST_ASSERT_EQUAL(tool.loc, inside, "Item stayed above collapsed roof")
+	building.clear_views()
+	building.build_surfaces()
+	TEST_ASSERT_EQUAL(length(building.surfaces), 0, "Collapsed roof left a dark exterior projection")
+	TEST_ASSERT_EQUAL(length(building.roof_tiles), 0, "Collapsed roof still projects occupants")
 
 /obj/effect/landmark/building_exterior/proc/is_test_yard_building()
 	// EORD Mansion also uses the yard areas and an 11x9 exterior.

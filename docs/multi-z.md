@@ -176,7 +176,7 @@ Solid floors and directional Z blockers stop these paths. Transparent glass alon
 
 After a wall or roof changes, the system recomputes support. Previously supported tiles that lose it become open space and movable contents undergo normal falling checks. Initially unsupported tiles stay in place; map the intended supports before testing.
 
-**Direct blast damage** also works without support simulation. Within an exterior footprint, heavy blasts (`EXPLODE_HEAVY`, 200) can breach upper roofing and ordinary `/turf/open/floor/plating`, including plating left by a wall destroyed in that blast. Hull floors are protected. From the street, a dark recess marks the opening. The actual hole remains open on the upper floor.
+**Direct blast damage** also works without support simulation. Within an exterior footprint, heavy blasts (`EXPLODE_HEAVY`, 200) can breach upper roofing and ordinary `/turf/open/floor/plating`, including plating left by a wall destroyed in that blast. Hull floors are protected. From the street, a dark recess marks a hole flanked by intact surfaces on opposite sides. Demolished sections lose their shading. The actual hole remains open on the upper floor.
 
 ### Administration
 
@@ -418,7 +418,7 @@ roof_support_range = 0
 
 После изменения стены или крыши система пересчитывает опоры. Клетки, которые раньше имели опору и потеряли её, превращаются в открытый воздух. Для находящихся на них объектов выполняется обычная проверка падения. Изначально неподдерживаемые клетки остаются на месте, поэтому заранее разметьте опоры.
 
-**Прямой урон от взрыва** действует и без расчёта опор. В пределах контура здания сильный взрыв (`EXPLODE_HEAVY`, 200) может пробить кровлю и обычный настил `/turf/open/floor/plating` на верхних этажах, включая настил под разрушенной тем же взрывом стеной. Полы с `hull_floor` защищены. С улицы пролом выглядит как тёмное углубление. На самом этаже проём остаётся открытым.
+**Прямой урон от взрыва** действует и без расчёта опор. В пределах контура здания сильный взрыв (`EXPLODE_HEAVY`, 200) может пробить кровлю и обычный настил `/turf/open/floor/plating` на верхних этажах, включая настил под разрушенной тем же взрывом стеной. Полы с `hull_floor` защищены. С улицы пролом выглядит как тёмное углубление, пока с двух противоположных сторон есть целые секции. После их разрушения затемнение исчезает. На самом этаже проём остаётся открытым.
 
 ### Администрирование
 
