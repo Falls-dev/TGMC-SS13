@@ -102,6 +102,11 @@ SUBSYSTEM_DEF(mapping)
 			continue
 		configs[i] = default_config
 
+	// Operation maps are loaded directly, without changing the normal ship rotation.
+	if(GLOB.master_mode == /datum/game_mode/extraction::config_tag)
+		configs[SHIP_MAP] = load_map_config("_maps/petrel.json")
+		configs[GROUND_MAP] = load_map_config("_maps/bigred_v2.json")
+
 	if(configs[GROUND_MAP])
 		for(var/datum/game_mode/M AS in config.votable_modes)
 			if(M.config_tag in configs[GROUND_MAP].gamemodes)

@@ -1,5 +1,5 @@
 ///Spawns a number of human mobs at a given location, based of a list of jobs
-/proc/spawn_npc_squad(turf/location, list/role_list)
+/proc/spawn_npc_squad(turf/location, list/role_list, behavior_type = /datum/ai_behavior/human)
 	if(!isturf(location))
 		location = get_turf(location)
 	if(!location)
@@ -24,7 +24,7 @@
 
 	for(var/mob/living/carbon/human/dude AS in mob_list)
 		dude.forceMove(location)
-		dude.AddComponent(/datum/component/ai_controller, /datum/ai_behavior/human)
+		dude.AddComponent(/datum/component/ai_controller, behavior_type)
 		if(istype(dude.wear_ear, /obj/item/radio/headset/mainship)) //due to the lagginess of spawning in mobs, this won't proc at the right time normally
 			var/obj/item/radio/headset/mainship/worn_headset = dude.wear_ear
 			worn_headset.update_minimap_icon()

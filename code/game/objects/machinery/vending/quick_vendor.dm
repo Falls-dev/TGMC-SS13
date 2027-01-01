@@ -143,6 +143,8 @@ GLOBAL_LIST_INIT(quick_loadouts, init_quick_loadouts())
 	. += emissive_appearance(icon, "[icon_state]_emissive", src)
 
 /obj/machinery/quick_vendor/can_interact(mob/user)
+	if(istype(SSticker.mode, /datum/game_mode/extraction))
+		return FALSE
 	. = ..()
 	if(!.)
 		return FALSE

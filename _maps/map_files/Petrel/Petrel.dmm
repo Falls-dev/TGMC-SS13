@@ -1,0 +1,27 @@
+"a" = (/turf/open/space,/area/space)
+"b" = (/turf/closed/wall/mainship/outer/reinforced,/area/mainship/petrel)
+"c" = (/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"d" = (/turf/open/floor/mainship/red,/area/mainship/petrel)
+"e" = (/obj/effect/landmark/start/job/kestrel,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"f" = (/obj/effect/landmark/start/job/jackal,/turf/open/floor/mainship/red,/area/mainship/petrel)
+"g" = (/obj/structure/raid_trader,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"h" = (/obj/structure/raid_outfitter,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"i" = (/obj/structure/table,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"j" = (/obj/structure/bed,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"k" = (/obj/effect/turf_decal/warning_stripes/thin,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+"l" = (/obj/structure/closet/crate,/turf/open/floor/mainship/metal/full,/area/mainship/petrel)
+
+(1,1,1) = {"
+aaaaaabbbbbbbbbaaaaaa
+aaaabbbcccccccbbbaaaa
+aabbbccihcgchiccbbbaa
+abbccckkkkkkkkkcccbba
+bbcccccccccccccccccbb
+bjcececbcccccbdcfdfjb
+bjcececbcccccbdcfdfjb
+bjcececbcccccbdcfdfjb
+bbcccccccccccccccccbb
+abbciicckkkkkcciicbba
+aabbbclccccccclcbbbaa
+aaaabbbbbbbbbbbbbaaaa
+"}

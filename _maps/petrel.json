@@ -1,0 +1,7 @@
+{
+    "map_name": "Petrel",
+    "map_path": "map_files/Petrel",
+    "map_file": "Petrel.dmm",
+    "traits": [{"Marine Main Ship": true}],
+    "gamemodes": ["Extraction"]
+}
