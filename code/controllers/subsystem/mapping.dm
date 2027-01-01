@@ -419,7 +419,7 @@ SUBSYSTEM_DEF(mapping)
 		return
 
 	var/list/errors = list()
-	LoadGroup(errors, "EORD Multi-Z", path, arena, list(), ZTRAITS_CENTCOM)
+	LoadGroup(errors, "EORD: [arena]", path, arena, list(), ZTRAITS_CENTCOM)
 	if(length(errors))
 		INIT_ANNOUNCE("Failed to load EORD arena [arena].")
 
