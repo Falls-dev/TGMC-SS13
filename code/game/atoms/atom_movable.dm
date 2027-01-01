@@ -758,6 +758,10 @@
 /atom/movable/proc/throw_step(turf/next, speed, landing_z)
 	if(!Move(next, glide_size_override = DELAY_TO_GLIDE_SIZE(1 / speed)))
 		return FALSE
+	return descend_throw(next, landing_z)
+
+/// A wall-clinging leaper can already be directly above the target.
+/atom/movable/proc/descend_throw(turf/next, landing_z)
 	while(landing_z && throwing && loc == next && z > landing_z)
 		next = get_multiz_shot_step(next, DOWN)
 		if(!next)
@@ -850,7 +854,9 @@
 	var/dist_since_sleep = 0
 
 	var/failed_to_move = FALSE
-	if(dist_x > dist_y)
+	if(landing_z && !dist_x && !dist_y && src == thrower && isxeno(src))
+		failed_to_move = !descend_throw(origin, landing_z)
+	else if(dist_x > dist_y)
 		var/error = dist_x * 0.5 - dist_y
 		while(!gc_destroyed && target &&((((x < target.x && dx == EAST) || (x > target.x && dx == WEST)) && sqrt((origin.x - x)**2 + (origin.y - y)**2) < range) || isspaceturf(loc)) && (!failed_to_move && throwing) && istype(loc, /turf))
 			// only stop when we've gone the whole distance (or max throw range) and are on a non-space tile, or hit something, or hit the end of the map, or someone picks it up
