@@ -339,29 +339,69 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		return TRUE
 	return footprint_mask && !footprint_mask[locate(tile.x, tile.y - 1, z)]
 
-/// Only stacked, front-facing regular walls share a continuous vertical face.
+/// Random variants of the same material can use different DMI files per tile.
+/proc/exterior_wall_matches(turf/closed/wall/source_wall, turf/neighbor)
+	return iswallturf(neighbor) && neighbor.base_icon_state == source_wall.base_icon_state && (neighbor.icon == source_wall.icon || (istype(source_wall, /turf/closed/wall/variable) && neighbor.type == source_wall.type))
+
 /// A window, other wall material or end of the mapped stack breaks the run.
 /obj/effect/landmark/building_exterior/proc/wall_face(turf/tile, level)
-	if(!iswallturf(tile) || tile.icon != 'icons/turf/walls/regular_wall.dmi' || !is_south_edge(tile))
+	if(!iswallturf(tile) || !is_south_edge(tile))
 		return
 	var/turf/above = level < length(floors) ? GET_TURF_ABOVE(tile) : null
 	var/turf/below = level ? GET_TURF_BELOW(tile) : null
-	var/joins_above = iswallturf(above) && above.icon == tile.icon
-	var/joins_below = iswallturf(below) && below.icon == tile.icon
+	var/joins_above = exterior_wall_matches(tile, above)
+	var/joins_below = exterior_wall_matches(tile, below)
 	if(!joins_above && !joins_below)
 		return
 	var/section = joins_above ? (joins_below ? "middle" : "ground") : "roof"
 	return "[section]-[tile.smoothing_junction & (EAST_JUNCTION | WEST_JUNCTION)]"
+
+/// Generate each material/edge/section once, leaving the actual turf untouched.
+/// BYOND counts rows from the bottom. Repeat rows 5-20 in phase across
+/// storeys, keeping the original bottom four and top twelve rows at the ends.
+/obj/effect/landmark/building_exterior/proc/facade_icon(turf/tile, face)
+	var/static/list/cache = list()
+	var/key = "[tile.icon]:[tile.base_icon_state]:[face]"
+	if(!isnull(cache[key]))
+		return cache[key]
+	var/state = "[tile.base_icon_state]-[tile.smoothing_junction & (EAST_JUNCTION | WEST_JUNCTION)]"
+	if(!icon_exists(tile.icon, state))
+		cache[key] = FALSE
+		return
+	var/icon/source_tile = icon(tile.icon, state, SOUTH, 1)
+	if(source_tile.Width() != 32 || source_tile.Height() != 32)
+		cache[key] = FALSE
+		return
+	var/keep_base = findtext(face, "ground-") == 1
+	var/keep_rim = findtext(face, "roof-") == 1
+	var/icon/result = icon(source_tile)
+	var/bottom = keep_base ? 1 : 5
+	var/top = keep_rim ? 32 : 20
+	result.Crop(1, bottom, 32, top)
+	result.Crop(1, 2 - bottom, 32, 33 - bottom)
+	if(!keep_base)
+		var/icon/base_strip = icon(source_tile)
+		base_strip.Crop(1, 17, 32, 20)
+		result.Blend(base_strip, ICON_OVERLAY, 1, 1)
+	if(!keep_rim)
+		var/icon/rim_strip = icon(source_tile)
+		rim_strip.Crop(1, 5, 32, 16)
+		result.Blend(rim_strip, ICON_OVERLAY, 1, 21)
+	cache[key] = result
+	return result
 
 /obj/effect/landmark/building_exterior/proc/build_surfaces()
 	for(var/turf/tile AS in ground_tiles)
 		var/face = wall_face(tile, 0)
 		if(!face)
 			continue
+		var/facade = facade_icon(tile, face)
+		if(!facade)
+			continue
 		var/image/replacement = image(loc = tile)
 		replacement.appearance = tile.appearance
-		replacement.icon = 'icons/turf/walls/exterior_metal.dmi'
-		replacement.icon_state = face
+		replacement.icon = facade
+		replacement.icon_state = ""
 		replacement.override = TRUE
 		ground_faces += replacement
 	for(var/level in 1 to length(floors))
@@ -376,9 +416,10 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 				roof_tiles += tile
 			var/mutable_appearance/surface = mutable_appearance(tile.icon, tile.icon_state)
 			var/face = wall_face(tile, level)
-			if(face)
-				surface.icon = 'icons/turf/walls/exterior_metal.dmi'
-				surface.icon_state = face
+			var/facade = face ? facade_icon(tile, face) : null
+			if(facade)
+				surface.icon = facade
+				surface.icon_state = ""
 			surface.color = tile.color
 			if(breach)
 				// Air is transparent. Without a backdrop it exposes unrelated

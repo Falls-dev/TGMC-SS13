@@ -149,7 +149,9 @@ Width extends east and height north, both including perimeter walls. `upper_leve
 
 #### What players see
 
-From outside on the base level, each higher floor projects one tile north per level. Walk inside the footprint or move the camera to another level to see the ordinary map. The north overhang fades nearby. Stacked regular metal walls on south-facing edges use the derived [exterior sprites](../icons/turf/walls/exterior_metal.dmi); windows, different materials and gaps interrupt the run. Other materials retain their own appearance. Solid plating also displays on the top level, but rope hooks and structural collapse require roof turfs.
+From outside on the base level, each higher floor projects one tile north per level. Walk inside the footprint or move the camera to another level to see the ordinary map. The north overhang fades nearby. Solid plating also displays on the top level, but rope hooks and structural collapse require roof turfs.
+
+For a continuous south-facing facade, stack walls of the same material at matching X/Y coordinates. Regular and reinforced metal, wood, brick and other compatible walls reuse the middle strip of their own 32×32 smoothing sprites. The renderer generates and caches these sections automatically. Windows, different materials and gaps end a run. Walls without matching horizontal smoothing states keep their original appearance.
 
 ### Vertical routes
 
@@ -389,7 +391,9 @@ roof_support_range = 0
 
 #### Что видит игрок
 
-С улицы на нижнем уровне каждый следующий этаж отображается на одну клетку севернее предыдущего. Когда персонаж входит в контур здания или камера переходит на другой уровень, появляется обычный вид карты. У северной стены нависающая часть изображения становится полупрозрачной. Обычные металлические стены, стоящие друг над другом на южных гранях, используют [спрайты фасада](../icons/turf/walls/exterior_metal.dmi). Окна, смена материала и разрывы прерывают непрерывный участок. У других материалов сохраняется собственный вид. Сплошной настил на верхнем уровне тоже отображается, но для крюка верёвки и расчёта обрушения нужны клетки крыши.
+С улицы на нижнем уровне каждый следующий этаж отображается на одну клетку севернее предыдущего. Когда персонаж входит в контур здания или камера переходит на другой уровень, появляется обычный вид карты. У северной стены нависающая часть изображения становится полупрозрачной. Сплошной настил на верхнем уровне тоже отображается, но для крюка верёвки и расчёта обрушения нужны клетки крыши.
+
+Для непрерывного южного фасада ставьте стены одного материала друг над другом на одинаковых координатах X/Y. Для обычных металлических, армированных, деревянных, кирпичных и других совместимых стен рендер автоматически создаёт и кеширует секции фасада из средней полосы исходных спрайтов 32×32. Окна, смена материала и разрывы прерывают непрерывный участок. Если в DMI нет подходящих состояний для горизонтального соединения стен, сохраняется исходный вид.
 
 ### Пути между этажами
 

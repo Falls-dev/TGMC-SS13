@@ -28,6 +28,33 @@
 			count++
 	TEST_ASSERT_EQUAL(count, 3, "Repeat detection produced duplicate or missing buildings")
 
+	// Use the three-storey column to exercise all three generated sections.
+	var/turf/upper = GET_TURF_ABOVE(medical)
+	var/turf/rim = GET_TURF_ABOVE(upper)
+	for(var/material in list(/turf/closed/wall, /turf/closed/wall/r_wall, /turf/closed/wall/wood, /turf/closed/wall/brick))
+		medical.ChangeTurf(material)
+		upper.ChangeTurf(material)
+		rim.ChangeTurf(material)
+		var/level = 0
+		for(var/turf/tile AS in list(medical, upper, rim))
+			var/face = hospital.wall_face(tile, level)
+			TEST_ASSERT(face, "Missing [material] facade at level [level]")
+			var/icon/generated = hospital.facade_icon(tile, face)
+			TEST_ASSERT(generated, "Could not generate [material] [face]")
+			var/edges = tile.smoothing_junction & (EAST_JUNCTION | WEST_JUNCTION)
+			var/icon/original = icon(tile.icon, "[tile.base_icon_state]-[edges]", SOUTH, 1)
+			var/icon/displayed = icon(generated, "", SOUTH, 1)
+			for(var/row in 1 to 32)
+				var/source_row = row
+				if(level > 0 && row <= 4)
+					source_row += 16
+				if(level < 2 && row > 20)
+					source_row -= 16
+				TEST_ASSERT_EQUAL(displayed.GetPixel(16, row), original.GetPixel(16, source_row), "Wrong texture on [material] [face] row [row]")
+			level++
+	upper.ChangeTurf(/turf/closed/wall)
+	TEST_ASSERT(!hospital.wall_face(medical, 0), "Different materials joined")
+
 /datum/unit_test/runtime_exterior/Run()
 	if(SSmapping.configs[GROUND_MAP].map_name != "Exterior Test Yard")
 		return
@@ -641,13 +668,11 @@
 			if(face.loc == support)
 				ground_face = face
 				break
-		TEST_ASSERT_EQUAL(ground_face?.icon_state, "ground-12", "Stacked wall lost its foundation")
+		TEST_ASSERT(ground_face, "Stacked wall lost its foundation")
+		TEST_ASSERT_EQUAL(building.wall_face(support, 0), "ground-12", "Wrong metal foundation edges")
 		TEST_ASSERT_EQUAL(building.wall_face(upper_wall, 1), "roof-12", "Missing rim below the roof")
 		TEST_ASSERT(!building.wall_face(window_tile, 1), "Facade covered an upper window")
 		TEST_ASSERT_EQUAL(support.icon, 'icons/turf/walls/regular_wall.dmi', "Exterior changed the real wall")
-		for(var/section in list("ground", "middle", "roof"))
-			for(var/edges in list(0, EAST, WEST, EAST|WEST))
-				TEST_ASSERT("[section]-[edges]" in icon_states('icons/turf/walls/exterior_metal.dmi'), "Missing [section] wall with edges [edges]")
 		var/datum/exterior_cutaway/cut = new(building, outside, 8, base)
 		TEST_ASSERT_EQUAL(cut.tiles[clicked], inside, "Transparent window hid the interior")
 		TEST_ASSERT_EQUAL(cut.shot_target(outside, clicked), inside, "Shot missed the interior")
