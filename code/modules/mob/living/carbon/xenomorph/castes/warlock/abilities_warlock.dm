@@ -298,6 +298,7 @@
 // *********** psychic crush
 // ***************************************
 /datum/action/ability/activable/xeno/psy_crush
+	target_flags = ABILITY_TURF_TARGET|ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Psychic Crush"
 	desc = "Channel an expanding AOE crush effect, activating it again pre-maturely crushes enemies over an area. The longer it is channeled, the larger area it will affect, but will consume more plasma."
 	action_icon_state = "psy_crush"
@@ -338,11 +339,12 @@
 	if(xeno_owner.selected_ability != src)
 		action_activate()
 		return
+	target = get_turf(resolve_open_aim(target, get_turf(owner)))
 	if(owner.do_actions || !target || !can_use_action(TRUE) || !check_distance(target, TRUE))
 		return fail_activate()
 
 	ADD_TRAIT(xeno_owner, TRAIT_IMMOBILE, PSYCHIC_CRUSH_ABILITY_TRAIT)
-	if(!do_after(owner, 0.8 SECONDS, NONE, owner, BUSY_ICON_DANGER, extra_checks = CALLBACK(src, PROC_REF(can_use_action), FALSE, ABILITY_USE_BUSY)))
+	if(!do_after(owner, 0.8 SECONDS, NONE, owner, BUSY_ICON_DANGER, extra_checks = CALLBACK(src, PROC_REF(can_use_action), FALSE, ABILITY_USE_BUSY)) || !check_distance(target, TRUE))
 		REMOVE_TRAIT(xeno_owner, TRAIT_IMMOBILE, PSYCHIC_CRUSH_ABILITY_TRAIT)
 		return fail_activate()
 
@@ -370,9 +372,18 @@
 
 ///Checks if the owner is close enough/can see the target
 /datum/action/ability/activable/xeno/psy_crush/proc/check_distance(atom/target, sight_needed)
-	if(get_dist(owner, target) > ability_range)
+	if(!owner || !target)
+		return FALSE
+	if(max(abs(owner.x - target.x), abs(owner.y - target.y)) > ability_range)
 		owner.balloon_alert(owner, "Too far!")
 		return FALSE
+	// Keep the warning, orb and expanding area on the selected floor.
+	// Recheck the vertical opening throughout channeling and at release.
+	if(owner.z != target.z)
+		if(!multiz_ability_sight(get_turf(owner), get_turf(target), ability_range))
+			owner.balloon_alert(owner, "Out of sight!")
+			return FALSE
+		return TRUE
 	if(sight_needed && !line_of_sight(owner, target, 11))
 		owner.balloon_alert(owner, "Out of sight!")
 		return FALSE

@@ -46,6 +46,9 @@ Looking changes the camera. Your body, weapon and exposure stay on your actual f
 - **From the street:** aim at a visible projected rooftop occupant or surface. You can shoot or throw without pressing **L**. A visible crawler's body is targetable; the shadow shows its position below.
 - **From above:** aim through open space at the ground or an occupant. To hit a prone target or finish a critical xeno, aim at its tile. A shot aimed past it keeps ordinary prone-target protection. Bullets, beams, spit, flame, throws and eligible pounces still need a clear route. Cover, glass, range, accuracy, IFF and ability restrictions still apply.
 
+- **Chimera:** Blink can target a visible upper landing with clear air above you or a lower landing through an opening. Abduction can return you and your victim to the roof after a successful tackle. Closing the route or destroying the launch tile prevents the return.
+- **Warlock:** aim Psychic Crush at a visible roof or through an opening. The warning and damage spread on the selected floor. Keep the vertical route open while channeling.
+
 ### Map setup
 
 #### First building: two storeys and a playable roof
@@ -270,6 +273,9 @@ Before deploying, test with two live clients on different floors. Check cursor a
 - **Лазание по стенам:** доступно Runner, Drone, Hunter, Sentinel, Spitter и Facehugger. Личинки не умеют лазать. Повернитесь к соседней стене и выберите **Alien → Climb Wall (Experimental)** или нажмите **Page Up**. Первое действие цепляет за стену, следующее поднимает. Двигайтесь вдоль стены, чтобы огибать углы с опорой. Один этаж занимает секунду. Для спуска с крыши повернитесь наружу, в сторону открытого воздуха, и нажмите **Page Down**. На твёрдом полу **Page Down** отпускает стену. Сначала перестаньте тащить других. Потеряв опору над пустотой, можно упасть.
 - **С улицы:** цельтесь в видимого противника или поверхность на проекции крыши. Стрелять и бросать предметы можно без **L**. У ползущего по стене ксеноморфа можно целиться в видимое тело; тень показывает его положение внизу.
 - **Сверху:** цельтесь через открытое пространство в землю или противника. Чтобы попасть в лежащего противника или добить ксеноморфа в критическом состоянии, цельтесь в его клетку. При выстреле дальше по линии огня сохраняется обычная защита лежащих целей. Пулям, лучам, плевкам, огню, броскам и доступным прыжкам ксеноморфов нужен свободный путь. Укрытия, стекло, дальность, точность, IFF и ограничения способностей продолжают действовать.
+
+- **Chimera:** Blink позволяет переместиться на видимую площадку сверху, если над вами свободно, или вниз через проём. После успешного захвата Abduction возвращает вас и жертву на крышу. Если проход перекрыт или место старта разрушено, вернуться не получится.
+- **Warlock:** цельтесь Psychic Crush в видимую крышу или вниз через проём. Предупреждение и урон распространяются на выбранном этаже. Во время подготовки способности проход между этажами должен оставаться открытым.
 
 ### Настройка карты
 

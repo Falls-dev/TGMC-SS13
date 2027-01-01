@@ -84,6 +84,23 @@
 	if(current == destination)
 		return column
 
+/// Sight from a rooftop to the column above a lower target, or from the
+/// column above the caster to a rooftop. Never trace through a solid deck.
+/proc/multiz_ability_sight(turf/start, turf/target, max_range)
+	if(!start || !target || !is_on_connected_level(start, target))
+		return FALSE
+	if(start.z == target.z)
+		return line_of_sight(start, target, max_range)
+	var/direction = target.z > start.z ? UP : DOWN
+	var/turf/column = direction == UP ? start : locate(target.x, target.y, start.z)
+	if(direction == DOWN && !line_of_sight(start, column, max_range))
+		return FALSE
+	while(column.z != target.z)
+		column = get_multiz_shot_step(column, direction)
+		if(!column || IS_OPAQUE_TURF(column))
+			return FALSE
+	return direction == UP ? line_of_sight(column, target, max_range) : column == target
+
 /**
  * Returns the turf on the target's z level that a projectile fired from source will start from.
  * Returns source's turf if they are on the same z level, or null if the projectile can't reach the target's z level.
