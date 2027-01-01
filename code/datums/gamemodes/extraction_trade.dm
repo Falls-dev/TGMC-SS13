@@ -100,7 +100,7 @@
 
 /datum/game_mode/extraction/proc/record_shooter(mob/living/target, atom/movable/projectile/shot)
 	SIGNAL_HANDLER
-	recent_shooters[target] = list(shot.firer, world.time)
+	recent_shooters[target] = list(shot.firer, world.time, shot.shot_from?.type)
 
 /datum/game_mode/extraction/proc/contract_death(mob/living/carbon/human/victim)
 	SIGNAL_HANDLER
@@ -110,8 +110,10 @@
 	UnregisterSignal(victim, list(COMSIG_MOB_DEATH, COMSIG_LIVING_PROJECTILE_DAMAGE))
 	var/list/hit = recent_shooters[victim]
 	recent_shooters -= victim
+	if(hit && world.time > hit[2] + 2 MINUTES) //bleeding out in crit takes over a minute
+		hit = null
 	var/mob/living/carbon/human/killer = victim.last_damage_source
-	if((!ishuman(killer) || killer == victim) && hit && world.time <= hit[2] + 15 SECONDS)
+	if((!ishuman(killer) || killer == victim) && hit)
 		killer = hit[1]
 	if(!ishuman(killer) || !raider_keys[killer] || !is_ground_level(victim.z) || victim.faction == killer.faction)
 		return
@@ -132,7 +134,8 @@
 		kind = "boss"
 	else if(istype(victim.job, /datum/job/som/ert/raid_chief))
 		kind = "chief"
-	count_quest_kill(killer, account, kind)
+	//by now the killer may hold something else
+	count_quest_kill(killer, account, kind, killer == hit?[1] ? hit[3] : killer.get_active_held_item()?.type)
 	if(is_scav)
 		return
 	if(!advance_contract(account, is_patrol, victim == officer))

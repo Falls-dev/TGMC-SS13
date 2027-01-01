@@ -62,7 +62,7 @@ GLOBAL_LIST_EMPTY(raid_containers)
 	var/kills = 0
 	/// Which enemies count: "captain", "scav", "boss" or "chief". Patrol troops and rival raiders if null.
 	var/target
-	/// Types of guns the killer must hold, any weapon if null.
+	/// Types of guns to kill with, any weapon if null.
 	var/list/weapons
 	/// Name of these guns for the goal.
 	var/weapon_name
@@ -76,11 +76,16 @@ GLOBAL_LIST_EMPTY(raid_containers)
 	var/static/list/targets = list("captain" = "капитан патруля", "scav" = "Дикие", "boss" = "Сварщик", "chief" = "Барон")
 	return "[targets[target] || "патрульные или чужие рейдеры"][weapon_name && " ([weapon_name])"]"
 
-/// Whether an enemy of this kind killed with this weapon counts.
-/datum/raid_quest/proc/counts(kind, obj/item/weapon)
+/// Whether an enemy of this kind killed with this type of weapon counts.
+/datum/raid_quest/proc/counts(kind, weapon)
 	if(target ? kind != target : kind == "scav")
 		return FALSE
-	return !weapons || is_type_in_list(weapon, weapons)
+	if(!weapons)
+		return TRUE
+	for(var/gun in weapons)
+		if(ispath(weapon, gun))
+			return TRUE
+	return FALSE
 
 /datum/raid_quest/quartermaster
 	giver = "Интенданту"
@@ -206,7 +211,7 @@ GLOBAL_LIST_EMPTY(raid_containers)
 	name = "Боевое крещение"
 	text = "Рейдер без винтовки — турист. Возьми нормальный ствол и сними четверых. Пистолеты оставь Гильзе."
 	kills = 4
-	weapons = list(/obj/item/weapon/gun/rifle, /obj/item/weapon/gun/shotgun/pump/bolt)
+	weapons = list(/obj/item/weapon/gun/rifle, /obj/item/weapon/gun/shotgun/pump/bolt, /obj/item/weapon/gun/energy/lasgun/lasrifle/standard_marine_rifle)
 	weapon_name = "из винтовки"
 	credits = 150
 
@@ -498,11 +503,11 @@ GLOBAL_LIST_EMPTY(raid_containers)
 		progress.item.progress = progress
 		container.unseen.Insert(1, progress.item)
 
-/datum/game_mode/extraction/proc/count_quest_kill(mob/living/killer, datum/extraction_account/account, kind)
+/datum/game_mode/extraction/proc/count_quest_kill(mob/living/killer, datum/extraction_account/account, kind, weapon)
 	for(var/trader in account.quests)
 		var/datum/raid_progress/progress = account.quests[trader]
 		var/datum/raid_quest/quest = progress.current_quest()
-		if(!progress.active || !quest || progress.kills >= quest.kills || !quest.counts(kind, killer.get_active_held_item()))
+		if(!progress.active || !quest || progress.kills >= quest.kills || !quest.counts(kind, weapon))
 			continue
 		progress.kills++
 		account.save_account()
