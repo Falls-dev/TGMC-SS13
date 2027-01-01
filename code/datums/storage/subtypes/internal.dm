@@ -150,6 +150,7 @@
 		/obj/item/stack/nanopaste,
 		/obj/item/tweezers,
 		/obj/item/tweezers_advanced,
+		/obj/item/tool/soap,
 	))
 
 /datum/storage/internal/holster

@@ -335,8 +335,8 @@
 
 /obj/item/ammo_magazine/sg29
 	name = "\improper SG-29 drum magazine"
-	desc = "A wide drum magazine carefully filled to capacity with 10x26mm specialized smart rounds."
-	caliber = CALIBER_10X26_CASELESS
+	desc = "A wide drum magazine carefully filled to capacity with specialized smart rounds."
+	caliber = CALIBER_SG29
 	icon_state = "sg29"
 	icon_state_mini = "mag_sg29"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -351,9 +351,9 @@
 //SMART TARGET RIFLE AMMUNITION
 
 /obj/item/ammo_magazine/rifle/sg62
-	name = "\improper SG-62 magazine (10x27mm HV)"
-	desc = "A magazine filled with 10x27mm specialized smart rounds."
-	caliber = CALIBER_10X27_CASELESS
+	name = "\improper SG-62 magazine"
+	desc = "A magazine filled with specialized smart rounds."
+	caliber = CALIBER_SG62
 	icon_state = "sg62"
 	w_class = WEIGHT_CLASS_NORMAL
 	default_ammo = /datum/ammo/bullet/sg62
@@ -364,9 +364,9 @@
 //SPOTTING RIFLE AMMUNITION
 
 /obj/item/ammo_magazine/rifle/sg153
-	name = "\improper SG-153 magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm lethal smart rounds, these will do nothing other than pack a big punch."
-	caliber = CALIBER_12X7
+	name = "\improper SG-153 magazine"
+	desc = "A magazine filled with SG-153 lethal smart rounds, these will do nothing other than pack a big punch."
+	caliber = CALIBER_SG153
 	icon_state = "sg153"
 	w_class = WEIGHT_CLASS_SMALL
 	default_ammo = /datum/ammo/bullet/sg153
@@ -374,38 +374,38 @@
 	icon_state_mini = "mag_sg29"
 
 /obj/item/ammo_magazine/rifle/sg153/highimpact
-	name = "\improper SG-153 high impact magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm high impact smart rounds, these will likely stagger and slow anything they hit."
+	name = "\improper SG-153 high impact magazine"
+	desc = "A magazine filled with SG-153 high impact smart rounds, these will likely stagger and slow anything they hit."
 	icon_state = "sg153_hi"
 	default_ammo = /datum/ammo/bullet/sg153/highimpact
 
 /obj/item/ammo_magazine/rifle/sg153/heavyrubber
-	name = "\improper SG-153 heavy rubber magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm heavy rubber smart rounds, these will likely stun and displace anything they hit."
+	name = "\improper SG-153 heavy rubber magazine"
+	desc = "A magazine filled with SG-153 heavy rubber smart rounds, these will likely stun and displace anything they hit."
 	icon_state = "sg153_hr"
 	default_ammo = /datum/ammo/bullet/sg153/heavyrubber
 
 /obj/item/ammo_magazine/rifle/sg153/plasmaloss
-	name = "\improper SG-153 tanglefoot magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm smart rounds tipped with 'Tanglefoot' poison, these rounds will drain the energy out of targets they hit."
+	name = "\improper SG-153 tanglefoot magazine"
+	desc = "A magazine filled with SG-153 smart rounds tipped with 'Tanglefoot' poison, these rounds will drain the energy out of targets they hit."
 	icon_state = "sg153_hr"
 	default_ammo = /datum/ammo/bullet/sg153/plasmaloss
 
 /obj/item/ammo_magazine/rifle/sg153/tungsten
-	name = "\improper SG-153 tungsten magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm tungsten smart rounds, these rounds will massively knock back any target it hits."
+	name = "\improper SG-153 tungsten magazine"
+	desc = "A magazine filled with SG-153 tungsten smart rounds, these rounds will massively knock back any target it hits."
 	icon_state = "sg153_tg"
 	default_ammo = /datum/ammo/bullet/sg153/tungsten
 
 /obj/item/ammo_magazine/rifle/sg153/incendiary
-	name = "\improper SG-153 incendiary magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm incendiary smart rounds, these rounds will set alight anything they hit."
+	name = "\improper SG-153 incendiary magazine"
+	desc = "A magazine filled with SG-153 incendiary smart rounds, these rounds will set alight anything they hit."
 	icon_state = "sg153_ic"
 	default_ammo = /datum/ammo/bullet/sg153/incendiary
 
 /obj/item/ammo_magazine/rifle/sg153/flak
-	name = "\improper SG-153 flak magazine (12x7mm Smart Magnum)"
-	desc = "A magazine filled with 12x7mm flak smart rounds, these rounds will airburst on contact with an organic target, causing damage in a small area near the target."
+	name = "\improper SG-153 flak magazine"
+	desc = "A magazine filled with SG-153 flak smart rounds, these rounds will airburst on contact with an organic target, causing damage in a small area near the target."
 	icon_state = "sg153_fl"
 	default_ammo = /datum/ammo/bullet/sg153/flak
 
@@ -718,9 +718,9 @@
 //
 
 /obj/item/ammo_magazine/rifle/t25
-	name = "\improper T-25 magazine (10x26mm)"
-	desc = "A 10mm assault rifle magazine."
-	caliber = CALIBER_10X26_CASELESS
+	name = "\improper T-25 magazine"
+	desc = "A assault rifle magazine for SG-25."
+	caliber = CALIBER_SG25
 	icon_state = "t25"
 	w_class = WEIGHT_CLASS_NORMAL
 	default_ammo = /datum/ammo/bullet/rifle/t25
@@ -728,8 +728,8 @@
 	icon_state_mini = "mag_rifle_big"
 
 /obj/item/ammo_magazine/rifle/t25/extended
-	name = "\improper T-25 extended magazine (10x26mm)"
-	desc = "A 10mm extended assault rifle magazine."
+	name = "\improper T-25 extended magazine"
+	desc = "A extended assault rifle magazine for SG-25."
 	icon_state = "t25_ext"
 	max_rounds = 120
 	icon_state_mini = "mag_rifle_big_yellow"

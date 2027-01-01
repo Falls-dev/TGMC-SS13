@@ -93,7 +93,7 @@
 	desc = "A hefty container stuffed to the absolute brim with 500 rounds for the SG-85 powerpack."
 	icon_state = "box_smartminigun"
 	default_ammo = /datum/ammo/bullet/smart_minigun
-	caliber = CALIBER_10X26_CASELESS
+	caliber = CALIBER_SG85
 	current_rounds = 500
 	max_rounds = 500
 
@@ -258,11 +258,11 @@
 	max_rounds = 40
 
 /obj/item/ammo_magazine/packet/t25
-	name = "box of 10x26mm high-pressure"
-	desc = "A box containing 300 rounds of 10x26mm 'HP' caseless tuned for a smartgun."
+	name = "box of SG-25 high-pressure"
+	desc = "A box containing 300 SG-25 rounds for a smartgun."
 	icon_state = "box_t25"
 	default_ammo = /datum/ammo/bullet/rifle/t25
-	caliber = CALIBER_10X26_CASELESS
+	caliber = CALIBER_SG25
 	current_rounds = 300
 	max_rounds = 300
 
@@ -355,20 +355,20 @@
 	default_ammo = /datum/ammo/bullet/smg/ap
 
 /obj/item/ammo_magazine/packet/sg62
-	name = "box of 10x27mm"
-	desc = "A box containing 200 rounds of 10x27mm caseless."
+	name = "box of SG-62 rounds"
+	desc = "A box containing 200 rounds of SG-62 rounds."
 	icon_state = "box_sg62"
 	default_ammo = /datum/ammo/bullet/sg62
-	caliber = CALIBER_10X27_CASELESS
+	caliber = CALIBER_SG62
 	current_rounds = 200
 	max_rounds = 200
 
 /obj/item/ammo_magazine/packet/sg153
-	name = "box of 12.7mm Smart Magnum"
-	desc = "A box containing 25 rounds of 12.7mm spotting rifle rounds."
+	name = "box of SG-153 rounds"
+	desc = "A box containing 25 rounds of SG-153 spotting rifle rounds."
 	icon_state = "sg153"
 	default_ammo = /datum/ammo/bullet/sg153
-	caliber = CALIBER_12X7
+	caliber = CALIBER_SG153
 	current_rounds = 25
 	max_rounds = 25
 

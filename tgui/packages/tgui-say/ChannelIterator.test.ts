@@ -1,6 +1,6 @@
 import { beforeEach, describe, it } from 'vitest';
 
-import { ChannelIterator } from './ChannelIterator';
+import { type Channel, ChannelIterator } from './ChannelIterator';
 
 describe('ChannelIterator', () => {
   let channelIterator: ChannelIterator;
@@ -17,12 +17,32 @@ describe('ChannelIterator', () => {
     expect(channelIterator.next()).toBe('LOOC');
     expect(channelIterator.next()).toBe('XOOC');
     expect(channelIterator.next()).toBe('MOOC');
-    expect(channelIterator.next()).toBe('Say'); // Admin is blacklisted so it should be skipped
+    expect(channelIterator.next()).toBe('Say'); // Blacklisted channels are skipped
   });
 
   it('should set a channel properly', ({ expect }) => {
     channelIterator.set('OOC');
     expect(channelIterator.current()).toBe('OOC');
+  });
+
+  it('should set known channels and reject unknown channels', ({ expect }) => {
+    const channels = [
+      'Squad Radio',
+      'Requisitions',
+      'Engineering',
+      'Medical',
+      'Command',
+      'Fire support',
+    ] satisfies Channel[];
+
+    for (const channel of channels) {
+      expect(channelIterator.set(channel)).toBe(true);
+      expect(channelIterator.current()).toBe(channel);
+    }
+    const currentChannel = channelIterator.current();
+
+    expect(channelIterator.set('Unknown' as never)).toBe(false);
+    expect(channelIterator.current()).toBe(currentChannel);
   });
 
   it('should return true when current channel is "Say"', ({ expect }) => {

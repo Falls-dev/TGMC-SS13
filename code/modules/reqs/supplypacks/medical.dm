@@ -270,7 +270,7 @@
 		/obj/item/stack/nanopaste,
 		/obj/item/stack/nanopaste,
 	)
-	cost = 230
+	cost = 150
 
 /datum/supply_packs/medical/soldering_tool
 	name = "Soldering tool"

@@ -1,6 +1,12 @@
 export type Channel =
   | 'Say'
   | 'Radio'
+  | 'Squad Radio'
+  | 'Requisitions'
+  | 'Engineering'
+  | 'Medical'
+  | 'Command'
+  | 'Fire support'
   | 'Me'
   | 'OOC'
   | 'LOOC'
@@ -25,10 +31,25 @@ export class ChannelIterator {
     'LOOC',
     'XOOC',
     'MOOC',
+    'Squad Radio',
+    'Requisitions',
+    'Engineering',
+    'Medical',
+    'Command',
+    'Fire support',
     'Admin',
     'Mentor',
   ];
-  private readonly blacklist: Channel[] = ['Admin', 'Mentor'];
+  private readonly blacklist: Channel[] = [
+    'Squad Radio',
+    'Requisitions',
+    'Engineering',
+    'Medical',
+    'Command',
+    'Fire support',
+    'Admin',
+    'Mentor',
+  ];
   private readonly quiet: Channel[] = [
     'OOC',
     'LOOC',
@@ -54,8 +75,14 @@ export class ChannelIterator {
     return this.channels[this.index];
   }
 
-  public set(channel: Channel): void {
-    this.index = this.channels.indexOf(channel) || 0;
+  public set(channel: Channel): boolean {
+    const index = this.channels.indexOf(channel);
+    if (index === -1) {
+      return false;
+    }
+
+    this.index = index;
+    return true;
   }
 
   public current(): Channel {

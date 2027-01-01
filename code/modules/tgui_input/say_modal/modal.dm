@@ -10,8 +10,22 @@
  * string - A JSON encoded message to open the modal.
  */
 /client/proc/tgui_say_create_open_command(channel)
+	var/radio_prefix
+	switch(channel)
+		if(RADIO_CHANNEL_REQUISITIONS)
+			radio_prefix = RADIO_TOKEN_REQUISITIONS
+		if(RADIO_CHANNEL_ENGINEERING)
+			radio_prefix = RADIO_TOKEN_ENGINEERING
+		if(RADIO_CHANNEL_MEDICAL)
+			radio_prefix = RADIO_TOKEN_MEDICAL
+		if(RADIO_CHANNEL_COMMAND)
+			radio_prefix = RADIO_TOKEN_COMMAND
+		if(RADIO_CHANNEL_CAS)
+			radio_prefix = RADIO_TOKEN_CAS
+
 	var/message = TGUI_CREATE_MESSAGE("open", list(
 		channel = channel,
+		radioPrefix = radio_prefix ? "[radio_prefix] " : null,
 	))
 	return "\".output tgui_say.browser:update [message]\""
 

@@ -535,7 +535,9 @@ Returns TRUE when loc_weeds_type changes. Returns FALSE when it doesn’t change
 
 /mob/living/carbon/xenomorph/send_speech(message_raw, message_range = 7, obj/source = src, bubble_type = bubble_icon, list/spans, datum/language/message_language=null, message_mode,)
 	. = ..()
-	playsound(loc, talk_sound, 25, 1)
+	var/voice_volume = client?.prefs ? client.prefs.volume_xeno_voice : 25
+	if(voice_volume > 0)
+		playsound(loc, talk_sound, voice_volume, 1)
 
 /mob/living/carbon/xenomorph/return_mob_swap_mode(mob/living/target)
 	// the puller can always swap with its victim if on grab intent

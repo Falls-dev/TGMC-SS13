@@ -20,6 +20,7 @@
 	skins = list(
 		/datum/xenomorph_skin/crusher,
 		/datum/xenomorph_skin/crusher/rouny,
+		/datum/xenomorph_skin/crusher/smasher,
 	)
 
 /mob/living/carbon/xenomorph/crusher/handle_special_state()

@@ -233,6 +233,9 @@
 /obj/item/card/id/dogtag/leader
 	marine_points = list(CAT_LEDSUP = LEADER_TOTAL_BUY_POINTS)
 
+/obj/item/card/id/medical
+	marine_points = list(CAT_MEDSUP = MEDIC_TOTAL_BUY_POINTS)
+
 /obj/item/card/id/dogtag/corpsman
 	marine_points = list(CAT_MEDSUP = MEDIC_TOTAL_BUY_POINTS)
 

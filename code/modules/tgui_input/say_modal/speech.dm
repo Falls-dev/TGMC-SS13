@@ -36,7 +36,25 @@
 			client.mob.say_verb(entry)
 			return TRUE
 		if(RADIO_CHANNEL)
-			client.mob.say_verb(";" + entry)
+			client.mob.say_verb(RADIO_KEY_COMMON + entry)
+			return TRUE
+		if(SQUAD_RADIO_CHANNEL)
+			client.mob.say_verb(MODE_TOKEN_DEPARTMENT + entry)
+			return TRUE
+		if(RADIO_CHANNEL_REQUISITIONS)
+			client.mob.say_verb(RADIO_TOKEN_REQUISITIONS + entry)
+			return TRUE
+		if(RADIO_CHANNEL_ENGINEERING)
+			client.mob.say_verb(RADIO_TOKEN_ENGINEERING + entry)
+			return TRUE
+		if(RADIO_CHANNEL_MEDICAL)
+			client.mob.say_verb(RADIO_TOKEN_MEDICAL + entry)
+			return TRUE
+		if(RADIO_CHANNEL_COMMAND)
+			client.mob.say_verb(RADIO_TOKEN_COMMAND + entry)
+			return TRUE
+		if(RADIO_CHANNEL_CAS)
+			client.mob.say_verb(RADIO_TOKEN_CAS + entry)
 			return TRUE
 		if(ME_CHANNEL)
 			client.mob.me_verb(entry)

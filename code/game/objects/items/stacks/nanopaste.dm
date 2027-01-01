@@ -9,20 +9,27 @@
 	w_class = WEIGHT_CLASS_SMALL
 
 
+/obj/item/stack/nanopaste/attack_self(mob/user)
+	attack(user, user)
+
 /obj/item/stack/nanopaste/attack(mob/living/M as mob, mob/user as mob)
 	if (!istype(M) || !istype(user))
 		return 0
 
 	if (istype(M,/mob/living/carbon/human))		//Repairing robolimbs
 		var/mob/living/carbon/human/H = M
-		var/datum/limb/S = H.get_limb(user.zone_selected)
+		var/datum/limb/S = user?.client?.prefs?.toggles_gameplay & RADIAL_MEDICAL ? radial_medical(H, user) : H.get_limb(user.zone_selected)
+		if(!S || user.get_active_held_item() != src || !user.Adjacent(H))
+			return
 
 		if(H.species.species_flags & IS_SYNTHETIC)
 			H.set_blood_volume(BLOOD_VOLUME_NORMAL)
 
 		if(S.surgery_open_stage == 0)
 			if (S && (S.limb_status & LIMB_ROBOT))
-				if(user.do_actions || !do_after(user, 1 SECONDS, NONE, src, BUSY_ICON_MEDICAL))
+				if(user.do_actions || !do_after(user, 1 SECONDS, NONE, H, BUSY_ICON_MEDICAL))
+					return
+				if(QDELETED(src) || user.get_active_held_item() != src || !user.Adjacent(H) || S.surgery_open_stage || !(S.limb_status & LIMB_ROBOT))
 					return
 				if(S.get_damage())
 					S.heal_limb_damage(15, 15, robo_repair = TRUE, updating_health = TRUE)
@@ -33,7 +40,7 @@
 					to_chat(user, span_notice("Nothing to fix here."))
 		else
 			if (H.can_be_operated_on())
-				if (do_surgery(H,user,src))
+				if (do_surgery(H, user, src, S))
 					return
 			else
 				to_chat(user, span_notice("Nothing to fix in here."))
