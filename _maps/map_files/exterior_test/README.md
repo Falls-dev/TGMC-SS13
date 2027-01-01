@@ -2,6 +2,10 @@
 
 `exterior_test.dmm` shows manual exterior landmarks. `stack_test.dmm` is a
 small runtime test with an L-shaped building, a structural roof and open sky.
+`room_test.dmm` checks automatic grouping across area boundaries. Upload it
+as a normal map template. Expect three exteriors: Medical and Surgery share
+one L-shaped building, the adjacent Garage has its own group, and the isolated
+Medical tile stays separate. The courtyard should remain outside the building.
 
 ## Mapping without a landmark
 

@@ -910,3 +910,17 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /area/exterior_test/roof
 	name = "Test building roof"
 	icon_state = "red"
+
+/area/exterior_test/medical
+	name = "Test medical"
+	exterior_levels = 1
+	roof_support_range = 3
+
+/area/exterior_test/surgery
+	name = "Test surgery"
+	exterior_levels = -1
+
+/area/exterior_test/garage
+	name = "Test garage"
+	exterior_levels = -1
+	exterior_group = "garage"

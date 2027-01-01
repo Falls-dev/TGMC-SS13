@@ -1,3 +1,33 @@
+/datum/unit_test/exterior_rooms/Run()
+	if(SSmapping.configs[GROUND_MAP].map_name != "Exterior Test Yard")
+		return
+	var/datum/map_template/template = new("_maps/map_files/exterior_test/room_test.dmm", "Room test", TRUE)
+	var/datum/space_level/base = template.load_new_z()
+	TEST_ASSERT(base, "Could not load multi-room fixture")
+	var/turf/medical = locate(round((world.maxx - 5) / 2) + 2, round((world.maxy - 5) / 2) + 2, base.z_value)
+	var/turf/surgery = get_step(medical, NORTH)
+	var/turf/garage = get_step(get_step(medical, EAST), EAST)
+	var/turf/detached = get_step(garage, NORTHEAST)
+	var/obj/effect/landmark/building_exterior/hospital = locate() in medical
+	TEST_ASSERT(hospital, "Missing merged hospital")
+	TEST_ASSERT_EQUAL(length(hospital.ground_tiles), 4, "Room boundary or courtyard broke the footprint")
+	TEST_ASSERT(surgery in hospital.ground_tiles, "Surgery did not join medical")
+	TEST_ASSERT(istype(medical.loc, /area/exterior_test/medical) && istype(surgery.loc, /area/exterior_test/surgery), "Room areas were overwritten")
+	TEST_ASSERT_EQUAL(length(hospital.floors), 2, "Height did not include auto-detected surgery roof")
+	TEST_ASSERT_EQUAL(hospital.roof_support_range, 3, "Lost medical support range")
+	TEST_ASSERT(hospital.view_anchor(get_step(medical, NORTHEAST)), "Disabled courtyard joined hospital")
+	TEST_ASSERT(locate(/obj/effect/landmark/building_exterior) in garage, "Named garage merged into hospital")
+	TEST_ASSERT(locate(/obj/effect/landmark/building_exterior) in detached, "Detached room lost its exterior")
+	var/list/seen = list()
+	for(var/area/zone AS in GLOB.areas)
+		if(zone.exterior_levels)
+			zone.detect_exteriors(seen)
+	var/count = 0
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		if(building.z == base.z_value)
+			count++
+	TEST_ASSERT_EQUAL(count, 3, "Repeat detection produced duplicate or missing buildings")
+
 /datum/unit_test/runtime_exterior/Run()
 	if(SSmapping.configs[GROUND_MAP].map_name != "Exterior Test Yard")
 		return
