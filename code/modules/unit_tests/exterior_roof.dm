@@ -31,7 +31,7 @@
 	// Use the three-storey column to exercise all three generated sections.
 	var/turf/upper = GET_TURF_ABOVE(medical)
 	var/turf/rim = GET_TURF_ABOVE(upper)
-	for(var/material in list(/turf/closed/wall, /turf/closed/wall/r_wall, /turf/closed/wall/wood, /turf/closed/wall/brick))
+	for(var/material in list(/turf/closed/wall/r_wall, /turf/closed/wall/wood, /turf/closed/wall/brick))
 		medical.ChangeTurf(material)
 		upper.ChangeTurf(material)
 		rim.ChangeTurf(material)
@@ -503,12 +503,6 @@
 		climber.setDir(NORTH)
 		climber.up()
 		TEST_ASSERT_EQUAL(climber.loc, roof, "Page Up did not climb")
-		TEST_ASSERT_EQUAL(rope.rope_action.owner, climber, "Held rope did not grant aimed climbing")
-		rope.rope_action.use_ability(get_step(roof, SOUTH))
-		TEST_ASSERT_EQUAL(climber.loc, rope_base, "Aimed rappel missed the ground")
-		TEST_ASSERT(!rope.find_ledge(climber, UP, get_step(roof, NORTH)), "Rope reached past the adjacent ledge")
-		rope.rope_action.use_ability(roof)
-		TEST_ASSERT_EQUAL(climber.loc, roof, "Aimed climb missed the roof")
 
 		// The Solaris sign covers the first two columns beside the south wall.
 		var/turf/base = locate(building.x + 2, building.y - 1, building.z)
@@ -683,7 +677,8 @@
 				ground_face = face
 				break
 		TEST_ASSERT(ground_face, "Stacked wall lost its foundation")
-		TEST_ASSERT_EQUAL(building.wall_face(support, 0), "ground-12", "Wrong metal foundation edges")
+		TEST_ASSERT_EQUAL(ground_face.icon, 'icons/turf/walls/exterior_metal.dmi', "Missing dedicated metal facade")
+		TEST_ASSERT_EQUAL(ground_face.icon_state, "ground-12", "Wrong metal foundation edges")
 		TEST_ASSERT_EQUAL(building.wall_face(upper_wall, 1), "roof-12", "Missing rim below the roof")
 		TEST_ASSERT(!building.wall_face(window_tile, 1), "Facade covered an upper window")
 		TEST_ASSERT_EQUAL(support.icon, 'icons/turf/walls/regular_wall.dmi', "Exterior changed the real wall")

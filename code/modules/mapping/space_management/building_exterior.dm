@@ -360,6 +360,8 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /// BYOND counts rows from the bottom. Repeat rows 5-20 in phase across
 /// storeys, keeping the original bottom four and top twelve rows at the ends.
 /obj/effect/landmark/building_exterior/proc/facade_icon(turf/tile, face)
+	if(tile.icon == 'icons/turf/walls/regular_wall.dmi')
+		return 'icons/turf/walls/exterior_metal.dmi'
 	var/static/list/cache = list()
 	var/key = "[tile.icon]:[tile.base_icon_state]:[face]"
 	if(!isnull(cache[key]))
@@ -401,7 +403,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 		var/image/replacement = image(loc = tile)
 		replacement.appearance = tile.appearance
 		replacement.icon = facade
-		replacement.icon_state = ""
+		replacement.icon_state = facade == 'icons/turf/walls/exterior_metal.dmi' ? face : ""
 		replacement.override = TRUE
 		ground_faces += replacement
 	for(var/level in 1 to length(floors))
@@ -419,7 +421,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			var/facade = face ? facade_icon(tile, face) : null
 			if(facade)
 				surface.icon = facade
-				surface.icon_state = ""
+				surface.icon_state = facade == 'icons/turf/walls/exterior_metal.dmi' ? face : ""
 			surface.color = tile.color
 			if(breach)
 				// Air is transparent. Without a backdrop it exposes unrelated
