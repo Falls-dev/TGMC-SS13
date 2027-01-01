@@ -372,6 +372,10 @@
 		current_ladder.use(src, TRUE)
 		return
 
+	var/obj/item/climbing_rope/rope = get_active_held_item()
+	if(istype(rope) && isliving(src))
+		return rope.climb(src, UP)
+
 	if(ishuman(src))
 		var/mob/living/carbon/human/pilot = src
 		var/obj/item/jetpack_marine/pack = pilot.back
@@ -405,6 +409,10 @@
 	if(current_ladder)
 		current_ladder.use(src, FALSE)
 		return
+
+	var/obj/item/climbing_rope/rope = get_active_held_item()
+	if(istype(rope) && isliving(src))
+		return rope.climb(src, DOWN)
 
 	if(ishuman(src))
 		var/mob/living/carbon/human/pilot = src
