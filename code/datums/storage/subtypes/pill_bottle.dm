@@ -15,6 +15,13 @@
 		/obj/item/paper,
 	))
 
+/datum/storage/pill_bottle/on_mousedrop_onto(datum/source, obj/over_object, mob/user)
+	if(!istype(over_object, /obj/machinery/vending) || (storage_flags & BYPASS_VENDOR_CHECK))
+		return ..()
+	if(!ishuman(user) || (parent.loc != user && !isturf(parent.loc)) || HAS_TRAIT(parent, TRAIT_NODROP) || HAS_TRAIT(src, TRAIT_NODROP))
+		return COMPONENT_NO_MOUSEDROP
+	return NONE
+
 /datum/storage/pill_bottle/remove_from_storage(obj/item/item, atom/new_location, mob/user, silent = FALSE, bypass_delay = FALSE)
 	. = ..()
 	if(!silent && . && user)

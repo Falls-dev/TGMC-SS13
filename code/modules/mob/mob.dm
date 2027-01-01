@@ -205,13 +205,15 @@
 		range = hearing_distance
 	if(audible_message_flags & EMOTE_MESSAGE)
 		message = "[emote_prefix]<b>[src]</b> [message]"
-	for(var/mob/M in get_hearers_in_view(range, src))
+	var/list/listeners = get_hearers_in_view(range, src)
+	for(var/mob/M in listeners)
 		var/msg = message
 		if(self_message && M == src)
 			msg = self_message
 		if(audible_message_flags & EMOTE_MESSAGE && rc_vc_msg_prefs_check(M, audible_message_flags) && !isdeaf(M))
 			M.create_chat_message(src, raw_message = raw_msg, runechat_flags = audible_message_flags)
 		M.show_message(msg, EMOTE_AUDIBLE, deaf_message, EMOTE_VISIBLE)
+	return listeners
 
 
 /**

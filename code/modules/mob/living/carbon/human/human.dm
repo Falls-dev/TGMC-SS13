@@ -956,7 +956,9 @@
 /mob/living/carbon/human/get_up()
 	if(!do_after(src, 2 SECONDS, IGNORE_LOC_CHANGE|IGNORE_HELD_ITEM, src))
 		return
-	return ..()
+	. = ..()
+	if(eye_nap && !resting)
+		release_eyes()
 
 /mob/living/carbon/human/attack_ghost(mob/dead/observer/user)
 	if(!user.health_scan)

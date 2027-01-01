@@ -186,7 +186,13 @@
 /obj/machinery/door/poddoor/shutters/transit{
 	dir = 8
 	},
-/obj/machinery/door/airlock/dropship_hatch/left/two,
+/obj/machinery/door/airlock/dropship_hatch/left/two/wide,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/dropship/normandy)
+"nt" = (
+/obj/machinery/door/poddoor/shutters/transit{
+	dir = 8
+	},
 /turf/open/shuttle/dropship/floor,
 /area/shuttle/dropship/normandy)
 "nT" = (
@@ -535,7 +541,11 @@
 /area/shuttle/dropship/normandy)
 "Wd" = (
 /obj/machinery/door/poddoor/shutters/transit,
-/obj/machinery/door/airlock/dropship_hatch/right/two,
+/obj/machinery/door/airlock/dropship_hatch/right/two/wide,
+/turf/open/shuttle/dropship/floor,
+/area/shuttle/dropship/normandy)
+"We" = (
+/obj/machinery/door/poddoor/shutters/transit,
 /turf/open/shuttle/dropship/floor,
 /area/shuttle/dropship/normandy)
 "WO" = (
@@ -624,7 +634,7 @@ QY
 Zh
 eZ
 pH
-ns
+nt
 ns
 kD
 Br
@@ -808,7 +818,7 @@ Pc
 RP
 bc
 zF
-Wd
+We
 Wd
 ex
 wt

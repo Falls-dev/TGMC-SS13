@@ -627,7 +627,7 @@
 /turf/open/floor/tile/dark,
 /area/deathmatch)
 "cQ" = (
-/obj/machinery/door/airlock/dropship_hatch/right,
+/obj/machinery/door/airlock/dropship_hatch/right/wide,
 /turf/open/shuttle/dropship/floor,
 /area/deathmatch)
 "cS" = (
@@ -3124,7 +3124,7 @@ cr
 cz
 cE
 cI
-cQ
+aR
 cQ
 dm
 dm

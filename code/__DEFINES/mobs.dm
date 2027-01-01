@@ -1,7 +1,15 @@
 //Some mob defines below
 #define AI_CAMERA_LUMINOSITY 6
 
+// Всё что связано с морганием
+#define EYELID_BLINK_CLOSED_TIME (0.15 SECONDS)
+#define EYELID_BLINK_OPEN_BASE (3 SECONDS)
+#define EYELID_BLINK_VARIATION (0.5 SECONDS)
+#define EYELID_BLINK_BLIND (0.2 SECONDS)
+#define EYELID_BLINK_BLURRY (1 SECONDS)
+
 // Overlay Indexes
+#define HUMAN_PUPILS_LAYER 31
 #define PRED_LASER_LAYER 30
 #define BODYPARTS_LAYER 29
 #define WOUND_LAYER 28
@@ -33,7 +41,7 @@
 #define FIRE_LAYER 2 //If you're on fire
 #define LASER_LAYER 1 //For sniper targeting laser
 
-#define TOTAL_LAYERS 30
+#define TOTAL_LAYERS 31
 
 #define MOTH_WINGS_BEHIND_LAYER 1
 

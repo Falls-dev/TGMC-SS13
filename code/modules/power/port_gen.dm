@@ -63,11 +63,15 @@
 		active = FALSE
 		update_icon()
 		soundloop.stop()
+		animate(src)
+		pixel_x = initial(pixel_x)
 	else if(HasFuel())
 		active = TRUE
 		START_PROCESSING(SSmachines, src)
 		update_icon()
 		soundloop.start()
+		animate(src, pixel_x = initial(pixel_x) + 1, time = 1.5, loop = -1, easing = LINEAR_EASING)
+		animate(pixel_x = initial(pixel_x), time = 1.5)
 
 /obj/machinery/power/port_gen/update_icon_state()
 	. = ..()

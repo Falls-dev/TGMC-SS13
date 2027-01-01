@@ -41,6 +41,14 @@
 					span_notice("You extinguished the fire on [src]."), null, 5)
 				return TRUE
 
+			if(stat == DEAD && human_user.zone_selected == BODY_ZONE_PRECISE_EYES && can_auto_blink() && pupil_icon)
+				if(lids_closed)
+					to_chat(human_user, span_notice("Глаза уже закрыты."))
+					return TRUE
+				set_lids(TRUE)
+				human_user.visible_message(span_notice("[human_user] бережно закрывает глаза погибшему ([src])."), span_notice("Вы бережно закрываете глаза погибшему ([src])."))
+				return TRUE
+
 			if(health >= get_crit_threshold())
 				help_shake_act(human_user)
 				return TRUE
@@ -207,6 +215,13 @@
 
 
 /mob/living/carbon/human/help_shake_act(mob/living/carbon/M)
+	if(M != src && stat == CONSCIOUS && eye_nap)
+		M.visible_message(span_notice("[M] тормошит [src], чтобы разбудить!"), span_notice("Вы тормошите [src], чтобы разбудить!"))
+		playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)
+		release_eyes()
+		if(can_auto_blink())
+			animate_lids(TRUE, 1, 6)
+		return TRUE
 	if(src == M)
 		if(holo_card_color) //if we have a triage holocard printed on us, we remove it.
 			holo_card_color = null

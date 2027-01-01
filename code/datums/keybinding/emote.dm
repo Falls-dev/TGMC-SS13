@@ -10,8 +10,8 @@
 	hotkey_keys = list("Unbound")
 	emote_key = initial(faketype.key)
 	name = initial(faketype.key)
-	full_name = capitalize(initial(faketype.key))
-	description = "Do the emote '*[emote_key]'"
+	full_name = initial(faketype.label) || capitalize(emote_key)
+	description = "Использовать эмоцию '*[emote_key]'"
 
 /datum/keybinding/emote/down(client/user)
 	. = ..()

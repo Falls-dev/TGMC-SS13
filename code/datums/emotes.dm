@@ -1,4 +1,5 @@
 /datum/emote
+	var/label // Отображаемое на русском языке название
 	var/key = "" //What calls the emote
 	var/key_third_person = "" //This will also call the emote
 	var/message = "" //Message displayed when emote is used
@@ -8,6 +9,8 @@
 	var/message_monkey = "" //Message displayed if the user is a monkey
 	var/message_simple = "" //Message to display if the user is a simple_animal
 	var/message_param = "" //Message to display if a param was given
+	/// Animated speech bubble shown to listeners of audible emotes.
+	var/bubble_state
 	var/emote_type = EMOTE_VISIBLE //Whether the emote is visible or audible
 	var/list/mob_type_allowed_typecache = /mob //Types that are allowed to use that emote
 	var/list/mob_type_blacklist_typecache //Types that are NOT allowed to use that emote
@@ -53,7 +56,7 @@
 	if(!msg)
 		return
 
-	var/end = copytext(msg, length(message))
+	var/end = copytext_char(msg, -1)
 	if(!(end in list("!", ".", "?", ":", "\"", "-")))
 		msg += "."
 
@@ -75,7 +78,9 @@
 			M.show_message("[FOLLOW_LINK(M, user)] [dchatmsg]")
 
 	if(emote_type == EMOTE_AUDIBLE)
-		user.audible_message(msg, audible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
+		var/list/listeners = user.audible_message(msg, audible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
+		if(bubble_state)
+			user.show_speech_bubble(listeners, bubble_state)
 	else
 		user.visible_message(msg, visible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
 
@@ -105,7 +110,7 @@
 /datum/emote/proc/select_message_type(mob/user)
 	. = message
 	if(!(emote_flags & EMOTE_MUZZLE_IGNORE) && user.is_muzzled() && emote_type == EMOTE_AUDIBLE)
-		return "makes a [pick("strong ", "weak ", "")]noise."
+		return "издаёт [pick("громкий ", "тихий ", "")]приглушённый звук."
 	if(isxeno(user) && message_alien)
 		. = message_alien
 	else if(isxenolarva(user) && message_larva)
@@ -137,24 +142,24 @@
 
 		if(sound || get_sound(user))
 			if(HAS_TRAIT(user, TRAIT_MUTED))
-				user.balloon_alert(user, "You are muted!")
+				user.balloon_alert(user, "Вы не можете издавать звуки!")
 				return FALSE
 			if(TIMER_COOLDOWN_RUNNING(user, COOLDOWN_EMOTE))
-				user.balloon_alert(user, "You just did an audible emote")
+				user.balloon_alert(user, "Подождите перед следующей звуковой эмоцией")
 				return FALSE
 			else
 				TIMER_COOLDOWN_START(user, COOLDOWN_EMOTE, 8 SECONDS)
 
 		if(user.client)
 			if(user.client.prefs.muted & MUTE_IC)
-				to_chat(user, span_warning("You cannot send emotes (muted)."))
+				to_chat(user, span_warning("Вы не можете использовать эмоции, пока действует ограничение чата."))
 				return FALSE
 
 			if(user.client.handle_spam_prevention(message, MUTE_IC))
 				return FALSE
 
 			if(is_banned_from(user.ckey, "Emote"))
-				to_chat(user, span_warning("You cannot send emotes (banned)."))
+				to_chat(user, span_warning("Вам запрещено использовать эмоции."))
 				return FALSE
 
 	if(status_check && !is_type_in_typecache(user, mob_type_ignore_stat_typecache))
@@ -164,9 +169,9 @@
 
 			switch(user.stat)
 				if(UNCONSCIOUS)
-					to_chat(user, span_notice("You cannot [key] while unconscious."))
+					to_chat(user, span_notice("Эмоция «*[key]» недоступна, пока вы без сознания."))
 				if(DEAD)
-					to_chat(user, span_notice("You cannot [key] while dead."))
+					to_chat(user, span_notice("После смерти эмоция «*[key]» недоступна."))
 
 			return FALSE
 
@@ -176,7 +181,7 @@
 				if(L.incapacitated())
 					if(!intentional)
 						return FALSE
-					user.balloon_alert(user, "You cannot [key] while stunned")
+					user.balloon_alert(user, "Эмоция «*[key]» недоступна при оглушении")
 					return FALSE
 
 		if(emote_flags & EMOTE_ARMS_CHECK)
@@ -185,17 +190,17 @@
 			var/datum/limb/left_hand = snapper.get_limb("l_hand")
 			var/datum/limb/right_hand = snapper.get_limb("r_hand")
 			if((!left_hand.is_usable()) && (!right_hand.is_usable()))
-				to_chat(user, span_notice("You cannot [key] without a working hand."))
+				to_chat(user, span_notice("Для эмоции «*[key]» нужна хотя бы одна здоровая рука."))
 				return FALSE
 
 		if((emote_flags & EMOTE_RESTRAINT_CHECK) && user.restrained())
 			if(!intentional)
 				return FALSE
-			user.balloon_alert(user, "You cannot [key] while restrained")
+			user.balloon_alert(user, "Эмоция «*[key]» недоступна, пока вы связаны")
 			return FALSE
 
 		if(emote_flags & EMOTE_ACTIVE_ITEM)
 			if(!isnull(user.get_active_held_item()))
 				return TRUE
-			user.balloon_alert(user, "You need to hold an item to [key] it.")
+			user.balloon_alert(user, "Для эмоции «*[key]» возьмите предмет в руку.")
 			return FALSE

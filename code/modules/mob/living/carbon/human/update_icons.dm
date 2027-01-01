@@ -442,11 +442,14 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		if(part.tattoo && !(part.limb_status & (LIMB_DESTROYED|LIMB_ROBOT)))
 			stand_icon.Blend(part.tattoo, ICON_OVERLAY)
 
+	pupil_icon = null
 	if(has_head)
-		//Eyes
 		var/icon/eyes = new/icon('icons/mob/human_face.dmi', species.eyes)
 		eyes.Blend(rgb(r_eyes, g_eyes, b_eyes), ICON_ADD)
-		stand_icon.Blend(eyes, ICON_OVERLAY)
+		if(has_eyelids())
+			pupil_icon = eyes
+		else if(!istype(species, /datum/species/human))
+			stand_icon.Blend(eyes, ICON_OVERLAY)
 
 		//Mouth	(lipstick!)
 		if(makeup_style && (species?.species_flags & HAS_LIPS))	//skeletons are allowed to wear lipstick no matter what you think, agouri.
@@ -457,6 +460,8 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 		stand_icon.Blend(new /icon('icons/mob/human.dmi', "underwear_[underwear]_[gender]"), ICON_OVERLAY)
 		stand_icon.Blend(new /icon('icons/mob/human.dmi', "undershirt_[undershirt]_[gender]"), ICON_OVERLAY)
 
+	if(!pupil_icon && eyes_held_closed)
+		release_eyes()
 	update_bodyparts()
 	species?.update_body(src)
 
@@ -552,6 +557,14 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	remove_overlay(BODYPARTS_LAYER)
 	overlays_standing[BODYPARTS_LAYER] = image(icon=stand_icon, icon_state="", layer=-BODYPARTS_LAYER)
 	apply_overlay(BODYPARTS_LAYER)
+	update_pupils()
+
+/mob/living/carbon/human/proc/update_pupils()
+	remove_overlay(HUMAN_PUPILS_LAYER)
+	if(lids_closed || !pupil_icon)
+		return
+	overlays_standing[HUMAN_PUPILS_LAYER] = image(icon=pupil_icon, icon_state="", layer=-BODYPARTS_LAYER + 0.1)
+	apply_overlay(HUMAN_PUPILS_LAYER)
 
 /mob/living/carbon/human/update_inv_w_uniform()
 	remove_overlay(UNIFORM_LAYER)

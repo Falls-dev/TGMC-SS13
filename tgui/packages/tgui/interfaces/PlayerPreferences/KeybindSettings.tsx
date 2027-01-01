@@ -28,7 +28,8 @@ export const KeybindSettings = (props) => {
   const filterSearch = (kb: KeybindingsData) =>
     !filter // If we don't have a filter, don't filter
       ? true // Show everything
-      : kb?.display_name?.toLowerCase().includes(filter.toLowerCase()); // simple contains search
+      : kb?.display_name?.toLowerCase().includes(filter.toLowerCase()) ||
+        kb?.name?.toLowerCase().includes(filter.toLowerCase()); // simple contains search
 
   const resetButton = (
     <Button
@@ -44,8 +45,8 @@ export const KeybindSettings = (props) => {
     <Section title="Keybindings" buttons={resetButton}>
       {captureSentence && (
         <TextInputModal
-          label="Choose a custom sentence"
-          button_text="Confirm"
+          label="Задать свою фразу"
+          button_text="Подтвердить"
           onSubmit={(input) => {
             act('setCustomSentence', {
               name: captureSentence.name,
@@ -59,12 +60,7 @@ export const KeybindSettings = (props) => {
         />
       )}
       <Box>
-        <Input
-          autoFocus
-          expensive
-          placeholder="Search..."
-          onChange={setFilter}
-        />
+        <Input autoFocus expensive placeholder="Поиск…" onChange={setFilter} />
       </Box>
       <Stack>
         <Stack.Item grow>
@@ -95,12 +91,12 @@ export const KeybindSettings = (props) => {
               ?.filter(filterSearch)
               .map((kb) => <KeybindingPreference key={kb.name} keybind={kb} />)}
           </Section>
-          <Section title="Emotes">
+          <Section title="Эмоции">
             {all_keybindings['EMOTE']
               ?.filter(filterSearch)
               .map((kb) => <KeybindingPreference key={kb.name} keybind={kb} />)}
           </Section>
-          <Section title="Custom emotes">
+          <Section title="Свои эмоции">
             {all_keybindings['CUSTOM_EMOTE']
               ?.filter(filterSearch)
               .map((kb) => (
@@ -254,7 +250,7 @@ const CustomSentence = (props) => {
     <LabeledList.Item label={keybind.display_name}>
       <Button.Checkbox
         inline
-        content="Say"
+        content="Сказать"
         checked={currentSentence.emote_type === 'say'}
         onClick={() =>
           act('setEmoteType', { emote_type: 'say', name: keybind.name })
@@ -262,7 +258,7 @@ const CustomSentence = (props) => {
       />
       <Button.Checkbox
         inline
-        content="Me"
+        content="Действие"
         checked={currentSentence.emote_type === 'me'}
         onClick={() =>
           act('setEmoteType', { emote_type: 'me', name: keybind.name })
@@ -272,7 +268,7 @@ const CustomSentence = (props) => {
         onClick={() => setCaptureSentence({ name: keybind.name })}
         tooltip={currentSentence && currentSentence.sentence}
       >
-        Choose a custom sentence
+        Задать свою фразу
       </Button>
       {current &&
         current.map((key) => (

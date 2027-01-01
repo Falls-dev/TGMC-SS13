@@ -22,6 +22,7 @@
 	race = "Yiren"
 
 /mob/living/carbon/human/species/synthetic
+	bubble_icon = "robot"
 	race = "Synthetic"
 
 /mob/living/carbon/human/species/synthetic/engineer
@@ -61,7 +62,7 @@
 
 /mob/living/carbon/human/species/robot
 	race = "Combat Robot"
-	bubble_icon = "robot"
+	bubble_icon = "machine"
 
 /mob/living/carbon/human/species/robot/alpharii
 	race = "Hammerhead Combat Robot"

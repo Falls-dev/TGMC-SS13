@@ -10,48 +10,34 @@
 	var/datum/emote/E
 	E = E.emote_list[act]
 	if(!E)
-		to_chat(src, span_notice("Unusable emote '[act]'. Say *help for a list."))
+		to_chat(src, span_notice("Эмоция «*[act]» недоступна. Введите *help, чтобы увидеть список эмоций."))
 		return
 	if(!E.check_cooldown(src, intentional))
-		to_chat(src, span_notice("You used that emote too recently."))
+		to_chat(src, span_notice("Вы только что использовали эмоцию. Попробуйте чуть позже."))
 		return
 	E.run_emote(src, param, m_type, intentional)
 
 
 /datum/emote/help
 	key = "help"
+	label = "Список эмоций"
 
 
 /datum/emote/help/run_emote(mob/user, params)
-	var/list/keys = list()
-	var/list/message = list("Available emotes, you can use them with say \"*emote\": ")
-
-	var/datum/emote/E
-	var/list/emote_list = E.emote_list
-	for(var/e in emote_list)
-		if(e in keys)
+	var/list/entries = list()
+	for(var/command in emote_list)
+		var/datum/emote/entry = emote_list[command]
+		if(!command || command != entry.key)
 			continue
-		E = emote_list[e]
-		if(E.can_run_emote(user, status_check = FALSE, intentional = FALSE))
-			keys += E.key
+		if(entry.can_run_emote(user, status_check = FALSE, intentional = FALSE))
+			entries += "[entry.label || entry.key] (*[entry.key])"
 
-	keys = sortList(keys)
-
-	for(var/emote in keys)
-		if(LAZYLEN(message) > 1)
-			message += ", [emote]"
-		else
-			message += "[emote]"
-
-	message += "."
-
-	message = jointext(message, "")
-
-	to_chat(user, message)
+	to_chat(user, "<b>Доступные эмоции</b><br>Введите в чат команду со звёздочкой, например *help.<br>[jointext(sortList(entries), ", ")]")
 
 
 /datum/emote/custom
 	key = "me"
+	label = "Своя эмоция"
 	key_third_person = "custom"
 	message = null
 	emote_flags = NO_KEYBIND //This shouldn't have a keybind
@@ -64,6 +50,7 @@
 
 /datum/emote/spin
 	key = "spin"
+	label = "Крутиться"
 	key_third_person = "spins"
 	emote_flags = EMOTE_RESTRAINT_CHECK
 	mob_type_allowed_typecache = list(/mob/living, /mob/dead/observer)

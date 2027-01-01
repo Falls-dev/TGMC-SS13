@@ -666,8 +666,15 @@
  * Returns TRUE if we successfully restock
  */
 /datum/vending_product/proc/attempt_restock(obj/item/item_to_stock, mob/user, show_feedback = TRUE)
-	//More accurate comparison between absolute paths.
-	if(item_to_stock.storage_datum) //Nice try, specialists/engis
+	var/is_bottle = istype(item_to_stock, /obj/item/storage/pill_bottle) && !istype(item_to_stock, /obj/item/storage/pill_bottle/packet)
+	if(is_bottle)
+		var/obj/item/storage/pill_bottle/bottle = item_to_stock
+		if(QDELETED(bottle) || !bottle.has_factory_contents())
+			if(show_feedback)
+				user?.balloon_alert(user, "Нужна полная банка с исходными таблетками!")
+			return FALSE
+
+	if(item_to_stock.storage_datum && !is_bottle)
 		var/datum/storage/storage_to_stock = item_to_stock.storage_datum
 		if(!(storage_to_stock.storage_flags & BYPASS_VENDOR_CHECK)) //If your storage has this flag, it can be restocked
 			user?.balloon_alert(user, "Can't restock containers!")

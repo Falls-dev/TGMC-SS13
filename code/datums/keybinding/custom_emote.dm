@@ -8,9 +8,9 @@
 /// Link the keybind and the custom emote
 /datum/keybinding/custom_emote/proc/set_id(id)
 	custom_emote_id = id
-	description = "Run the [id]th custom emote"
+	description = "Использовать свою эмоцию №[id]"
 	name = "Custom emote :[id]"
-	full_name = name
+	full_name = "Своя эмоция №[id]"
 
 /datum/keybinding/custom_emote/down(client/user)
 	. = ..()

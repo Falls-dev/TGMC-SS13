@@ -185,6 +185,8 @@
 	return FALSE
 
 /mob/living/carbon/human/has_vision()
+	if(eyes_held_closed)
+		return FALSE
 	if(disabilities & BLIND)
 		return FALSE
 	if(!species.has_organ["eyes"]) //can see through other means

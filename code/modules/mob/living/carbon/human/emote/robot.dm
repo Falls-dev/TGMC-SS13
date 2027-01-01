@@ -3,82 +3,94 @@
 
 /datum/emote/living/carbon/robot/dwoop
 	key = "dwoop"
+	label = "Радостный писк"
 	key_third_person = "dwoops"
-	message = "pips happily!"
+	message = "радостно пищит!"
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/voice/robotic/dwoop.ogg'
 
 /datum/emote/living/carbon/robot/yes
 	key = "yes"
-	message = "emits an affirmative blip."
+	label = "Подтверждение"
+	message = "издаёт утвердительный сигнал."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/voice/robotic/synth_yes.ogg'
 
 /datum/emote/living/carbon/robot/no
 	key = "no"
-	message = "emits a negative blip."
+	label = "Отказ"
+	message = "издаёт отрицательный сигнал."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/voice/robotic/synth_no.ogg'
 
 /datum/emote/living/carbon/robot/buzz
 	key = "buzz"
+	label = "Жужжание"
 	key_third_person = "buzzes"
-	message = "buzzes."
-	message_param = "buzzes at %t."
+	message = "жужжит."
+	message_param = "жужжит в сторону %t."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/buzz-sigh.ogg'
 
 /datum/emote/living/carbon/robot/buzz2
 	key = "buzz2"
-	message = "buzzes twice."
-	message_param = "buzzes twice at %t."
+	label = "Двойное жужжание"
+	message = "дважды жужжит."
+	message_param = "дважды жужжит в сторону %t."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/buzz-two.ogg'
 
 /datum/emote/living/carbon/robot/beep
 	key = "beep"
-	message = "beeps sharply."
-	message_param = "beeps sharply at %t."
+	label = "Резкий писк"
+	message = "резко пищит."
+	message_param = "резко пищит в сторону %t."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/twobeep.ogg'
 
 /datum/emote/living/carbon/robot/chime
 	key = "chime"
+	label = "Перезвон"
 	key_third_person = "chimes"
-	message = "chimes."
+	message = "издаёт мелодичный звон."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/chime.ogg'
 
 /datum/emote/living/carbon/robot/honk
 	key = "honk"
+	label = "Гудок"
 	key_third_person = "honks"
-	message = "honks."
+	message = "гудит."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/items/bikehorn.ogg'
 
 /datum/emote/living/carbon/robot/ping
 	key = "ping"
+	label = "Звонкий сигнал"
 	key_third_person = "pings"
-	message = "pings."
+	message = "издаёт звонкий сигнал."
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/ping.ogg'
 
 /datum/emote/living/carbon/robot/sad
 	key = "sad"
-	message = "plays a sad trombone..."
+	label = "Грустный тромбон"
+	message = "проигрывает грустную мелодию на тромбоне…"
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/misc/sadtrombone.ogg'
 
 /datum/emote/living/carbon/robot/warn
 	key = "warn"
+	label = "Сигнал тревоги"
 	key_third_person = "warns"
-	message = "blares an alarm!"
+	message = "включает сирену!"
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/warning-buzzer.ogg'
 
 /datum/emote/living/carbon/robot/laughtrack
 	key = "laughtrack"
-	message = "plays a laughtrack."
+	label = "Закадровый смех"
+	message = "воспроизводит закадровый смех."
 	emote_type = EMOTE_AUDIBLE
 
 /datum/emote/living/carbon/robot/laughtrack/get_sound(mob/living/user)

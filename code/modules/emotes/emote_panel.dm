@@ -22,6 +22,16 @@
 	set category = "Emotes.Simple"
 	usr.emote("blinkr", intentional = TRUE)
 
+/mob/living/carbon/human/verb/emote_closeeyes()
+	set name = "Close Eyes"
+	set category = "Emotes.Simple"
+	usr.emote("closeeyes", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_openeyes()
+	set name = "Open Eyes"
+	set category = "Emotes.Simple"
+	usr.emote("openeyes", intentional = TRUE)
+
 /mob/living/carbon/human/verb/emote_bow()
 	set name = "Bow"
 	set category = "Emotes.Simple"
@@ -202,11 +212,6 @@
 	set category = "Emotes.Simple"
 	usr.emote("grimace", intentional = TRUE)
 
-/mob/living/carbon/human/verb/emote_jump()
-	set name = "Jump"
-	set category = "Emotes.Simple"
-	usr.emote("jump", intentional = TRUE)
-
 /mob/living/carbon/human/verb/emote_grumble()
 	set name = "Grumble"
 	set category = "Emotes.Simple"
@@ -253,9 +258,9 @@
 	usr.emote("look", intentional = TRUE)
 
 /mob/living/carbon/human/verb/emote_handshake()
-	set name = "Look"
+	set name = "Handshake"
 	set category = "Emotes.Simple"
-	usr.emote("look", intentional = TRUE)
+	usr.emote("handshake", intentional = TRUE)
 
 /mob/living/carbon/human/verb/emote_salute()
 	set name = "Salute"
@@ -476,7 +481,7 @@
 /mob/living/carbon/human/species/necoarc/verb/emote_mudamuda()
 	set name = "Mudamuda"
 	set category = "Emotes.Neco"
-	usr.emote("mudamuda", intentional = TRUE)
+	usr.emote("muda", intentional = TRUE)
 
 /mob/living/carbon/human/species/necoarc/verb/emote_bubu()
 	set name = "Bubu"
