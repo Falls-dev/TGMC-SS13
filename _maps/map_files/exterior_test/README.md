@@ -26,7 +26,7 @@ during construction.
 
 ## Building collapse
 
-Area-generated buildings default to a four-tile support range. Set
+Area-generated buildings default to a three-tile support range. Set
 `roof_support_range = 0` on every participating area to disable collapse.
 Manual landmarks keep their own setting (default zero).
 Walls support the storey directly above them.

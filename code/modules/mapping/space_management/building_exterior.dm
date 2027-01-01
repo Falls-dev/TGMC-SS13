@@ -5,7 +5,7 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 /// Optional boundary between touching buildings. Unnamed rooms join by default.
 /area/var/exterior_group
 /// Only used by areas with exterior detection enabled. Zero disables collapse.
-/area/var/roof_support_range = 4
+/area/var/roof_support_range = 3
 
 /area/building_exterior
 	name = "Building interior"
