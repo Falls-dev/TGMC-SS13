@@ -89,6 +89,12 @@
 
 /datum/action/ability/xeno_action/ready_charge/proc/update_charging(datum/source, atom/oldloc, direction, Forced, old_locs)
 	SIGNAL_HANDLER_DOES_SLEEP
+	// Falls use forceMove. Drop momentum after the plane change so the
+	// charging sprite and wound overlays are rebuilt on the landing floor.
+	if(isturf(oldloc) && isturf(xeno_owner.loc) && oldloc.z != xeno_owner.z)
+		if(xeno_owner.is_charging != CHARGE_OFF)
+			do_stop_momentum(FALSE)
+		return
 	if(Forced)
 		return
 

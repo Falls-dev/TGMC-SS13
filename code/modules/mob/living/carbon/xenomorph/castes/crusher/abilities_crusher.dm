@@ -224,10 +224,14 @@
 		charge.do_start_crushing()
 		charge.valid_steps_taken = charge.max_steps_buildup - 1
 		charge.charge_dir = aimdir //Set dir so check_momentum() does not cuck us
+	var/launch_z = xeno_owner.z
 	for(var/i=0 to max(get_dist(xeno_owner, A), advance_range))
 		if(i % 2)
 			new /obj/effect/temp_visual/after_image(get_turf(xeno_owner), xeno_owner)
 		xeno_owner.Move(get_step(xeno_owner, aimdir), aimdir)
+		// Stepping off a ledge can complete a fall inside Move().
+		if(xeno_owner.z != launch_z || QDELETED(A) || A.z != launch_z)
+			break
 		aimdir = get_dir(xeno_owner, A)
 	succeed_activate()
 	add_cooldown()
