@@ -11,6 +11,8 @@
 
 	anchored = TRUE
 	plane = LIGHTING_PLANE
+	// The map is SIDE_MAP: without TOPDOWN_LAYER the dark tiles to the south are drawn over the light
+	layer = LIGHTING_MASK_LAYER + TOPDOWN_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	invisibility = INVISIBILITY_LIGHTING
 	blend_mode = BLEND_ADD
