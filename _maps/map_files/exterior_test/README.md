@@ -24,16 +24,17 @@ separate. Use the same group in every room of a building, or leave all
 unnamed. Detection runs on map load; it does not repartition a building
 during construction.
 
-## Roof damage
+## Building collapse
 
 Use `/area/building_exterior/structural` for a three-tile support range, or
 set `roof_support_range` on the generating area or manual landmark. Zero
-disables structural damage. The top layer must use `/turf/open/floor/roof`.
-Walls directly below support the roof. Support travels across contiguous
-roofing by cardinal steps up to the configured range. Removing a wall or
-breaking a span drops tiles that lose support. Initially unsupported tiles
-are left in place. Heavy explosions can punch holes directly. Hull floors
-are protected. Check that the mapped roof spans are supported.
+disables structural damage. Walls support the storey directly above them.
+Support travels horizontally through connected walls, floors and roofing
+by cardinal steps. Removing a ground-floor wall can drop the upper wall,
+deck and roof together. A nearby surviving wall can keep the span up.
+Map supports on every storey. Existing long spans retain their initial
+reach; disconnected tiles stay in place until supported. Hull floors and
+indestructible tiles remain fixed. Heavy explosions can punch holes directly.
 
 ## Loading during a round
 

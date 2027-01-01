@@ -96,9 +96,11 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 	var/upper_levels = 2
 	var/list/footprint_mask
 	var/list/nearest_edges
-	/// Maximum cardinal span from an intact wall directly under the roof. Zero disables collapse.
+	/// Cardinal span from a wall on the storey below. Zero disables collapse.
 	var/roof_support_range = 0
-	var/list/supported_roof
+	/// Previous load paths, keyed by upper turf. Keep mapped overhangs until their support recedes.
+	var/list/support_limits = list()
+	var/checking_supports = FALSE
 	/// Upper turfs in drawing order, indexed by height above the viewer.
 	var/list/floors = list()
 	var/list/surfaces = list()
@@ -199,36 +201,50 @@ GLOBAL_LIST_EMPTY(building_exteriors)
 			breaches[tile] = TRUE
 		else if(!ispath(new_type, /turf/open/openspace))
 			breaches -= tile
-	if(roof_support_range > 0 && tile.z >= z + length(floors) - 1)
+	if(roof_support_range > 0 && !checking_supports)
 		addtimer(CALLBACK(src, PROC_REF(check_supports)), 2, TIMER_UNIQUE)
 
-/// Flood from supports over real roofing. Only tiles which lose support collapse.
+/// Resolve lower floors first. A wall lost on this pass cannot carry the
+/// storey above, and occupants fall through holes that have already opened.
 /obj/effect/landmark/building_exterior/proc/check_supports()
-	var/list/roof = list()
-	var/list/reachable = list()
-	var/list/front = list()
-	for(var/turf/open/floor/roof/tile in floors[length(floors)])
-		tile.structural = TRUE
-		roof[tile] = TRUE
-		if(iswallturf(GET_TURF_BELOW(tile)))
-			front += tile
-			reachable[tile] = TRUE
-	for(var/distance in 1 to roof_support_range)
-		if(!length(front))
-			break
-		var/list/next = list()
-		for(var/turf/tile AS in front)
-			for(var/direction in GLOB.cardinals)
-				var/turf/neighbor = get_step(tile, direction)
-				if(neighbor && roof[neighbor] && !reachable[neighbor])
-					reachable[neighbor] = TRUE
+	if(checking_supports || roof_support_range <= 0)
+		return
+	checking_supports = TRUE
+	var/list/previous = support_limits
+	support_limits = list()
+	for(var/list/storey AS in floors)
+		var/list/solid = list()
+		var/list/front = list()
+		for(var/turf/tile AS in storey)
+			if(!iswallturf(tile) && (!isfloorturf(tile) || isgroundlessturf(tile)))
+				continue
+			if(istype(tile, /turf/open/floor/roof))
+				var/turf/open/floor/roof/roof = tile
+				roof.structural = TRUE
+			solid[tile] = TRUE
+			if(iswallturf(GET_TURF_BELOW(tile)) || tile.protected_from_collapse())
+				front += tile
+				support_limits[tile] = roof_support_range
+		var/distance = 0
+		while(length(front))
+			distance++
+			var/list/next = list()
+			for(var/turf/tile AS in front)
+				for(var/direction in GLOB.cardinals)
+					var/turf/neighbor = get_step(tile, direction)
+					if(!neighbor || !solid[neighbor] || support_limits[neighbor])
+						continue
+					if(previous[neighbor] && distance > previous[neighbor])
+						continue
+					// Record long mapped spans too: they must not float when
+					// the last wall goes, or collapse just from loading a map.
+					support_limits[neighbor] = max(distance, roof_support_range)
 					next += neighbor
-		front = next
-	var/list/previous = supported_roof
-	supported_roof = reachable
-	for(var/turf/open/floor/roof/tile in previous)
-		if(!reachable[tile])
-			tile.collapse_roof()
+			front = next
+		for(var/turf/tile AS in solid)
+			if(previous[tile] && !support_limits[tile])
+				tile.collapse_building_tile()
+	checking_supports = FALSE
 
 /obj/effect/landmark/building_exterior/proc/clear_views()
 	for(var/client/viewer in active_views)

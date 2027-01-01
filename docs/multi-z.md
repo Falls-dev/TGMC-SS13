@@ -149,7 +149,7 @@ Width extends east and height north, both including perimeter walls. `upper_leve
 
 #### What players see
 
-From outside on the base level, each higher floor projects one tile north per level. Walk inside the footprint or move the camera to another level to see the ordinary map. The north overhang fades nearby. Solid plating on the top level is visible and accepts rope hooks. Structural collapse requires roof turfs.
+From outside on the base level, each higher floor projects one tile north per level. Walk inside the footprint or move the camera to another level to see the ordinary map. The north overhang fades nearby. Solid plating on the top level is visible and accepts rope hooks.
 
 For a continuous south-facing facade, stack walls of the same material at matching X/Y coordinates. Regular metal uses [dedicated sprites](../icons/turf/walls/exterior_metal.dmi). Reinforced metal, wood, brick and other compatible walls reuse the middle strip of their own 32×32 smoothing sprites. The renderer generates and caches these sections automatically. Windows, different materials and gaps end a run. Walls without matching horizontal smoothing states keep their original appearance.
 
@@ -172,9 +172,13 @@ For a continuous south-facing facade, stack walls of the same material at matchi
 
 Solid floors and directional Z blockers stop these paths. Transparent glass alone does not open a route. A blast that destroys a roof can expose a new route.
 
-**Structural roofs are opt-in.** Paint `/area/building_exterior/structural` for a three-tile span, or set a positive `roof_support_range` on the area or manual landmark. Only top-layer `/turf/open/floor/roof` tiles participate. Each wall immediately below a roof tile is a support. Count horizontal cardinal steps along intact roofing from any support. With range `3`, tiles at distances `0–3` are supported.
+**Building collapse is opt-in.** Use `/area/building_exterior/structural` or set `roof_support_range = 3` on the ground-floor area or manual landmark. This applies to every upper storey. A wall supports the tile directly above it. Support extends up to three steps north, east, south or west through connected floors, walls and roofing. Place load-bearing walls on each storey. Open space interrupts a span.
 
-After a wall or roof changes, the system recomputes support. Previously supported tiles that lose it become open space and movable contents undergo normal falling checks. Initially unsupported tiles stay in place; map the intended supports before testing.
+After damage, support is recalculated from the bottom up. If the last supporting wall is destroyed, the upper deck and its walls can fall away, taking the roof with them. A surviving wall within range can save a section. Players and loose items fall through the new openings. The ground level stays intact. Hull floors and indestructible tiles remain fixed and support their neighbours.
+
+Ladder segments on collapsed tiles are removed before occupants fall. Segments on intact floors keep their remaining links.
+
+Existing spans longer than the configured range keep their current reach until a closer support is added. Tiles with no path to a support stay in place until they first gain one. Check the load paths before publishing a map.
 
 **Direct blast damage** also works without support simulation. Within an exterior footprint, heavy blasts (`EXPLODE_HEAVY`, 200) can breach upper roofing and ordinary `/turf/open/floor/plating`, including plating left by a wall destroyed in that blast. Hull floors are protected. From the street, a dark recess marks a hole flanked by intact surfaces on opposite sides. Demolished sections lose their shading. The actual hole remains open on the upper floor.
 
@@ -360,7 +364,7 @@ endmap
 | `exterior_levels = 0` | По умолчанию у обычных зон. Автоматическое определение выключено. |
 | `exterior_levels = -1` | Найти самый высокий непрерывный столб сплошных клеток над зоной. Открытый воздух прерывает столб. |
 | `exterior_levels = 2` | Явно включить два уровня над первым этажом, считая крышу. Полезно, если выше есть другая конструкция. |
-| `roof_support_range = 0` | Выключить расчёт опор. Положительное число задаёт дальность поддержки крыши по горизонтали. |
+| `roof_support_range = 0` | Выключить расчёт опор. Положительное число задаёт дальность поддержки по горизонтали на каждом этаже. |
 
 **В одном здании может быть несколько существующих зон.** Задайте `exterior_levels = -1` у каждой нужной зоны первого этажа, включая коридоры и наружные стены. Например, добавьте эти настройки в определения соответствующих комнат:
 
@@ -391,7 +395,7 @@ roof_support_range = 0
 
 #### Что видит игрок
 
-С улицы на нижнем уровне каждый следующий этаж отображается на одну клетку севернее предыдущего. Когда персонаж входит в контур здания или камера переходит на другой уровень, появляется обычный вид карты. У северной стены нависающая часть изображения становится полупрозрачной. Сплошной настил на верхнем уровне тоже отображается, за него можно зацепить верёвку. Для расчёта обрушения нужны клетки крыши.
+С улицы на нижнем уровне каждый следующий этаж отображается на одну клетку севернее предыдущего. Когда персонаж входит в контур здания или камера переходит на другой уровень, появляется обычный вид карты. У северной стены нависающая часть изображения становится полупрозрачной. Сплошной настил на верхнем уровне тоже отображается, за него можно зацепить верёвку.
 
 Для непрерывного южного фасада ставьте стены одного материала друг над другом на одинаковых координатах X/Y. Для обычного металла используются [готовые спрайты](../icons/turf/walls/exterior_metal.dmi). Для армированных, деревянных, кирпичных и других совместимых стен рендер автоматически создаёт и кеширует секции фасада из средней полосы исходных спрайтов 32×32. Окна, смена материала и разрывы прерывают непрерывный участок. Если в DMI нет подходящих состояний для горизонтального соединения стен, сохраняется исходный вид.
 
@@ -414,9 +418,13 @@ roof_support_range = 0
 
 Сплошные перекрытия и объекты, блокирующие проход по вертикали в соответствующем направлении, останавливают распространение. Прозрачное стекло не открывает проход. Пробитая взрывом крыша может открыть новый путь.
 
-**Обрушение крыши включается отдельно.** Для дальности в три клетки используйте `/area/building_exterior/structural`. Можно также задать положительный `roof_support_range` у зоны или ручного маркера. В расчёте участвуют только клетки `/turf/open/floor/roof` на верхнем слое. Стена непосредственно под кровлей служит опорой. Расстояние считается от любой опоры по целым клеткам крыши, без диагоналей. При значении `3` поддерживаются клетки на расстоянии `0–3`.
+**Обрушение здания включается отдельно.** Используйте `/area/building_exterior/structural` или задайте `roof_support_range = 3` у зоны первого этажа или ручного маркера. Настройка действует на все верхние этажи. Стена поддерживает клетку прямо над ней и ещё до трёх клеток по соседним полам, стенам и кровле без диагоналей. Размещайте несущие стены на каждом этаже. Проёмы прерывают путь до опоры.
 
-После изменения стены или крыши система пересчитывает опоры. Клетки, которые раньше имели опору и потеряли её, превращаются в открытый воздух. Для находящихся на них объектов выполняется обычная проверка падения. Изначально неподдерживаемые клетки остаются на месте, поэтому заранее разметьте опоры.
+После разрушения опоры пересчитываются снизу вверх. Если уничтожить последнюю несущую стену, может обрушиться перекрытие вместе со стенами верхнего этажа, а за ними и крыша. Уцелевшая стена в пределах заданного расстояния может удержать часть здания. Игроки и незакреплённые предметы падают в образовавшиеся проёмы. Первый этаж сохраняется. Полы с `hull_floor` и неразрушимые клетки остаются на месте и поддерживают соседние клетки.
+
+Секции вертикальной лестницы на обрушившихся клетках удаляются до падения игроков и предметов. На уцелевших этажах сохраняются остальные соединения лестницы.
+
+Если на карте пролёт длиннее заданного расстояния, система сохраняет его исходную дальность до появления более близкой опоры. Полностью изолированные клетки остаются на месте, пока впервые не получат опору. Перед публикацией карты проверьте расположение несущих стен.
 
 **Прямой урон от взрыва** действует и без расчёта опор. В пределах контура здания сильный взрыв (`EXPLODE_HEAVY`, 200) может пробить кровлю и обычный настил `/turf/open/floor/plating` на верхних этажах, включая настил под разрушенной тем же взрывом стеной. Полы с `hull_floor` защищены. С улицы пролом выглядит как тёмное углубление, пока с двух противоположных сторон есть целые секции. После их разрушения затемнение исчезает. На самом этаже проём остаётся открытым.
 

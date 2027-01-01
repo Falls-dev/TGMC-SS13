@@ -38,11 +38,25 @@
 	return FALSE
 
 /turf/open/floor/proc/collapse_roof()
-	if(hull_floor || (resistance_flags & INDESTRUCTIBLE) || !GET_TURF_BELOW(src))
+	return collapse_building_tile()
+
+/turf/proc/protected_from_collapse()
+	return (resistance_flags & INDESTRUCTIBLE) || !GET_TURF_BELOW(src)
+
+/turf/open/floor/protected_from_collapse()
+	return hull_floor || ..()
+
+/// Walls and their underlying deck fall together when the span fails.
+/turf/proc/collapse_building_tile()
+	if((!iswallturf(src) && !isfloorturf(src)) || protected_from_collapse())
 		return
 	var/turf/open/openspace/hole = ChangeTurf(/turf/open/openspace, list(/turf/open/openspace))
 	if(!istype(hole))
 		return
+	// A ladder blocks downward movement. Unlink it before checking falls;
+	// segments mounted on surviving floors keep their other connections.
+	for(var/obj/structure/ladder/segment in hole)
+		qdel(segment)
 	for(var/obj/structure/girder/frame in hole)
 		frame.deconstruct(FALSE)
 	for(var/atom/movable/occupant in hole.contents.Copy())
