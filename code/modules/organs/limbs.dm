@@ -833,18 +833,18 @@ Note that amputating the affected organ does in fact remove the infection from t
 
 	if(!is_usable())
 		owner.dropItemToGround(c_hand)
-		owner.emote("me", 1, "drop[owner.p_s()] what [owner.p_they()] [owner.p_were()] holding in [owner.p_their()] [hand_name], [owner.p_their()] [display_name] unresponsive!")
+		owner.emote("me", 1, "роняет предмет, [body_part & (ARM_LEFT|HAND_LEFT) ? "левая" : "правая"] рука не слушается!")
 		return
 	if(is_broken())
 		if(prob(15))
 			owner.dropItemToGround(c_hand)
-			var/emote_scream = pick("screams in pain and", "lets out a sharp cry and", "cries out and")
-			owner.emote("me", 1, "[(owner.species && owner.species.species_flags & NO_PAIN) ? "" : emote_scream ] drops what [owner.p_they()] [owner.p_were()] holding in their [hand_name]!")
+			var/emote_scream = pick("кричит от боли и ", "резко вскрикивает и ", "вскрикивает и ")
+			owner.emote("me", 1, "[(owner.species && owner.species.species_flags & NO_PAIN) ? "" : emote_scream]роняет предмет из [hand_name]!")
 			return
 	if(is_malfunctioning())
 		if(prob(20))
 			owner.dropItemToGround(c_hand)
-			owner.emote("me", 1, "drops what they were holding, [owner.p_their()] [hand_name] malfunctioning!")
+			owner.emote("me", 1, "роняет предмет, протез [hand_name] даёт сбой!")
 			new /datum/effect_system/spark_spread(owner, owner, 5, 0, TRUE, 1 SECONDS)
 
 ///applies a splint stack to this limb. should probably be more generic but #notit

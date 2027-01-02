@@ -75,7 +75,7 @@
 	/// Sound that gets played on death()
 	var/death_sound
 	/// Message that gets sent on death()
-	var/death_message = "seizes up and falls limp, their eyes dead and lifeless..."
+	var/death_message = "судорожно вздрагивает и обмякает. Взгляд стекленеет..."
 	/// Special death message that gets overwritten if possible
 	var/special_death_message = "You have perished."
 

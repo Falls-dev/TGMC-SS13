@@ -1011,11 +1011,12 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	var/safety = user.get_eye_protection()
 	var/mob/living/carbon/human/H = user
 	var/datum/internal_organ/eyes/E = H.get_organ_slot(ORGAN_SLOT_EYES)
-	if(H.eyes_held_closed)
-		safety = max(safety, 1)
+	var/relying_on_eyelids = H.eyes_held_closed && safety < 1
+	if(relying_on_eyelids)
+		safety = 1
 	switch(safety)
 		if(1)
-			E.take_damage(rand(1, 2), TRUE)
+			E.take_damage(relying_on_eyelids ? rand(2, 3) : rand(1, 2), TRUE)
 		if(0)
 			E.take_damage(rand(2, 4), TRUE)
 		if(-1)

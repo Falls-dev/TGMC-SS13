@@ -25,7 +25,7 @@
 			add_slowdown(1)
 		if(60 to 79)
 			if(!lying_angle && prob(20))
-				emote("me", 1, "is having trouble standing.")
+				emote("me", 1, "с трудом держится на ногах.")
 			blur_eyes(2)
 			set_timed_status_effect(10 SECONDS, /datum/status_effect/speech/stutter, only_if_higher = TRUE)
 			Stagger(3 SECONDS)
@@ -56,6 +56,6 @@
 			if(!COOLDOWN_FINISHED(src, last_shock_effect)) //Check to see if we're on cooldown
 				return
 			if(!lying_angle)
-				emote("me", 1, "can no longer stand, collapsing!")
+				emote("me", 1, "не удерживается на ногах и падает!")
 			Paralyze(1 SECONDS)
 			COOLDOWN_START(src, last_shock_effect, LIVING_SHOCK_EFFECT_COOLDOWN) //set the cooldown.

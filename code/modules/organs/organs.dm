@@ -6,9 +6,9 @@
 
 /datum/internal_organ/heart/process()
 	if(organ_status == ORGAN_BRUISED && prob(5))
-		owner.emote("me", 1, "grabs at [owner.p_their()] chest!")
+		owner.emote("me", 1, "хватается за грудь!")
 	else if(organ_status == ORGAN_BROKEN && prob(20))
-		owner.emote("me", 1, "clutches [owner.p_their()] chest!")
+		owner.emote("me", 1, "судорожно прижимает руки к груди!")
 
 /datum/internal_organ/heart/set_organ_status()
 	var/old_organ_status = organ_status
@@ -26,7 +26,7 @@
 
 /datum/internal_organ/lungs/process()
 	if((organ_status == ORGAN_BRUISED && prob(5)) || (organ_status == ORGAN_BROKEN && prob(20)))
-		owner.emote("me", 1, "gasps for air!")
+		owner.emote("me", 1, "судорожно хватает ртом воздух!")
 
 /datum/internal_organ/lungs/set_organ_status()
 	. = ..()

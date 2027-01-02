@@ -713,10 +713,10 @@
 		L.adjust_stamina_loss(effect_str)
 		if(iscarbon(L) && prob(min(current_cycle - 10,30)))
 			var/mob/living/carbon/C = L
-			C.emote("me", 1, "coughs up blood!")
+			C.emote("me", 1, "кашляет кровью!")
 			C.drip(10)
 		if(prob(min(current_cycle - 5,30)))
-			L.emote("me", 1, "gasps for air!")
+			L.emote("me", 1, "судорожно хватает ртом воздух!")
 			L.Losebreath(4)
 		if(L.eye_blurry < 30)
 			L.adjust_blurriness(1.3)

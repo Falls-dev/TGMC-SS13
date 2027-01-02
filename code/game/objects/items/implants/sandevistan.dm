@@ -92,7 +92,7 @@
 	var/side_effect_roll = rand(1, 100) + (time_on * 0.5)
 	if((side_effect_roll > 90) && iscarbon(implant_owner))
 		var/mob/living/carbon/carbon_owner = implant_owner
-		carbon_owner.emote("me", 1, "coughs up blood!")
+		carbon_owner.emote("me", 1, "кашляет кровью!")
 		carbon_owner.drip(10)
 	if(side_effect_roll > 96)
 		implant_owner.Stagger(1 SECONDS)

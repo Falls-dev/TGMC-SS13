@@ -189,11 +189,11 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		avoid_highlight = src == speaker
 
 	if(speaker != src)
-		if(!radio_freq) //These checks have to be seperate, else people talking on the radio will make "You can't hear yourself!" appear when hearing people over the radio while deaf.
-			deaf_message = "[span_name("[speaker]")] [speaker.verb_say] something but you cannot hear [speaker.p_them()]."
+		if(!radio_freq) //These checks have to be seperate, else people talking on the radio will make "Вы не слышите собственного голоса!" appear when hearing people over the radio while deaf.
+			deaf_message = "[span_name("[speaker]")] [speaker.verb_say] что-то, но вы ничего не слышите."
 			deaf_type = 1
 	else
-		deaf_message = span_notice("You can't hear yourself!")
+		deaf_message = span_notice("Вы не слышите собственного голоса!")
 		deaf_type = 2 // Since you should be able to hear yourself without looking
 
 	// Recompose message for AI hrefs, language incomprehension.
@@ -376,9 +376,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(message_mode == MODE_WHISPER)
 		. = verb_whisper
 	else if(message_mode == MODE_WHISPER_CRIT)
-		. = "[verb_whisper] in [p_their()] last breath"
+		. = "[verb_whisper] на последнем издыхании"
 	else if(has_status_effect(/datum/status_effect/speech/stutter))
-		. = "stammers"
+		. = "заикается"
 	else if(message_mode == MODE_SING)
 		. = verb_sing
 	else
