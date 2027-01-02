@@ -14,6 +14,19 @@
 	if(!. || (!intentional && issynth(user)))
 		return
 	switch(key)
+		if("shiver")
+			user.animate_shiver(1, 0.1 SECONDS, 5)
+		if("tremble")
+			user.animate_shiver(2, 0.2 SECONDS, 11)
+		if("twitch")
+			animate(user, pixel_w = 1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_PARALLEL)
+			animate(pixel_w = -2, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
+			animate(time = 0.1 SECONDS)
+			animate(pixel_w = 2, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
+			animate(pixel_w = -1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
+		if("twitch_s")
+			animate(user, pixel_w = -1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_PARALLEL)
+			animate(pixel_w = 1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
 		if("blink")
 			user.animate_lids(TRUE, 2)
 		if("blinkr", "rapidblink")
@@ -30,6 +43,13 @@
 			user.hold_eyes(FALSE)
 		if("openeyes")
 			user.release_eyes()
+
+/mob/living/carbon/human/proc/animate_shiver(amplitude, step_time, cycles)
+	animate(src, pixel_w = amplitude, time = step_time, flags = ANIMATION_RELATIVE|ANIMATION_PARALLEL)
+	for(var/i in 1 to cycles)
+		animate(pixel_w = -2 * amplitude, time = step_time, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
+		animate(pixel_w = 2 * amplitude, time = step_time, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
+	animate(pixel_w = -amplitude, time = step_time, flags = ANIMATION_RELATIVE)
 
 /datum/emote/living/carbon/human/blush
 	key = "blush"
@@ -145,9 +165,9 @@
 
 /datum/emote/living/carbon/human/gasp
 	key = "gasp"
-	label = "Ахнуть"
+	label = "Судорожно вздохнуть"
 	key_third_person = "gasps"
-	message = "ахает!"
+	message = "Судорожно вздыхает!"
 	emote_type = EMOTE_AUDIBLE
 	stat_allowed = UNCONSCIOUS
 
@@ -181,11 +201,38 @@
 	message = "зевает."
 	emote_type = EMOTE_AUDIBLE
 
+/datum/emote/living/carbon/human/stop
+	key = "stop"
+	label = "Показать «Стоп»"
+	message = "выставляет ладонь вперёд, призывая остановиться."
+
+/datum/emote/living/carbon/human/thumbsup
+	key = "thumbsup"
+	label = "Палец вверх"
+	message = "показывает большой палец вверх."
+
+/datum/emote/living/carbon/human/thumbsdown
+	key = "thumbsdown"
+	label = "Палец вниз"
+	message = "показывает большой палец вниз."
+
 /datum/emote/living/carbon/human/wave
 	key = "wave"
 	label = "Помахать"
 	key_third_person = "waves"
 	message = "машет рукой."
+
+/datum/emote/living/carbon/human/tremble
+	key = "tremble"
+	key_third_person = "trembles"
+	label = "Задрожать"
+	message = "дрожит всем телом!"
+	cooldown = 4.8 SECONDS
+
+/datum/emote/living/carbon/human/twitch_s
+	key = "twitch_s"
+	label = "Слегка вздрогнуть"
+	message = "слегка вздрагивает."
 
 /datum/emote/living/carbon/human/twitch
 	key = "twitch"
@@ -482,6 +529,13 @@
 		return user.species.screams[user.gender]
 	if(user.species.screams[NEUTER])
 		return user.species.screams[NEUTER]
+
+/datum/emote/living/carbon/human/whimper
+	key = "whimper"
+	label = "Захныкать"
+	message = "тихо хнычет."
+	key_third_person = "whimpers"
+	bubble_state = "scream"
 
 /datum/emote/living/carbon/human/medic
 	key = "medic"

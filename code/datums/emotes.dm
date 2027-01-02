@@ -9,7 +9,7 @@
 	var/message_monkey = "" //Message displayed if the user is a monkey
 	var/message_simple = "" //Message to display if the user is a simple_animal
 	var/message_param = "" //Message to display if a param was given
-	/// Animated speech bubble shown to listeners of audible emotes.
+	/// Animated speech bubble shown to recipients of this emote.
 	var/bubble_state
 	var/emote_type = EMOTE_VISIBLE //Whether the emote is visible or audible
 	var/list/mob_type_allowed_typecache = /mob //Types that are allowed to use that emote
@@ -82,7 +82,10 @@
 		if(bubble_state)
 			user.show_speech_bubble(listeners, bubble_state)
 	else
-		user.visible_message(msg, visible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix)
+		var/list/bubble_viewers = bubble_state ? list() : null
+		user.visible_message(msg, visible_message_flags = EMOTE_MESSAGE, emote_prefix = prefix, bubble_viewers = bubble_viewers)
+		if(bubble_state)
+			user.show_speech_bubble(bubble_viewers, bubble_state)
 
 /// For handling emote cooldown, return true to allow the emote to happen
 /datum/emote/proc/check_cooldown(mob/user, intentional)

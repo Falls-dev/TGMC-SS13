@@ -30,7 +30,7 @@
 
 /datum/limb/l_arm/process()
 	. = ..()
-	process_grasp(owner.l_hand, "left hand")
+	process_grasp(owner.l_hand, "левой руки")
 
 /datum/limb/l_arm/drop_limb_object()
 	if(limb_status & LIMB_ROBOT)
@@ -54,7 +54,7 @@
 
 /datum/limb/r_arm/process()
 	. = ..()
-	process_grasp(owner.r_hand, "right hand")
+	process_grasp(owner.r_hand, "правой руки")
 
 /datum/limb/r_arm/drop_limb_object()
 	if(limb_status & LIMB_ROBOT)
@@ -157,7 +157,7 @@
 
 /datum/limb/hand/r_hand/process()
 	. = ..()
-	process_grasp(owner.r_hand, "right hand")
+	process_grasp(owner.r_hand, "правой руки")
 
 /datum/limb/hand/r_hand/drop_limb_object()
 	owner.dropItemToGround(owner.gloves, force = TRUE)
@@ -180,7 +180,7 @@
 
 /datum/limb/hand/l_hand/process()
 	. = ..()
-	process_grasp(owner.l_hand, "left hand")
+	process_grasp(owner.l_hand, "левой руки")
 
 /datum/limb/hand/l_hand/drop_limb_object()
 	owner.dropItemToGround(owner.gloves, force = TRUE)

@@ -33,7 +33,7 @@
 /mob/living/carbon/human/dust_animation()
 	new /obj/effect/overlay/temp/dust_animation(loc, 0, src, "dust-h")
 
-/mob/living/carbon/human/death(gibbing = FALSE, deathmessage = "seizes up and falls limp...", silent = FALSE)
+/mob/living/carbon/human/death(gibbing = FALSE, deathmessage = "судорожно вздрагивает и обмякает...", silent = FALSE)
 	if(!species)
 		return ..()
 	if(stat == DEAD)

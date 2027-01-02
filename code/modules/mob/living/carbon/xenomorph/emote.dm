@@ -91,7 +91,7 @@
 	key = "roar"
 	label = "Рёв"
 	key_third_person = "roars"
-	message = "ревёт!"
+	message = "Издаёт рёв!"
 	emote_type = EMOTE_AUDIBLE
 	predalien_sound = 'sound/voice/alien/predalien/roar.ogg'
 	sound = 'sound/voice/alien/roar1.ogg'

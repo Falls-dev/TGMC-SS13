@@ -234,6 +234,7 @@
 /mob/living/attack_larva(mob/living/carbon/xenomorph/larva/M)
 	M.visible_message(span_danger("[M] nudges its head against [src]."), \
 	span_danger("We nudge our head against [src]."), null, 5)
+	M.do_attack_animation(src)
 
 /mob/living/attack_facehugger(mob/living/carbon/xenomorph/facehugger/F, damage_amount = F.xeno_caste.melee_damage, damage_type = BRUTE, damage_flag = MELEE, effects = TRUE, armor_penetration = 0, isrightclick = FALSE)
 	if(F.status_flags & INCORPOREAL)

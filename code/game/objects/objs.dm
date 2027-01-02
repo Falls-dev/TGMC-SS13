@@ -368,6 +368,9 @@
 		if(!I.use_tool(src, user, repair_time, fuel_req, 2.5 SECONDS, CALLBACK(src, PROC_REF(is_repaired_enough), user, repair_threshold), BUSY_ICON_FRIENDLY))
 			return TRUE
 
+		// Instant tool uses already check eye protection in tool_start_check().
+		if(repair_time)
+			welder.eyecheck(user)
 		repair_damage(repair_amount, user)
 		update_icon()
 
