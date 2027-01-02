@@ -36,6 +36,7 @@
 	var/obj/item/blackfoot_module/primary/primary
 	var/obj/item/blackfoot_module/cabin/bay
 	var/next_turn = 0
+	var/next_altitude_change = 0
 	var/next_sound = 0
 	var/next_hud = 0
 	var/crashing = FALSE
@@ -176,20 +177,24 @@
 		crew.reset_perspective(src)
 
 /obj/vehicle/sealed/blackfoot/relaymove(mob/living/user, direction)
-	if(!pilot_ready(user) || !(direction in GLOB.cardinals))
+	if(!pilot_ready(user))
 		return FALSE
-	if(tug && flight_state == BF_STOWED)
+	if(direction == UP || direction == DOWN)
+		return change_altitude(user, direction)
+	if(!(direction in GLOB.cardinals))
+		return FALSE
+	if(flight_state == BF_STOWED || flight_state == BF_DEPLOYED || flight_state == BF_IDLE)
 		var/turf/destination = get_step(src, direction)
 		if(world.time < lastmove || !destination || destination.x <= 1 || destination.y <= 1 || destination.x >= world.maxx || destination.y >= world.maxy)
 			return FALSE
 		for(var/turf/tile in RANGE_TURFS(1, destination))
-			if(tile.density || isgroundlessturf(tile))
+			if(tile.density || isgroundlessturf(tile) || isspaceturf(tile))
 				return FALSE
 			for(var/atom/movable/blocker in tile)
 				if(blocker.density && blocker != hitbox && blocker != src)
 					return FALSE
 		setDir(direction)
-		lastmove = world.time + 0.7 SECONDS
+		lastmove = world.time + (tug ? 0.7 SECONDS : 1 SECONDS)
 		forceMove(destination)
 		return TRUE
 	if(flight_state == BF_FLIGHT)
@@ -203,19 +208,51 @@
 		return fly_step(direction)
 	return FALSE
 
-/obj/vehicle/sealed/blackfoot/proc/fly_step(direction)
-	if(world.time < lastmove)
-		return FALSE
-	var/turf/destination = get_step(src, direction)
+/// Check the entire hull before moving. A lower flight level must stay clear of buildings.
+/obj/vehicle/sealed/blackfoot/proc/clear_airspace(turf/destination, vertical_dir = NONE)
 	if(!destination || destination.x <= 1 || destination.y <= 1 || destination.x >= world.maxx || destination.y >= world.maxy)
 		return FALSE
 	for(var/turf/tile in RANGE_TURFS(1, destination))
 		var/area/zone = get_area(tile)
-		if(isspaceturf(tile) || zone.ceiling >= CEILING_UNDERGROUND || (tile.density && GET_TURF_BELOW(tile)))
+		var/turf/above = GET_TURF_ABOVE(tile)
+		if(isspaceturf(tile) || zone.ceiling >= CEILING_UNDERGROUND || (tile.density && (above || GET_TURF_BELOW(tile))))
 			return FALSE
+		if(above && (!isopenspaceturf(above) || zone.ceiling >= CEILING_METAL))
+			return FALSE
+		if(vertical_dir)
+			var/turf/origin = locate(tile.x, tile.y, z)
+			if(get_step_multiz(origin, vertical_dir) != tile || !origin.zPassOut(vertical_dir) || !tile.zPassIn(vertical_dir))
+				return FALSE
+		if(above || vertical_dir)
+			for(var/obj/blocker in tile)
+				if(blocker.density && blocker != hitbox && blocker != src)
+					return FALSE
 		for(var/obj/hitbox/other in tile)
 			if(other != hitbox && istype(other.root, /obj/vehicle/sealed/blackfoot))
 				return FALSE
+	return TRUE
+
+/obj/vehicle/sealed/blackfoot/proc/change_altitude(mob/living/pilot, direction)
+	if((flight_state != BF_HOVER && flight_state != BF_FLIGHT) || world.time < next_altitude_change)
+		return FALSE
+	var/turf/destination = get_step_multiz(src, direction)
+	if(!clear_airspace(destination, direction))
+		balloon_alert(pilot, "no clear flight level")
+		return FALSE
+	QDEL_NULL(line)
+	next_altitude_change = world.time + 1 SECONDS
+	forceMove(destination)
+	for(var/mob/crew AS in occupants)
+		crew.reset_perspective(src)
+		balloon_alert(crew, "altitude: Z[z]")
+	return TRUE
+
+/obj/vehicle/sealed/blackfoot/proc/fly_step(direction)
+	if(world.time < lastmove)
+		return FALSE
+	var/turf/destination = get_step(src, direction)
+	if(!clear_airspace(destination))
+		return FALSE
 	QDEL_NULL(line)
 	setDir(direction)
 	lastmove = world.time + (flight_state == BF_FLIGHT ? 2 : 4)

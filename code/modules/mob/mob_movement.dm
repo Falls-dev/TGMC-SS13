@@ -359,6 +359,8 @@
 
 	if(remote_control)
 		return remote_control.relaymove(src, UP)
+	if(istype(buckled, /obj/structure/bed/chair/blackfoot))
+		return buckled.relaymove(src, UP)
 
 	var/turf/current_turf = get_turf(src)
 
@@ -398,6 +400,8 @@
 
 	if(remote_control)
 		return remote_control.relaymove(src, DOWN)
+	if(istype(buckled, /obj/structure/bed/chair/blackfoot))
+		return buckled.relaymove(src, DOWN)
 
 	var/turf/current_turf = get_turf(src)
 

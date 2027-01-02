@@ -57,6 +57,8 @@ Fire from open sky. Incoming shells and orbital strikes hit the highest intact s
 
 #### AD-71E Blackfoot
 
+Use the movement keys to taxi with the engines off. The tug is optional and speeds up taxiing. In hover or forward flight, **Page Up / Page Down** changes altitude by one connected level. The entire 3×3 hull must fit. Descending to street level keeps the aircraft airborne; use **Land** to touch down.
+
 Spawn `/obj/vehicle/sealed/blackfoot` on a clear 3×3 ground-map site. The base aircraft has a Chimera launcher and Hornet door gun. The `/minigun`, `/transport` and `/pararescue` variants replace the rear module. No round-start placements or role changes are required.
 
 1. Drag yourself onto the hull. Buckle into the pilot seat at the south end of the cabin. **Large vehicle skill 3** is required only for the pilot. Resist to leave a seat. Click a side exit on the ground.
@@ -324,6 +326,8 @@ Shift + клик через прицельный бинокль показыва
 Над орудием должно быть открытое небо. Снаряды и орбитальные удары попадают в верхнюю целую поверхность в точке падения. Через проём снаряд может попасть на этаж ниже. Ставьте маяки орбитального удара и снабжения и включайте антенну снабжения под открытым небом. На консоли снабжения этаж наземной карты можно выбрать вручную. Если при погрузке площадку перекроют или маяк сдвинется с выбранной клетки, доставка отменится.
 
 #### AD-71E Blackfoot
+
+При выключенных двигателях можно рулить клавишами движения. Тягач необязателен и ускоряет руление. В висении и горизонтальном полёте **Page Up / Page Down** поднимают или опускают аппарат на один связанный уровень. Для манёвра нужно свободное пространство 3×3. На уровне улицы аппарат остаётся в воздухе. Для посадки выберите **Land**.
 
 Создайте `/obj/vehicle/sealed/blackfoot` на свободной площадке 3×3 на наземной карте. Базовая комплектация — пусковая установка Chimera и кормовой гранатомёт Hornet. Варианты `/minigun`, `/transport` и `/pararescue` отличаются кормовым модулем.
 
