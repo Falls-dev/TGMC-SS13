@@ -58,14 +58,15 @@ export const Window = (props: Props) => {
     height,
   } = props;
 
-  const { config, suspended, suspending } = useBackend();
+  const { config, suspended, suspending, suspendCount } = useBackend();
   const { debugLayout = false } = useDebug();
-  const shown = useRef(false);
+  // The suspendCount during which the native window was last revealed
+  const shownAt = useRef<number | null>(null);
   const { key, locked, scale } = config.window || {};
 
   useLayoutEffect(() => {
     if (suspended) {
-      shown.current = false;
+      shownAt.current = null;
       return;
     }
     if (suspending) {
@@ -87,13 +88,13 @@ export const Window = (props: Props) => {
     }
     Byond.winset(Byond.windowId, {
       'can-close': Boolean(canClose),
-      ...(!shown.current && { 'is-visible': false }),
+      ...(shownAt.current !== suspendCount && { 'is-visible': false }),
     });
     recallWindowGeometry(
       { locked, scale, size: width && height ? [width, height] : DEFAULT_SIZE },
       isCurrent,
     ).then(() => {
-      if (isCurrent() && !shown.current) {
+      if (isCurrent() && shownAt.current !== suspendCount) {
         // Let the native window apply geometry before making it visible.
         reveal = setTimeout(() => {
           if (!isCurrent()) {
@@ -101,7 +102,7 @@ export const Window = (props: Props) => {
           }
           Byond.winset(Byond.windowId, { 'is-visible': true });
           Byond.sendMessage('visible');
-          shown.current = true;
+          shownAt.current = suspendCount;
         });
       }
     });
@@ -109,7 +110,7 @@ export const Window = (props: Props) => {
       current = false;
       clearTimeout(reveal);
     };
-  }, [canClose, height, key, locked, scale, suspended, suspending, width]);
+  }, [canClose, height, key, locked, scale, suspended, suspending, suspendCount, width]);
 
   const dispatch = globalStore.dispatch;
 
