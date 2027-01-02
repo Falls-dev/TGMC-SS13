@@ -58,15 +58,14 @@ export const Window = (props: Props) => {
     height,
   } = props;
 
-  const { config, suspended, suspending, suspendCount } = useBackend();
+  const { config, suspended, suspending } = useBackend();
   const { debugLayout = false } = useDebug();
-  // The suspendCount during which the native window was last revealed
-  const shownAt = useRef<number | null>(null);
+  const shown = useRef(false);
   const { key, locked, scale } = config.window || {};
 
   useLayoutEffect(() => {
     if (suspended) {
-      shownAt.current = null;
+      shown.current = false;
       return;
     }
     if (suspending) {
@@ -88,13 +87,13 @@ export const Window = (props: Props) => {
     }
     Byond.winset(Byond.windowId, {
       'can-close': Boolean(canClose),
-      ...(shownAt.current !== suspendCount && { 'is-visible': false }),
+      ...(!shown.current && { 'is-visible': false }),
     });
     recallWindowGeometry(
       { locked, scale, size: width && height ? [width, height] : DEFAULT_SIZE },
       isCurrent,
     ).then(() => {
-      if (isCurrent() && shownAt.current !== suspendCount) {
+      if (isCurrent() && !shown.current) {
         // Let the native window apply geometry before making it visible.
         reveal = setTimeout(() => {
           if (!isCurrent()) {
@@ -102,7 +101,7 @@ export const Window = (props: Props) => {
           }
           Byond.winset(Byond.windowId, { 'is-visible': true });
           Byond.sendMessage('visible');
-          shownAt.current = suspendCount;
+          shown.current = true;
         });
       }
     });
@@ -110,17 +109,7 @@ export const Window = (props: Props) => {
       current = false;
       clearTimeout(reveal);
     };
-  }, [
-    canClose,
-    height,
-    key,
-    locked,
-    scale,
-    suspended,
-    suspending,
-    suspendCount,
-    width,
-  ]);
+  }, [canClose, height, key, locked, scale, suspended, suspending, width]);
 
   const dispatch = globalStore.dispatch;
 
@@ -145,11 +134,7 @@ export const Window = (props: Props) => {
       >
         {buttons}
       </TitleBar>
-      {/* Remount after a suspension, or the last window's state leaks in */}
-      <div
-        key={suspendCount}
-        className={classes(['Window__rest', debugLayout && 'debug-layout'])}
-      >
+      <div className={classes(['Window__rest', debugLayout && 'debug-layout'])}>
         {!suspended && children}
         {showDimmer && <div className="Window__dimmer" />}
       </div>

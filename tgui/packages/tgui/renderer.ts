@@ -1,5 +1,6 @@
 import { perf } from 'common/perf';
 import { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot, Root } from 'react-dom/client';
 
 import { createLogger } from './logging';
@@ -33,7 +34,13 @@ export function render(component: ReactNode) {
     reactRoot = createRoot(element!);
   }
 
-  reactRoot.render(component);
+  // A resume can arrive before React renders the suspension, and then the
+  // reused window is never shown again. So commit the suspension right away.
+  if (suspended) {
+    flushSync(() => reactRoot.render(component));
+  } else {
+    reactRoot.render(component);
+  }
 
   perf.mark(Render.Finish);
   if (suspended) {

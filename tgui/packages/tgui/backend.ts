@@ -57,8 +57,6 @@ const initialState = {
   // Start as suspended
   suspended: Date.now() as number | false,
   suspending: false,
-  // Counts suspensions, so a suspend and resume batched into one render is seen
-  suspendCount: 0,
 };
 
 export const backendReducer = (state = initialState, action) => {
@@ -127,7 +125,6 @@ export const backendReducer = (state = initialState, action) => {
       },
       suspending: false,
       suspended: timestamp,
-      suspendCount: state.suspendCount + 1,
     };
   }
 
@@ -356,7 +353,6 @@ export const sendAct = (action: string, payload: object = {}) => {
 };
 
 type BackendState<TData> = {
-  suspendCount: number;
   config: {
     title: string;
     status: number;
