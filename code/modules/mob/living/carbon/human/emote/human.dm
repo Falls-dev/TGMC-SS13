@@ -165,9 +165,9 @@
 
 /datum/emote/living/carbon/human/gasp
 	key = "gasp"
-	label = "Ахнуть"
+	label = "Судорожно вздохнуть"
 	key_third_person = "gasps"
-	message = "ахает!"
+	message = "Судорожно вздыхает!"
 	emote_type = EMOTE_AUDIBLE
 	stat_allowed = UNCONSCIOUS
 
