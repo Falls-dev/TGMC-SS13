@@ -20,3 +20,5 @@
 	sight |= SEE_TURFS
 
 	client?.play_title_music()
+
+	open_raid_menu()

@@ -320,6 +320,7 @@ GLOBAL_VAR_INIT(refid_filter, TYPEID(filter(type="angular_blur")))
 #define isdistressgamemode(O) (istype(O, /datum/game_mode/infestation/distress))
 #define ispointsdefencegamemode(O) (istype(O, /datum/game_mode/infestation/distress/points_defence))
 #define islaststandgamemode(O) istype(O, /datum/game_mode/last_stand)
+#define isextractiongamemode(O) (istype(O, /datum/game_mode/extraction))
 
 #define isxenoresearcharea(A) (istype(A, /area/mainship/medical/medical_science))
 

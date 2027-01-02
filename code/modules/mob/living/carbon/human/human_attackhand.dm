@@ -15,6 +15,9 @@
 	human_user.changeNext_move(7)
 	switch(human_user.a_intent)
 		if(INTENT_HELP)
+			if(human_user.faction != faction && GLOB.raid_inventory.loot_corpse(human_user, src)) //crewmates get CPR, drag them onto yourself to loot
+				return TRUE
+
 			if(on_fire && human_user != src)
 				fire_stacks = max(fire_stacks - 1, 0)
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, SHORT_SOUND_RANGE)

@@ -14,20 +14,40 @@
 	return FALSE
 
 /obj/item/reagent_containers/ai_should_use(mob/living/target, mob/living/user)
-	if(!length(reagents.reagent_list)) //this should never fail but some reagent container code is old and cursed
+	return ai_safe_dose(target, reagents?.total_volume)
+
+/// Count swallowed medicines before they enter the bloodstream. Check the entire
+/// mixture so a second treatment cannot exceed the patient's medicine cap.
+/obj/item/reagent_containers/proc/ai_safe_dose(mob/living/target, amount)
+	if(!target?.reagents || !reagents?.total_volume || amount <= 0)
 		return FALSE
+	var/datum/internal_organ/stomach/stomach
+	var/datum/internal_organ/kidneys/kidneys
+	if(ishuman(target))
+		var/mob/living/carbon/human/patient = target
+		stomach = patient.get_organ_slot(ORGAN_SLOT_STOMACH)
+		kidneys = patient.get_organ_slot(ORGAN_SLOT_KIDNEYS)
+		if(istype(src, /obj/item/reagent_containers/pill) && !stomach)
+			return FALSE
+	var/fraction = min(1, amount / reagents.total_volume)
 	for(var/datum/reagent/reagent AS in reagents.reagent_list)
-		if(!reagent.ai_should_use(target, reagent.volume))
+		var/dose = reagent.volume * fraction
+		var/pending = stomach?.reagents?.get_reagent_amount(reagent.type)
+		if(pending || !reagent.ai_should_use(target, dose))
+			return FALSE
+		if(target.reagents.get_reagent_amount(reagent.type) >= dose * 0.25)
+			return FALSE
+	if(kidneys)
+		var/list/medicines = list()
+		for(var/datum/reagents/holder in list(target.reagents, stomach?.reagents, reagents))
+			for(var/datum/reagent/medicine/medicine in holder.reagent_list)
+				medicines[medicine.type] = TRUE
+		if(length(medicines) > kidneys.current_medicine_cap + (target.has_blur_protection() ? kidneys.freyr_medicine_cap : 0))
 			return FALSE
 	return TRUE
 
 /obj/item/reagent_containers/hypospray/ai_should_use(mob/living/target, mob/living/user)
-	if(!length(reagents.reagent_list)) //todo: discard if empty
-		return FALSE
-	for(var/datum/reagent/reagent AS in reagents.reagent_list)
-		if(!reagent.ai_should_use(target, reagent.volume / reagents.total_volume * amount_per_transfer_from_this))
-			return FALSE
-	return TRUE
+	return ai_safe_dose(target, amount_per_transfer_from_this)
 
 /obj/item/weapon/gun/ai_should_use(mob/living/target, mob/living/user)
 	if(gun_features_flags & GUN_DEPLOYED_FIRE_ONLY)

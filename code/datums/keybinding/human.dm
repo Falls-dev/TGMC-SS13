@@ -78,6 +78,63 @@
 	full_name = "Unload gun"
 	keybind_signal = COMSIG_KB_UNLOADGUN
 
+/datum/keybinding/human/reload_from_belt
+	hotkey_keys = list("R")
+	name = "reload_from_belt"
+	full_name = "Reload gun from belt"
+	description = "Reloads the gun in your active hand with ammo from the belt you are wearing."
+	keybind_signal = COMSIG_KB_RELOAD_FROM_BELT
+
+/datum/keybinding/human/reload_from_belt/down(client/user)
+	. = ..()
+	if(. || !ishuman(user.mob))
+		return
+	var/obj/item/weapon/gun/held_gun = user.mob.get_active_held_item()
+	if(!isgun(held_gun))
+		return
+	INVOKE_ASYNC(held_gun, TYPE_PROC_REF(/obj/item/weapon/gun, reload_from_belt), user.mob)
+	return TRUE
+
+///Handled by /client/proc/use_quick_slot, which runs before the other binds of the key.
+/datum/keybinding/human/quick_slot
+	description = "Extraction: takes the item bound to this slot in the inventory, press again to put it back. An empty slot leaves the key to its other binds."
+	keybind_signal = COMSIG_KB_QUICK_SLOT
+
+/datum/keybinding/human/quick_slot/slot_1
+	hotkey_keys = list("4")
+	name = "quick_slot_1"
+	full_name = "Quick slot 1"
+
+/datum/keybinding/human/quick_slot/slot_2
+	hotkey_keys = list("5")
+	name = "quick_slot_2"
+	full_name = "Quick slot 2"
+
+/datum/keybinding/human/quick_slot/slot_3
+	hotkey_keys = list("6")
+	name = "quick_slot_3"
+	full_name = "Quick slot 3"
+
+/datum/keybinding/human/quick_slot/slot_4
+	hotkey_keys = list("7")
+	name = "quick_slot_4"
+	full_name = "Quick slot 4"
+
+/datum/keybinding/human/quick_slot/slot_5
+	hotkey_keys = list("8")
+	name = "quick_slot_5"
+	full_name = "Quick slot 5"
+
+/datum/keybinding/human/quick_slot/slot_6
+	hotkey_keys = list("9")
+	name = "quick_slot_6"
+	full_name = "Quick slot 6"
+
+/datum/keybinding/human/quick_slot/slot_7
+	hotkey_keys = list("0")
+	name = "quick_slot_7"
+	full_name = "Quick slot 7"
+
 /datum/keybinding/human/toggle_gun_safety
 	name = "toggle_safety"
 	full_name = "Toggle gun safety"

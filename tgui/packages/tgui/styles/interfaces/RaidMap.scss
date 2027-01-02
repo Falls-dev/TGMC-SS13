@@ -1,0 +1,224 @@
+// Sizes scale with the map area, --u is about 1% of its height.
+.RaidMap {
+  --u: min(1vh, 0.72vw);
+  --text: #dcdac8;
+  --muted: #a3a193;
+  --line: #3b3b36;
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0c0d0d;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: max(11px, calc(var(--u) * 2));
+  line-height: 1.4;
+
+  h1,
+  h2,
+  h3,
+  p,
+  dl,
+  dd,
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    font-size: calc(var(--u) * 5.5);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: calc(var(--u) * 4.5);
+    line-height: 1.1;
+  }
+
+  h3 {
+    margin-top: calc(var(--u) * 3);
+    font-size: 1.1em;
+  }
+
+  p,
+  dt {
+    color: var(--muted);
+  }
+
+  button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: calc(var(--u) * 3) calc(var(--u) * 4);
+    border-bottom: 1px solid var(--line);
+
+    b {
+      color: var(--text);
+    }
+  }
+
+  main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr calc(var(--u) * 42);
+    min-height: 0;
+  }
+
+  aside {
+    padding: calc(var(--u) * 3);
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+  }
+
+  dl {
+    margin-top: calc(var(--u) * 2.5);
+  }
+
+  dd {
+    margin-bottom: calc(var(--u) * 1);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(var(--u) * 2);
+    color: var(--muted);
+
+    span:first-child {
+      color: var(--text);
+    }
+
+    [data-ready] {
+      color: #9fc27a;
+    }
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding: calc(var(--u) * 2) calc(var(--u) * 4);
+    border-top: 1px solid var(--line);
+
+    button {
+      padding: calc(var(--u) * 1.2) calc(var(--u) * 4);
+      background: #262825;
+      color: var(--text);
+      font-size: 1.3em;
+
+      &:hover,
+      &.RaidMap__deploy {
+        background: #c9c7b2;
+        color: #14140f;
+      }
+
+      &.RaidMap__deploy:hover {
+        background: #f0eedb;
+      }
+    }
+  }
+}
+
+.RaidMap__text {
+  margin-top: calc(var(--u) * 2) !important;
+  color: var(--text) !important;
+}
+
+// Survey sheet with the locations lying apart from each other.
+.RaidMap__sector {
+  --grid: rgba(220, 218, 200, 0.05);
+
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      var(--grid) 0 1px,
+      transparent 1px calc(var(--u) * 6)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--grid) 0 1px,
+      transparent 1px calc(var(--u) * 6)
+    ),
+    #141613;
+}
+
+.RaidMap .RaidMap__location {
+  position: absolute;
+  width: 52%;
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+
+  &:nth-child(odd) {
+    top: 3%;
+    left: 3%;
+  }
+
+  &:nth-child(even) {
+    right: 3%;
+    bottom: 3%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(0.85) sepia(0.25) brightness(0.55);
+    image-rendering: pixelated;
+    transition: filter 0.15s;
+  }
+
+  b {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: calc(var(--u) * 0.5) calc(var(--u) * 2);
+    transform: translate(-50%, -50%);
+    background: rgba(12, 13, 13, 0.85);
+    font-size: calc(var(--u) * 3);
+    white-space: nowrap;
+  }
+
+  small {
+    display: block;
+    opacity: 0.75;
+    font-size: 0.6em;
+    font-weight: normal;
+  }
+
+  &[data-night='true'] img {
+    filter: grayscale(0.9) sepia(0.4) hue-rotate(170deg) brightness(0.3);
+  }
+
+  &:hover:not(:disabled) img {
+    filter: grayscale(0.4) sepia(0.2) brightness(0.8);
+  }
+
+  &[aria-pressed='true'] {
+    img {
+      filter: grayscale(0.2) sepia(0.15) brightness(0.95);
+    }
+
+    b {
+      background: #c9c7b2;
+      color: #14140f;
+    }
+  }
+}

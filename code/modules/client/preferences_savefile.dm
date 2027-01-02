@@ -246,6 +246,20 @@
 	key_bindings = sanitize_islist(key_bindings, list())
 	if(!length(key_bindings))
 		key_bindings = deep_copy_list(GLOB.hotkey_keybinding_list_by_key)
+	var/has_belt_reload
+	READ_FILE(S["has_belt_reload"], has_belt_reload)
+	if(!has_belt_reload) //keys were saved before this bind existed, add its default once
+		key_bindings["R"] = sanitize_islist(key_bindings["R"], list()) | "reload_from_belt"
+		WRITE_FILE(S["key_bindings"], key_bindings)
+		WRITE_FILE(S["has_belt_reload"], TRUE)
+	var/has_quick_slots
+	READ_FILE(S["has_quick_slots"], has_quick_slots)
+	if(!has_quick_slots) //same for the quick slots
+		for(var/slot in 1 to 7)
+			var/key = "[(slot + 3) % 10]"
+			key_bindings[key] = sanitize_islist(key_bindings[key], list()) | "quick_slot_[slot]"
+		WRITE_FILE(S["key_bindings"], key_bindings)
+		WRITE_FILE(S["has_quick_slots"], TRUE)
 
 	custom_emotes = sanitize_is_full_emote_list(custom_emotes)
 	chem_macros = sanitize_islist(chem_macros, list())
@@ -459,6 +473,8 @@
 	key_bindings = sanitize_islist(key_bindings, list())
 	custom_emotes = sanitize_is_full_emote_list(custom_emotes)
 	WRITE_FILE(S["key_bindings"], key_bindings)
+	WRITE_FILE(S["has_belt_reload"], TRUE)
+	WRITE_FILE(S["has_quick_slots"], TRUE)
 	WRITE_FILE(S["custom_emotes"], custom_emotes)
 
 /datum/preferences/proc/load_character(slot)

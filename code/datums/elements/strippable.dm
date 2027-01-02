@@ -44,6 +44,9 @@
 	if(isxeno(user))
 		return //bad
 
+	if(GLOB.raid_inventory.loot_corpse(user, source))
+		return
+
 	var/datum/strip_menu/strip_menu = LAZYACCESS(strip_menus, source)
 
 	if(isnull(strip_menu))

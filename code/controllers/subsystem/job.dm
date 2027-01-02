@@ -208,6 +208,9 @@ SUBSYSTEM_DEF(job)
 	for(var/mob/new_player/player AS in unassigned)
 		if(PopcapReached())
 			RejectPlayer(player)
+		// The raid menu choice outranks saved job preferences.
+		if(player.raid_job && AssignRole(player, GetJobType(player.raid_job)))
+			continue
 		// Loop through all jobs
 		for(var/datum/job/job AS in occupations_to_assign)
 			// If the player wants that job on this level, then try give it to him.
@@ -227,6 +230,13 @@ SUBSYSTEM_DEF(job)
 		return
 	switch(player.client.prefs.alternate_option)
 		if(BE_OVERFLOW)
+			if(istype(SSticker.mode, /datum/game_mode/extraction))
+				var/datum/job/kestrel = GetJobType(/datum/job/raider)
+				var/datum/job/jackal = GetJobType(/datum/job/raider/jackal)
+				var/datum/job/preferred = kestrel.current_positions <= jackal.current_positions ? kestrel : jackal
+				if(!AssignRole(player, preferred) && !GiveRandomJob(player))
+					RejectPlayer(player)
+				return
 			if(!AssignRole(player, overflow_role))
 				RejectPlayer(player)
 			return

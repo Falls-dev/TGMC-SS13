@@ -25,7 +25,24 @@
 
 	// Draw the various inventory equipment slots.
 	var/has_hidden_gear
-	for(var/gear_slot in hud_data.gear)
+	if(isextractiongamemode(SSticker.mode) && length(hud_data.gear))
+		gear_shown = FALSE
+		inventory_shown = FALSE
+		has_hidden_gear = TRUE
+		owner.client?.set_raid_macro()
+		for(var/i in 1 to 7)
+			var/atom/movable/screen/quick_slot/button = new(null, src)
+			button.icon = ui_style
+			button.slot = i
+			quick_slots += button
+			static_inventory += button
+		for(var/i in 0 to 2)
+			var/atom/movable/screen/raid_squad/row = new(null, src)
+			row.screen_loc = ui_raid_squad(i)
+			raid_squad += row
+			static_inventory += row
+		addtimer(CALLBACK(GLOB.raid_inventory, TYPE_PROC_REF(/datum/raid_inventory, update_quick_slots), owner), 1) //once the owner has this HUD
+	for(var/gear_slot in gear_shown ? hud_data.gear : null)
 
 		inv_box = new /atom/movable/screen/inventory(null, src)
 		inv_box.icon = ui_style
@@ -46,6 +63,8 @@
 
 	if(has_hidden_gear)
 		using = new /atom/movable/screen/toggle_inv(null, src)
+		if(!gear_shown)
+			using.screen_loc = ui_back //next to the hands
 		using.icon = ui_style
 		using.color = ui_color
 		using.alpha = ui_alpha
@@ -138,7 +157,7 @@
 
 	if(hud_data.has_warnings)
 
-		healths = new /atom/movable/screen/healths(null, src)
+		healths = gear_shown ? new /atom/movable/screen/healths(null, src) : new /atom/movable/screen/healths/raid(null, src)
 		infodisplay += healths
 
 		staminas = new /atom/movable/screen/stamina_hud(null, src)
@@ -201,7 +220,7 @@
 	if(H.species && H.species.hud && !length(H.species.hud.gear))
 		inventory_shown = FALSE
 		return //species without inv slots don't show items.
-	if(screenmob.hud_used.inventory_shown && screenmob.hud_used.hud_shown)
+	if(gear_shown && screenmob.hud_used.inventory_shown && screenmob.hud_used.hud_shown)
 		if(H.shoes)
 			H.shoes.screen_loc = ui_shoes
 			screenmob.client.screen += H.shoes
@@ -255,7 +274,7 @@
 	var/mob/screenmob = viewer || H
 
 	if(screenmob.hud_used)
-		if(screenmob.hud_used.hud_shown)
+		if(gear_shown && screenmob.hud_used.hud_shown)
 			if(H.s_store)
 				H.s_store.screen_loc = ui_sstore1
 				screenmob.client.screen += H.s_store

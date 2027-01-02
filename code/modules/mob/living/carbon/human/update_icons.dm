@@ -587,7 +587,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	if(!wear_id)
 		return
 
-	if(client && hud_used?.hud_shown)
+	if(client && hud_used?.hud_shown && hud_used.gear_shown)
 		wear_id.screen_loc = ui_id
 		client.screen += wear_id
 
@@ -677,7 +677,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	if(!s_store)
 		return
 
-	if(client && hud_used?.hud_shown)
+	if(client && hud_used?.hud_shown && hud_used.gear_shown)
 		s_store.screen_loc = ui_sstore1
 		client.screen += s_store
 
@@ -703,7 +703,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	if(!belt)
 		return
 
-	if(client && hud_used?.hud_shown)
+	if(client && hud_used?.hud_shown && hud_used.gear_shown)
 		belt.screen_loc = ui_belt
 		client.screen += belt
 
@@ -727,11 +727,11 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_pockets()
 	if(l_store)
-		if(client && hud_used?.hud_shown)
+		if(client && hud_used?.hud_shown && hud_used.gear_shown)
 			l_store.screen_loc = ui_storage1
 			client.screen += l_store
 	if(r_store)
-		if(client && hud_used?.hud_shown)
+		if(client && hud_used?.hud_shown && hud_used.gear_shown)
 			r_store.screen_loc = ui_storage2
 			client.screen += r_store
 
@@ -755,7 +755,7 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 	remove_overlay(BACK_LAYER)
 	if(!back)
 		return
-	if(client && hud_used?.hud_shown)
+	if(client && hud_used?.hud_shown && hud_used.gear_shown)
 		back.screen_loc = ui_back
 		client.screen += back
 

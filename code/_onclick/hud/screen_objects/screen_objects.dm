@@ -613,6 +613,9 @@
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
 /atom/movable/screen/toggle_inv/Click()
+	if(!usr.hud_used.gear_shown)
+		GLOB.raid_inventory.toggle(usr)
+		return
 	if(usr.hud_used.inventory_shown)
 		usr.hud_used.inventory_shown = FALSE
 		usr.client.screen -= usr.hud_used.toggleable_inventory

@@ -77,9 +77,11 @@
  *
  * Open this UI (and initialize it with data).
  *
+ * optional embedded datum/tgui_window Window to use instead of a pooled popup.
+ *
  * return bool - TRUE if a new pooled window is opened, FALSE in all other situations including if a new pooled window didn't open because one already exists.
  */
-/datum/tgui/proc/open()
+/datum/tgui/proc/open(datum/tgui_window/embedded)
 	if(!user.client)
 		return FALSE
 	if(window)
@@ -87,7 +89,7 @@
 	process_status()
 	if(status < UI_UPDATE)
 		return FALSE
-	window = SStgui.request_pooled_window(user)
+	window = embedded || SStgui.request_pooled_window(user)
 	if(!window)
 		return FALSE
 	opened_at = world.time

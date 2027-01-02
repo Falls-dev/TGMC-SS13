@@ -1,0 +1,159 @@
+// Sizes scale with the map area, --u is about 1% of its height.
+.RaidDeath {
+  --u: min(1vh, 0.72vw);
+  --cell: calc(var(--u) * 6);
+  --text: #dcdac8;
+  --muted: #a3a193;
+  --line: #3b3b36;
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0c0d0d;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: max(11px, calc(var(--u) * 2));
+  line-height: 1.4;
+
+  h1,
+  h2,
+  p,
+  dl,
+  dd,
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    color: #c8503c;
+    font-size: calc(var(--u) * 8);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-bottom: calc(var(--u) * 1);
+    font-size: 1.1em;
+  }
+
+  p,
+  dt,
+  small {
+    color: var(--muted);
+  }
+
+  header {
+    padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 3);
+  }
+
+  main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 0.8fr 1.3fr;
+    min-height: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  section {
+    padding: calc(var(--u) * 3) calc(var(--u) * 5);
+    overflow-y: auto;
+
+    & + section {
+      padding-left: calc(var(--u) * 3);
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  strong {
+    font-size: 1.6em;
+    line-height: 1.2;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: calc(var(--u) * 0.6) calc(var(--u) * 2);
+    margin-top: calc(var(--u) * 2);
+  }
+
+  ol {
+    list-style-position: inside;
+  }
+
+  footer {
+    display: flex;
+    gap: calc(var(--u) * 1.5);
+    padding: calc(var(--u) * 2) calc(var(--u) * 5);
+    border-top: 1px solid var(--line);
+    background: #1a1b1a;
+  }
+
+  button {
+    padding: calc(var(--u) * 1) calc(var(--u) * 2.5);
+    border: 0;
+    background: #262825;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    small {
+      margin-left: 0.6em;
+      color: inherit;
+    }
+
+    &:hover:not(:disabled) {
+      background: #3a3d37;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+  }
+
+  .RaidDeath__main {
+    background: #c9c7b2;
+    color: #14140f;
+
+    &:hover:not(:disabled) {
+      background: #f0eedb;
+    }
+  }
+}
+
+.RaidDeath__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin-bottom: calc(var(--u) * 3);
+
+  div {
+    position: relative;
+    width: var(--cell);
+    height: var(--cell);
+    background: #262825;
+    outline: 1px solid #4a4a42;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  small {
+    position: absolute;
+    top: 1px;
+    right: 3px;
+    color: var(--text);
+    text-shadow: 0 0 3px #000;
+  }
+}

@@ -71,6 +71,7 @@
 	UnregisterSignal(src, COMSIG_MOVABLE_Z_CHANGED)
 
 	hud_list[HEART_STATUS_HUD].icon_state = "beating_heart"
+	handle_healths_hud_updates() //Life() no longer does it
 
 	return ..()
 

@@ -375,6 +375,7 @@
 		/obj/vehicle/sealed/armored/multitile/campaign,
 		/obj/vehicle/sealed/armored/multitile/icc_lvrt,
 		/obj/vehicle/sealed/armored/multitile/mrap,
+		/obj/vehicle/sealed/armored/multitile/warthog,
 	)
 
 	for(var/veh_type in vehicles)
@@ -449,6 +450,7 @@
 		/obj/vehicle/sealed/armored/multitile/campaign,
 		/obj/vehicle/sealed/armored/multitile/icc_lvrt,
 		/obj/vehicle/sealed/armored/multitile/mrap,
+		/obj/vehicle/sealed/armored/multitile/warthog,
 		/obj/vehicle/sealed/armored/multitile/van,
 		/obj/vehicle/sealed/armored/multitile/lvrt,
 	)

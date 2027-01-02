@@ -314,3 +314,9 @@
 	cost = 1500
 	contains = list(/obj/vehicle/sealed/armored/multitile/mrap/logi/treads)
 	containertype = null
+
+/datum/supply_packs/vehicles/warthog
+	name = "M12 LRV 'Warthog'"
+	cost = 1200
+	contains = list(/obj/vehicle/sealed/armored/multitile/warthog)
+	containertype = null

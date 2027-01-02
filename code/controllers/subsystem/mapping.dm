@@ -5,6 +5,8 @@ SUBSYSTEM_DEF(mapping)
 
 	var/list/datum/map_config/configs
 	var/list/datum/map_config/next_map_configs
+	///Ground maps loaded next to the main one, only used by Extraction
+	var/list/datum/map_config/extra_ground_maps = list()
 
 	var/list/map_templates = list()
 
@@ -101,6 +103,14 @@ SUBSYSTEM_DEF(mapping)
 			to_chat(world, span_boldannounce("Unable to load next or default map config, defaulting."))
 			continue
 		configs[i] = default_config
+
+	// Operation maps are loaded directly, without changing the normal ship rotation.
+	if(GLOB.master_mode == /datum/game_mode/extraction::config_tag)
+		configs[SHIP_MAP] = load_map_config("_maps/petrel.json")
+		configs[GROUND_MAP] = load_map_config("_maps/bigred_v2.json")
+		var/datum/map_config/jungle = load_map_config("_maps/lv624.json")
+		jungle.traits = list(list(ZTRAIT_GROUND = TRUE, ZTRAIT_RAIN = TRUE)) //acid rain would kill every raider and guard outdoors
+		extra_ground_maps += jungle
 
 	if(configs[GROUND_MAP])
 		for(var/datum/game_mode/M AS in config.votable_modes)
@@ -265,6 +275,7 @@ SUBSYSTEM_DEF(mapping)
 
 	configs = SSmapping.configs
 	next_map_configs = SSmapping.next_map_configs
+	extra_ground_maps = SSmapping.extra_ground_maps
 
 	clearing_reserved_turfs = SSmapping.clearing_reserved_turfs
 
@@ -358,6 +369,10 @@ SUBSYSTEM_DEF(mapping)
 	// Also saving this as a feedback var as we don't have ship_name in the round table.
 	SSblackbox.record_feedback(FEEDBACK_TEXT, "ground_map", 1, ground_map.map_name)
 
+	for(var/datum/map_config/extra_map AS in extra_ground_maps)
+		INIT_ANNOUNCE("Loading [extra_map.map_name]...")
+		LoadGroup(FailedZs, extra_map.map_name, extra_map.map_path, extra_map.map_file, extra_map.traits, ZTRAITS_GROUND, height_autosetup = extra_map.height_autosetup)
+
 	#if !(defined(CIBUILDING) && !defined(ALL_MAPS))
 	var/datum/map_config/ship_map = configs[SHIP_MAP]
 	INIT_ANNOUNCE("Loading [ship_map.map_name]...")
@@ -379,6 +394,12 @@ SUBSYSTEM_DEF(mapping)
 		msg += ". Yell at your server host!"
 		INIT_ANNOUNCE(msg)
 #undef INIT_ANNOUNCE
+
+///Names of all loaded ground maps
+/datum/controller/subsystem/mapping/proc/ground_map_names()
+	. = configs[GROUND_MAP].map_name
+	for(var/datum/map_config/extra_map AS in extra_ground_maps)
+		. += ", [extra_map.map_name]"
 
 /datum/controller/subsystem/mapping/proc/changemap(datum/map_config/VM, maptype = GROUND_MAP)
 	LAZYINITLIST(next_map_configs)

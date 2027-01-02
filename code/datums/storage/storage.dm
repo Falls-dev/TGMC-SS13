@@ -549,6 +549,13 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		for(var/obj/item/item in parent)
 			if(item.on_found(user))
 				return
+	if(user.hud_used?.gear_shown == FALSE) //Extraction shows open containers in the raid inventory
+		var/refresh = user.active_storage == src
+		user.active_storage = src
+		content_watchers |= user
+		if(!refresh)
+			INVOKE_ASYNC(GLOB.raid_inventory, TYPE_PROC_REF(/datum, ui_interact), user)
+		return
 	user.client.screen -= boxes
 	user.client.screen -= storage_start
 	user.client.screen -= storage_continue

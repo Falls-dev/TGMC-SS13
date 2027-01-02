@@ -37,6 +37,8 @@
 #define ui_lhand "WEST+7:16,1:5"
 #define ui_swaphand1 "WEST+6:16,2:5"
 #define ui_swaphand2 "WEST+7:16,2:5"
+///Quick slots of Extraction, numbered from 0 next to the hands
+#define ui_quick_slot(number) "WEST+8:[18 + (number) * 30],1:5"
 #define ui_storage1 "WEST+8:18,1:5"
 #define ui_storage2 "WEST+9:20,1:5"
 
@@ -75,6 +77,11 @@
 #define ui_alienbiomassdisplay "EAST-1:45,10:13"
 #define ui_evolvehud "EAST-1:28,6:13"
 #define ui_sunderhud "EAST-1:28,10:13"
+
+///Body silhouette of Extraction
+#define ui_raid_health "WEST:6,NORTH-4:16"
+///Health bars of the squad below it, counted from 0
+#define ui_raid_squad(number) "WEST:6,NORTH-5:[4 - (number) * 26]"
 
 //Upper-middle right (damage indicators)
 #define ui_predator_power "EAST-1:28,CENTER:17"

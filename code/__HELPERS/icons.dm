@@ -764,7 +764,8 @@ ColorTone(rgb, tone)
 		var/list/icon_dimensions = get_icon_dimensions(curicon)
 		var/icon_width = icon_dimensions["width"]
 		var/icon_height = icon_dimensions["height"]
-		if(icon_width != 32 || icon_height != 32)
+		//Greyscale icons report no size although they have pixels
+		if(icon_width && icon_height && (icon_width != 32 || icon_height != 32))
 			flat.Scale(icon_width, icon_height)
 
 	if(!base_icon_dir)

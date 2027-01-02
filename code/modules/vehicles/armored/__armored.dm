@@ -86,6 +86,8 @@
 	 * This will be turned into a typeCache on  initialize
 	*/
 	var/list/easy_load_list
+	///Sound of our horn
+	var/horn_sound = 'sound/vehicles/horns/armored_horn.ogg'
 	///Wether we are strafing
 	var/strafe = FALSE
 
@@ -414,7 +416,7 @@
 	if(. && (flag & VEHICLE_CONTROL_DRIVE) && !(datum_flags & DF_ISPROCESSING))
 		START_PROCESSING(SSfastprocess, src)
 		idle_loop.start()
-		idle_inside_loop.start(occupants.Copy())
+		idle_inside_loop?.start(occupants.Copy())
 
 /obj/vehicle/sealed/armored/remove_controller_actions_by_flag(mob/M, flag)
 	. = ..()
@@ -640,7 +642,7 @@
 		balloon_alert(user, "no primary weapon")
 		return
 	balloon_alert(user, "detaching primary")
-	if(!do_after(user, 2 SECONDS, NONE, src))
+	if(!do_after(user, 2 SECONDS, NONE, src) || !primary_weapon)
 		return
 	var/obj/item/armored_weapon/gun = primary_weapon
 	primary_weapon.detach(loc)
@@ -656,7 +658,7 @@
 		balloon_alert(user, "no secondary weapon")
 		return
 	balloon_alert(user, "detaching secondary")
-	if(!do_after(user, 2 SECONDS, NONE, src))
+	if(!do_after(user, 2 SECONDS, NONE, src) || !secondary_weapon)
 		return
 	var/obj/item/armored_weapon/gun = secondary_weapon
 	secondary_weapon.detach(loc)

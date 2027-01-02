@@ -80,3 +80,14 @@
 	)
 	mid_length = 12
 	volume = 20
+
+/datum/looping_sound/warthog_idle
+	mid_sounds = 'sound/vehicles/warthog/warthog_low.ogg'
+	mid_length = 27
+	volume = 30
+
+/datum/looping_sound/warthog_drive
+	mid_sounds = 'sound/vehicles/warthog/warthog_med.ogg'
+	mid_length = 27
+	volume = 50
+	range = LOUD_SOUND_RANGE

@@ -13,5 +13,5 @@
 		return
 
 	chassis.visible_message("[chassis] honks its horn!")
-	playsound(chassis.loc, 'sound/vehicles/horns/armored_horn.ogg', 70)
+	playsound(chassis.loc, chassis.horn_sound, 70)
 	TIMER_COOLDOWN_START(chassis, COOLDOWN_ARMORED_HORN, 15 SECONDS) //To keep people's eardrums intact

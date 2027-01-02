@@ -397,7 +397,7 @@ GLOBAL_LIST_INIT(sentry_ignore_List, set_sentry_ignore_List())
 	for(var/mob/living/carbon/human/nearby_human AS in cheap_get_humans_near(src, range))
 		if(nearby_human.faction != FACTION_ZOMBIE && (nearby_human.stat == DEAD || CHECK_BITFIELD(gun.turret_flags, TURRET_SAFETY)))
 			continue
-		if(CHECK_BITFIELD(nearby_human.status_flags, INCORPOREAL))
+		if(CHECK_BITFIELD(nearby_human.status_flags, INCORPOREAL|GODMODE))
 			continue
 		if(nearby_human.wear_id?.iff_signal & iff_signal)
 			continue
