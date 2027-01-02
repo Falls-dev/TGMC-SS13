@@ -110,7 +110,17 @@ export const Window = (props: Props) => {
       current = false;
       clearTimeout(reveal);
     };
-  }, [canClose, height, key, locked, scale, suspended, suspending, suspendCount, width]);
+  }, [
+    canClose,
+    height,
+    key,
+    locked,
+    scale,
+    suspended,
+    suspending,
+    suspendCount,
+    width,
+  ]);
 
   const dispatch = globalStore.dispatch;
 
@@ -135,7 +145,11 @@ export const Window = (props: Props) => {
       >
         {buttons}
       </TitleBar>
-      <div className={classes(['Window__rest', debugLayout && 'debug-layout'])}>
+      {/* Remount after a suspension, or the last window's state leaks in */}
+      <div
+        key={suspendCount}
+        className={classes(['Window__rest', debugLayout && 'debug-layout'])}
+      >
         {!suspended && children}
         {showDimmer && <div className="Window__dimmer" />}
       </div>
