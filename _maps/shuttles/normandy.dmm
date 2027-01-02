@@ -144,6 +144,17 @@
 	dir = 1
 	},
 /area/shuttle/dropship/normandy)
+"kW" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/aisle{
+	dir = 4
+	},
+/area/shuttle/dropship/normandy)
 "kZ" = (
 /obj/machinery/camera/autoname/mainship/dropship_two{
 	dir = 8
@@ -231,6 +242,20 @@
 /obj/structure/dropship_piece/two/wing/right/top,
 /turf/template_noop,
 /area/shuttle/dropship/normandy)
+"rT" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/shuttle/dropship2/cornersalt{
+	dir = 1
+	},
+/area/shuttle/dropship/normandy)
+"sm" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/cornersalt,
+/area/shuttle/dropship/normandy)
 "sx" = (
 /obj/item/radio/intercom/dropship/normandy,
 /turf/open/shuttle/dropship/seven,
@@ -255,6 +280,12 @@
 	dir = 8
 	},
 /area/shuttle/dropship/normandy)
+"uv" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/shuttle/dropship2/edge/alt,
+/area/shuttle/dropship/normandy)
 "uK" = (
 /turf/closed/shuttle/dropship2/enginetwo{
 	dir = 8
@@ -277,6 +308,14 @@
 /obj/structure/dropship_piece/two/engine/rightbottom,
 /turf/template_noop,
 /area/shuttle/dropship/normandy)
+"wg" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/shuttle/dropship2/engine_sidealt{
+	dir = 1
+	},
+/area/shuttle/dropship/normandy)
 "wt" = (
 /turf/closed/shuttle/dropship2/edge{
 	dir = 8
@@ -284,6 +323,14 @@
 /area/shuttle/dropship/normandy)
 "yt" = (
 /turf/closed/shuttle/dropship2/aisle,
+/area/shuttle/dropship/normandy)
+"yC" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/edge/alt{
+	dir = 1
+	},
 /area/shuttle/dropship/normandy)
 "yG" = (
 /obj/structure/bed/chair/dropship/doublewide/right/bravo,
@@ -329,6 +376,14 @@
 /area/shuttle/dropship/normandy)
 "Cd" = (
 /turf/open/shuttle/dropship/three,
+/area/shuttle/dropship/normandy)
+"Dr" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/engine_sidealt{
+	dir = 4
+	},
 /area/shuttle/dropship/normandy)
 "Dw" = (
 /turf/closed/shuttle/dropship2/aisle{
@@ -396,6 +451,21 @@
 	},
 /turf/open/shuttle/dropship/floor,
 /area/shuttle/dropship/normandy)
+"Jo" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/aisle,
+/area/shuttle/dropship/normandy)
+"Kk" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/engine_sidealt,
+/area/shuttle/dropship/normandy)
 "Km" = (
 /obj/item/radio/intercom/dropship/normandy,
 /turf/open/shuttle/dropship/six,
@@ -438,6 +508,18 @@
 /area/shuttle/dropship/normandy)
 "Od" = (
 /turf/closed/shuttle/dropship2/edge,
+/area/shuttle/dropship/normandy)
+"Ox" = (
+/obj/docking_port/mobile/marine_dropship/one,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/shuttle/dropship2/aisle{
+	dir = 4
+	},
 /area/shuttle/dropship/normandy)
 "Pc" = (
 /turf/closed/shuttle/dropship2/cornersalt2{
@@ -506,6 +588,17 @@
 /area/shuttle/dropship/normandy)
 "Tw" = (
 /turf/closed/shuttle/dropship2/finleft{
+	dir = 8
+	},
+/area/shuttle/dropship/normandy)
+"Ub" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/shuttle/dropship2/aisle{
 	dir = 8
 	},
 /area/shuttle/dropship/normandy)
@@ -601,6 +694,14 @@
 "ZE" = (
 /turf/open/shuttle/dropship/floor,
 /area/shuttle/dropship/normandy)
+"ZW" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/shuttle/dropship2/engine_sidealt{
+	dir = 8
+	},
+/area/shuttle/dropship/normandy)
 
 (1,1,1) = {"
 cN
@@ -662,11 +763,11 @@ ZE
 pO
 pO
 pO
-rJ
-kD
-kD
-EW
-aD
+sm
+yC
+yC
+Kk
+Dr
 fh
 cN
 Pz
@@ -726,10 +827,10 @@ QD
 FO
 GC
 oF
-yt
-cE
-kh
-Dw
+Jo
+kW
+Ox
+Ub
 WQ
 pO
 Ag
@@ -800,11 +901,11 @@ ZE
 pO
 pO
 pO
-uU
-ex
-ex
-cX
-bg
+rT
+uv
+uv
+wg
+ZW
 ax
 cN
 HT

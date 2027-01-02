@@ -56,13 +56,16 @@
 	to_chat(user, span_warning("The Bluespace interfaces of the two devices conflict and malfunction."))
 	qdel(I)
 
-/obj/item/storage/backpack/santabag
-	name = "Santa's Gift Bag"
-	desc = "Space Santa uses this to deliver toys to all the nice children in space in Christmas! Wow, it's pretty big!"
+/obj/item/storage/backpack/dedmorozbag
+	name = "Ded Moroz Gift Bag"
+	desc = "Space Ded Moroz uses this to deliver toys to all the nice children in space in New Year! Wow, it's pretty big!"
 	icon_state = "giftbag0"
 	worn_icon_state = "giftbag"
 	w_class = WEIGHT_CLASS_BULKY
 	storage_type = /datum/storage/backpack/santabag
+/obj/item/storage/backpack/dedmorozbag/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_DED_MOROZ)
 
 /obj/item/storage/backpack/cultpack
 	name = "trophy rack"
@@ -898,3 +901,9 @@
 	name = "\improper Crasher branded combat backpack"
 	desc = "A backpack design from 21st century still proves to be a good design in the 25th century."
 	icon_state = "vsd_bag0"
+
+/obj/item/storage/backpack/santabag
+	name = "Santa Gift Bag"
+	icon_state = "giftbag0"
+	worn_icon_state = "giftbag"
+	storage_type = /datum/storage/backpack/santabag

@@ -148,6 +148,8 @@
 			/obj/item/clothing/head/strawhat = -1,
 		),
 		"Headwear" = list(
+			/obj/item/clothing/head/helmet/space/snowman/regular = -1,
+			/obj/item/clothing/head/helmet/space/dedmoroz = -1,
 			/obj/item/clothing/head/modular/style/beret = -1,
 			/obj/item/clothing/head/modular/style/classic_beret = -1,
 			/obj/item/clothing/head/modular/style/boonie = -1,
@@ -178,6 +180,7 @@
 			/obj/item/clothing/mask/gas = -1,
 			/obj/item/clothing/mask/gas/tactical = -1,
 			/obj/item/clothing/mask/gas/tactical/coif = -1,
+			/obj/item/clothing/mask/gas/tactical/coif/beard = -1,
 			/obj/item/clothing/mask/gas/separatist = -1,
 			/obj/item/clothing/mask/gas/veteran = -1,
 			/obj/item/clothing/mask/gas/fullgas = -1,

@@ -258,6 +258,13 @@
 	. = ..()
 	AddComponent(/datum/component/clothing_tint, TINT_5, TRUE)
 
+/obj/item/clothing/glasses/welding/snowman
+	item_flags = DELONDROP
+
+/obj/item/clothing/glasses/welding/snowman/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_SNOW_MAN)
+
 /obj/item/clothing/glasses/welding/verb/verbtoggle()
 	set category = "IC.Clothing"
 	set name = "Adjust welding goggles"

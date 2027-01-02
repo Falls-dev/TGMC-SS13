@@ -716,10 +716,82 @@
 /obj/machinery/marine_selector/clothes/medic,
 /turf/open/floor/mainship/metal/full,
 /area/shuttle/canterbury)
+"eb" = (
+/obj/machinery/vending/medical/shipside,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile/side{
+	dir = 4
+	},
+/area/shuttle/canterbury/medical)
+"ep" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/blue/full,
+/area/shuttle/canterbury/cic)
+"eR" = (
+/obj/effect/landmark/start/job/crash/squadmarine,
+/obj/effect/turf_decal/warning_stripes/marine,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/red/full,
+/area/shuttle/canterbury)
+"fh" = (
+/obj/effect/landmark/start/job/crash/squadsmartgunner,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
 "fq" = (
 /obj/effect/landmark/start/job/crash/squadcorpsman,
 /obj/effect/turf_decal/warning_stripes/medical,
 /turf/open/floor/mainship/red/full,
+/area/shuttle/canterbury)
+"fA" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/white/canterbury,
+/area/shuttle/canterbury/medical)
+"hM" = (
+/obj/machinery/door/poddoor/mainship{
+	id = "port_umbilical_outer";
+	name = "\improper Umbillical Airlock"
+	},
+/obj/machinery/door/poddoor/shutters/transit,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
+"hW" = (
+/obj/item/a_gift/free,
+/turf/open/floor/plating/plating_catwalk/dark,
+/area/shuttle/canterbury)
+"ie" = (
+/obj/effect/landmark/start/job/crash/squadleader,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
+"iC" = (
+/obj/item/a_gift/free,
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
+"mO" = (
+/obj/item/gift/marine,
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
+"nt" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 6
+	},
+/turf/open/floor/plating/plating_catwalk/dark,
+/area/shuttle/canterbury)
+"ow" = (
+/obj/structure/prop/holidays/string_lights/green_and_red/cap,
+/turf/closed/wall/mainship/outer/canterbury,
 /area/shuttle/canterbury)
 "oC" = (
 /obj/structure/window/reinforced{
@@ -734,6 +806,16 @@
 	},
 /turf/open/floor/mainship/metal,
 /area/shuttle/canterbury)
+"qS" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury)
+"rg" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/medical)
 "sn" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/mainship/metal,
@@ -744,10 +826,74 @@
 	dir = 1
 	},
 /area/shuttle/canterbury/medical)
+"ug" = (
+/obj/effect/landmark/start/job/crash/squadmarine,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/red{
+	dir = 8
+	},
+/area/shuttle/canterbury)
 "vY" = (
 /obj/machinery/vending/tool,
 /turf/open/floor/mainship/orange{
 	dir = 10
+	},
+/area/shuttle/canterbury)
+"wv" = (
+/obj/structure/cable,
+/obj/item/a_gift/free,
+/turf/open/floor/plating/plating_catwalk/dark,
+/area/shuttle/canterbury)
+"wP" = (
+/obj/machinery/optable,
+/obj/item/clothing/mask/breath/medical,
+/obj/item/tank/anesthetic,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile/side{
+	dir = 8
+	},
+/area/shuttle/canterbury/medical)
+"wZ" = (
+/obj/structure/flora/tree/pine/xmas/presents,
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
+"xq" = (
+/obj/structure/window/framed/mainship/white/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/shuttle/canterbury/medical)
+"xB" = (
+/obj/structure/window/framed/mainship/hull/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red/corner{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/shuttle/canterbury/cic)
+"yd" = (
+/obj/item/fuel_cell/full,
+/obj/item/fuel_cell/random,
+/obj/item/fuel_cell/random,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury)
+"yi" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/orange{
+	dir = 8
 	},
 /area/shuttle/canterbury)
 "zc" = (
@@ -755,6 +901,15 @@
 /obj/machinery/vending/nanoammo/directional/south,
 /turf/open/floor/mainship/metal,
 /area/shuttle/canterbury)
+"zk" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/medical)
 "zE" = (
 /obj/structure/cable,
 /obj/machinery/power/monitor{
@@ -805,6 +960,14 @@
 /obj/effect/turf_decal/warning_stripes/marine,
 /turf/open/floor/mainship/red/full,
 /area/shuttle/canterbury)
+"CY" = (
+/obj/structure/bed/chair/dropship/pilot{
+	dir = 1
+	},
+/obj/effect/landmark/start/job/crash/fieldcommander,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury/cic)
 "DI" = (
 /obj/effect/landmark/start/job/crash/squadmarine,
 /turf/open/floor/mainship/red{
@@ -823,6 +986,16 @@
 	dir = 10
 	},
 /area/shuttle/canterbury/cic)
+"Gd" = (
+/obj/structure/cable,
+/obj/machinery/power/monitor{
+	name = "Core Power Monitoring"
+	},
+/obj/machinery/light/small,
+/obj/machinery/light/small,
+/obj/structure/prop/holidays/string_lights/green_and_red/cap,
+/turf/open/floor/mainship/orange,
+/area/shuttle/canterbury)
 "Hv" = (
 /obj/machinery/quick_vendor/beginner,
 /turf/open/floor/mainship/metal,
@@ -831,7 +1004,33 @@
 /obj/machinery/marine_selector/clothes,
 /turf/open/floor/mainship/metal/full,
 /area/shuttle/canterbury)
-"KE" = (
+"JJ" = (
+/obj/machinery/door/poddoor/mainship{
+	id = "starboard_umbilical_outer";
+	name = "\improper Umbillical Airlock"
+	},
+/obj/machinery/door/poddoor/shutters/transit,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/open/floor/mainship/mono,
+/area/shuttle/canterbury)
+"KJ" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 10
+	},
+/turf/open/floor/plating/plating_catwalk/dark,
+/area/shuttle/canterbury)
+"KX" = (
+/obj/effect/landmark/start/latejoin/crash,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury)
+"Ls" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
 /turf/open/floor/mainship/metal,
 /area/shuttle/canterbury)
 "LM" = (
@@ -845,10 +1044,18 @@
 /obj/machinery/door/airlock/mainship/engineering/free_access,
 /turf/open/floor/mainship/orange/full,
 /area/shuttle/canterbury)
+"LW" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile,
+/area/shuttle/canterbury/medical)
 "Mr" = (
 /turf/open/floor/mainship/red{
 	dir = 9
 	},
+/area/shuttle/canterbury)
+"Mu" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/closed/wall/mainship/outer/canterbury,
 /area/shuttle/canterbury)
 "Ox" = (
 /obj/structure/window/reinforced{
@@ -857,25 +1064,160 @@
 /obj/machinery/marine_selector/clothes/robo,
 /turf/open/floor/mainship/metal/full,
 /area/shuttle/canterbury)
+"Pg" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/plating/plating_catwalk/dark,
+/area/shuttle/canterbury)
+"Qu" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/blue{
+	dir = 8
+	},
+/area/shuttle/canterbury/cic)
+"QG" = (
+/obj/effect/landmark/start/job/crash/medicalofficer,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
 "RS" = (
 /obj/structure/cable,
 /obj/effect/attach_point/crew_weapon/dropship1,
 /turf/open/floor/plating/plating_catwalk/dark,
 /area/shuttle/canterbury)
+"So" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile/dark,
+/area/shuttle/canterbury/medical)
+"TG" = (
+/obj/effect/landmark/start/job/crash/squadengineer,
+/obj/effect/turf_decal/warning_stripes/engineer,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/red/full,
+/area/shuttle/canterbury)
+"Un" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury/cic)
 "UG" = (
 /obj/machinery/power/terminal,
 /obj/structure/cable,
 /turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury)
+"US" = (
+/obj/structure/barricade/folding{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/barricade/wired,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/stripesquare,
 /area/shuttle/canterbury)
 "Wd" = (
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
 /area/shuttle/canterbury)
+"Wg" = (
+/obj/machinery/computer/autodoc_console,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile,
+/area/shuttle/canterbury/medical)
+"WP" = (
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/blue{
+	dir = 4
+	},
+/area/shuttle/canterbury/cic)
+"Xf" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
+"Xv" = (
+/obj/machinery/cryopod{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury)
+"Yc" = (
+/obj/structure/window/reinforced/toughened{
+	dir = 4
+	},
+/obj/machinery/marine_selector/gear/leader,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
+"Yv" = (
+/obj/machinery/marine_selector/gear/engi,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/metal/full,
+/area/shuttle/canterbury)
+"YC" = (
+/obj/structure/window/framed/mainship/hull/canterbury,
+/obj/structure/prop/holidays/string_lights/green_and_red/corner,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/shuttle/canterbury/cic)
+"YG" = (
+/obj/machinery/autodoc,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile,
+/area/shuttle/canterbury/medical)
 "YI" = (
 /obj/machinery/iv_drip,
 /turf/open/floor/mainship/sterile/dark,
 /area/shuttle/canterbury/medical)
+"Zd" = (
+/obj/machinery/power/apc/mainship{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/sterile,
+/area/shuttle/canterbury/medical)
+"ZP" = (
+/obj/effect/landmark/start/job/crash/squadsmartgunner,
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/turf/open/floor/mainship/metal,
+/area/shuttle/canterbury)
+"ZW" = (
+/obj/structure/barricade/folding{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/barricade/wired,
+/obj/structure/prop/holidays/string_lights/green_and_red,
+/turf/open/floor/mainship/stripesquare,
+/area/shuttle/canterbury)
+"ZX" = (
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights/green_and_red{
+	dir = 8
+	},
+/turf/closed/wall/mainship/outer/canterbury,
+/area/shuttle/canterbury)
 
 (1,1,1) = {"
 aa
@@ -888,19 +1230,19 @@ aa
 aa
 an
 an
-an
-an
-an
-bo
-bo
-bo
-bo
-bo
-bo
-bo
-bo
-bo
-an
+Xf
+Xf
+Xf
+zk
+zk
+zk
+zk
+zk
+zk
+zk
+zk
+zk
+ow
 "}
 (2,1,1) = {"
 aa
@@ -908,23 +1250,23 @@ aa
 aa
 an
 an
-aH
-aH
+hM
+hM
 aH
 an
 aP
-aZ
+yi
 vY
 an
 ca
-bG
+YG
 bK
 te
-ap
+wP
 bR
 bZ
 cf
-bo
+rg
 cl
 "}
 (3,1,1) = {"
@@ -933,23 +1275,23 @@ aa
 aa
 an
 au
-aA
+US
 aA
 ck
 an
 aQ
-UG
+qS
 bj
 an
 br
-bH
+Wg
 bK
 aC
-cJ
+So
 bS
 cJ
 ce
-bo
+rg
 cm
 "}
 (4,1,1) = {"
@@ -958,33 +1300,33 @@ aa
 aa
 an
 av
-KE
+Ls
 aJ
 Bu
 an
 bi
-bC
-zE
+yd
+Gd
 an
 by
-bI
+LW
 cs
 cJ
 YI
 cJ
 AR
 cd
-bo
+rg
 cm
 "}
 (5,1,1) = {"
 ab
 ac
-ac
-ab
-ab
-cV
-aJ
+YC
+Un
+Un
+QG
+KJ
 aD
 an
 zN
@@ -992,24 +1334,24 @@ LT
 cS
 an
 bz
-bI
+LW
 bK
 cp
-LM
+eb
 bU
 cb
 cg
-bo
+rg
 cn
 "}
 (6,1,1) = {"
 ac
 ad
-ai
+Qu
 FB
 ab
 cF
-aJ
+Pg
 aO
 aN
 aT
@@ -1017,35 +1359,35 @@ cv
 bl
 an
 bA
-cO
+Zd
 cI
 bK
-bK
-cI
-cI
-cI
-bo
-an
+xq
+fA
+fA
+fA
+zk
+ow
 "}
 (7,1,1) = {"
 ac
 ae
-aj
+CY
 aq
 ab
 cN
-aJ
+Pg
 aD
 aD
 aD
 bO
+iC
 aD
-KE
-aD
+wZ
 bO
 aL
 aL
-KE
+aD
 aL
 aL
 aL
@@ -1055,7 +1397,7 @@ co
 (8,1,1) = {"
 ac
 af
-ak
+ep
 ar
 aw
 bO
@@ -1065,7 +1407,7 @@ bO
 bO
 ao
 bO
-bO
+wv
 bO
 bO
 aJ
@@ -1080,24 +1422,24 @@ co
 (9,1,1) = {"
 ac
 ag
-aj
+CY
 as
 ab
 zc
-aJ
+Pg
 aD
 aD
 aD
-aD
-aJ
-aD
-aD
+mO
+hW
+iC
+iC
 aD
 aD
 aJ
 aL
 aL
-KE
+aD
 aL
 da
 co
@@ -1105,11 +1447,11 @@ co
 (10,1,1) = {"
 ac
 ah
-am
+WP
 at
 ab
 cP
-aJ
+Pg
 Cf
 bt
 Hv
@@ -1124,32 +1466,32 @@ oC
 Ox
 bD
 bF
-an
-an
+ZX
+ow
 "}
 (11,1,1) = {"
 ab
 ac
-ac
-ab
-ab
-cQ
-aJ
+xB
+Un
+Un
+ZP
+nt
 cT
 an
 aV
-aV
+ie
 aD
 bt
 an
 bT
-CF
+eR
 aJ
 bw
 Mr
 cc
 cE
-an
+Mu
 cl
 "}
 (12,1,1) = {"
@@ -1158,23 +1500,23 @@ aa
 aa
 an
 ax
-cQ
+fh
 aJ
 cU
 an
 aW
-bk
+Yc
 pY
 aR
 an
 HN
-DI
+ug
 aJ
 aJ
 aJ
 aJ
 cA
-an
+Mu
 cm
 "}
 (13,1,1) = {"
@@ -1183,23 +1525,23 @@ aa
 aa
 an
 ay
-aF
+ZW
 aF
 cW
 an
 bp
-bq
+KX
 bq
 bW
 an
 bu
-cy
+TG
 aJ
 cz
 Wd
 bE
 fq
-an
+Mu
 cm
 "}
 (14,1,1) = {"
@@ -1208,23 +1550,23 @@ aa
 aa
 an
 an
-aK
-aK
+JJ
+JJ
 aK
 an
 bn
-bn
+Xv
 bn
 bv
 an
 bB
-cK
+Yv
 AW
 bQ
 be
 db
 cw
-an
+Mu
 cn
 "}
 (15,1,1) = {"
@@ -1238,17 +1580,17 @@ aa
 aa
 an
 an
-an
-an
-an
-an
-an
-an
-an
-an
-an
-an
-an
-an
-an
+Xf
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ZX
+ow
 "}

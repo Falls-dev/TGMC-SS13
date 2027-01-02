@@ -16,14 +16,12 @@
 		/obj/item/reagent_containers/food/snacks/mre_pack/meal5 = -1,
 		/obj/item/reagent_containers/food/snacks/mre_pack/meal6 = -1,
 		/obj/item/storage/box/mre = -1,
+		/obj/item/reagent_containers/food/snacks/mre_pack/xmas1 = 25,
+		/obj/item/reagent_containers/food/snacks/mre_pack/xmas2 = 25,
+		/obj/item/reagent_containers/food/snacks/mre_pack/xmas3 = 25,
+
 		/obj/item/reagent_containers/food/drinks/flask/marine = -1,
 	)
-//Christmas inventory
-/*
-					/obj/item/reagent_containers/food/snacks/mre_pack/xmas1 = 25,
-					/obj/item/reagent_containers/food/snacks/mre_pack/xmas2 = 25,
-					/obj/item/reagent_containers/food/snacks/mre_pack/xmas3 = 25)*/
-
 /obj/machinery/vending/marineFood/valhalla
 	resistance_flags = INDESTRUCTIBLE
 	use_power = NO_POWER_USE

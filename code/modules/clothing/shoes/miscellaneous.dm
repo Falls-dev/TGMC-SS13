@@ -143,3 +143,22 @@
 	icon_state = "tp_boots"
 	worn_icon_state = "tp_boots"
 	inventory_flags = NOSLIPPING
+
+/obj/item/clothing/shoes/galoshes/dedmoroz //santa has to wear galoshes to avoid slipping in all the blood he spills on Christmas
+	name = "Ded Moroz boots"
+	desc = "Made from high quality reindeer leather, Ded Moroz owns only the finest footwear."
+	icon_state = "dedmoroz"
+	soft_armor = list(MELEE = 80, BULLET = 90, LASER = 90, ENERGY = 85, BOMB = 120, BIO = 85, FIRE = 75, ACID = 40)
+	armor_protection_flags = FEET
+	slowdown = SLOWDOWN_ARMOR_VERY_LIGHT
+	item_flags = DELONDROP
+	min_cold_protection_temperature = SHOE_MIN_COLD_PROTECTION_TEMPERATURE
+	max_heat_protection_temperature = SHOE_MAX_HEAT_PROTECTION_TEMPERATURE
+	cold_protection_flags = FEET
+	heat_protection_flags = FEET
+	siemens_coefficient = 0.2
+	resistance_flags = UNACIDABLE
+
+/obj/item/clothing/shoes/galoshes/dedmoroz/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_DED_MOROZ)

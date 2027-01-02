@@ -9,6 +9,14 @@
 	eye_protection = -1
 	deactive_state = "goggles_off"
 
+/obj/item/clothing/glasses/thermal/eyepatch
+	name = "Optical Thermal Eyepatch"
+	desc = "An eyepatch with built-in thermal optics"
+	icon_state = "eyepatch"
+	worn_icon_state = "eyepatch"
+	toggleable = 0
+	armor_protection_flags = NONE
+
 /obj/item/clothing/glasses/thermal/emp_act(severity)
 	. = ..()
 	if(ishuman(loc))

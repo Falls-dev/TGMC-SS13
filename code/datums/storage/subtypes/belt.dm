@@ -280,3 +280,14 @@
 		/obj/item/binoculars = 1,
 		/obj/item/compass = 1,
 	)
+
+/datum/storage/belt/coalbelt
+	storage_slots = 10
+	max_w_class = 3
+	max_storage_space = 21
+
+/datum/storage/belt/coalbelt/New(atom/parent)
+	. = ..()
+	set_holdable(list(
+		/obj/item/stack/throwing_knife/snowball,
+	))
