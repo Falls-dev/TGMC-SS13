@@ -75,6 +75,10 @@
 			deconstruct(FALSE)
 		return
 
+	if(HAS_TRAIT(xeno_attacker, TRAIT_ON_WATCHTOWER))
+		balloon_alert(xeno_attacker, "Climb down first")
+		return FALSE
+
 	if(xeno_attacker.anchored)
 		balloon_alert(xeno_attacker, "Cannot enter while immobile")
 		return FALSE
