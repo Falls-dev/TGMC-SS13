@@ -333,10 +333,30 @@
 /atom/movable/screen/blackfoot
 	icon = 'icons/obj/vehicles/blackfoot_hud.dmi'
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	maptext_width = 100
-	maptext_x = -55
+	var/displayed_percent = -1
+
+/atom/movable/screen/blackfoot/proc/set_percent(value)
+	var/percent = clamp(round(value), 0, 100)
+	if(percent == displayed_percent)
+		return
+	displayed_percent = percent
+	var/is_battery = icon_state == "battery"
+	var/units_x = is_battery ? 5 : 4
+	var/offset_y = is_battery ? 0 : -8
+	cut_overlays()
+	// The DMI already includes the percent sign. Tighten the spacing for 100.
+	if(percent == 100)
+		add_overlay(image(icon, icon_state = "1", pixel_x = units_x - 8, pixel_y = offset_y))
+	var/tens_x = units_x - (percent == 100 ? 4 : 5)
+	add_overlay(image(icon, icon_state = "[round(percent / 10) % 10]", pixel_x = tens_x, pixel_y = offset_y))
+	add_overlay(image(icon, icon_state = "[percent % 10]", pixel_x = units_x, pixel_y = offset_y))
 
 /obj/structure/bed/chair/blackfoot/proc/refresh_hud()
-	var/list/values = list("fuel" = aircraft.fuel / 6, "integrity" = aircraft.obj_integrity / 5, "battery" = aircraft.battery / 6)
 	for(var/atom/movable/screen/blackfoot/gauge AS in gauges)
-		gauge.maptext = "<b>[round(values[gauge.icon_state])]%</b>"
+		switch(gauge.icon_state)
+			if("fuel")
+				gauge.set_percent(100 * aircraft.fuel / initial(aircraft.fuel))
+			if("integrity")
+				gauge.set_percent(100 * aircraft.obj_integrity / aircraft.max_integrity)
+			if("battery")
+				gauge.set_percent(100 * aircraft.battery / initial(aircraft.battery))
