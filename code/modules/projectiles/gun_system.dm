@@ -887,6 +887,19 @@
 
 ///Actually fires the gun, sets up the projectile and fires it.
 /obj/item/weapon/gun/proc/do_fire(obj/object_to_fire)
+	// A buckled transport passenger fires their own gun through a side port.
+	var/turf/port
+	var/atom/port_target
+	if(istype(gun_user?.buckled, /obj/structure/bed/chair/blackfoot))
+		var/obj/structure/bed/chair/blackfoot/bar = gun_user.buckled
+		if(!bar.outboard)
+			return NONE
+		var/obj/vehicle/blackfoot/aircraft = bar.aircraft
+		var/heading = turn(aircraft.dir, bar.outboard == EAST ? 90 : -90)
+		port_target = aircraft.shot_destination(target, heading)
+		if(!port_target)
+			return NONE
+		port = get_step(aircraft, heading)
 	var/firer = (issentry(loc) && !gun_user) ? loc : gun_user
 	var/atom/movable/projectile/projectile_to_fire = object_to_fire
 	if(CHECK_BITFIELD(reciever_flags, AMMO_RECIEVER_HANDFULS))
@@ -923,7 +936,7 @@
 	projectile_to_fire.accuracy += gun_accuracy_mod //additive added after move delay mult
 	proj_scatter = max(proj_scatter, 0)
 
-	var/firing_angle = get_angle_with_scatter((gun_user || get_turf(src)), target, proj_scatter, projectile_to_fire.p_x, projectile_to_fire.p_y)
+	var/firing_angle = get_angle_with_scatter((port || gun_user || get_turf(src)), port_target || target, proj_scatter, projectile_to_fire.p_x, projectile_to_fire.p_y)
 
 	//Finally, make with the pew pew!
 	if(!ismovable(projectile_to_fire))
@@ -1015,7 +1028,10 @@
 
 	simulate_recoil(dual_wield, firing_angle)
 
-	projectile_to_fire.fire_at(target, master_gun ? gun_user : null, src, projectile_to_fire.ammo.max_range, projectile_to_fire.projectile_speed, firing_angle, suppress_light = HAS_TRAIT(src, TRAIT_GUN_SILENCED))
+	if(port)
+		projectile_to_fire.air_to_ground = TRUE
+		projectile_to_fire.forceMove(port)
+	projectile_to_fire.fire_at(port_target || target, master_gun ? gun_user : null, src, projectile_to_fire.ammo.max_range, projectile_to_fire.projectile_speed, firing_angle, suppress_light = HAS_TRAIT(src, TRAIT_GUN_SILENCED), loc_override = port || src)
 	if(CHECK_BITFIELD(gun_features_flags, GUN_SMOKE_PARTICLES))
 		var/x_component = sin(firing_angle) * 40
 		var/y_component = cos(firing_angle) * 40

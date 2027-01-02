@@ -1,0 +1,52 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/closed/interior/blackfoot,
+/area/interior/blackfoot)
+"b" = (
+/obj/structure/blackfoot_chassis,
+/turf/closed/interior/blackfoot,
+/area/interior/blackfoot)
+"c" = (
+/obj/structure/bed/chair/blackfoot,
+/turf/open/interior/blackfoot,
+/area/interior/blackfoot)
+"d" = (
+/obj/structure/blackfoot_door,
+/turf/open/interior/blackfoot,
+/area/interior/blackfoot)
+"e" = (
+/obj/structure/blackfoot_door/right,
+/turf/open/interior/blackfoot,
+/area/interior/blackfoot)
+"f" = (
+/obj/structure/blackfoot_door/rear,
+/turf/open/interior/blackfoot,
+/area/interior/blackfoot)
+"g" = (
+/turf/open/interior/blackfoot,
+/area/interior/blackfoot)
+
+(1,1,1) = {"
+a
+g
+d
+g
+a
+b
+"}
+(2,1,1) = {"
+a
+f
+g
+g
+c
+a
+"}
+(3,1,1) = {"
+a
+g
+e
+g
+a
+a
+"}

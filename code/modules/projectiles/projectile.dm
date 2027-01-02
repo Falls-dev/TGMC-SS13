@@ -66,6 +66,8 @@
 	var/turf/original_target_turf
 	/// Lower floor aimed at; horizontal movement determines where we leave the roof.
 	var/descending_to
+	/// Shots from an aircraft descend at the selected column, not under its wing.
+	var/air_to_ground = FALSE
 	///The mob responsible for firing this projectile, if any
 	var/mob/living/firer
 	///List of border movable atoms to check for when exiting a turf.
@@ -651,6 +653,8 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 		return TRUE
 	// Scan the upper tile before dropping, and the landing tile before the
 	// next horizontal step. Moving here also switches the beam's render level.
+	if(air_to_ground && descending_to && (entered.x != original_target_turf.x || entered.y != original_target_turf.y))
+		return FALSE
 	while(descending_to && entered.z > descending_to && istype(entered, /turf/open/openspace))
 		var/turf/below = get_multiz_shot_step(entered, DOWN)
 		if(!below)

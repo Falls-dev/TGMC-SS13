@@ -68,6 +68,7 @@
 #include "dcs_get_id_from_elements.dm"
 #include "drink_icons.dm"
 #include "elevator_rider.dm"
+#include "blackfoot.dm"
 #include "exterior_roof.dm"
 #include "focus_only_tests.dm"
 #include "font_awesome_icons.dm"

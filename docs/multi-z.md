@@ -55,6 +55,18 @@ Shift-click through targeting binoculars to read X, Y and Z. Ctrl-click in range
 
 Fire from open sky. Incoming shells and orbital strikes hit the highest intact surface in the impact column. An open shaft lets a round reach the floor below. Deploy orbital and supply beacons or activate a supply antenna on an exposed tile. The supply console can also select a ground-map floor manually. A covered landing or a beacon moving off the selected tile during loading cancels delivery.
 
+#### AD-71E Blackfoot
+
+Spawn `/obj/vehicle/blackfoot` on a clear 3×3 ground-map site. The base aircraft has a Chimera launcher and Hornet door gun. The `/minigun`, `/transport` and `/pararescue` variants replace the rear module. No round-start placements or role changes are required.
+
+1. Drag yourself onto the hull. Buckle into the pilot seat at the south end of the cabin. **Large vehicle skill 3** is required only for the pilot. Resist to leave a seat. Click a side exit on the ground.
+2. Use **Blackfoot flight controls** to deploy wings, start engines and take off (21 seconds). Hover uses movement keys and burns three fuel units per second. Forward flight moves automatically and burns one per second. Turn with movement keys. Return to hover to land (18 seconds). Leave the entire landing zone clear.
+3. Toggle targeting and left-click ahead to fire. The rear gunner fires aft with the ramp open. Transport bars let passengers use their own guns. In pararescue hover, open the ramp, deploy the winch and click the ramp to descend. Moving retracts the line.
+4. Radar and night vision share the battery. Radar places up to twelve contacts on marine minimaps within 45 tiles. Shoot the ground shadow to hit the aircraft.
+5. Apply `/obj/item/blackfoot_module` subtypes to the empty, stowed hull. Reload using `/obj/item/blackfoot_ammo` subtypes on the hull or crew seat. Chimera takes star shells or HE. Drag `/obj/structure/blackfoot_tug` onto a stowed aircraft to taxi. To refuel and recharge, park centered on `/obj/structure/blackfoot_pad` and click the hull.
+
+The cabin and controls are adapted for TGMC. The landing pad combines the original pump and computer. Weapons use TGMC projectile effects; the rescue dispensers supply trauma kits. Source: local RU-CMSS13 checkout (`106aa619d7`), Blackfoot vehicle, hardpoints and transport interior. Blackfoot icons and VTOL sound effects: CM-SS13 development team and RU-CM contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
 ### Map setup
 
 #### First building: two storeys and a playable roof
@@ -310,6 +322,18 @@ Before deploying, test with two live clients on different floors. Check cursor a
 Shift + клик через прицельный бинокль показывает X, Y и Z. Ctrl + клик в режиме дальномера передаёт все три координаты связанным орудиям. Для обычного, коленного и двуствольного миномётов, гаубицы и РСЗО этаж также можно выбрать на панели наведения или миникарте. Дальность и разброс рассчитываются по горизонтали.
 
 Над орудием должно быть открытое небо. Снаряды и орбитальные удары попадают в верхнюю целую поверхность в точке падения. Через проём снаряд может попасть на этаж ниже. Ставьте маяки орбитального удара и снабжения и включайте антенну снабжения под открытым небом. На консоли снабжения этаж наземной карты можно выбрать вручную. Если при погрузке площадку перекроют или маяк сдвинется с выбранной клетки, доставка отменится.
+
+#### AD-71E Blackfoot
+
+Создайте `/obj/vehicle/blackfoot` на свободной площадке 3×3 на наземной карте. Базовая комплектация — пусковая установка Chimera и кормовой гранатомёт Hornet. Варианты `/minigun`, `/transport` и `/pararescue` отличаются кормовым модулем.
+
+1. Перетащите персонажа на корпус. Пристегнитесь в кресле пилота на южном конце салона. **Навык управления крупной техникой 3** нужен только пилоту. Чтобы отстегнуться, используйте Resist. На земле нажмите на боковой выход.
+2. В меню **Blackfoot flight controls** разложите крылья, запустите двигатели и взлетите (21 секунда). В висении управляйте движением клавишами направления. Расход топлива — три единицы в секунду. В горизонтальном полёте аппарат движется сам, расходует одну единицу в секунду и поворачивает по нажатию клавиш. Перед посадкой (18 секунд) перейдите в висение. Площадка должна оставаться свободной.
+3. Включите прицел и стреляйте левой кнопкой мыши вперёд. Кормовой стрелок ведёт огонь назад при открытой рампе. В транспортном варианте можно пристегнуться к боковым поручням и стрелять из своего оружия. В спасательном варианте в режиме висения откройте рампу, выпустите трос и нажмите на рампу для спуска. При движении трос убирается.
+4. Радар и прибор ночного видения расходуют общий заряд. Радар отмечает до 12 целей в радиусе 45 клеток на миникартах морпехов. Чтобы попасть по аппарату с земли, стреляйте по тени.
+5. Для замены модуля примените подтип `/obj/item/blackfoot_module` к пустому аппарату со сложенными крыльями. Для перезарядки используйте подтип `/obj/item/blackfoot_ammo` на корпусе или кресле экипажа. Chimera принимает осветительные и фугасные снаряды. Для руления перетащите `/obj/structure/blackfoot_tug` на сложенный аппарат. Для заправки и зарядки поставьте его по центру `/obj/structure/blackfoot_pad` и нажмите на корпус.
+
+Кабина и управление адаптированы под TGMC. Заправочная площадка совмещает насос и компьютер. Оружие использует эффекты боеприпасов TGMC, медицинские автоматы выдают наборы для лечения травм.
 
 ### Настройка карты
 
