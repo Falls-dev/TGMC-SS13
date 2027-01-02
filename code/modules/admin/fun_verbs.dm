@@ -527,7 +527,12 @@ ADMIN_VERB(drop_ob, R_FUN, "Drop OB", "Cause an OB explosion of varying strength
 			message_admins("[key_name(user)] has fired \an [warhead.name] at ([target.x],[target.y],[target.z]).")
 			warhead.warhead_impact(target)
 		if("Spawn Warhead.")
-			warhead.loc = target
+			// Custom shells are constructed in nullspace. Enter the target
+			// floor through normal movement so its plane offset is applied.
+			if(target)
+				warhead.forceMove(target)
+			else
+				qdel(warhead)
 
 ADMIN_VERB(change_security_level, R_FUN, "Set Security Level", "Set the security level of the ship", ADMIN_CATEGORY_FUN)
 	var/sec_level = tgui_input_list(user, "Security level is currently [SSsecurity_level.get_current_level_as_text()]. Choose the new security level.", "Set Security Level", SSsecurity_level.available_levels - SSsecurity_level.get_current_level_as_text())
