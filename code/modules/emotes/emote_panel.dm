@@ -112,6 +112,16 @@
 	set category = "Emotes.Simple"
 	usr.emote("wave", intentional = TRUE)
 
+/mob/living/carbon/human/verb/emote_tremble()
+	set name = "Tremble"
+	set category = "Emotes.Simple"
+	usr.emote("tremble", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_twitch_s()
+	set name = "Twitch Slightly"
+	set category = "Emotes.Simple"
+	usr.emote("twitch_s", intentional = TRUE)
+
 /mob/living/carbon/human/verb/emote_twitch()
 	set name = "Twitch"
 	set category = "Emotes.Simple"
@@ -282,6 +292,11 @@
 	set category = "Emotes.Audible"
 	usr.emote("scream", intentional = TRUE)
 
+/mob/living/carbon/human/verb/emote_whimper()
+	set name = "Whimper"
+	set category = "Emotes.Simple"
+	usr.emote("whimper", intentional = TRUE)
+
 /mob/living/carbon/human/verb/emote_medic()
 	set name = "Medic"
 	set category = "Emotes.Audible"
@@ -303,6 +318,21 @@
 	usr.emote("crack", intentional = TRUE)
 
 //signals
+
+/mob/living/carbon/human/verb/emote_stop()
+	set name = "Stop"
+	set category = "Emotes.Signal"
+	usr.emote("stop", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_thumbsup()
+	set name = "Thumbs Up"
+	set category = "Emotes.Signal"
+	usr.emote("thumbsup", intentional = TRUE)
+
+/mob/living/carbon/human/verb/emote_thumbsdown()
+	set name = "Thumbs Down"
+	set category = "Emotes.Signal"
+	usr.emote("thumbsdown", intentional = TRUE)
 
 /mob/living/carbon/human/verb/emote_signal1()
 	set name = "Signal1"

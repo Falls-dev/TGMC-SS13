@@ -9,3 +9,5 @@ The sound used from this PR https://github.com/tgstation/TerraGov-Marine-Corps/p
 All the sound files on this [Pull Request](https://github.com/tgstation/TerraGov-Marine-Corps/pull/11203) are licensed under [CC-BY-NC-SA 3.0/Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States license](https://creativecommons.org/licenses/by-nc-sa/3.0/us/).
 The sound file dispenser_heal.ogg used on this same PR is taken from the game [Team Fortress 2](https://store.steampowered.com/app/440/Team_Fortress_2/) made by Valve.
 The sound files dispenser_deploy.ogg and dispenser_undeploy.ogg used on this same PR was remixed from audio files from the game [Team Fortress 2](https://store.steampowered.com/app/440/Team_Fortress_2/) made by Valve.
+
+Human vomiting sounds (sound/voice/human/{male,female}/vomit*.ogg) from [TauCetiStation/TauCetiClassic](https://github.com/TauCetiStation/TauCetiClassic/tree/90c8ac555e311e1428cfe6284c6a62b5166d02cf/sound/voice/mob), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Original mvomit and fvomit recordings renamed without audio changes.

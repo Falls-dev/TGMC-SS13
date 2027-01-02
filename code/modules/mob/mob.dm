@@ -118,7 +118,7 @@
  * vision_distance (optional) define how many tiles away the message can be seen.
  * ignored_mob (optional) doesn't show any message to a given mob if TRUE.
  */
-/atom/proc/visible_message(message, self_message, blind_message, vision_distance, ignored_mob, visible_message_flags = NONE, emote_prefix)
+/atom/proc/visible_message(message, self_message, blind_message, vision_distance, ignored_mob, visible_message_flags = NONE, emote_prefix, list/bubble_viewers)
 	var/turf/T = get_turf(src)
 	if(!T)
 		return
@@ -159,6 +159,8 @@
 		if(visible_message_flags & EMOTE_MESSAGE && rc_vc_msg_prefs_check(M, visible_message_flags) && !is_blind(M))
 			M.create_chat_message(src, raw_message = raw_msg, runechat_flags = visible_message_flags)
 
+		if(bubble_viewers && msg == message && !is_blind(M))
+			bubble_viewers += M
 		M.show_message(msg, EMOTE_VISIBLE, blind_message, EMOTE_AUDIBLE)
 
 // Shows three different messages depending on who does it to who and how does it look like to outsiders
@@ -517,12 +519,14 @@
 	if(!suppress_message)
 		playsound(loc, 'sound/weapons/thudswoosh.ogg', 25, TRUE, 7)
 
+	if(ismob(AM) || (isobj(AM) && !suppress_message))
+		do_attack_animation(AM, ATTACK_EFFECT_GRAB)
+
 	hud_used?.pull_icon?.icon_state = "pull"
 
 	if(ismob(AM))
 		var/mob/pulled_mob = AM
 		log_combat(src, pulled_mob, "grabbed")
-		do_attack_animation(pulled_mob, ATTACK_EFFECT_GRAB)
 
 		if(!suppress_message)
 			visible_message(span_warning("[src] has grabbed [pulled_mob] passively!"), null, null, 5)

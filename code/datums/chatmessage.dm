@@ -144,11 +144,13 @@
 		var/image/r_icon = image('icons/UI_Icons/chat_icons.dmi', icon_state = "emote")
 		text = "\icon[r_icon]&nbsp;[text]"
 
-	// We dim italicized text to make it more distinguishable from regular text
-	var/tgt_color = extra_classes.Find("italics") ? target.chat_color_darkened : target.chat_color
-
-
-	var/complete_text = "<span style='color: [tgt_color]'><span class='center [extra_classes.Join(" ")]'>[owner.say_emphasis(text)]</span></span>"
+	var/tgt_color = extra_classes.Find(SPAN_ITALICS) ? target.chat_color_darkened : target.chat_color
+	var/complete_text
+	if(extra_classes.Find("emote"))
+		complete_text = "<span class='maptext center [extra_classes.Join(" ")]' style='color: [tgt_color]'>[owner.say_emphasis(text)]</span>"
+	else
+		complete_text = "<span style='color: [tgt_color]'><span class='center [extra_classes.Join(" ")]'>[owner.say_emphasis(text)]</span></span>"
+		complete_text = MAPTEXT(complete_text)
 
 	var/mheight
 	WXH_TO_HEIGHT(owned_by.MeasureText(complete_text, null, CHAT_MESSAGE_WIDTH), mheight)
@@ -251,7 +253,7 @@
 	message.maptext_width = CHAT_MESSAGE_WIDTH
 	message.maptext_height = mheight * 1.25 // We add extra because some characters are superscript, like actions
 	message.maptext_x = (CHAT_MESSAGE_WIDTH - owner.bound_width) * -0.5
-	message.maptext = MAPTEXT(complete_text)
+	message.maptext = complete_text
 
 	animate_start = rough_time
 	animate_lifespan = lifespan
@@ -309,7 +311,7 @@
 
 	// Display visual above source
 	if(runechat_flags & (COMBAT_MESSAGE|EMOTE_MESSAGE))
-		new /datum/chatmessage(raw_message, speaker, src, (runechat_flags & EMOTE_MESSAGE ? list("emote", "italics") : list("italics")))
+		new /datum/chatmessage(raw_message, speaker, src, (runechat_flags & EMOTE_MESSAGE ? list("emote", SPAN_ITALICS) : list(SPAN_ITALICS)))
 	else
 		new /datum/chatmessage(lang_treat(speaker, message_language, raw_message, spans, null, TRUE), speaker, src, spans)
 

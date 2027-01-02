@@ -63,8 +63,15 @@
 		return //Machines don't throw up.
 	return ..()
 
+/mob/living/carbon/human/proc/get_vomit_sound()
+	if(gender == FEMALE)
+		return pick('sound/voice/human/female/vomit_1.ogg', 'sound/voice/human/female/vomit_2.ogg')
+	return pick('sound/voice/human/male/vomit_1.ogg', 'sound/voice/human/male/vomit_2.ogg')
+
 /mob/living/carbon/human/do_vomit()
 	. = ..()
+	if(!isspeciessynthetic(src))
+		playsound(src, get_vomit_sound(), 50, FALSE, SHORT_SOUND_RANGE)
 	var/datum/internal_organ/stomach/belly = get_organ_slot(ORGAN_SLOT_STOMACH)
 	for(var/datum/reagent/our_reagent in belly.reagents.reagent_list)
 		belly.reagents.remove_reagent(our_reagent.type, our_reagent.volume / rand(2, 5)) // vomit out some reagents from our stomach
