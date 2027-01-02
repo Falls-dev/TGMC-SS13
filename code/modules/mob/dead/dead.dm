@@ -14,19 +14,13 @@ INITIALIZE_IMMEDIATE(/mob/dead)
 	return
 
 /mob/dead/forceMove(atom/destination)
+	var/atom/oldloc = loc
 	var/turf/old_turf = get_turf(src)
-	var/turf/new_turf = get_turf(destination)
-	if(old_turf?.z != new_turf?.z)
-		var/same_z_layer = (GET_TURF_PLANE_OFFSET(old_turf) == GET_TURF_PLANE_OFFSET(new_turf))
-		on_changed_z_level(old_turf, new_turf, same_z_layer) // todo these call seems redundant
-	var/oldloc = loc
+	// HUD listeners read the eye's current turf during the z-change signal.
 	loc = destination
-	Moved(oldloc, NONE, TRUE)
-
-/mob/dead/abstract_move(atom/destination)
-	var/turf/old_turf = get_turf(src)
 	var/turf/new_turf = get_turf(destination)
 	if(old_turf?.z != new_turf?.z)
 		var/same_z_layer = (GET_TURF_PLANE_OFFSET(old_turf) == GET_TURF_PLANE_OFFSET(new_turf))
-		on_changed_z_level(old_turf, new_turf, same_z_layer) // todo these call seems redundant
-	return ..()
+		on_changed_z_level(old_turf, new_turf, same_z_layer)
+	Moved(oldloc, NONE, TRUE)
+	return TRUE

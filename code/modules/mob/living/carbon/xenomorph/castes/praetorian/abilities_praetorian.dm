@@ -103,14 +103,15 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		if(NORTH, SOUTH, EAST, WEST)
 			do_acid_cone_spray(get_step(owner.loc, facing), range, facing, CONE_PART_MIDDLE|CONE_PART_LEFT|CONE_PART_RIGHT, owner, TRUE)
 		if(NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST)
-			do_acid_cone_spray(get_step(owner.loc, facing), owner.loc, range, facing, CONE_PART_MIDDLE_DIAG, owner, TRUE)
+			do_acid_cone_spray(get_step(owner.loc, facing), range, facing, CONE_PART_MIDDLE_DIAG, owner, TRUE)
 			do_acid_cone_spray(get_step(owner.loc, facing), range + 1, facing, CONE_PART_DIAG_LEFT|CONE_PART_DIAG_RIGHT, owner, TRUE)
 
 ///Check if it's possible to create a spray, and if yes, check if the spray must continue
 /datum/action/ability/activable/xeno/spray_acid/cone/proc/do_acid_cone_spray(turf/T, distance_left, facing, direction_flag, source_spray, skip_timer = FALSE)
 	if(distance_left <= 0)
 		return
-	if(T.density)
+	T = spray_surface(T)
+	if(!T || T.density)
 		return
 	var/is_blocked = FALSE
 	for(var/obj/O in T)
@@ -215,6 +216,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 // *********** Short acid spray
 // ***************************************
 /datum/action/ability/activable/xeno/spray_acid/line/short
+	spray_length = 4
 	name = "Spray Acid"
 	desc = "Spray a short line of dangerous acid at your target."
 	ability_cost = 100
@@ -250,64 +252,6 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/datum/action/ability/activable/xeno/spray = xeno_owner.actions_by_path[/datum/action/ability/activable/xeno/spray_acid/cone]
 	if(spray)
 		spray.add_cooldown(10 SECONDS)
-
-/datum/action/ability/activable/xeno/spray_acid/line/short/spray_turfs(list/turflist)
-	set waitfor = FALSE
-
-	if(isnull(turflist))
-		return
-
-	var/turf/prev_turf
-	var/distance = 0
-
-	for(var/xeno_owner in turflist)
-		var/turf/T = xeno_owner
-
-		if(!prev_turf && length(turflist) > 1)
-			prev_turf = get_turf(owner)
-			continue //So we don't burn the tile we be standin on
-
-		for(var/obj/structure/barricade/B in prev_turf)
-			if(get_dir(prev_turf, T) & B.dir)
-				B.acid_spray_act(owner)
-
-		if(T.density || isspaceturf(T))
-			break
-
-		var/blocked = FALSE
-		for(var/obj/O in T)
-			if(is_type_in_typecache(O, GLOB.acid_spray_hit) && O.acid_spray_act(owner))
-				return // returned true if normal density applies
-			if(O.density && !(O.allow_pass_flags & PASS_PROJECTILE) && !(O.atom_flags & ON_BORDER))
-				blocked = TRUE
-				break
-
-		var/turf/TF
-		if(!prev_turf.Adjacent(T) && (T.x != prev_turf.x || T.y != prev_turf.y)) //diagonally blocked, it will seek for a cardinal turf by the former target.
-			blocked = TRUE
-			var/turf/Ty = locate(prev_turf.x, T.y, prev_turf.z)
-			var/turf/Tx = locate(T.x, prev_turf.y, prev_turf.z)
-			for(var/turf/TB in shuffle(list(Ty, Tx)))
-				if(prev_turf.Adjacent(TB) && !TB.density && !isspaceturf(TB))
-					TF = TB
-					break
-			if(!TF)
-				break
-		else
-			TF = T
-
-		for(var/obj/structure/barricade/B in TF)
-			if(get_dir(TF, prev_turf) & B.dir)
-				B.acid_spray_act(owner)
-
-		acid_splat_turf(TF)
-
-		distance++
-		if(distance > 3 || blocked)
-			break
-
-		prev_turf = T
-		sleep(0.2 SECONDS)
 
 /datum/action/ability/activable/xeno/spray_acid/line/short/acid_splat_turf(turf/T)
 	. = locate(/obj/effect/xenomorph/spray) in T
@@ -389,6 +333,8 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 /datum/action/ability/activable/xeno/charge/acid_dash/proc/acid_steps(atom/A, atom/OldLoc, Dir, Forced)
 	SIGNAL_HANDLER
 	last_turf = OldLoc
+	if(isopenspaceturf(xeno_owner.loc))
+		return
 	new /obj/effect/xenomorph/spray(get_turf(xeno_owner), 5 SECONDS, xeno_owner.xeno_caste.acid_spray_damage) //Add a modifier here to buff the damage if needed
 	if(!do_acid_spray_act)
 		return
@@ -942,6 +888,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 // *********** Item Throw
 // ***************************************
 /datum/action/ability/activable/xeno/item_throw
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Item Throw"
 	action_icon_state = "item_throw"
 	action_icon = 'icons/Xeno/actions/praetorian.dmi'
@@ -1008,7 +955,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	RegisterSignal(held_item, COMSIG_MOVABLE_POST_THROW, PROC_REF(on_throw_end))
 	held_item.forceMove(get_turf(owner))
 	// A speed of 5 is required to inflict maximum damage to mobs.
-	held_item.throw_at(A, max(2, 11 - (held_item.w_class * 2)), 5)
+	held_item.throw_at(A, max(2, 11 - (held_item.w_class * 2)), 5, xeno_owner)
 	held_item = null
 	owner.overlays -= held_appearance
 	playsound(xeno_owner, SFX_THROW, 30, 1)

@@ -4,7 +4,7 @@
 
 /obj/item/jetpack_marine
 	name = "marine jetpack"
-	desc = "A high powered jetpack with enough fuel to send a person flying for a short while. It allows for fast and agile movement on the battlefield. <b>Alt right click or middleclick to fly to a destination when the jetpack is equipped.</b>"
+	desc = "A high powered jetpack for short flights. Select Use jetpack and aim at a landing, or face a ledge and press Page Up or Page Down."
 	icon = 'icons/obj/items/jetpack.dmi'
 	icon_state = "jetpack_marine"
 	worn_icon_list = list(
@@ -72,6 +72,9 @@
 		return FALSE
 	if(!do_after(human_user, 0.3 SECONDS, IGNORE_HELD_ITEM|IGNORE_LOC_CHANGE, A))
 		return FALSE
+	A = get_turf(resolve_open_aim(A, get_turf(human_user)))
+	if(human_user.back != src || !can_reach_floor(human_user, A))
+		return FALSE
 	S_TIMER_COOLDOWN_START(src, COOLDOWN_JETPACK, cooldown_time)
 	lit = TRUE
 	playsound(human_user,'sound/items/jetpack_sound.ogg',45)
@@ -81,8 +84,50 @@
 	update_icon()
 	new /obj/effect/temp_visual/smoke(get_turf(human_user))
 	RegisterSignal(human_user, COMSIG_MOVABLE_POST_THROW, PROC_REF(reset_flame))
-	human_user.fly_at(A, calculate_range(human_user), speed)
+	human_user.throw_at(A, calculate_range(human_user), speed, flying = TRUE, powered_flight = TRUE)
 	return TRUE
+
+/// Ascend in the launch column, descend over a ledge. Reject impossible
+/// vertical trips before spending fuel, including during the wind-up.
+/obj/item/jetpack_marine/proc/can_reach_floor(mob/living/carbon/human/user, turf/landing)
+	if(!landing || !isturf(user.loc))
+		return FALSE
+	if(landing.z == user.z)
+		return TRUE
+	if(landing.density || isopenspaceturf(landing) || (landing.x - user.x)**2 + (landing.y - user.y)**2 > calculate_range(user)**2)
+		return FALSE
+	if(landing.z > user.z)
+		return !!get_multiz_shot_origin(user, landing)
+	return !!open_descent_target(user, landing)
+
+/// Let a pilot reach a ledge even when the projected roof is hard to click.
+/// Use the same action for cooldown, fuel, wind-up and impact handling.
+/obj/item/jetpack_marine/proc/fly_to_ledge(mob/living/carbon/human/user, direction)
+	var/turf/start = get_turf(user)
+	var/turf/landing
+	if(direction == DOWN)
+		var/turf/edge = get_step(start, user.dir)
+		if(isopenspaceturf(edge))
+			landing = resolve_open_aim(edge, start)
+			if(landing == edge)
+				landing = null
+	else
+		var/turf/column = get_multiz_shot_step(start, UP)
+		while(column && !landing)
+			var/turf/ahead = column
+			for(var/i in 1 to calculate_range(user))
+				ahead = get_step(ahead, user.dir)
+				if(!ahead || ahead.density)
+					break
+				if(!isopenspaceturf(ahead))
+					landing = ahead
+					break
+			column = get_multiz_shot_step(column, UP)
+	if(!landing)
+		user.balloon_alert(user, "Face an open ledge")
+		return
+	if(toggle_action.can_use_ability(landing, override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
+		toggle_action.use_ability(landing)
 
 ///Calculate the max range of the jetpack, changed by some item slowdown
 /obj/item/jetpack_marine/proc/calculate_range(mob/living/carbon/human/human_user)
@@ -169,6 +214,7 @@
 	update_icon()
 
 /datum/action/ability/activable/item_toggle/jetpack
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Use jetpack"
 	desc = "Briefly fly using your jetpack."
 	action_icon_state = "123" // for whatever fucking reason, there's no proper icon state without this bullshit
@@ -185,6 +231,10 @@
 	if(carbon_owner.incapacitated() || carbon_owner.lying_angle)
 		return FALSE
 	var/obj/item/jetpack_marine/jetpack = holder_item
+	if(!jetpack.can_reach_floor(owner, get_turf(resolve_open_aim(A, get_turf(owner)))))
+		if(!silent)
+			owner.balloon_alert(owner, "No clear flight path")
+		return FALSE
 	if(jetpack.fuel_left < FUEL_USE)
 		carbon_owner.balloon_alert(carbon_owner, "No fuel")
 		return
@@ -210,7 +260,7 @@
 
 /obj/item/jetpack_marine/heavy
 	name = "heavy lift jetpack"
-	desc = "An upgraded jetpack with enough fuel to send a person flying for a short while with extreme force. It provides better mobility for heavy users and enough thrust to be used in an aggressive manner. <b>Alt right click or middleclick to fly to a destination when the jetpack is equipped. Will collide with hostiles</b>"
+	desc = "An upgraded jetpack with enough thrust to carry heavy users and ram hostiles. Select Use jetpack and aim at a visible roof with clear air overhead, or aim through open space to fly down."
 	cooldown_time = 5 SECONDS
 	speed = 2
 

@@ -72,7 +72,12 @@
 #define SMOOTH_GROUP_ICE_WALL S_TURF(40)
 #define SMOOTH_GROUP_SAND S_TURF(41)
 
-#define MAX_S_TURF SMOOTH_GROUP_ICE_WALL //Always match this value with the one above it.
+#define SMOOTH_GROUP_ROOF_NORMAL S_TURF(42)
+#define SMOOTH_GROUP_ROOF_SHEET S_TURF(43)
+#define SMOOTH_GROUP_ROOF_ASPHALT S_TURF(44)
+#define SMOOTH_GROUP_ROOF_WOOD S_TURF(45)
+
+#define MAX_S_TURF SMOOTH_GROUP_ROOF_WOOD //Always match this value with the one above it.
 
 
 #define S_OBJ(num) (MAX_S_TURF + 1 + num)
@@ -113,6 +118,8 @@
 #define SMOOTH_GROUP_DECAL  S_OBJ(43)
 #define SMOOTH_GROUP_DECAL_WARNING_STRIPE  S_OBJ(44)
 
+#define SMOOTH_GROUP_INDUSTRIAL_LIFT S_OBJ(46) ///obj/structure/transport/linear
+#define SMOOTH_GROUP_TRAM_STRUCTURE S_OBJ(47) //obj/structure/tram
 
 #define SMOOTH_GROUP_WOOD_TABLES S_OBJ(51)				///obj/structure/table/wood
 #define SMOOTH_GROUP_FANCY_WOOD_TABLES S_OBJ(52)		///obj/structure/table/wood/fancy

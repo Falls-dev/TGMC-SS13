@@ -227,7 +227,7 @@
 	if(!.)
 		return
 	update_camera_location(destination)
-	if(client)
+	if(client && !looking_vertically)
 		reset_perspective()
 
 ///Updates the mob's registered_z
@@ -451,7 +451,7 @@
 	now_pushing = FALSE
 
 
-/mob/living/throw_at(atom/target, range, speed, thrower, spin, flying = FALSE, targetted_throw = TRUE)
+/mob/living/throw_at(atom/target, range, speed, thrower, spin, flying = FALSE, targetted_throw = TRUE, powered_flight = FALSE)
 	if(!target)
 		return 0
 	if(pulling && !flying)
@@ -731,6 +731,122 @@
 	update_z(new_turf?.z)
 
 /**
+ * We want to relay the zmovement to the buckled atom when possible
+ * and only run what we can't have on buckled.zMove() or buckled.can_z_move() here.
+ * This way we can avoid esoteric bugs, copypasta and inconsistencies.
+ */
+/mob/living/zMove(dir, turf/target, z_move_flags = ZMOVE_FLIGHT_FLAGS)
+	if(buckled)
+		if(buckled.currently_z_moving)
+			return FALSE
+		if(!(z_move_flags & ZMOVE_ALLOW_BUCKLED))
+			buckled.unbuckle_mob(src, force = TRUE, can_fall = FALSE)
+		else
+			if(!target)
+				target = can_z_move(dir, get_turf(src), null, z_move_flags, src)
+				if(!target)
+					return FALSE
+			return buckled.zMove(dir, target, z_move_flags) // Return value is a loc.
+	return ..()
+
+/mob/living/can_z_move(direction, turf/start, turf/destination, z_move_flags = ZMOVE_FLIGHT_FLAGS, mob/living/rider)
+	if(z_move_flags & ZMOVE_INCAPACITATED_CHECKS && incapacitated())
+		if(z_move_flags & ZMOVE_FEEDBACK)
+			to_chat(rider || src, span_warning("[rider ? src : "You"] can't do that right now!"))
+		return FALSE
+	if(!buckled || !(z_move_flags & ZMOVE_ALLOW_BUCKLED))
+		if(!(z_move_flags & ZMOVE_FALL_CHECKS) && (status_flags & INCORPOREAL) && (!rider || rider.status_flags & INCORPOREAL))
+			//An incorporeal mob will ignore obstacles unless it's a potential fall (it'd suck hard) or is carrying corporeal mobs.
+			//Coupled with flying/floating, this allows the mob to move up and down freely.
+			//By itself, it only allows the mob to move down.
+			z_move_flags |= ZMOVE_IGNORE_OBSTACLES
+		return ..()
+	switch(SEND_SIGNAL(buckled, COMSIG_BUCKLED_CAN_Z_MOVE, direction, start, destination, z_move_flags, src))
+		if(COMPONENT_RIDDEN_ALLOW_Z_MOVE) // Can be ridden.
+			return buckled.can_z_move(direction, start, destination, z_move_flags, src)
+		if(COMPONENT_RIDDEN_STOP_Z_MOVE) // Is a ridable but can't be ridden right now. Feedback messages already done.
+			return FALSE
+		else
+			if(!(z_move_flags & ZMOVE_CAN_FLY_CHECKS) && !buckled.anchored)
+				return buckled.can_z_move(direction, start, destination, z_move_flags, src)
+			if(z_move_flags & ZMOVE_FEEDBACK)
+				to_chat(src, span_warning("Unbuckle from [buckled] first."))
+			return FALSE
+
+/mob/set_currently_z_moving(value)
+	if(buckled)
+		return buckled.set_currently_z_moving(value)
+	return ..()
+
+/mob/living/onZImpact(turf/impacted_turf, levels, impact_flags = NONE)
+	if(!isgroundlessturf(impacted_turf))
+		impact_flags |= ZImpactDamage(impacted_turf, levels)
+
+	return ..()
+
+/**
+ * Called when this mob is receiving damage from falling
+ *
+ * * impacted_turf - the turf we are falling onto
+ * * levels - the number of levels we are falling
+ */
+/mob/living/proc/ZImpactDamage(turf/impacted_turf, levels)
+	. = SEND_SIGNAL(src, COMSIG_LIVING_Z_IMPACT, levels, impacted_turf)
+	if(. & ZIMPACT_CANCEL_DAMAGE)
+		return .
+	// multiplier for the damage taken from falling
+	var/damage_softening_multiplier = 1
+
+	// If you are incapped, you probably can't brace yourself
+	var/can_help_themselves = !incapacitated(TRUE)
+	if(levels <= 1 && can_help_themselves)
+		if(HAS_TRAIT(src, TRAIT_FREERUNNING)) // the power of parkour or wings allows falling short distances unscathed
+			var/graceful_landing = HAS_TRAIT(src, TRAIT_CATLIKE_GRACE)
+
+			if(!graceful_landing)
+				Knockdown(levels * 4 SECONDS)
+				emote("spin")
+
+			visible_message(
+				span_notice("[src] makes a hard landing on [impacted_turf] but remains unharmed from the fall[graceful_landing ? " and stays on [p_their()] feet" : " by tucking in rolling into the landing"]."),
+				span_notice("You brace for the fall. You make a hard landing on [impacted_turf], but remain unharmed[graceful_landing ? " while landing on your feet" : " by tucking in and rolling into the landing"]."),
+			)
+			return . | ZIMPACT_NO_MESSAGE
+
+	var/incoming_damage = (levels * 5) ** 1.5
+	// Smaller mobs with catlike grace can ignore damage (EG: cats)
+	var/small_surface_area = mob_size <= MOB_SIZE_SMALL
+	var/skip_knockdown = FALSE
+	if(HAS_TRAIT(src, TRAIT_CATLIKE_GRACE) && can_help_themselves && !lying_angle) // todo should check for broken legs?
+		. |= ZIMPACT_NO_MESSAGE|ZIMPACT_NO_SPIN
+		skip_knockdown = TRUE
+		if(small_surface_area)
+			visible_message(
+				span_notice("[src] makes a hard landing on [impacted_turf], but lands safely on [p_their()] feet!"),
+				span_notice("You make a hard landing on [impacted_turf], but land safely on your feet!"),
+			)
+			new /obj/effect/temp_visual/leap_dust/small(impacted_turf)
+			return .
+
+		incoming_damage *= 1.66
+		visible_message(
+			span_danger("[src] makes a hard landing on [impacted_turf], landing on [p_their()] feet painfully!"),
+			span_userdanger("You make a hard landing on [impacted_turf], and instinctively land on your feet - painfully!"),
+		)
+		new /obj/effect/temp_visual/leap_dust(impacted_turf)
+
+	if(!lying_angle)
+		var/damage_for_each_leg = round((incoming_damage / 2) * damage_softening_multiplier)
+		apply_damage(damage_for_each_leg, BRUTE, BODY_ZONE_L_LEG)
+		apply_damage(damage_for_each_leg, BRUTE, BODY_ZONE_R_LEG)
+	else
+		apply_damage(incoming_damage, BRUTE)
+
+	if(!skip_knockdown)
+		Knockdown(levels * 5 SECONDS)
+	return .
+
+/**
  * Changes the inclination angle of a mob, used by humans and others to differentiate between standing up and prone positions.
  *
  * In BYOND-angles 0 is NORTH, 90 is EAST, 180 is SOUTH and 270 is WEST.
@@ -803,7 +919,7 @@
 			wielded_item.unwield(src) //Get rid of it.
 	hand = !hand
 	SEND_SIGNAL(src, COMSIG_CARBON_SWAPPED_HANDS)
-	if(hud_used.l_hand_hud_object && hud_used.r_hand_hud_object)
+	if(hud_used?.l_hand_hud_object && hud_used.r_hand_hud_object)
 		hud_used.l_hand_hud_object.update_icon()
 		hud_used.r_hand_hud_object.update_icon()
 	return
@@ -894,6 +1010,398 @@
 		height *= gravity * 0.5
 
 	AddComponent(/datum/component/jump, _jump_duration = duration, _jump_cooldown = cooldown, _stamina_cost = cost, _jump_height = height, _jump_sound = sound, _jump_flags = flags, _jumper_allow_pass_flags = jump_pass_flags)
+
+/atom/movable/looking_holder
+	invisibility = INVISIBILITY_MAXIMUM
+	resistance_flags = RESIST_ALL
+	///the direction we are operating in
+	var/look_direction
+	/// Menu focus persists after the temporary look key is released.
+	var/focused = FALSE
+	///actual atom on the turf, usually the owner
+	var/atom/movable/container
+	///the actual owner who is "looking"
+	var/mob/living/owner
+	///See through copy of the owner shown to them where they stand, only made when looking down
+	var/image/self_copy
+	///Images cannot glide but atoms can, so we have perfect matching glide
+	var/atom/movable/looking_copy_anchor/copy_anchor
+	///How much the owner's view is offset on the x axis
+	var/view_offset_x = 0
+	///How much the owner's view is offset on the y axis
+	var/view_offset_y = 0
+	///The client we changed images on
+	var/client/viewer
+
+/atom/movable/looking_holder/Initialize(mapload, mob/living/owner, direction)
+	. = ..()
+	look_direction = direction
+	src.owner = owner
+	viewer = owner.client
+	update_container()
+	RegisterSignal(owner, COMSIG_MOB_LOGOUT, PROC_REF(on_owner_logout))
+	if(viewer)
+		RegisterSignal(viewer, COMSIG_CLIENT_SET_EYE, PROC_REF(on_eye_changed))
+	var/turf/owner_spot = get_owner_spot()
+	if(look_direction == DOWN)
+		copy_anchor = new(owner_spot)
+		self_copy = image(loc = copy_anchor)
+		viewer?.images += self_copy
+		update_self_copy()
+		RegisterSignals(owner, list(COMSIG_ATOM_UPDATED_ICON, COMSIG_ATOM_POST_OVERLAY_CHANGE, COMSIG_CARBON_APPLY_OVERLAY, COMSIG_CARBON_REMOVE_OVERLAY), PROC_REF(update_self_copy))
+		RegisterSignal(owner, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_owner_dir_change))
+	update_view_offset(owner_spot)
+
+/atom/movable/looking_holder/Destroy()
+	UnregisterSignal(owner, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_ATOM_UPDATED_ICON, COMSIG_ATOM_POST_OVERLAY_CHANGE, COMSIG_CARBON_APPLY_OVERLAY, COMSIG_CARBON_REMOVE_OVERLAY, COMSIG_MOB_LOGOUT))
+	if(viewer)
+		UnregisterSignal(viewer, COMSIG_CLIENT_SET_EYE)
+		viewer.images -= self_copy
+		animate(viewer) // reset animations
+		viewer.pixel_x -= view_offset_x
+		viewer.pixel_y -= view_offset_y
+		viewer = null
+	self_copy = null
+	QDEL_NULL(copy_anchor)
+	owner = null
+	return ..()
+
+/atom/movable/looking_holder/proc/on_owner_logout(datum/source)
+	SIGNAL_HANDLER
+	owner.end_look()
+
+/atom/movable/looking_holder/proc/on_eye_changed(datum/source, atom/old_eye, atom/new_eye)
+	SIGNAL_HANDLER
+	if(new_eye != src)
+		owner.end_look(FALSE)
+
+///Returns the turf on our level straight above or below the owner
+/atom/movable/looking_holder/proc/get_owner_spot()
+	var/turf/owner_turf = get_turf(owner)
+	return locate(owner_turf.x, owner_turf.y, z)
+
+///Copies the owner's look onto the seethrough copy
+/atom/movable/looking_holder/proc/update_self_copy()
+	SIGNAL_HANDLER
+	if(!self_copy)
+		return
+	self_copy.appearance = owner.appearance
+	self_copy.dir = owner.dir //not part of the copied appearance
+	self_copy.render_target = null //toggle seethrough hides the owner by rendering them to a target, the copy has to stay drawn and can't share that target
+	self_copy.alpha = SEETHROUGH_MOB_ALPHA
+	self_copy.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	SET_PLANE_EXPLICIT(self_copy, GAME_PLANE, copy_anchor)
+
+///The owner's dir signal is sent before their dir changes, so the new dir is set on the copy here
+/atom/movable/looking_holder/proc/on_owner_dir_change(datum/source, old_dir, new_dir)
+	SIGNAL_HANDLER
+	update_self_copy()
+	self_copy?.dir = new_dir
+
+/// Glide the copy's anchor to match the owner's movement and glide
+/atom/movable/looking_holder/proc/move_self_copy(turf/owner_spot)
+	if(!copy_anchor || copy_anchor.loc == owner_spot)
+		return
+	copy_anchor.set_glide_size(container.glide_size)
+	copy_anchor.abstract_move(owner_spot)
+
+///called to find and set the atom on the actual turf to be the container and all relevant effects
+/atom/movable/looking_holder/proc/update_container()
+	SIGNAL_HANDLER
+	var/new_container = get_atom_on_turf(owner)
+	if(new_container == container)
+		return
+	if(container != owner)
+		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	if(container)
+		UnregisterSignal(container, COMSIG_MOVABLE_MOVED)
+
+	container = new_container
+
+	RegisterSignal(new_container, COMSIG_MOVABLE_MOVED, PROC_REF(mirror_move))
+	if(new_container != owner)
+		RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(update_container))
+
+/// Having a screen be offset from the center and moved around is disorentiating so we try to have the client view center on their actual position, while faking FOV by having the real eye be in the open
+/atom/movable/looking_holder/proc/mirror_move(mob/living/source, atom/oldloc, direction, Forced, old_locs)
+	SIGNAL_HANDLER
+	if(!isturf(owner.loc))
+		update_container()
+	set_glide_size(container.glide_size)
+	if((look_direction == UP && owner.z >= z) || (look_direction == DOWN && owner.z <= z))
+		owner.end_look()
+		return
+	var/turf/hole_spot = owner.get_looking_turf(look_direction, TRUE, z)
+	if(!hole_spot || hole_spot.z != z) //nothing to look through next to the owner anymore, or they changed levels
+		owner.end_look()
+		return
+	var/turf/owner_spot = get_owner_spot()
+	var/turf/old_eye_turf = loc
+	var/turf/eye_turf = locate(owner_spot.x - view_offset_x / ICON_SIZE_X, owner_spot.y - view_offset_y / ICON_SIZE_Y, z)
+	var/glide_time = 0
+	if(!is_good_spot(eye_turf, owner_spot))
+		eye_turf = get_best_spot(owner_spot) || (is_open_spot(hole_spot) ? hole_spot : null)
+		if(!eye_turf)
+			owner.end_look()
+			return
+		if(get_dist(oldloc, container) == 1)
+			glide_time = GLIDE_SIZE_TO_DELAY(container.glide_size)
+	if(eye_turf != loc)
+		abstract_move(eye_turf)
+	move_self_copy(owner_spot)
+	update_view_offset(owner_spot, glide_time, old_eye_turf)
+
+/// Scroll between the roof and the intervening floors without moving the player.
+/atom/movable/looking_holder/proc/step_exterior_view(direction)
+	var/turf/origin = get_turf(owner)
+	if(!origin)
+		return FALSE
+	var/turf/target = get_step_multiz(src, direction)
+	if(!target || target.z <= origin.z || target.x != origin.x || target.y != origin.y)
+		return FALSE
+	if(!isopenspaceturf(target) || IS_OPAQUE_TURF(target))
+		return FALSE
+	if(owner.get_looking_turf(UP, TRUE, target.z) != target)
+		return FALSE
+	abstract_move(target)
+	return TRUE
+
+/// A clear camera tile alone isn't enough: the floor between it and the player must be transparent.
+/atom/movable/looking_holder/proc/is_open_spot(turf/spot)
+	if(!spot || spot.z != z || IS_OPAQUE_TURF(spot))
+		return FALSE
+	if(look_direction == UP)
+		var/turf/origin = get_turf(owner)
+		return origin && spot.x == origin.x && spot.y == origin.y && istransparentturf(spot)
+	var/turf/above = spot
+	while(above.z < owner.z)
+		above = GET_TURF_ABOVE(above)
+		if(!above || !istransparentturf(above) || IS_OPAQUE_TURF(above))
+			return FALSE
+	return above.z == owner.z
+
+///Returns TRUE if this spot if we should stay on this spot, and hasn't drifted too far, preferring cardinals
+/atom/movable/looking_holder/proc/is_good_spot(turf/spot, turf/owner_spot)
+	if(!is_open_spot(spot))
+		return FALSE
+	return (spot.x == owner_spot.x || spot.y == owner_spot.y) && get_dist(spot, owner_spot) <= 1
+
+///Tries to find a good open turf for the center of the eye
+/atom/movable/looking_holder/proc/get_best_spot(turf/owner_spot)
+	var/list/turf/candidates = list(owner_spot)
+	var/our_side = get_dir(owner_spot, src)
+	for(var/direction in GLOB.cardinals)
+		var/turf/spot = get_step(owner_spot, direction)
+		if(direction & our_side)
+			candidates.Insert(2, spot)
+		else
+			candidates += spot
+	//Prefer having to move less
+	for(var/turf/spot as anything in candidates)
+		if(is_open_spot(spot) && (spot.x == x || spot.y == y) && get_dist(spot, src) <= 1)
+			return spot
+	for(var/turf/spot as anything in candidates)
+		if(is_open_spot(spot))
+			return spot
+
+///Shift the owner's view to center owner_spot but keep the eye center on the same turf
+/atom/movable/looking_holder/proc/update_view_offset(turf/owner_spot, glide_time = 0, turf/old_eye_turf)
+	if(!viewer)
+		return
+	var/new_offset_x = (owner_spot.x - x) * ICON_SIZE_X
+	var/new_offset_y = (owner_spot.y - y) * ICON_SIZE_Y
+	if(new_offset_x == view_offset_x && new_offset_y == view_offset_y)
+		return
+	//only change our own part of the offset, other things can also cause offsets
+	var/target_x = viewer.pixel_x + new_offset_x - view_offset_x
+	var/target_y = viewer.pixel_y + new_offset_y - view_offset_y
+	view_offset_x = new_offset_x
+	view_offset_y = new_offset_y
+	animate(viewer)
+	if(!glide_time)
+		viewer.pixel_x = target_x
+		viewer.pixel_y = target_y
+		return
+	if(get_dist(old_eye_turf, src) > 1)
+		viewer.pixel_x += (old_eye_turf.x - x) * ICON_SIZE_X
+		viewer.pixel_y += (old_eye_turf.y - y) * ICON_SIZE_Y
+	animate(viewer, pixel_x = target_x, pixel_y = target_y, time = glide_time)
+
+/atom/movable/looking_copy_anchor
+	anchored = TRUE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	resistance_flags = RESIST_ALL
+
+///Checks if the user is incapacitated or on cooldown.
+/mob/living/proc/can_look_up()
+	if(next_move > world.time)
+		return FALSE
+	if(incapacitated(TRUE))
+		return FALSE
+	return TRUE
+
+///Stops looking up or down, reset_view puts the view back on us, which isn't wanted when something else just took the view over
+/mob/living/proc/end_look(reset_view = TRUE)
+	looking_vertically = NONE
+	QDEL_NULL(looking_holder)
+	if(reset_view)
+		reset_perspective()
+
+
+/**
+ * look_up Changes the perspective of the mob to any openspace turf above the mob
+ *
+ * This also checks if an openspace turf is above the mob before looking up or resets the perspective if already looking up
+ *
+ */
+/mob/living/proc/look_up(toggle = FALSE)
+	if(looking_vertically == UP)
+		// Scrolling beyond the highest visible floor should keep the view there.
+		if(toggle)
+			end_look()
+		return
+	if(looking_vertically == DOWN)
+		end_look()
+		return
+	if(!can_look_up())
+		return
+	changeNext_move(CLICK_CD_LOOK_UP)
+	var/turf/above_turf = get_looking_turf(UP, FALSE, look_up_height ? z + look_up_height : null)
+	if(!above_turf)
+		return
+	looking_vertically = UP
+	looking_holder = new(above_turf, src, UP)
+	reset_perspective(looking_holder)
+
+/// Explicit focus follows only an unbroken column of transparent floors.
+/mob/living/proc/get_looking_turf(direction, silent = FALSE, max_eye_z)
+	//down needs to check this floor
+	var/turf/check_turf = get_step_multiz(src, direction == DOWN ? NONE : direction)
+	if(!get_step_multiz(src, direction)) //We are at the edge z-level.
+		if(!silent)
+			to_chat(src, span_warning("There's nothing interesting there."))
+		return
+	if(direction == UP && (!istransparentturf(check_turf) || IS_OPAQUE_TURF(check_turf)))
+		if(!silent)
+			to_chat(src, span_warning("You can't see through the floor above you."))
+		return
+	if(direction == DOWN && (!istransparentturf(check_turf) || IS_OPAQUE_TURF(check_turf)))
+		// it's better if we check valid cardinals first
+		for(var/angle in list(0, 90, -90, 180, 45, -45, 135, -135))
+			var/turf/checkhole = get_step(check_turf, turn(dir, angle))
+			if(checkhole && istransparentturf(checkhole) && !IS_OPAQUE_TURF(checkhole))
+				check_turf = checkhole
+				break
+		if(!istransparentturf(check_turf) || IS_OPAQUE_TURF(check_turf))
+			if(!silent)
+				to_chat(src, span_warning("You can't see through the floor [direction == DOWN ? "below" : "above"] you."))
+			return
+	if(direction == DOWN)
+		check_turf = GET_TURF_BELOW(check_turf)
+		while(max_eye_z && check_turf && check_turf.z > max_eye_z && istransparentturf(check_turf) && !IS_OPAQUE_TURF(check_turf))
+			check_turf = GET_TURF_BELOW(check_turf)
+		return check_turf
+	if(max_eye_z)
+		while(check_turf.z < max_eye_z)
+			var/turf/next = GET_TURF_ABOVE(check_turf)
+			if(!next || !istransparentturf(next) || IS_OPAQUE_TURF(next))
+				break
+			check_turf = next
+		return check_turf
+	if(length(GLOB.building_exteriors) && !IS_OPAQUE_TURF(check_turf))
+		return exterior_look_turf(get_turf(src), check_turf, getviewsize(client?.view || world.view), max_eye_z)
+	return check_turf
+
+/// Offer relative floor names so players don't have to know map z indices.
+/mob/living/proc/visible_floor_choices(above_only = FALSE)
+	var/list/choices = list()
+	var/turf/above = get_turf(src)
+	while(above)
+		above = GET_TURF_ABOVE(above)
+		if(!above || !istransparentturf(above) || IS_OPAQUE_TURF(above))
+			break
+		var/height = above.z - z
+		choices["[height] [height == 1 ? "floor" : "floors"] above"] = height
+	if(above_only)
+		return choices
+	var/turf/below = get_looking_turf(DOWN, TRUE)
+	while(below)
+		var/depth = z - below.z
+		choices["[depth] [depth == 1 ? "floor" : "floors"] below"] = -depth
+		if(!istransparentturf(below) || IS_OPAQUE_TURF(below))
+			break
+		below = GET_TURF_BELOW(below)
+	return choices
+
+/mob/living/verb/set_look_up_level()
+	set name = "Set Look Up Level"
+	set category = "IC"
+	set desc = "Choose how far above you the Look Up key looks."
+	if(!client || !isturf(loc))
+		return
+	var/list/choices = list("Automatic (nearby roof)" = 0) + visible_floor_choices(TRUE)
+	var/choice = tgui_input_list(src, "Choose the default for Look Up.", "Set Look Up Level", choices)
+	if(!choice || !client)
+		return
+	look_up_height = choices[choice]
+	to_chat(src, span_notice("Look Up: [choice]."))
+
+/mob/living/verb/focus_level()
+	set name = "Focus Level"
+	set category = "IC"
+	set desc = "Keep a visible floor in focus until you switch back or lose sight of it."
+	if(!client || !isturf(loc))
+		return
+	var/list/choices = list("My floor" = 0) + visible_floor_choices()
+	var/choice = tgui_input_list(src, "Keep which floor in view?", "Focus Level", choices)
+	if(!choice || !client)
+		return
+	if(focus_visible_floor(choices[choice]) && looking_holder)
+		to_chat(src, span_notice("Focused on [choice]. Choose My floor to return."))
+
+/// Recheck the sightline after the player has answered the menu.
+/mob/living/proc/focus_visible_floor(height)
+	if(!height)
+		if(looking_holder)
+			end_look()
+		return TRUE
+	if(!isturf(loc) || !can_look_up())
+		return FALSE
+	var/direction = height > 0 ? UP : DOWN
+	var/turf/eye = get_looking_turf(direction, TRUE, z + height)
+	if(!eye || eye.z != z + height)
+		to_chat(src, span_warning("You can no longer see that floor."))
+		return FALSE
+	if(looking_holder)
+		end_look()
+	changeNext_move(CLICK_CD_LOOK_UP)
+	looking_vertically = direction
+	looking_holder = new(eye, src, direction)
+	looking_holder.focused = TRUE
+	reset_perspective(looking_holder)
+	return TRUE
+
+/**
+ * look_down Changes the perspective of the mob to any openspace turf below the mob
+ *
+ * This also checks if an openspace turf is below the mob before looking down or resets the perspective if already looking up
+ *
+ */
+/mob/living/proc/look_down()
+	if(looking_vertically == UP)
+		end_look()
+		return
+	if(looking_vertically == DOWN)
+		return
+	if(!can_look_up()) //if we cant look up, we cant look down.
+		return
+	changeNext_move(CLICK_CD_LOOK_UP)
+	var/turf/below_turf = get_looking_turf(DOWN)
+	if(!below_turf)
+		return
+	looking_vertically = DOWN
+	looking_holder = new(get_looking_turf(DOWN), src, DOWN)
+	reset_perspective(looking_holder)
 
 /mob/living/vv_edit_var(var_name, var_value)
 	switch(var_name)

@@ -155,8 +155,8 @@
 	var/burn_type = nozzle.stream_type
 	var/old_turfs = list(get_turf(src))
 	var/range = flame_max_range
-	var/start_location = get_turf(src)
-	var/current_target = get_turf(target)
+	var/turf/start_location = get_turf(src)
+	var/turf/current_target = get_turf(resolve_open_aim(target, start_location))
 	switch(burn_type)
 		if(FLAMER_STREAM_STRAIGHT)
 			var/path_to_target = get_traversal_line(start_location, current_target) //todo: use get_traversal_line and change recursive_flame_straight to use get_dist_euclidean for range
@@ -165,14 +165,26 @@
 		if(FLAMER_STREAM_CONE)
 			//direction in degrees
 			var/dir_to_target = Get_Angle(src, target)
-			var/list/turf/turfs_to_ignite = generate_cone(get_turf(src), range, 1, cone_angle, dir_to_target, pass_flags_checked = PASS_AIR|PASS_XENO)
+			var/list/turf/turfs_to_ignite = generate_cone(start_location, range, 1, cone_angle, dir_to_target, blocked = current_target.z >= start_location.z, pass_flags_checked = PASS_AIR|PASS_XENO)
 			recursive_flame_cone(1, turfs_to_ignite, dir_to_target, range, current_target, get_turf(src), flame_max_wall_pen_wide)
 		if(FLAMER_STREAM_RANGED)
 			return ..()
 	return TRUE
 
+/// Follow a stream across a ledge, checking cover on its actual floor.
+/obj/item/weapon/gun/flamer/proc/flame_step(turf/from, turf/column, target_z)
+	var/turf/next = locate(column.x, column.y, from.z)
+	if(LinkBlocked(from, next, PASS_AIR|PASS_XENO))
+		return
+	while(next.z > target_z && istype(next, /turf/open/openspace))
+		var/turf/below = get_multiz_shot_step(next, DOWN)
+		if(!below || DirBlocked(below, get_dir(next, from), PASS_AIR|PASS_XENO))
+			return
+		next = below
+	return next
+
 ///Flames recursively a straight path.
-/obj/item/weapon/gun/flamer/proc/recursive_flame_straight(iteration, list/turf/old_turfs, list/turf/path_to_target, range, current_target, walls_penetrated)
+/obj/item/weapon/gun/flamer/proc/recursive_flame_straight(iteration, list/turf/old_turfs, list/turf/path_to_target, range, turf/current_target, walls_penetrated)
 	if(!rounds)
 		light_pilot(FALSE)
 		return
@@ -186,8 +198,10 @@
 	var/turf/turf_to_check = get_turf(src)
 	if(iteration > 1)
 		turf_to_check = path_to_target[iteration - 1]
-	if(LinkBlocked(turf_to_check, path_to_target[iteration], PASS_AIR|PASS_XENO)) //checks if it's actually possible to get to the next tile in the line
+	var/turf/next = flame_step(turf_to_check, path_to_target[iteration], current_target.z)
+	if(!next)
 		return
+	path_to_target[iteration] = next
 	if(istype(turf_to_check, /turf/closed/wall/resin/regenerating/fireproof))
 		return
 	if(turf_to_check.density && istype(turf_to_check, /turf/closed/wall/resin))
@@ -202,7 +216,7 @@
 	addtimer(CALLBACK(src, PROC_REF(recursive_flame_straight), iteration, turfs_to_ignite, path_to_target, range, current_target, walls_penetrated), flame_spread_time)
 
 ///Flames recursively a cone.
-/obj/item/weapon/gun/flamer/proc/recursive_flame_cone(iteration, list/turf/turfs_to_ignite, dir_to_target, range, current_target, turf/flame_source, walls_penetrated_wide)
+/obj/item/weapon/gun/flamer/proc/recursive_flame_cone(iteration, list/turf/turfs_to_ignite, dir_to_target, range, turf/current_target, turf/flame_source, walls_penetrated_wide)
 	if(!rounds)
 		light_pilot(FALSE)
 		return
@@ -211,8 +225,19 @@
 		return
 
 	var/list/turf/turfs_by_iteration = list()
-	for(var/turf/turf AS in turfs_to_ignite)
-		if(get_dist(turf, flame_source) == iteration)
+	for(var/turf/column AS in turfs_to_ignite)
+		if(get_dist(column, flame_source) == iteration)
+			var/turf/turf = column
+			if(current_target.z < flame_source.z)
+				turf = flame_source
+				for(var/turf/step AS in get_traversal_line(flame_source, column))
+					if(step == flame_source)
+						continue
+					turf = flame_step(turf, step, current_target.z)
+					if(!turf)
+						break
+				if(!turf)
+					continue
 			//Checks if turf is resin wall
 			if(turf.density && istype(turf, /turf/closed/wall/resin))
 				walls_penetrated_wide -= 1

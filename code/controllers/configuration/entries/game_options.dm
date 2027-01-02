@@ -98,6 +98,9 @@
 
 /datum/config_entry/flag/aggressive_changelog
 
+/// Optional path relative to _maps/ for forcing a multiz EORG arena at startup.
+/datum/config_entry/string/eord_multiz_map
+
 ///If TRUE, the evo proc will consider spawn roony instead of runner on evo
 /datum/config_entry/flag/roony
 	config_entry_value = FALSE

@@ -13,9 +13,13 @@ SUBSYSTEM_DEF(silo)
 
 /datum/controller/subsystem/silo/fire(resumed = 0)
 	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
-	if(SSmonitor.gamestate != SHIPSIDE && !(length(GLOB.humans_by_zlevel["2"]) > 0.2 * length(GLOB.alive_human_list_faction[FACTION_TERRAGOV])))
-		current_larva_spawn_rate = 0
-		return
+	if(SSmonitor.gamestate != SHIPSIDE)
+		var/ground_humans = 0
+		for(var/level in SSmapping.levels_by_trait(ZTRAIT_GROUND))
+			ground_humans += length(GLOB.humans_by_zlevel["[level]"])
+		if(ground_humans <= 0.2 * length(GLOB.alive_human_list_faction[FACTION_TERRAGOV]))
+			current_larva_spawn_rate = 0
+			return
 	// Count humans across the main ship, ground and reserved levels, weighted by their job's larva worth.
 	// Convert back to regular-marine equivalents for the silo formulas below.
 	var/rated_active_humans = SSticker.mode.get_total_joblarvaworth(count_flags = COUNT_IGNORE_HUMAN_SSD) / LARVA_POINTS_REGULAR

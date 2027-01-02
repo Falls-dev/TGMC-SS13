@@ -31,9 +31,22 @@
 	if(buckle_flags & CAN_BUCKLE && isliving(user) && !(user.status_flags & INCORPOREAL) && mouse_buckle_handling(dropping, user) == TRUE)
 		return TRUE
 
+/// An empty part of the composite map can report no atom or a rendering
+/// proxy. Recover the actual air tile before gun and spit signals run.
+/mob/proc/open_space_mouse_target(atom/object, control, params)
+	if(control != "mapwindow.map" || (object && !istype(object, /atom/movable/render_plane_relay) && !istype(object, /atom/movable/screen/plane_master) && !istype(object, /obj/effect/abstract/z_holder)))
+		return object
+	var/list/modifiers = params2list(params)
+	var/turf/eye = get_turf(client?.eye || src)
+	var/turf/clicked = params2turf(modifiers["screen-loc"], eye, client)
+	if(isopenspaceturf(clicked))
+		return clicked
+	return object
+
 /client/MouseDown(atom/object, turf/location, control, params)
-	if(!control)
+	if(!control || !mob)
 		return
+	object = mob.open_space_mouse_target(object, control, params)
 	if(QDELETED(object)) //Yep, you can click on qdeleted things before they have time to nullspace. Fun.
 		return
 	if(SEND_SIGNAL(mob, COMSIG_MOB_MOUSEDOWN, object, location, control, params) & COMSIG_MOB_CLICK_CANCELED)
@@ -57,6 +70,7 @@
 /client/MouseDrag(atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params) //The order seems to be wrong in the reference.
 	if(over_control != "mapwindow.map") //You can drag the mouse to the stat panel, in which case this variable will be "statwindow.stat"
 		return
+	over_object = mob?.open_space_mouse_target(over_object, over_control, params)
 	var/list/L = params2list(params)
 	if(L["middle"])
 		if(src_object && src_location != over_location)

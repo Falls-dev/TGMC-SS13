@@ -240,3 +240,11 @@
 	mapid = "EORG"
 	spawner_height = 46
 	spawner_width = 46
+
+/obj/effect/spawner/modularmap/admin/eorg/load_modularmap()
+	// Multi-Z landmarks initialize before modular mapping. Keep the original
+	// arena as a fallback if the selected map supplied no spawn points.
+	if(length(GLOB.deathmatch))
+		qdel(src)
+		return
+	return ..()

@@ -196,15 +196,71 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 		return
 	return G
 
-///Helper proc that processes a clicked target, if the target is not black tiles, it will not change it. If they are it will return the turf of the black tiles. It will return null if the object is a screen object other than black tiles.
-/proc/get_turf_on_clickcatcher(atom/target, mob/user, params)
+/// Exterior images are mouse-transparent. Resolve their screen coordinates only
+/// for ranged attacks, leaving normal interactions and explicit Look Up alone.
+/proc/get_projected_exterior_target(atom/target, mob/user, list/modifiers)
+	if(!user?.client || !modifiers?["screen-loc"] || (!length(GLOB.building_exteriors) && !length(user.client.visible_wall_crawlers)))
+		return
+	if(istype(target, /atom/movable/screen) && !istype(target, /atom/movable/screen/click_catcher))
+		return
+	var/client/viewer = user.client
+	var/turf/origin = get_turf(user)
+	if(!origin || get_turf(viewer.eye) != origin || (target?.z && target.z != origin.z))
+		return
+	var/turf/clicked = params2turf(modifiers["screen-loc"], origin, viewer)
+	if(!clicked || !in_view_range(user, clicked))
+		return
+	for(var/obj/effect/overlay/wall_shadow/shadow AS in viewer.visible_wall_crawlers)
+		if(shadow.z != origin.z || clicked.x != shadow.x || clicked.y != shadow.y + shadow.height)
+			continue
+		var/turf/air = get_turf(shadow.climber)
+		if(air && (shadow.body in viewer.images) && line_of_sight(origin, shadow.loc, INFINITY) && get_multiz_shot_origin(origin, air))
+			return air
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		var/image/exterior = building.active_views[viewer]
+		if(!exterior || !(exterior in viewer.images))
+			continue
+		var/datum/exterior_cutaway/cut = building.cutaways[viewer]
+		if(cut && (cut.roof_targets[clicked] || cut.tiles[clicked]))
+			return cut.shot_target(origin, clicked)
+		var/turf/roof = building.roof_target(origin, clicked, exterior.loc)
+		if(roof)
+			return roof
+
+/// Undo the lower floor's visual scale only for empty-air clicks. BYOND
+/// already supplies world coordinates when it picks a mob or object directly.
+/proc/resolve_mouse_aim(atom/target, mob/user, screen_loc)
+	var/turf/origin = get_turf(user)
+	var/atom/aim = resolve_open_aim(target, origin)
+	var/client/viewer = user?.client
+	if(aim == target || !screen_loc || !viewer?.prefs?.multiz_parallax || !user.hud_used?.should_use_scale() || get_turf(viewer.eye) != origin)
+		return aim
+	var/list/pixels = params2screenpixel(screen_loc)
+	var/list/dimensions = getviewsize(viewer.view)
+	var/scale = MULTIZ_DEPTH_SCALE ** (origin.z - aim.z)
+	var/dx = (pixels[1] / world.icon_size - dimensions[1] * 0.5) / scale
+	var/dy = (pixels[2] / world.icon_size - dimensions[2] * 0.5) / scale
+	var/turf/adjusted = locate(origin.x + round(viewer.pixel_x / world.icon_size) + round(dx + 0.5), origin.y + round(viewer.pixel_y / world.icon_size) + round(dy + 0.5), origin.z)
+	if(istype(adjusted, /turf/open/openspace))
+		var/turf/surface = resolve_open_aim(adjusted, origin)
+		if(surface.z == aim.z)
+			return surface
+	return aim
+
+/// Resolve the map or click catcher while ignoring unrelated HUD buttons.
+/proc/get_turf_on_clickcatcher(atom/target, mob/user, params, ranged = FALSE)
 	var/list/modifiers = params2list(params)
+	if(ranged)
+		var/turf/projected = get_projected_exterior_target(target, user, modifiers)
+		if(projected)
+			return projected
 	if(!istype(target, /atom/movable/screen))
-		return target
+		return ranged ? resolve_mouse_aim(target, user, modifiers["screen-loc"]) : target
 	if(!istype(target, /atom/movable/screen/click_catcher))
 		return null
 	var/loctoget = user.client?.eye ? user.client.eye : user
-	return params2turf(modifiers["screen-loc"], get_turf(loctoget), user.client)
+	var/turf/clicked = params2turf(modifiers["screen-loc"], get_turf(loctoget), user.client)
+	return ranged ? resolve_mouse_aim(clicked, user, modifiers["screen-loc"]) : clicked
 
 //----------------------------------------------------------
 					//				   \\

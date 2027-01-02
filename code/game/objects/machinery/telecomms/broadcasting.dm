@@ -123,8 +123,8 @@
 		"language" = lang_instance.name,
 		"spans" = spans
 	)
-	var/turf/T = get_turf(source)
-	levels = list(T.z)
+	var/list/connected_levels = SSmapping.get_connected_levels(get_turf(source))
+	levels = connected_levels?.Copy() || list()
 
 
 /datum/signal/subspace/vocal/copy()

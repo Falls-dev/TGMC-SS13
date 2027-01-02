@@ -246,6 +246,12 @@
 	key_bindings = sanitize_islist(key_bindings, list())
 	if(!length(key_bindings))
 		key_bindings = deep_copy_list(GLOB.hotkey_keybinding_list_by_key)
+	var/has_vertical_bindings
+	READ_FILE(S["vertical_bindings_migrated"], has_vertical_bindings)
+	if(!has_vertical_bindings)
+		add_missing_vertical_bindings(key_bindings)
+		WRITE_FILE(S["key_bindings"], key_bindings)
+		WRITE_FILE(S["vertical_bindings_migrated"], TRUE)
 
 	custom_emotes = sanitize_is_full_emote_list(custom_emotes)
 	chem_macros = sanitize_islist(chem_macros, list())
@@ -449,6 +455,18 @@
 
 	return TRUE
 
+/// Older profiles predate multi-Z. Preserve reassigned keys and alternate binds.
+/proc/add_missing_vertical_bindings(list/bindings)
+	var/list/missing = list("Northeast" = "Upwards", "Southeast" = "Downwards")
+	for(var/key in bindings)
+		if("Upwards" in bindings[key])
+			missing -= "Northeast"
+		if("Downwards" in bindings[key])
+			missing -= "Southeast"
+	for(var/key in missing)
+		if(!length(bindings[key]))
+			bindings[key] = list(missing[key])
+
 /datum/preferences/proc/save_keybinds()
 	if(!path)
 		return FALSE
@@ -459,6 +477,7 @@
 	key_bindings = sanitize_islist(key_bindings, list())
 	custom_emotes = sanitize_is_full_emote_list(custom_emotes)
 	WRITE_FILE(S["key_bindings"], key_bindings)
+	WRITE_FILE(S["vertical_bindings_migrated"], TRUE)
 	WRITE_FILE(S["custom_emotes"], custom_emotes)
 
 /datum/preferences/proc/load_character(slot)

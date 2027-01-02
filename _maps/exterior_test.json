@@ -1,0 +1,6 @@
+{
+    "map_name": "Exterior Test Yard",
+    "map_path": "map_files/exterior_test",
+    "map_file": "exterior_test.dmm",
+    "traits": [{"Ground": true}, {"Ground": true}, {"Ground": true}]
+}

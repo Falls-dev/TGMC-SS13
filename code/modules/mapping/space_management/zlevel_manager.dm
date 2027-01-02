@@ -22,6 +22,32 @@
 /datum/controller/subsystem/mapping/proc/add_new_zlevel(name, traits = list(), z_type = /datum/space_level, contain_turfs = TRUE)
 	UNTIL(!adding_new_zlevel)
 	adding_new_zlevel = TRUE
+	var/datum/space_level/level = allocate_zlevel(name, traits, z_type, contain_turfs)
+	adding_new_zlevel = FALSE
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_NEW_Z, level)
+	return level
+
+/// Hold the existing allocation lock across the entire stack, including tick yields.
+/datum/controller/subsystem/mapping/proc/add_connected_levels(name, depth, list/traits)
+	UNTIL(!adding_new_zlevel)
+	adding_new_zlevel = TRUE
+	var/list/levels = list()
+	for(var/index in 1 to depth)
+		var/list/level_traits = traits.Copy()
+		level_traits -= ZTRAIT_UP
+		level_traits -= ZTRAIT_DOWN
+		if(index < depth)
+			level_traits[ZTRAIT_UP] = TRUE
+		if(index > 1)
+			level_traits[ZTRAIT_DOWN] = TRUE
+		levels += allocate_zlevel("[name] [index]", level_traits, /datum/space_level, FALSE)
+	adding_new_zlevel = FALSE
+	for(var/datum/space_level/level AS in levels)
+		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_NEW_Z, level)
+	return levels
+
+/datum/controller/subsystem/mapping/proc/allocate_zlevel(name, list/traits, z_type, contain_turfs)
+	PRIVATE_PROC(TRUE)
 	var/new_z = length(z_list) + 1
 	if(world.maxz < new_z)
 		world.incrementMaxZ()
@@ -31,8 +57,6 @@
 	manage_z_level(S, filled_with_space = TRUE, contain_turfs = contain_turfs)
 	generate_linkages_for_z_level(new_z)
 	calculate_z_level_gravity(new_z)
-	adding_new_zlevel = FALSE
-	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_NEW_Z, S)
 	return S
 
 /// Returns the /datum/space_level associated with the given z level.

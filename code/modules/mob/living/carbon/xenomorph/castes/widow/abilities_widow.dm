@@ -3,6 +3,7 @@
 // ***************************************
 
 /datum/action/ability/activable/xeno/leash_ball
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Leash Ball"
 	desc = "Spit a huge web ball that snares groups of targets for a brief while."
 	action_icon_state = "leash_ball"
@@ -316,6 +317,7 @@
 // ***************************************
 
 /datum/action/ability/activable/xeno/web_spit
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Web Spit"
 	desc = "Stun and blind the target with a web projectile"
 	action_icon_state = "web_projectile"

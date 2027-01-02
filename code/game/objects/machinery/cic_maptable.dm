@@ -17,15 +17,18 @@
 	var/targetted_zlevel = 2
 	///minimap obj ref that we will display to users
 	var/atom/movable/screen/minimap/map
+	var/datum/minimap_z_controls/z_controls
 	///List of currently interacting mobs
 	var/list/mob/interactees = list()
 
 /obj/machinery/cic_maptable/Initialize(mapload)
 	. = ..()
+	z_controls = new(CALLBACK(src, PROC_REF(change_targeted_z), null))
 	update_icon()
 
 /obj/machinery/cic_maptable/Destroy()
 	map = null
+	QDEL_NULL(z_controls)
 	return ..()
 
 /obj/machinery/cic_maptable/update_icon()
@@ -53,6 +56,7 @@
 	if(!map)
 		map = SSminimaps.fetch_minimap_object(targetted_zlevel, minimap_flag)
 	user.client.screen += map
+	z_controls.show_to(user, targetted_zlevel)
 	interactees += user
 	if(isobserver(user))
 		RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_move))
@@ -72,10 +76,27 @@
 	UnregisterSignal(source, COMSIG_MOVABLE_MOVED)
 	source.unset_interaction()
 
+///Updates the z-level this maptable views
+/obj/machinery/cic_maptable/proc/change_targeted_z(datum/source, new_z)
+	SIGNAL_HANDLER
+	if(!isnum(new_z))
+		return
+	var/list/old_interactors = interactees.Copy()
+	for(var/mob/user AS in old_interactors)
+		on_unset_interaction(user)
+	map = null
+	targetted_zlevel = new_z
+	z_controls.set_shown_z(targetted_zlevel)
+	for(var/mob/user AS in old_interactors)
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/datum, interact), user)
+
 /obj/machinery/cic_maptable/on_unset_interaction(mob/user)
 	. = ..()
 	interactees -= user
 	user?.client?.screen -= map
+	z_controls.hide_from(user)
+	if(isobserver(user))
+		UnregisterSignal(user, COMSIG_MOVABLE_MOVED)
 
 /obj/machinery/cic_maptable/attack_ai(mob/living/silicon/ai/user)
 	if(!(user in interactees))
@@ -117,6 +138,11 @@
 	for(var/path as anything in drawing_tools)
 		actions += new path(null, null, targetted_zlevel, minimap_flag)
 	drawing_tools = actions
+
+/obj/machinery/cic_maptable/drawable/change_targeted_z(datum/source, new_z)
+	. = ..()
+	for(var/atom/movable/screen/minimap_tool/tool as anything in drawing_tools)
+		tool.set_zlevel(targetted_zlevel, minimap_flag)
 
 /obj/machinery/cic_maptable/drawable/Destroy()
 	. = ..()

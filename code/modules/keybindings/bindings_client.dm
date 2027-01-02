@@ -1,3 +1,12 @@
+/// Match the Page keys to the same names used by the keybinding editor.
+/proc/normalize_vertical_key(key)
+	switch(key)
+		if("PageUp", "Pageup", "NorthEast", "PAGEUP")
+			return "Northeast"
+		if("PageDown", "Pagedown", "SouthEast", "PAGEDOWN")
+			return "Southeast"
+	return key
+
 // Clients aren't datums so we have to define these procs indpendently.
 // These verbs are called for all key press and release events
 /client/verb/keyDown(_key as text)
@@ -37,6 +46,7 @@
 		qdel(src)
 		return
 
+	_key = normalize_vertical_key(_key)
 	if(length(keys_held) >= HELD_KEY_BUFFER_LENGTH && !keys_held[_key])
 		keyUp(keys_held[1]) //We are going over the number of possible held keys, so let's remove the first one.
 
@@ -81,6 +91,7 @@
 	set instant = TRUE
 	set hidden = TRUE
 
+	_key = normalize_vertical_key(_key)
 	for(var/i in 1 to length(keys_held))
 		if(keys_held[i] == _key)
 			keys_held[i] = null

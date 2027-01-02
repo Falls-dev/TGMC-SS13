@@ -141,17 +141,20 @@ GLOBAL_LIST_EMPTY(blood_particles)
 
 /obj/effect/temp_visual/ob_impact
 	name = "ob impact animation"
+	randomdir = FALSE
 	layer = ABOVE_ALL_MOB_LAYER
 	duration = 0.7 SECONDS
 	density = FALSE
 	opacity = FALSE
 
 /obj/effect/temp_visual/ob_impact/Initialize(mapload, atom/owner)
+	// The warhead is aboard the ship. Keep the impact turf's plane and
+	// never copy the ship's lighting or emissive blocker overlays.
+	icon = owner.icon
+	icon_state = owner.icon_state
+	setDir(owner.dir)
 	. = ..()
-	appearance = owner.appearance
 	transform = matrix().Turn(-90)
-	layer = initial(layer)
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	pixel_y = 600
 	animate(src, pixel_y = -5, time=5)
 	animate(icon_state=null, icon=null, time=2) // to vanish it immediately

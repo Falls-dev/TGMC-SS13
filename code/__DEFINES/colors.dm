@@ -81,6 +81,7 @@
 #define COLOR_DISABLER_BLUE "#7E89FF"
 #define COLOR_PULSE_BLUE "#BEFFFF"
 #define COLOR_TESLA_BLUE "#DAD9FF"
+#define COLOR_TRAM_BLUE "#6160A8"
 
 #define COLOR_PINK "#FFC0CB"
 #define COLOR_MOSTLY_PURE_PINK "#E4005B"
@@ -234,6 +235,8 @@ Important note: colors can end up significantly different from the basic html pi
 #define LIGHT_COLOR_RED "#ff3b3b"
 /// Electric green. rgb(0, 255, 0)
 #define LIGHT_COLOR_ELECTRIC_GREEN "#00FF00"
+/// Vivid, slightly blue green. rgb(60, 240, 70)
+#define LIGHT_COLOR_VIVID_GREEN "#3CF046"
 /// Cold, diluted blue. rgb(100, 150, 250)
 #define LIGHT_COLOR_BLUE "#6496FA"
 /// Light blueish green. rgb(125, 225, 175)
@@ -305,6 +308,18 @@ Important note: colors can end up significantly different from the basic html pi
 #define LIGHT_COLOR_EMISSIVE_RED "#fa6464"
 #define LIGHT_COLOR_EMISSIVE_YELLOW "#f0fa64"
 #define LIGHT_COLOR_EMISSIVE_ORANGE "#faac64"
+
+/// Colors for status/tram/incident displays
+#define LIGHT_COLOR_BABY_BLUE "#00AADC"
+#define LIGHT_COLOR_BRIGHT_YELLOW "#FFFF99"
+
+#define COLOR_DISPLAY_RED "#BE3455"
+#define COLOR_DISPLAY_ORANGE "#FF9900"
+#define COLOR_DISPLAY_YELLOW "#FFF743"
+#define COLOR_DISPLAY_GREEN "#3CF046"
+#define COLOR_DISPLAY_CYAN "#22FFCC"
+#define COLOR_DISPLAY_BLUE "#22CCFF"
+#define COLOR_DISPLAY_PURPLE "#5D5DFC"
 
 //Colours associated with squads
 #define COLOR_SQUAD_ALPHA "#e61919" // rgb(230,25,25)

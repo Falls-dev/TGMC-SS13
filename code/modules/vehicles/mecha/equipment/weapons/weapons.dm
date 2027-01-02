@@ -67,7 +67,7 @@
 
 	if(QDELETED(target))
 		return
-	set_target(get_turf_on_clickcatcher(target, source, list2params(modifiers)))
+	set_target(get_turf_on_clickcatcher(target, source, list2params(modifiers), ranged = TRUE))
 	if(!current_target)
 		return
 	if(windup_delay && windup_checked == WEAPON_WINDUP_NOT_CHECKED)
@@ -103,7 +103,7 @@
 ///Changes the current target.
 /obj/item/mecha_parts/mecha_equipment/weapon/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
-	set_target(get_turf_on_clickcatcher(over_object, source, params))
+	set_target(get_turf_on_clickcatcher(over_object, source, params, ranged = TRUE))
 
 ///Sets the current target and registers for qdel to prevent hardels
 /obj/item/mecha_parts/mecha_equipment/weapon/proc/set_target(atom/object)

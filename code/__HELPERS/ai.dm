@@ -12,22 +12,23 @@
 		. += nearby_living
 
 ///Returns a list of humans via get_dist and same z level method, very cheap compared to range()
-/proc/cheap_get_humans_near(atom/source, distance)
+/proc/cheap_get_humans_near(atom/source, distance, include_connected_levels = FALSE)
 	. = list()
 	var/turf/source_turf = get_turf(source)
 	if(!source_turf)
 		return
-	for(var/mob/living/carbon/human/nearby_human AS in GLOB.humans_by_zlevel["[source_turf.z]"])
-		if(isnull(nearby_human))
-			continue
-		if(nearby_human.z != source_turf.z)
-			continue
-		if(get_dist(source_turf, nearby_human) > distance)
-			continue
-		. += nearby_human
+	for(var/level in (include_connected_levels ? SSmapping.get_connected_levels(source_turf) : list(source_turf.z)))
+		for(var/mob/living/carbon/human/nearby_human AS in GLOB.humans_by_zlevel["[level]"])
+			if(isnull(nearby_human))
+				continue
+			if(nearby_human.z != level)
+				continue
+			if(max(abs(source_turf.x - nearby_human.x), abs(source_turf.y - nearby_human.y)) > distance)
+				continue
+			. += nearby_human
 
 ///Returns a list of xenos via get_dist and same z level method, very cheap compared to range()
-/proc/cheap_get_xenos_near(atom/source, distance)
+/proc/cheap_get_xenos_near(atom/source, distance, include_connected_levels = FALSE)
 	. = list()
 	var/turf/source_turf = get_turf(source)
 	if(!source_turf)
@@ -35,14 +36,14 @@
 	for(var/mob/living/carbon/xenomorph/nearby_xeno AS in GLOB.alive_xeno_list)
 		if(isnull(nearby_xeno))
 			continue
-		if(source_turf.z != nearby_xeno.z)
+		if(source_turf.z != nearby_xeno.z && !(include_connected_levels && is_on_connected_level(source_turf, nearby_xeno)))
 			continue
-		if(get_dist(source_turf, nearby_xeno) > distance)
+		if(max(abs(source_turf.x - nearby_xeno.x), abs(source_turf.y - nearby_xeno.y)) > distance)
 			continue
 		. += nearby_xeno
 
 ///Returns a list of mechs via get_dist and same z level method, very cheap compared to range()
-/proc/cheap_get_mechs_near(atom/source, distance)
+/proc/cheap_get_mechs_near(atom/source, distance, include_connected_levels = FALSE)
 	. = list()
 	var/turf/source_turf = get_turf(source)
 	if(!source_turf)
@@ -50,9 +51,9 @@
 	for(var/obj/vehicle/sealed/mecha/nearby_mech AS in GLOB.mechas_list)
 		if(isnull(nearby_mech))
 			continue
-		if(source_turf.z != nearby_mech.z)
+		if(source_turf.z != nearby_mech.z && !(include_connected_levels && is_on_connected_level(source_turf, nearby_mech)))
 			continue
-		if(get_dist(source_turf, nearby_mech) > distance)
+		if(max(abs(source_turf.x - nearby_mech.x), abs(source_turf.y - nearby_mech.y)) > distance)
 			continue
 		. += nearby_mech
 
@@ -67,7 +68,7 @@
 		. += nearby_illusion
 
 ///Returns a list of vehicles via get_dist and same z level method, very cheap compared to range()
-/proc/cheap_get_tanks_near(atom/source, distance)
+/proc/cheap_get_tanks_near(atom/source, distance, include_connected_levels = FALSE)
 	. = list()
 	var/turf/source_turf = get_turf(source)
 	if(!source_turf)
@@ -75,17 +76,17 @@
 	for(var/obj/vehicle/sealed/armored/nearby_tank AS in GLOB.tank_list)
 		if(isnull(nearby_tank))
 			continue
-		if(source_turf.z != nearby_tank.z)
+		if(source_turf.z != nearby_tank.z && !(include_connected_levels && is_on_connected_level(source_turf, nearby_tank)))
 			continue
 		var/bound_max = 1
 		if(nearby_tank.hitbox)
 			bound_max = max(nearby_tank.hitbox.bound_height, nearby_tank.hitbox.bound_width) / 32
-		if(get_dist(source_turf, nearby_tank) > distance + bound_max - 1)
+		if(max(abs(source_turf.x - nearby_tank.x), abs(source_turf.y - nearby_tank.y)) > distance + bound_max - 1)
 			continue
 		. += nearby_tank
 
 ///Returns a list of unmanned vehicles via get_dist and same z level method, very cheap compared to range()
-/proc/cheap_get_unmanned_vehicles_near(atom/movable/source, distance)
+/proc/cheap_get_unmanned_vehicles_near(atom/movable/source, distance, include_connected_levels = FALSE)
 	. = list()
 	var/turf/source_turf = get_turf(source)
 	if(!source_turf)
@@ -93,9 +94,9 @@
 	for(var/obj/vehicle/unmanned/nearby_unmanned_vehicle AS in GLOB.unmanned_vehicles)
 		if(isnull(nearby_unmanned_vehicle))
 			continue
-		if(source_turf.z != nearby_unmanned_vehicle.z)
+		if(source_turf.z != nearby_unmanned_vehicle.z && !(include_connected_levels && is_on_connected_level(source_turf, nearby_unmanned_vehicle)))
 			continue
-		if(get_dist(source_turf, nearby_unmanned_vehicle) > distance)
+		if(max(abs(source_turf.x - nearby_unmanned_vehicle.x), abs(source_turf.y - nearby_unmanned_vehicle.y)) > distance)
 			continue
 		. += nearby_unmanned_vehicle
 

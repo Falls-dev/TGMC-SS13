@@ -193,7 +193,7 @@
 
 	var/obj/item/weapon/gun/gun = get_internal_item()
 
-	var/target = get_turf_on_clickcatcher(object, operator, params)
+	var/target = get_turf_on_clickcatcher(object, operator, params, ranged = TRUE)
 
 	if(!can_fire(target))
 		return
@@ -203,7 +203,7 @@
 ///Happens when you drag the mouse.
 /obj/machinery/deployable/mounted/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
-	over_object = get_turf_on_clickcatcher(over_object, operator)
+	over_object = get_turf_on_clickcatcher(over_object, operator, params, ranged = TRUE)
 
 	if(!can_fire(over_object))
 		return

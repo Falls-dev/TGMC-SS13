@@ -344,12 +344,15 @@
 
 //Add all your inherent caste verbs and procs. Used in evolution.
 /mob/living/carbon/xenomorph/proc/add_inherent_verbs()
+	if(can_climb_walls())
+		add_verb(src, /mob/living/carbon/xenomorph/proc/climb_wall)
 	if(inherent_verbs)
 		add_verb(src, inherent_verbs)
 	add_verb(src, /mob/living/proc/toggle_resting)
 
 //Strip all inherent xeno verbs from your caste. Used in evolution.
 /mob/living/carbon/xenomorph/proc/remove_inherent_verbs()
+	remove_verb(src, /mob/living/carbon/xenomorph/proc/climb_wall)
 	if(inherent_verbs)
 		for(var/verb_path in inherent_verbs)
 			remove_verb(src, verb_path)
@@ -393,6 +396,14 @@
 		to_chat(src, span_xenodanger("Our carapace crackles and our tendons strengthen. We are ready to evolve!"))
 		SEND_SOUND(src, sound('sound/effects/alien/evolveready.ogg'))
 
+
+/// Pounces lose temporary flight during POST_THROW, after the first gravity
+/// check. Only retry if the xeno is still over open air after cleanup.
+/mob/living/carbon/xenomorph/stop_throw(flying = FALSE, original_layer)
+	. = ..()
+	if(!QDELETED(src) && isopenspaceturf(loc))
+		var/turf/landing = loc
+		landing.zFall(src)
 
 //This deals with "throwing" xenos -- ravagers, hunters, and runners in particular. Everyone else defaults to normal
 //Pounce, charge both use throw_at, so we need extra code to do stuff rather than just push people aside.
@@ -490,11 +501,15 @@
 
 //When the Ruler's pheromones are updated, or we add/remove a leader, update leader pheromones
 /mob/living/carbon/xenomorph/proc/handle_xeno_leader_pheromones(mob/living/carbon/xenomorph/ruler)
+	var/list/old_aura_types = leader_current_aura?.aura_types
 	QDEL_NULL(leader_current_aura)
-	if(QDELETED(ruler) || !(xeno_flags & XENO_LEADER) || !ruler.current_aura || ruler.loc.z != loc.z) //We are no longer a leader, or the Queen attached to us has dropped from her ovi, disabled her pheromones or even died
-		to_chat(src, span_xenowarning("Our pheromones wane. The Ruler is no longer granting us her pheromones."))
-	else
-		leader_current_aura = SSaura.add_emitter(src, ruler.current_aura.aura_types.Copy(), ruler.current_aura.range, ruler.current_aura.strength, ruler.current_aura.duration, ruler.current_aura.faction, ruler.current_aura.hive_number)
+	if(stat == DEAD || !(xeno_flags & XENO_LEADER) || QDELETED(ruler) || ruler == src || QDELETED(ruler.current_aura) || !is_on_connected_level(ruler, src))
+		if(old_aura_types)
+			to_chat(src, span_xenowarning("Our pheromones wane. The Ruler is no longer granting us her pheromones."))
+		return
+	var/datum/aura_bearer/ruler_aura = ruler.current_aura
+	leader_current_aura = SSaura.add_emitter(src, ruler_aura.aura_types.Copy(), ruler_aura.range, ruler_aura.strength, ruler_aura.duration, ruler_aura.faction, ruler_aura.hive_number)
+	if(!old_aura_types || length(old_aura_types ^ ruler_aura.aura_types))
 		to_chat(src, span_xenowarning("Our pheromones have changed. The Ruler has new plans for the Hive."))
 
 

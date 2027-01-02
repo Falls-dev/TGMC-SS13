@@ -235,6 +235,7 @@
 // *********** Toxic Grenade
 // ***************************************
 /datum/action/ability/activable/xeno/toxic_grenade
+	target_flags = ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	name = "Toxic grenade"
 	desc = "Throws a lump of compressed acidic gases, which will inflict damage over time and Intoxicate victims."
 	action_icon_state = "gas mine"

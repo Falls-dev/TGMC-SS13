@@ -78,7 +78,7 @@
 	if(TIMER_COOLDOWN_RUNNING(chassis, COOLDOWN_MECHA_EQUIPMENT(type)))
 		return
 
-	set_target(get_turf_on_clickcatcher(target, source, list2params(modifiers)))
+	set_target(get_turf_on_clickcatcher(target, source, list2params(modifiers), ranged = TRUE))
 	if(!current_target)
 		return
 	RegisterSignal(source, COMSIG_MOB_MOUSEUP, PROC_REF(stop_fire))
@@ -134,7 +134,7 @@
 ///Changes the current target.
 /obj/item/armored_weapon/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
-	set_target(get_turf_on_clickcatcher(over_object, source, params))
+	set_target(get_turf_on_clickcatcher(over_object, source, params, ranged = TRUE))
 
 ///Sets the current target and registers for qdel to prevent hardels
 /obj/item/armored_weapon/proc/set_target(atom/object)

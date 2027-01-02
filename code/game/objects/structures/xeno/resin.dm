@@ -26,6 +26,12 @@
 
 	ignore_weed_destruction = TRUE
 
+/obj/alien/resin/sticky/can_z_move(direction, turf/start, turf/destination, z_move_flags, mob/living/rider)
+	return ..(direction, start, destination, z_move_flags | ZMOVE_ALLOW_ANCHORED, rider)
+
+/obj/alien/resin/sticky/onZImpact(turf/impacted_turf, levels, impact_flags = NONE)
+	return ..(impacted_turf, levels, impact_flags | ZIMPACT_NO_SPIN)
+
 /obj/alien/resin/sticky/Initialize(mapload)
 	. = ..()
 	var/static/list/connections = list(

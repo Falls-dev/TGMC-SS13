@@ -66,6 +66,14 @@
 	xeno_owner = null
 	return ..()
 
+/obj/effect/xenomorph/spray/can_z_move(direction, turf/start, turf/destination, z_move_flags, mob/living/rider)
+	z_move_flags |= ZMOVE_ALLOW_ANCHORED
+	return ..()
+
+/obj/effect/xenomorph/spray/onZImpact(turf/impacted_turf, levels, impact_flags = NONE)
+	impact_flags |= ZIMPACT_NO_SPIN
+	return ..()
+
 /// Signal handler to check if an human is entering the acid spray turf
 /obj/effect/xenomorph/spray/proc/atom_enter_turf(datum/source, atom/movable/moved_in, direction)
 	SIGNAL_HANDLER

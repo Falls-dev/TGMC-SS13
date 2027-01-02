@@ -109,6 +109,10 @@ LOG_MANIFEST
 
 ## Gameplay options
 
+# EORD rotates single-floor arenas, EORG/*_z.dmm and EORG/multiz/*.dmm.
+# Uncomment only to force a multi-floor arena for testing (relative to _maps/).
+# EORD_MULTIZ_MAP modularmaps/EORG/cs_mansion_z.dmm
+
 ALLOW_AI
 ALLOW_AI_MULTICAM
 

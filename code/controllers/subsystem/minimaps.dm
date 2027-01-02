@@ -382,9 +382,14 @@ SUBSYSTEM_DEF(minimaps)
 	var/list/mob/choices_by_mob
 	///assoc list to determine if get_coords_from_click should stop waiting for an input for that specific mob
 	var/list/mob/stop_polling
+	///For action-based picks, resolve the displayed floor at click time.
+	var/list/picking_actions = list()
+	///z this minimap is displaying
+	var/tracked_z
 
 /atom/movable/screen/minimap/Initialize(mapload, datum/hud/hud_owner, target, flags)
 	. = ..()
+	tracked_z = target
 	if(!SSminimaps.minimaps_by_z["[target]"])
 		return
 	choices_by_mob = list()
@@ -399,19 +404,27 @@ SUBSYSTEM_DEF(minimaps)
 
 /**
  * lets the user get coordinates by clicking the actual map
- * Returns a list(x_coord, y_coord)
+ * Returns a list(x_coord, y_coord, z_level)
  * note: sleeps until the user makes a choice, stop_polling is set to TRUE for this specific user or they disconnect
  */
-/atom/movable/screen/minimap/proc/get_coords_from_click(mob/user)
-	//lord forgive my shitcode
+/atom/movable/screen/minimap/proc/get_coords_from_click(mob/user, datum/action/minimap/action)
+	if(user in stop_polling)
+		return
+	stop_polling[user] = FALSE
+	if(action)
+		picking_actions[user] = action
+		action.polling_map = src
 	var/signal_by_type = isobserver(user) ? COMSIG_OBSERVER_CLICKON : COMSIG_MOB_CLICKON
 	RegisterSignal(user, signal_by_type, PROC_REF(on_click))
-	while(!(choices_by_mob[user] || stop_polling[user]) && user.client && islist(stop_polling))
+	while(user.client && islist(stop_polling) && !choices_by_mob[user] && !stop_polling[user])
 		stoplag(1)
 	UnregisterSignal(user, signal_by_type)
-	. = choices_by_mob[user]
+	if(!stop_polling?[user])
+		. = choices_by_mob[user]
 	choices_by_mob -= user
-	// I have an extra layer of shitcode for you
+	picking_actions -= user
+	if(action)
+		action.polling_map = null
 	stop_polling -= user
 
 /**
@@ -424,15 +437,20 @@ SUBSYSTEM_DEF(minimaps)
  */
 /atom/movable/screen/minimap/proc/on_click(datum/source, atom/A, params)
 	SIGNAL_HANDLER
+	if(!isturf(A.loc) && !isturf(A))
+		return NONE
 	var/list/modifiers = params2list(params)
 	// we only care about absolute coords because the map is fixed to 1,1 so no client stuff
 	var/list/pixel_coords = params2screenpixel(modifiers["screen-loc"])
-	var/zlevel = SSminimaps.updators_by_datum[src].ztarget
+	var/datum/action/minimap/action = picking_actions[source]
+	var/zlevel = action ? action.map?.tracked_z : tracked_z
+	if(!zlevel || stop_polling[source])
+		return NONE
 	var/x = (pixel_coords[1] - SSminimaps.minimaps_by_z["[zlevel]"].x_offset) * 0.5
 	var/y = (pixel_coords[2] - SSminimaps.minimaps_by_z["[zlevel]"].y_offset) * 0.5
 	var/c_x = clamp(CEILING(x, 1), 1, world.maxx)
 	var/c_y = clamp(CEILING(y, 1), 1, world.maxy)
-	choices_by_mob[source] = list(c_x, c_y)
+	choices_by_mob[source] = list(c_x, c_y, zlevel)
 	return COMSIG_MOB_CLICK_CANCELED
 
 /atom/movable/screen/minimap_locator
@@ -458,6 +476,122 @@ SUBSYSTEM_DEF(minimaps)
 	var/y_pixel = y_coord % 32 - 3
 	screen_loc = "[x_tile]:[x_pixel],[y_tile]:[y_pixel]"
 
+/atom/movable/screen/minimap_z_control
+	icon = 'icons/mob/screen_ai.dmi'
+	plane = ABOVE_HUD_PLANE
+	///The controls this object is part of
+	var/datum/minimap_z_controls/controls
+
+/atom/movable/screen/minimap_z_control/Destroy()
+	controls = null
+	return ..()
+
+/atom/movable/screen/minimap_z_control/indicator
+	icon_state = "zindicator"
+	screen_loc = ui_ai_floor_indicator
+
+/atom/movable/screen/minimap_z_control/button
+	mouse_over_pointer = MOUSE_HAND_POINTER
+	screen_loc = ui_ai_godownup
+	///UP or DOWN, which way we change the current z-level by being pressed
+	var/direction
+
+/atom/movable/screen/minimap_z_control/button/Click(location, control, params)
+	flick("[icon_state]pressed", src)
+	controls.step_z(direction)
+
+/atom/movable/screen/minimap_z_control/button/up
+	name = "go up"
+	icon_state = "up"
+	direction = UP
+
+/atom/movable/screen/minimap_z_control/button/down
+	name = "go down"
+	icon_state = "down"
+	direction = DOWN
+
+/datum/minimap_z_controls
+	///Shows which floor the minimap is showing
+	var/atom/movable/screen/minimap_z_control/indicator/indicator
+	///Button to show the z level above
+	var/atom/movable/screen/minimap_z_control/button/up/up_button
+	///Button to show the z level below
+	var/atom/movable/screen/minimap_z_control/button/down/down_button
+	///Invoked with the z level to show when a viewer tries to view another one
+	var/datum/callback/change_z
+	///The current z level the minimap is showing
+	var/shown_z
+	///The mobs looking at the minimap
+	var/list/mob/viewers = list()
+
+/datum/minimap_z_controls/New(datum/callback/change_z)
+	src.change_z = change_z
+	indicator = new
+	indicator.controls = src
+	up_button = new
+	up_button.controls = src
+	down_button = new
+	down_button.controls = src
+
+/datum/minimap_z_controls/Destroy(force)
+	for(var/mob/viewer AS in viewers)
+		hide_from(viewer)
+	QDEL_NULL(indicator)
+	QDEL_NULL(up_button)
+	QDEL_NULL(down_button)
+	change_z = null
+	return ..()
+
+/// Starts showing the minimap controls to someone, with the passed in z-level
+/datum/minimap_z_controls/proc/show_to(mob/viewer, z_level)
+	if(!(viewer in viewers))
+		viewers += viewer
+		RegisterSignal(viewer, COMSIG_LIVING_SCROLL_LOOK, PROC_REF(on_scroll_look))
+		RegisterSignal(viewer, COMSIG_QDELETING, PROC_REF(hide_from))
+	set_shown_z(z_level)
+
+///Stops showing the minimap controls to someone
+/datum/minimap_z_controls/proc/hide_from(mob/viewer)
+	SIGNAL_HANDLER
+	if(!(viewer in viewers))
+		return
+	viewers -= viewer
+	UnregisterSignal(viewer, list(COMSIG_LIVING_SCROLL_LOOK, COMSIG_QDELETING))
+	viewer.client?.screen -= list(indicator, up_button, down_button)
+
+/// Controls are only shown if there's actually other z-levels to show
+/datum/minimap_z_controls/proc/set_shown_z(z_level)
+	shown_z = z_level
+	var/list/levels = get_levels()
+	var/has_other_levels = length(levels) > 1
+	if(has_other_levels)
+		indicator.maptext = MAPTEXT_TINY_UNICODE("<div align='center' valign='middle' style='position:relative; top:0px; left:0px'>Floor<br/>[levels.Find(shown_z)]</div>")
+	for(var/mob/viewer AS in viewers)
+		if(has_other_levels)
+			viewer.client?.screen += list(indicator, up_button, down_button)
+		else
+			viewer.client?.screen -= list(indicator, up_button, down_button)
+
+/// Returns the amount of z-levels that are in this multi-z stack
+/datum/minimap_z_controls/proc/get_levels()
+	if(!shown_z)
+		return list()
+	return sort_list(SSmapping.get_connected_levels(shown_z), /proc/cmp_numeric_asc)
+
+/// Tries to change the z-level shown either above or below
+/datum/minimap_z_controls/proc/step_z(direction)
+	var/list/levels = get_levels()
+	var/new_floor = levels.Find(shown_z) + (direction == UP ? 1 : -1)
+	if(new_floor < 1 || new_floor > length(levels))
+		return
+	change_z.Invoke(levels[new_floor])
+
+/// Overrides the scroll look up/down to instead modify the minimap's view
+/datum/minimap_z_controls/proc/on_scroll_look(mob/living/source, direction)
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(step_z), direction)
+	return COMPONENT_SCROLL_LOOK_HANDLED
+
 /**
  * Action that gives the owner access to the minimap pool
  */
@@ -475,16 +609,21 @@ SUBSYSTEM_DEF(minimaps)
 	var/minimap_displayed = FALSE
 	///Minimap object we'll be displaying
 	var/atom/movable/screen/minimap/map
+	var/atom/movable/screen/minimap/polling_map
 	///Overrides what the locator tracks aswell what z the map displays as opposed to always tracking the minimap's owner. Default behavior when null.
 	var/atom/movable/locator_override
 	///Minimap "You are here" indicator for when it's up
 	var/atom/movable/screen/minimap_locator/locator
+	///The floor indicator and buttons shown with the map when it has z levels above or below it
+	var/datum/minimap_z_controls/z_controls
 	///Sets a fixed z level to be tracked by this minimap action instead of being influenced by the owner's / locator override's z level.
 	var/default_overwatch_level = 0
 
 /datum/action/minimap/New(Target, new_minimap_flags, new_marker_flags)
 	. = ..()
 	locator = new
+	z_controls = new(CALLBACK(src, PROC_REF(change_z_shown)))
+
 	if(new_minimap_flags)
 		minimap_flags = new_minimap_flags
 	if(new_marker_flags)
@@ -494,13 +633,14 @@ SUBSYSTEM_DEF(minimaps)
 	map = null
 	locator_override = null
 	QDEL_NULL(locator)
+	QDEL_NULL(z_controls)
 	return ..()
 
 /datum/action/minimap/action_activate()
 	. = ..()
 	if(!map)
-		to_chat(owner, span_warning("This region doesn't seem to have a minimap!"))
 		return FALSE
+
 	return toggle_minimap()
 
 /// Toggles the minimap, has a variable to force on or off (most likely only going to be used to close it)
@@ -514,17 +654,25 @@ SUBSYSTEM_DEF(minimaps)
 		override_locator(owner.loc)
 	var/atom/movable/tracking = locator_override ? locator_override : owner
 	if(force_state)
-		if(locate(/atom/movable/screen/minimap) in owner?.client.screen) //This seems like the most effective way to do this without some wacky code
+		if(locate(/atom/movable/screen/minimap) in owner.client.screen) //This seems like the most effective way to do this without some wacky code
 			to_chat(owner, span_warning("You already have a minimap open!"))
 			return FALSE
 		owner.client.screen += map
-		owner.client.screen += locator
+		var/turf/tracked_turf = get_turf(tracking)
+		if(tracked_turf?.z == map.tracked_z)
+			owner.client.screen += locator
+		z_controls.show_to(owner, map.tracked_z)
 		locator.update(tracking)
 		locator.RegisterSignal(tracking, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/atom/movable/screen/minimap_locator, update))
 	else
-		owner.client?.screen -= map
-		owner.client?.screen -= locator
-		map.stop_polling -= owner
+		z_controls.hide_from(owner)
+		if(owner.client)
+			owner.client.screen -= map
+			owner.client.screen -= locator
+		if(polling_map)
+			polling_map.stop_polling[owner] = TRUE
+		if(owner in map.stop_polling)
+			map.stop_polling[owner] = TRUE
 		locator.UnregisterSignal(tracking, COMSIG_MOVABLE_MOVED)
 	minimap_displayed = force_state
 	return TRUE
@@ -591,6 +739,7 @@ SUBSYSTEM_DEF(minimaps)
 	. = ..()
 	var/atom/movable/tracking = locator_override ? locator_override : M
 	RegisterSignal(tracking, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_owner_z_change))
+	z_controls.set_shown_z(default_overwatch_level ? default_overwatch_level : tracking.z)
 	if(default_overwatch_level)
 		if(!SSminimaps.minimaps_by_z["[default_overwatch_level]"] || !SSminimaps.minimaps_by_z["[default_overwatch_level]"].hud_image)
 			return
@@ -610,38 +759,37 @@ SUBSYSTEM_DEF(minimaps)
  */
 /datum/action/minimap/proc/on_owner_z_change(atom/movable/source, oldz, newz)
 	SIGNAL_HANDLER
+	change_z_shown(newz)
+
+/// changes the currently to be displayed z. takes the new z as an arg
+/datum/action/minimap/proc/change_z_shown(newz)
 	var/atom/movable/tracking = locator_override ? locator_override : owner
-	/* RUTGMC DELETION
 	if(minimap_displayed)
-	*/
-	if(locate(/atom/movable/screen/minimap) in owner?.client?.screen) // RUTGMC ADDITION
 		owner.client?.screen -= map
 	map = null
-	if(default_overwatch_level)
-		if(!SSminimaps.minimaps_by_z["[default_overwatch_level]"] || !SSminimaps.minimaps_by_z["[default_overwatch_level]"].hud_image)
-			if(minimap_displayed)
-				owner.client?.screen -= locator
-				locator.UnregisterSignal(tracking, COMSIG_MOVABLE_MOVED)
-				minimap_displayed = FALSE
-			return
-		map = SSminimaps.fetch_minimap_object(default_overwatch_level, minimap_flags)
+
+	var/new_z_shown = default_overwatch_level ? default_overwatch_level : newz
+	z_controls.set_shown_z(new_z_shown)
+	if(!SSminimaps.minimaps_by_z["[new_z_shown]"] || !SSminimaps.minimaps_by_z["[new_z_shown]"].hud_image)
 		if(minimap_displayed)
-			if(owner.client)
-				owner.client.screen += map
-			else
-				minimap_displayed = FALSE
-		return
-	if(!SSminimaps.minimaps_by_z["[newz]"] || !SSminimaps.minimaps_by_z["[newz]"].hud_image)
-		if(minimap_displayed)
+			if(polling_map)
+				polling_map.stop_polling[owner] = TRUE
 			owner.client?.screen -= locator
 			locator.UnregisterSignal(tracking, COMSIG_MOVABLE_MOVED)
+			z_controls.hide_from(owner)
 			minimap_displayed = FALSE
 		return
-	map = SSminimaps.fetch_minimap_object(newz, minimap_flags)
+	map = SSminimaps.fetch_minimap_object(new_z_shown, minimap_flags)
 	if(minimap_displayed)
 		if(owner.client)
 			owner.client.screen += map
+			var/turf/tracked_turf = get_turf(tracking)
+			if(tracked_turf?.z == map.tracked_z)
+				owner.client.screen += locator
+			else
+				owner.client.screen -= locator
 		else
+			z_controls.hide_from(owner)
 			minimap_displayed = FALSE
 
 /datum/controller/subsystem/minimaps/proc/add_zlevel(zlevel)
@@ -730,13 +878,12 @@ SUBSYSTEM_DEF(minimaps)
 	if(!.)
 		return
 	if(!minimap_displayed)
-		map.stop_polling[owner] = TRUE
 		return
-	var/list/clicked_coords = map.get_coords_from_click(owner)
+	var/list/clicked_coords = map.get_coords_from_click(owner, src)
 	if(!clicked_coords)
 		toggle_minimap(FALSE)
 		return
-	var/turf/clicked_turf = locate(clicked_coords[1], clicked_coords[2], owner.z)
+	var/turf/clicked_turf = locate(clicked_coords[1], clicked_coords[2], clicked_coords[3])
 	if(!clicked_turf)
 		toggle_minimap(FALSE)
 		return

@@ -511,7 +511,7 @@ GLOBAL_LIST_EMPTY(active_summons)
 	xeno_message("King: \The [owner] has begun a psychic summon in <b>[get_area(owner)]</b>!", hivenumber = xeno_owner.hivenumber)
 	var/list/allxenos = xeno_owner.hive.get_all_xenos()
 	for(var/mob/living/carbon/xenomorph/sister AS in allxenos)
-		if(sister.z != owner.z)
+		if(!can_summon(sister))
 			continue
 		sister.add_filter("summonoutline", 2, outline_filter(1, COLOR_VIOLET))
 
@@ -529,7 +529,7 @@ GLOBAL_LIST_EMPTY(active_summons)
 		sister.remove_filter("summonoutline")
 		if(HAS_TRAIT(sister, TRAIT_LEASHED))
 			continue
-		if(sister.z == owner.z)
+		if(can_summon(sister))
 			sister.forceMove(get_turf(xeno_owner))
 			sisters_teleported ++
 
@@ -538,6 +538,10 @@ GLOBAL_LIST_EMPTY(active_summons)
 
 	add_cooldown()
 	succeed_activate()
+
+/// Whether a xeno can be summoned by the king
+/datum/action/ability/xeno_action/psychic_summon/proc/can_summon(mob/living/carbon/xenomorph/sister)
+	return isturf(sister.loc) && is_on_connected_level(sister, owner)
 
 ///Sends a message to admins, prompting them if they want to cancel a psychic summon
 /datum/action/ability/xeno_action/psychic_summon/proc/request_admins()

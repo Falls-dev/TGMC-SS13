@@ -3,10 +3,10 @@
 // ***************************************
 /datum/action/ability/activable/xeno/blink
 	name = "Blink"
-	desc = "We teleport ourselves a short distance to a location within line of sight."
+	desc = "Blink to a visible location, including a roof above clear air or a lower landing through an opening."
 	action_icon_state = "blink"
 	action_icon = 'icons/Xeno/actions/chimera.dmi'
-	use_state_flags = ABILITY_TURF_TARGET
+	target_flags = ABILITY_TURF_TARGET|ABILITY_MULTIZ_AIM|ABILITY_PROJECTED_AIM
 	ability_cost = 50
 	cooldown_duration = 3 SECONDS
 	keybinding_signals = list(
@@ -20,7 +20,7 @@
 			to_chat(owner, span_xenowarning("We cannot blink here!"))
 		return FALSE
 
-	if(!line_of_sight(owner, T)) //Needs to be in line of sight.
+	if(T.z == owner.z ? !line_of_sight(owner, T) : !multiz_ability_sight(get_turf(owner), T, xeno_owner.xeno_caste.blink_range))
 		if(!silent)
 			to_chat(owner, span_xenowarning("We can't blink without line of sight to our destination!"))
 		return FALSE
@@ -64,17 +64,28 @@
 	if(owner.issamexenohive(owner.pulling)) //xenos should be able to fling xenos into xeno passable areas!
 		return
 	for(var/obj/effect/forcefield/fog/fog in owner.loc)
-		owner.pulling.balloon_alert(owner, "Cannot, fog")
+		owner.balloon_alert(owner, "Cannot, fog")
 		return fail_activate()
 
+/// Cross-floor blinks need a real landing. Keep same-floor partial blinks
+/// on their existing path, stopping at the last legal tile.
+/datum/action/ability/activable/xeno/blink/proc/valid_landing(turf/landing)
+	return landing && !isgroundlessturf(landing) && check_blink_tile(landing, TRUE) && check_blink_target_turf_density(landing)
+
 /datum/action/ability/activable/xeno/blink/use_ability(atom/A)
+	var/turf/landing = get_turf(resolve_open_aim(A, get_turf(owner)))
+	if(!landing)
+		return fail_activate()
+	var/cross_floor = landing.z != owner.z
+	if(cross_floor && !valid_landing(landing))
+		return fail_activate()
 	var/datum/action/ability/xeno_action/chimera_stealth/S = xeno_owner.actions_by_path[/datum/action/ability/xeno_action/chimera_stealth]
 	if(S)
 		S.force_break_stealth()
 	. = ..()
 	var/turf/T = xeno_owner.loc
 	var/turf/temp_turf = xeno_owner.loc
-	var/check_distance = min(xeno_owner.xeno_caste.blink_range, get_dist(xeno_owner, A))
+	var/check_distance = cross_floor ? 0 : min(xeno_owner.xeno_caste.blink_range, get_dist(xeno_owner, A))
 	var/list/fully_legal_turfs = list()
 
 	for(var/x = 1 to check_distance)
@@ -88,7 +99,7 @@
 		T = temp_turf
 
 	check_distance = min(length(fully_legal_turfs), check_distance) //Cap the check distance to the number of fully legal turfs
-	T = xeno_owner.loc //Reset T to be our initial position
+	T = cross_floor ? landing : xeno_owner.loc
 	if(check_distance)
 		T = fully_legal_turfs[check_distance]
 
@@ -102,11 +113,13 @@
 		else
 			if(!do_after(owner, 0.5 SECONDS, NONE, owner, BUSY_ICON_HOSTILE)) //Grap-porting hostiles has a slight wind up
 				return fail_activate()
+			if(QDELETED(pulled_target) || owner.pulling != pulled_target || (cross_floor && !valid_landing(T)))
+				return fail_activate()
 			cooldown_mod = xeno_owner.xeno_caste.blink_drag_nonfriendly_living_multiplier
 			if(ishuman(pulled_target))
 				var/mob/living/carbon/human/H = pulled_target
 				if(H.stat == UNCONSCIOUS) //Apply critdrag damage as if they were quickly pulled the same distance
-					var/critdamage = HUMAN_CRITDRAG_OXYLOSS * get_dist(H.loc, T)
+					var/critdamage = HUMAN_CRITDRAG_OXYLOSS * max(abs(H.x - T.x), abs(H.y - T.y))
 					if(!H.adjust_oxy_loss(critdamage))
 						H.adjust_brute_loss(critdamage)
 
@@ -258,18 +271,20 @@
 
 /datum/action/ability/activable/xeno/pounce/abduction
 	name = "Abduction"
-	desc = "Abduct the prey."
+	desc = "Pounce on prey and bring it back to the launch tile. A rooftop return requires the route to stay open."
 	action_icon_state = "abduction"
 	action_icon = 'icons/Xeno/actions/chimera.dmi'
 	cooldown_duration = 20 SECONDS
 	ability_cost = 100
-	use_state_flags = ABILITY_MOB_TARGET
+	target_flags = ABILITY_MOB_TARGET|ABILITY_MULTIZ_AIM
 	keybinding_signals = list(
 		KEYBINDING_NORMAL = COMSIG_XENOABILITY_CHIMERA_ABDUCTION,
 	)
 	use_state_flags = null
 	pounce_range = 5
 	var/turf/initial_turf
+	/// Actual pounce steps, including the column where we left the roof.
+	var/list/return_path
 	var/slowdown_amount = 6
 	var/stagger_duration = 3 SECONDS
 
@@ -280,23 +295,62 @@
 
 /datum/action/ability/activable/xeno/pounce/abduction/use_ability(atom/A)
 	initial_turf = get_turf(owner)
+	return_path = list(initial_turf)
 	return ..()
 
-/datum/action/ability/activable/xeno/pounce/abduction/mob_hit(datum/source, mob/living/living_target)
+/datum/action/ability/activable/xeno/pounce/abduction/movement_fx()
+	SIGNAL_HANDLER
+	. = ..()
+	if(return_path)
+		return_path += get_turf(owner)
+
+/datum/action/ability/activable/xeno/pounce/abduction/trigger_pounce_effect(mob/living/living_target)
 	. = ..()
 	INVOKE_ASYNC(src, PROC_REF(abduct), living_target)
 
+/// Validate the reverse path after the wind-up. The edge may have closed,
+/// or the launch tile may have collapsed since we left it.
+/datum/action/ability/activable/xeno/pounce/abduction/proc/can_return_above(mob/living/victim)
+	if(!initial_turf || isgroundlessturf(initial_turf) || victim.anchored || victim.buckled || victim.loc != owner.loc)
+		return FALSE
+	var/turf/current = get_turf(owner)
+	for(var/i = length(return_path); i >= 1; i--)
+		var/turf/next = return_path[i]
+		if(next == current)
+			continue
+		if(next.z != current.z)
+			if(get_multiz_shot_step(current, UP) != next)
+				return FALSE
+			for(var/obj/blocker in next)
+				if(blocker.density && !(blocker.allow_pass_flags & leap_pass_flags))
+					return FALSE
+		else if(get_dist(current, next) > 1 || LinkBlocked(current, next, leap_pass_flags))
+			return FALSE
+		if(next.density || IS_OPAQUE_TURF(next) || (locate(/obj/effect/forcefield/fog) in next))
+			return FALSE
+		current = next
+	return current == initial_turf && !turf_block_check(owner, initial_turf) && !turf_block_check(victim, initial_turf)
+
 /datum/action/ability/activable/xeno/pounce/abduction/proc/abduct(mob/living/target)
-	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(movement_fx))
-	if(!do_after(xeno_owner, 0.5 SECONDS, IGNORE_HELD_ITEM, target, BUSY_ICON_DANGER))
-		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	if(!do_after(xeno_owner, 0.5 SECONDS, IGNORE_HELD_ITEM, target, BUSY_ICON_DANGER) || QDELETED(target))
 		return
-	xeno_owner.throw_at(initial_turf, pounce_range, CHIMERA_POUNCE_SPEED, xeno_owner)
-	if(target)
+	if(initial_turf.z != owner.z)
+		if(!can_return_above(target))
+			owner.balloon_alert(owner, "Return path blocked")
+			return
+		// Move the pair together so gravity cannot separate them mid-shaft.
+		new /obj/effect/temp_visual/blink_portal(get_turf(owner))
+		target.forceMove(initial_turf)
+		xeno_owner.forceMove(initial_turf)
+		new /obj/effect/temp_visual/blink_portal(initial_turf)
+	else
+		return_path = null
+		RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(movement_fx))
+		xeno_owner.throw_at(initial_turf, pounce_range, CHIMERA_POUNCE_SPEED, xeno_owner)
 		target.throw_at(initial_turf, pounce_range, CHIMERA_POUNCE_SPEED, xeno_owner)
-		target.add_slowdown(slowdown_amount)
-		target.adjust_stagger(stagger_duration)
-	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+		UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	target.add_slowdown(slowdown_amount)
+	target.adjust_stagger(stagger_duration)
 
 /datum/action/ability/activable/xeno/pounce/abduction/ai_should_start_consider()
 	return FALSE

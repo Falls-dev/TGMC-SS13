@@ -54,3 +54,13 @@
 		user.examinate(src)
 		return TRUE
 	return FALSE
+
+/mob/dead/observer/MouseWheelOn(atom/A, delta_x, delta_y, params)
+	var/list/modifiers = params2list(params)
+	if(modifiers[SHIFT_CLICK])
+		add_view_range(delta_y > 0 ? -1 : 1)
+	else if(modifiers[CTRL_CLICK])
+		if(delta_y > 0)
+			up()
+		else
+			down()

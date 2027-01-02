@@ -98,6 +98,9 @@
 /obj/machinery/door/poddoor/shutters/opened/wy
 	id = "wyoffice"
 
+/obj/machinery/door/poddoor/shutters/opened/indestructible
+	resistance_flags = INDESTRUCTIBLE
+
 /obj/machinery/door/poddoor/shutters/opened/corporate
 	name = "\improper Privacy Shutters"
 	id = "cl_shutters"

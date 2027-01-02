@@ -471,3 +471,16 @@
 /area/mainship/medical/lounge
 	name = "Medical Lounge"
 	icon_state = "medical"
+
+/area/mainship/multiz_debug_area
+	name = "Multi-Z Debugging"
+	icon_state = "req"
+
+/area/mainship/multiz_debug_area/floorone
+	name = "Multi-Z Debugging Floor One"
+
+/area/mainship/multiz_debug_area/floortwo
+	name = "Multi-Z Debugging Floor Two"
+
+/area/mainship/multiz_debug_area/floorthree
+	name = "Multi-Z Debugging Floor Three"

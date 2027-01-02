@@ -501,6 +501,14 @@
 			to_chat(src, span_danger("Your previous click was ignored because you've done too many in a second"))
 			return
 
+	// MouseDown recovers empty map pixels for guns and spit. Selected
+	// abilities use Click instead, which can receive the same plane proxy.
+	if(iscarbon(mob) && (modifiers["middle"] || modifiers["right"] || modifiers["shift"]))
+		var/mob/living/carbon/user = mob
+		if(user.selected_ability?.target_flags & ABILITY_MULTIZ_AIM)
+			var/atom/aim = user.open_space_mouse_target(object, control, params)
+			if(aim && aim != object)
+				return aim.Click(location, control, params)
 	return ..()
 
 ///checks if a client is afk, 3000 frames = 5 minutes
@@ -836,7 +844,7 @@
 	create_message("note", ckey(key), "SYSTEM", "Triggered automatic CID randomizer detection.", null, null, FALSE, FALSE, null, FALSE, "High")
 
 /client/proc/rescale_view(change, min, max)
-	view_size.set_view_radius_to(clamp(change, min, max), clamp(change, min, max))
+	view_size.set_width_and_height(clamp(view_size.width + change, min, max), clamp(view_size.height + change, min, max))
 
 /client/proc/set_eye(new_eye)
 	if(new_eye == eye)
@@ -918,7 +926,7 @@
 						winset(src, "default-[REF(key)]", "parent=default;name=[key];command=")
 	calculate_move_dir()
 
-/client/proc/change_view(new_size)
+/client/proc/change_view(new_size, fit_viewport = TRUE)
 	if(isnull(new_size))
 		CRASH("change_view called without argument.")
 	if(isnum(new_size))
@@ -930,7 +938,8 @@
 	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
 	apply_clickcatcher()
 	mob.reload_fullscreens()
-	attempt_auto_fit_viewport()
+	if(fit_viewport)
+		attempt_auto_fit_viewport()
 
 ///Change the fullscreen setting of the client
 /client/proc/set_fullscreen(fullscreen_mode)

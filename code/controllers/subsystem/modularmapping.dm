@@ -13,4 +13,10 @@ SUBSYSTEM_DEF(modularmapping)
 	for(var/obj/effect/spawner/modularmap/map AS in markers)
 		map.load_modularmap()
 	markers.Cut()
+	// One flood fill can visit several room areas. Share visited tiles for
+	// this load only, so subsequent runtime maps can still be discovered.
+	var/list/exterior_seen = list()
+	for(var/area/zone AS in GLOB.areas)
+		if(zone.exterior_levels)
+			zone.detect_exteriors(exterior_seen)
 	require_area_resort() //adds all the modular map areas to the list

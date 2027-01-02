@@ -106,3 +106,14 @@ endmap
 map kutjevo
 	minplayers 35
 endmap
+
+# lazy to disabled
+map exterior_test
+	minplayers 1000
+endmap
+
+# Green Hell is available for testing while upstream mapping work continues.
+map medium_green
+	minplayers 0
+	voteweight 0
+endmap

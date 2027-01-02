@@ -28,3 +28,43 @@
 /datum/keybinding/living/attempt_jump/up(client/user)
 	SEND_SIGNAL(user.mob, COMSIG_KB_LIVING_JUMP_UP)
 	return TRUE
+
+
+/datum/keybinding/living/look_up
+	hotkey_keys = list("L")
+	name = "look up"
+	full_name = "Look Up"
+	description = "Press once to look up through open space, then press again to return. Choose the floor with Set Look Up Level in the IC menu."
+	keybind_signal = COMSIG_KB_LIVING_LOOKUP_DOWN
+
+/datum/keybinding/living/look_up/down(client/user)
+	. = ..()
+	if(.)
+		return
+	var/mob/living/L = user.mob
+	if(!istype(L))
+		return FALSE
+	L.look_up(toggle = TRUE)
+	return TRUE
+
+/datum/keybinding/living/look_down
+	hotkey_keys = list(";")
+	name = "look down"
+	full_name = "Look Down"
+	description = "Look down at the previous z-level.  Only works if directly above open space."
+	keybind_signal = COMSIG_KB_LIVING_LOOKDOWN_DOWN
+
+/datum/keybinding/living/look_down/down(client/user)
+	. = ..()
+	if(.)
+		return
+	var/mob/living/L = user.mob
+	L.look_down()
+	return TRUE
+
+/datum/keybinding/living/look_down/up(client/user)
+	. = ..()
+	var/mob/living/L = user.mob
+	if(istype(L) && L.looking_vertically == DOWN && !L.looking_holder?.focused)
+		L.end_look()
+	return TRUE

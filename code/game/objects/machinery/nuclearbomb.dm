@@ -267,6 +267,10 @@
 		return
 
 	if(!timer_enabled)
+		var/area/site = get_area(src)
+		if(site.area_flags & CANNOT_NUKE)
+			balloon_alert(user, "invalid detonation site")
+			return
 		enable(user)
 		balloon_alert(user, "timer started")
 	else

@@ -5,6 +5,7 @@
 	icon_state = "cablerelay-on"
 	cable_layer = CABLE_LAYER_1|CABLE_LAYER_2|CABLE_LAYER_3
 	machinery_layer = null
+	resistance_flags = RESIST_ALL //deleting multi-z connectors causes problems, so we don't
 
 /obj/structure/cable/multilayer/multiz/get_cable_connections(powernetless_only)
 	. = ..()
@@ -15,6 +16,10 @@
 /obj/structure/cable/multilayer/multiz/examine(mob/user)
 	. += ..()
 	var/turf/T = get_turf(src)
-	. += span_notice("[locate(/obj/structure/cable/multilayer/multiz) in (GET_TURF_BELOW(T)) ? "Detected" : "Undetected"] hub UP.")
-	. += span_notice("[locate(/obj/structure/cable/multilayer/multiz) in (GET_TURF_ABOVE(T)) ? "Detected" : "Undetected"] hub DOWN.")
+	. += span_notice("[locate(/obj/structure/cable/multilayer/multiz) in (GET_TURF_BELOW(T)) ? "Detected" : "Undetected"] hub DOWN.")
+	. += span_notice("[locate(/obj/structure/cable/multilayer/multiz) in (GET_TURF_ABOVE(T)) ? "Detected" : "Undetected"] hub UP.")
 
+
+/obj/structure/cable/multilayer/multiz/handlecable(obj/item/tool, mob/user, params)
+	if(tool.tool_behaviour != TOOL_WIRECUTTER)
+		return ..()

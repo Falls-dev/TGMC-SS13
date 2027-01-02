@@ -1,4 +1,4 @@
-GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transit, /turf/open/space, /turf/open/ground/empty, /turf/open/liquid/lava))) // Don't drop at these tiles.
+GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transit, /turf/open/space, /turf/open/ground/empty, /turf/open/liquid/lava, /turf/open/openspace))) // Don't drop at these tiles.
 
 ///Time drop pod spends in the transit z, mostly for visual flavor
 #define DROPPOD_TRANSIT_TIME 10 SECONDS
@@ -16,6 +16,7 @@ GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transi
 	layer = ABOVE_OBJ_LAYER
 	resistance_flags = XENO_DAMAGEABLE
 	interaction_flags = INTERACT_OBJ_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED_BYPASS_ANCHOR
+	obj_flags = parent_type::obj_flags|BLOCK_Z_OUT_DOWN|BLOCK_Z_IN_UP
 	soft_armor = list(MELEE = 25, BULLET = 80, LASER = 80, ENERGY = 90, BOMB = 70, BIO = 100, FIRE = 0, ACID = 0)
 	max_integrity = 75
 	atom_flags = PREVENT_CONTENTS_EXPLOSION
@@ -128,10 +129,8 @@ GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transi
 		action.give_action(buckling_mob)
 	buckling_mob.pixel_y = 7
 
-/obj/structure/droppod/unbuckle_mob(mob/living/buckled_mob, force)
+/obj/structure/droppod/post_unbuckle_mob(mob/living/buckled_mob)
 	. = ..()
-	if(!.)
-		return
 	for(var/datum/action/innate/action AS in interaction_actions)
 		action.remove_action(buckled_mob)
 	buckled_mob.pixel_y = initial(buckled_mob.pixel_y)
@@ -145,7 +144,17 @@ GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transi
 	if(notified_user && .)
 		balloon_alert(notified_user, "Coordinates updated")
 
-///returns boolean if the currently set target/optionally passed turf are valid to drop to
+///Updates the z-level this pod drops to
+/obj/structure/droppod/proc/change_targeted_z(datum/source, new_z)
+	SIGNAL_HANDLER
+	target_z = new_z
+	target_x = 1
+	target_y = 1
+	if(length(buckled_mobs))
+		for(var/datum/action/innate/set_drop_target/action in interaction_actions)
+			action.update_targetted_z()
+
+/// Returns whether the selected turf is a valid landing site.
 /obj/structure/droppod/proc/checklanding(mob/user, optional_turf)
 	var/turf/target = optional_turf ? optional_turf : locate(target_x, target_y, target_z)
 	if(target.density)
@@ -524,13 +533,23 @@ GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transi
 
 /datum/action/innate/set_drop_target
 	name = "Set drop pod target"
-	action_icon = 'icons/mecha/actions_mecha.dmi'
-	action_icon_state = "mech_zoom_on"
-	///Locks activating this action again while choosing to prevent signal shenanigan runtimes.
-	var/choosing = FALSE
+	action_icon = 'icons/mob/actions/actions_mecha.dmi'
+	action_icon_state = "mech_zoom_off"
+	///Map currently being polled; it can be on a different z-level than the pod's target.
+	var/atom/movable/screen/minimap/choosing_map
+	///The floor indicator and buttons shown with the map when it has z levels above or below it
+	var/datum/minimap_z_controls/z_controls
 
-/datum/action/innate/set_drop_target/can_use_action()
-	if(choosing)
+/datum/action/innate/set_drop_target/New(Target)
+	. = ..()
+	z_controls = new(CALLBACK(target, TYPE_PROC_REF(/obj/structure/droppod, change_targeted_z), null))
+
+/datum/action/innate/set_drop_target/Destroy()
+	QDEL_NULL(z_controls)
+	return ..()
+
+/datum/action/innate/set_drop_target/can_use_action(silent, override_flags, selecting)
+	if(choosing_map)
 		return FALSE
 	return ..()
 
@@ -541,24 +560,40 @@ GLOBAL_LIST_INIT(blocked_droppod_tiles, typecacheof(list(/turf/open/space/transi
 		to_chat(owner, span_danger("No active combat zone detected."))
 		return
 	var/atom/movable/screen/minimap/map = SSminimaps.fetch_minimap_object(pod.target_z, MINIMAP_FLAG_MARINE)
+	choosing_map = map
 	owner.client.screen += map
-	choosing = TRUE
+	z_controls.show_to(owner, pod.target_z)
 	var/list/polled_coords = map.get_coords_from_click(owner)
 	owner?.client?.screen -= map
-	choosing = FALSE
+	// A z-change may have already started polling a replacement map.
+	if(choosing_map == map)
+		z_controls.hide_from(owner)
+		choosing_map = null
 	if(!polled_coords)
 		return
 	pod.set_target(polled_coords[1], polled_coords[2])
 
+///cancels a choosing operation
+/datum/action/innate/set_drop_target/proc/stop_choosing()
+	if(!choosing_map)
+		return
+	var/atom/movable/screen/minimap/map = choosing_map
+	owner?.client?.screen -= map
+	z_controls.hide_from(owner)
+	map.UnregisterSignal(owner, COMSIG_MOB_CLICKON)
+	map.stop_polling[owner] = TRUE
+	choosing_map = null
+
 /datum/action/innate/set_drop_target/remove_action(mob/M)
-	if(choosing)
-		var/obj/structure/droppod/pod = target
-		var/atom/movable/screen/minimap/map = SSminimaps.fetch_minimap_object(pod.target_z, MINIMAP_FLAG_MARINE)
-		owner?.client?.screen -= map
-		map.UnregisterSignal(owner, COMSIG_MOB_CLICKON)
-		map.stop_polling[owner] = TRUE
-		choosing = FALSE
+	stop_choosing()
 	return ..()
+
+/datum/action/innate/set_drop_target/proc/update_targetted_z()
+	set waitfor = FALSE
+	if(!choosing_map)
+		return
+	stop_choosing()
+	Activate()
 
 /obj/structure/drop_pod_launcher
 	name = "Zeus pod launch bay"

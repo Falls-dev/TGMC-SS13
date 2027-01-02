@@ -126,6 +126,7 @@ SUBSYSTEM_DEF(mapping)
 	require_area_resort()
 	load_last_round_playercount()
 	preloadTemplates()
+	load_multiz_eord()
 	// Add the first transit level
 	var/datum/space_level/base_transit = add_reservation_zlevel()
 	require_area_resort()
@@ -361,7 +362,7 @@ SUBSYSTEM_DEF(mapping)
 	#if !(defined(CIBUILDING) && !defined(ALL_MAPS))
 	var/datum/map_config/ship_map = configs[SHIP_MAP]
 	INIT_ANNOUNCE("Loading [ship_map.map_name]...")
-	LoadGroup(FailedZs, ship_map.map_name, ship_map.map_path, ship_map.map_file, ship_map.traits, ZTRAITS_MAIN_SHIP, height_autosetup = ground_map.height_autosetup)
+	LoadGroup(FailedZs, ship_map.map_name, ship_map.map_path, ship_map.map_file, ship_map.traits, ZTRAITS_MAIN_SHIP, height_autosetup = ship_map.height_autosetup)
 	#endif
 
 	if(SSdbcore.Connect())
@@ -378,6 +379,50 @@ SUBSYSTEM_DEF(mapping)
 				msg += ", [FailedZs[I]]"
 		msg += ". Yell at your server host!"
 		INIT_ANNOUNCE(msg)
+
+/// Discover multi-floor arenas without parsing maps that won't be used this round.
+/datum/controller/subsystem/mapping/proc/multiz_eord_maps()
+	var/list/arenas = list()
+	var/path = "modularmaps/EORG"
+	for(var/filename in flist("_maps/[path]/"))
+		if(copytext(filename, -6) == "_z.dmm")
+			arenas += "[path]/[filename]"
+	for(var/filename in flist("_maps/[path]/multiz/"))
+		if(copytext(filename, -4) == ".dmm")
+			arenas += "[path]/multiz/[filename]"
+	return arenas
+
+/// Give each multi-floor arena the same chance as one eligible Admin Level template.
+/// Load before atom initialization so stairs, exterior landmarks and spawn points
+/// see the complete stack. The Admin Level marker handles the single-floor draw.
+/datum/controller/subsystem/mapping/proc/load_multiz_eord()
+	var/configured_map = CONFIG_GET(string/eord_multiz_map)
+	if(!configured_map)
+		var/list/arenas = multiz_eord_maps()
+		var/draw = rand(1, length(arenas) + length(modular_templates["EORG"]))
+		if(draw > length(arenas))
+			return
+		configured_map = arenas[draw]
+
+	var/last_slash = findlasttext(configured_map, "/")
+	if(!last_slash || copytext(configured_map, -4) != ".dmm" || !fexists("_maps/[configured_map]"))
+		INIT_ANNOUNCE("Invalid EORD arena '[configured_map]': expected an existing .dmm relative to _maps/.")
+		return
+	var/path = copytext(configured_map, 1, last_slash)
+	var/arena = copytext(configured_map, last_slash + 1)
+	var/datum/parsed_map/parsed = new(file("_maps/[configured_map]"))
+	var/list/levels = list()
+	for(var/datum/grid_set/grid AS in parsed.gridSets)
+		levels["[grid.zcrd]"] = TRUE
+	if(!parsed.bounds || length(levels) < 2 || !levels["1"] || length(levels) != parsed.bounds[MAP_MAXZ])
+		INIT_ANNOUNCE("Skipping [arena]: EORD requires consecutive floors starting at Z1.")
+		return
+
+	var/list/errors = list()
+	LoadGroup(errors, "EORD: [arena]", path, arena, list(), ZTRAITS_CENTCOM)
+	if(length(errors))
+		INIT_ANNOUNCE("Failed to load EORD arena [arena].")
+
 #undef INIT_ANNOUNCE
 
 /datum/controller/subsystem/mapping/proc/changemap(datum/map_config/VM, maptype = GROUND_MAP)

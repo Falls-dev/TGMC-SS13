@@ -11,8 +11,9 @@
 // ***************************************
 
 /datum/action/ability/activable/xeno/pounce_hugger
+	target_flags = ABILITY_MULTIZ_AIM
 	name = "Pounce"
-	desc = "Leap at your target and knock them down, if you jump close you will hug the target."
+	desc = "Leap at a target on your floor or through an opening below. Close hits attach; longer leaps knock the target down."
 	action_icon_state = "pounce"
 	action_icon = 'icons/Xeno/actions/runner.dmi'
 	ability_cost = 25
@@ -22,14 +23,17 @@
 	)
 	use_state_flags = ABILITY_USE_BUCKLED
 	///Where do we start the leap from
-	var/start_turf
-	///List of pass_flags given by this action
-	var/pounce_pass_flags = PASS_LOW_STRUCTURE|PASS_FIRE
+	var/turf/start_turf
+	/// Restore the hugger's normal mob passthrough after impact.
+	var/restore_pass_mob = FALSE
 
 // TODO: merge this ability into runner pounce (can't do it right now - the runner's pounce has too many unnecessary sounds/messages)
 /datum/action/ability/activable/xeno/pounce_hugger/proc/pounce_complete()
 	SIGNAL_HANDLER
-	xeno_owner.pass_flags = initial(xeno_owner.pass_flags)
+	xeno_owner.xeno_flags &= ~XENO_LEAPING
+	if(restore_pass_mob)
+		xeno_owner.pass_flags |= PASS_MOB
+		restore_pass_mob = FALSE
 	xeno_owner.icon_state = "[xeno_owner.xeno_caste.caste_name] Walking"
 	xeno_owner.set_throwing(FALSE)
 	UnregisterSignal(owner, list(COMSIG_XENO_OBJ_THROW_HIT, COMSIG_MOVABLE_POST_THROW, COMSIG_XENOMORPH_LEAP_BUMP))
@@ -41,6 +45,7 @@
 
 /datum/action/ability/activable/xeno/pounce_hugger/proc/mob_hit(datum/source, mob/living/living_target)
 	SIGNAL_HANDLER
+	. = TRUE
 	if(living_target.stat || isxeno(living_target))
 		return
 
@@ -58,7 +63,8 @@
 	xeno_owner.forceMove(get_turf(living_target))
 	if(ishuman(living_target))
 		var/mob/living/carbon/human/human_target = living_target
-		if(get_dist(start_turf, human_target) <= HUG_RANGE) //Check whether we hugged the target or just knocked it down
+		// Measure the horizontal leap even when the victim is downstairs.
+		if(max(abs(start_turf.x - human_target.x), abs(start_turf.y - human_target.y)) <= HUG_RANGE)
 			var/mob/living/carbon/xenomorph/facehugger/facehugger_owner = xeno_owner
 			facehugger_owner.try_attach(human_target)
 		else
@@ -72,17 +78,20 @@
 	if(!.)
 		return FALSE
 
-	if(!target || target.layer >= FLY_LAYER)
+	if(!target || (!isturf(target) && target.layer >= FLY_LAYER))
 		return FALSE
-
-/datum/action/ability/activable/xeno/pounce_hugger/on_cooldown_finish()
-	xeno_owner.xeno_flags |= XENO_LEAPING
-	return ..()
+	var/turf/destination = get_turf(resolve_open_aim(target, get_turf(owner)))
+	return destination && (destination.z == owner.z || open_descent_target(owner, destination))
 
 /datum/action/ability/activable/xeno/pounce_hugger/use_ability(atom/target)
 	if(owner.buckled)
 		owner.buckled.unbuckle_mob(owner)
 	if(!do_after(xeno_owner, HUGGER_POUNCE_WINDUP_DURATION, IGNORE_HELD_ITEM, xeno_owner, BUSY_ICON_DANGER, extra_checks = CALLBACK(src, PROC_REF(can_use_ability), target, FALSE, ABILITY_USE_BUSY)))
+		return fail_activate()
+
+	// Recheck the opening after wind-up, before spending plasma or cooldown.
+	var/turf/destination = get_turf(resolve_open_aim(target, get_turf(owner)))
+	if(!destination || (destination.z != owner.z && !open_descent_target(owner, destination)))
 		return fail_activate()
 
 	xeno_owner.icon_state = "[xeno_owner.xeno_caste.caste_name] Thrown"
@@ -97,13 +106,16 @@
 	succeed_activate()
 	add_cooldown()
 	xeno_owner.xeno_flags |= XENO_LEAPING // this is needed for throwing code
-	xeno_owner.remove_pass_flags(pounce_pass_flags, type)
-	xeno_owner.pass_flags ^= PASS_MOB
+	restore_pass_mob = xeno_owner.pass_flags & PASS_MOB
+	xeno_owner.pass_flags &= ~PASS_MOB
 
 	start_turf = get_turf(xeno_owner)
 	if(ishuman(target) && get_turf(target) == start_turf)
 		mob_hit(xeno_owner, target)
-	xeno_owner.throw_at(target, HUGGER_POUNCE_RANGE, HUGGER_POUNCE_SPEED, xeno_owner)
+		if(xeno_owner.xeno_flags & XENO_LEAPING)
+			pounce_complete()
+		return TRUE
+	xeno_owner.throw_at(destination.z == start_turf.z ? target : destination, HUGGER_POUNCE_RANGE, HUGGER_POUNCE_SPEED, xeno_owner)
 	return TRUE
 
 /datum/action/ability/activable/xeno/pounce_hugger/ai_should_start_consider()
@@ -112,7 +124,7 @@
 /datum/action/ability/activable/xeno/pounce_hugger/ai_should_use(atom/target)
 	if(!ishuman(target))
 		return FALSE
-	if(!line_of_sight(xeno_owner, target, HUG_RANGE))
+	if(target.z > xeno_owner.z || !multiz_ability_sight(get_turf(xeno_owner), get_turf(target), HUG_RANGE))
 		return FALSE
 	if(!can_use_action(override_flags = ABILITY_IGNORE_SELECTED_ABILITY))
 		return FALSE
