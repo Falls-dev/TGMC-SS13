@@ -266,7 +266,9 @@
 	if(!COOLDOWN_FINISHED(active_weapon, last_fired))
 		to_chat(source, span_warning("[active_weapon] just fired, wait for it to cool down."))
 		return
-	active_weapon.open_fire(target, attackdir)
+	if(!active_weapon.open_fire(target, attackdir))
+		to_chat(source, span_warning("No exposed strike surface at these coordinates."))
+		return
 	record_cas_activity(active_weapon)
 
 /obj/docking_port/mobile/marine_dropship/casplane/ui_data(mob/user)

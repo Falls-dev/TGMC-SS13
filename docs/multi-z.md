@@ -169,6 +169,10 @@ For a continuous south-facing facade, stack walls of the same material at matchi
 
 ### Damage and propagation
 
+Local sounds travel between connected floors. Each storey counts as three tiles of distance. At each crossing, an opening at the source or listener retains 80% volume; a solid deck retains 35% and blocks sounds that respect walls. This approximation does not search for distant stairwells.
+
+CAS and ship railgun rounds strike the highest exposed surface on arrival. Strafing runs check each tile separately. Blast pressure can punch through an exterior deck from either side. Thresholds: glass 100, wooden roofing 150, other roofing and plain plating 200, reinforced glass and plain iron flooring 300. A newly breached deck absorbs half its threshold before vertical falloff. Protected hulls and indestructible tiles remain intact.
+
 | System | Through an open vertical route |
 |---|---|
 | Blast | The first reachable opening seeds one weaker wave per new floor. Its initial power is `(remaining power − falloff) × 0.6`. A shared visited list prevents a return wave. |
@@ -420,6 +424,10 @@ roof_support_range = 0
 - **Трамвай:** используйте полную конструкцию с тестовой карты. Перенесите части платформы, навигационные и станционные маяки, рельсы, контроллеры, двери и питание. Проверьте каждую остановку. Маршрут трамвая сам по себе не создаёт связей между Z-уровнями.
 
 ### Разрушения и распространение эффектов
+
+Локальные звуки распространяются между связанными этажами. Каждый этаж считается за три клетки расстояния. На каждом переходе проём у источника или слушателя сохраняет 80% громкости, сплошное перекрытие — 35%. Звуки, для которых учитываются стены, через перекрытие не проходят. Поиск обходного пути через удалённые лестницы не выполняется.
+
+Авиация и корабельный рельсотрон поражают верхнюю открытую поверхность в момент попадания. При обстреле полосы каждая клетка проверяется отдельно. Взрыв может пробить перекрытие здания с любой стороны. Пороги мощности: стекло — 100, деревянная крыша — 150, прочая кровля и обычная обшивка — 200, армированное стекло и обычный железный пол — 300. При пробитии волна теряет половину порога до расчёта вертикального затухания. Корпусные и неразрушимые полы остаются целыми.
 
 | Система | Поведение в открытом вертикальном проходе |
 |---|---|

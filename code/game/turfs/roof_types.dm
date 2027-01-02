@@ -14,12 +14,37 @@
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_ROOF_NORMAL)
 	canSmoothWith = list(SMOOTH_GROUP_ROOF_NORMAL, SMOOTH_GROUP_WALLS, SMOOTH_GROUP_OPEN_FLOOR)
 
+/// Minimum pressure for a breach in an exterior deck. Protected decks never fail.
+/turf/proc/blast_breach_threshold()
+	return INFINITY
+
+/turf/open/floor/blast_breach_threshold()
+	if(protected_from_collapse())
+		return INFINITY
+	var/turf/open/floor/roof/roof = src
+	if(istype(roof) && roof.structural)
+		return istype(src, /turf/open/floor/roof/wood) ? EXPLODE_MEDIUM : EXPLODE_HEAVY
+	if(!is_exterior_upper_floor())
+		return INFINITY
+	if(istype(src, /turf/open/floor/glass/reinforced))
+		return EXPLODE_DEVASTATE
+	if(istype(src, /turf/open/floor/glass))
+		return EXPLODE_LIGHT
+	if(istype(src, /turf/open/floor/roof/wood))
+		return EXPLODE_MEDIUM
+	if(istype(roof) || type == /turf/open/floor/plating)
+		return EXPLODE_HEAVY
+	if(type == /turf/open/floor/iron)
+		return EXPLODE_DEVASTATE
+	return INFINITY
+
 /turf/open/floor/roof/ex_act(severity)
-	if(!structural && !(severity >= EXPLODE_HEAVY && is_exterior_upper_floor()))
-		return ..()
-	if(severity >= EXPLODE_HEAVY)
+	if(severity >= EXPLODE_MEDIUM && severity >= blast_breach_threshold())
 		collapse_roof()
-	else if(severity >= EXPLODE_WEAK)
+		return
+	if(!structural)
+		return ..()
+	if(severity >= EXPLODE_WEAK)
 		break_tile()
 
 /// Restrict breaches to upper storeys of actual buildings. Connected maps

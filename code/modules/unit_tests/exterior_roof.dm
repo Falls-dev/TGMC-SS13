@@ -101,6 +101,15 @@
 	TEST_ASSERT(building.view_anchor(get_step(wall, NORTHEAST)), "Courtyard treated as interior")
 	var/turf/inside = get_step(wall, EAST)
 	TEST_ASSERT(!get_multiz_shot_step(inside, UP), "Solid roof leaked")
+	var/turf/covered = GET_TURF_ABOVE(inside)
+	var/open_gain = sound_transmission(ground, air, 8)
+	var/closed_gain = sound_transmission(inside, covered, 8)
+	TEST_ASSERT(open_gain > closed_gain && closed_gain > 0, "A ceiling did not muffle sound")
+	TEST_ASSERT_EQUAL(sound_transmission(covered, inside, 8), closed_gain, "Asymmetric floor attenuation")
+	TEST_ASSERT(!sound_transmission(inside, covered, 8, FALSE), "Wall-sensitive sound leaked")
+	TEST_ASSERT(sound_transmission(top, ground, 8) < open_gain && sound_transmission(top, ground, 8) > 0, "Sound did not fade across two floors")
+	TEST_ASSERT(!sound_transmission(ground, top, 5), "Vertical sound exceeded range")
+	TEST_ASSERT(!sound_transmission(ground, run_loc_floor_bottom_left, 999), "Sound leaked into unrelated map")
 	var/obj/effect/particle_effect/smoke/cloud = new(ground)
 	cloud.amount = 1
 	cloud.spread_smoke()
@@ -123,7 +132,16 @@
 	qdel(wave)
 	TEST_ASSERT_EQUAL(length(building.support_limits), 5, "Roof support not initialized")
 	var/turf/outer = GET_TURF_ABOVE(get_step(inside, EAST))
-	outer.ex_act(EXPLODE_HEAVY)
+	wave = new(GET_TURF_BELOW(outer))
+	wave.reached_levels = list(ground.z)
+	wave.power_falloff = 25
+	wave.power = EXPLODE_WEAK
+	TEST_ASSERT(!wave.spread_vertical(UP) && isfloorturf(outer), "Weak blast pierced a roof")
+	wave.power = EXPLODE_HEAVY
+	front = wave.spread_vertical(UP)
+	TEST_ASSERT(front && front.power > 0 && front.power < (wave.power - wave.power_falloff) * 0.6, "Roof did not absorb blast energy")
+	qdel(front)
+	qdel(wave)
 	TEST_ASSERT(istype(outer, /turf/open/openspace), "Heavy blast left structural roof intact")
 	var/turf/roof = GET_TURF_ABOVE(inside)
 	var/obj/item/tool = allocate(/obj/item, roof)
@@ -135,6 +153,17 @@
 	building.build_surfaces()
 	TEST_ASSERT_EQUAL(length(building.surfaces), 0, "Collapsed roof left a dark exterior projection")
 	TEST_ASSERT_EQUAL(length(building.roof_tiles), 0, "Collapsed roof still projects occupants")
+	var/turf/open/floor/roof/deck = air.ChangeTurf(/turf/open/floor/roof)
+	deck.structural = TRUE
+	wave = new(deck)
+	wave.power = EXPLODE_HEAVY
+	wave.power_falloff = 75
+	wave.reached_levels = list(deck.z, top.z)
+	wave.update_state()
+	front = ground.get_cell(/datum/automata_cell/explosion)
+	TEST_ASSERT(isopenspaceturf(air) && front, "A railgun-strength blast did not penetrate downwards")
+	TEST_ASSERT(abs(front.power - 15) < 0.001, "Incorrect residual pressure below the roof: [front.power]")
+	qdel(front)
 
 /obj/effect/landmark/building_exterior/proc/is_test_yard_building()
 	// EORD Mansion also uses the yard areas and an 11x9 exterior.
@@ -182,6 +211,18 @@
 /datum/ammo/mortar/exterior_probe/drop_nade(turf/target_turf)
 	impact = target_turf
 
+/obj/structure/ship_ammo/railgun/exterior_probe
+	var/turf/impact_tile
+
+/obj/structure/ship_ammo/railgun/exterior_probe/detonate_on(turf/impact, attackdir)
+	impact_tile = impact
+
+/obj/structure/ship_ammo/cas/laser_battery/exterior_probe
+	var/list/hits = list()
+
+/obj/structure/ship_ammo/cas/laser_battery/exterior_probe/laser_burn(turf/T)
+	hits += T
+
 /datum/unit_test/exterior_artillery/Run()
 	if(SSmapping.configs[GROUND_MAP].map_name != "Exterior Test Yard")
 		return
@@ -195,6 +236,15 @@
 		var/turf/inside = get_step(base, NORTH)
 		TEST_ASSERT_EQUAL(overhead_impact_turf(base), roof, "OB passed through a roof")
 		TEST_ASSERT_EQUAL(overhead_impact_turf(air), street, "Incoming shell stopped in open air")
+		var/obj/structure/ship_ammo/railgun/exterior_probe/round_probe = allocate(/obj/structure/ship_ammo/railgun/exterior_probe, street)
+		round_probe.impact_from_sky(base)
+		TEST_ASSERT_EQUAL(round_probe.impact_tile, roof, "Railgun bypassed roof")
+		round_probe.impact_from_sky(air)
+		TEST_ASSERT_EQUAL(round_probe.impact_tile, street, "Railgun stopped in open sky")
+		var/obj/structure/ship_ammo/cas/laser_battery/exterior_probe/laser_probe = allocate(/obj/structure/ship_ammo/cas/laser_battery/exterior_probe, street)
+		laser_probe.process_lazer(list(base, air))
+		sleep(3)
+		TEST_ASSERT(length(laser_probe.hits) == 2 && laser_probe.hits[1] == roof && laser_probe.hits[2] == street, "CAS laser failed to follow a roof edge")
 		TEST_ASSERT(valid_supply_landing(roof) && valid_supply_landing(street), "Exposed landing rejected")
 		TEST_ASSERT(!valid_supply_landing(inside) && !valid_supply_landing(air), "Cargo accepted under cover or in open air")
 		var/datum/fire_support/mortar/barrage = allocate(/datum/fire_support/mortar)

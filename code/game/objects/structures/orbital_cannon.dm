@@ -605,6 +605,9 @@ GLOBAL_LIST_EMPTY(ob_type_fuel_requirements)
 	return ..()
 
 /obj/structure/ship_rail_gun/proc/fire_rail_gun(turf/T, mob/user, ignore_cooldown = FALSE, ai_operation = FALSE)
+	if(!airstrike_surface(T))
+		to_chat(user, span_warning("No exposed strike surface at these coordinates."))
+		return
 	if(cannon_busy && !ignore_cooldown)
 		return
 	if(!rail_gun_ammo?.ammo_count)
@@ -625,5 +628,5 @@ GLOBAL_LIST_EMPTY(ob_type_fuel_requirements)
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/obj/structure/ship_rail_gun, impact_rail_gun), target), 1 SECONDS + (RG_FLY_TIME * (GLOB.current_orbit/3)))
 
 /obj/structure/ship_rail_gun/proc/impact_rail_gun(turf/T)
-	rail_gun_ammo.detonate_on(T)
+	rail_gun_ammo?.impact_from_sky(T)
 	cannon_busy = FALSE

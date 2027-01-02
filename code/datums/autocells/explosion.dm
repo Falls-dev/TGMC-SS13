@@ -131,6 +131,13 @@
 		return
 	// The resistance here will affect the damage taken and the falloff in the propagated explosion
 	var/resistance = max(0, in_turf.get_explosion_resistance(direction))
+	// Remember the deck before ex_act replaces it with open air.
+	var/deck_cost = 0
+	if(power >= EXPLODE_LIGHT && isfloorturf(in_turf) && GET_TURF_BELOW(in_turf))
+		var/threshold = in_turf.blast_breach_threshold()
+		if(power >= threshold)
+			deck_cost = threshold * 0.5
+			in_turf.collapse_building_tile()
 
 	// Blow stuff up
 	INVOKE_ASYNC(in_turf, TYPE_PROC_REF(/atom, ex_act), power, direction)
@@ -165,7 +172,7 @@
 		reached_levels = list(in_turf.z)
 	if(!reflected && power > power_falloff)
 		spread_vertical(UP)
-		spread_vertical(DOWN)
+		spread_vertical(DOWN, deck_cost)
 	var/turf/old_turf = in_turf
 	// Propagate the explosion
 	var/list/to_spread = get_propagation_dirs(reflected)
@@ -212,16 +219,29 @@
 	if(isnull(direction) || old_turf == in_turf)
 		qdel(src)
 
-/datum/automata_cell/explosion/proc/spread_vertical(travel)
+/datum/automata_cell/explosion/proc/spread_vertical(travel, deck_cost = 0)
 	if((in_turf.z + (travel == UP ? 1 : -1)) in reached_levels)
 		return
 	var/turf/next = get_multiz_shot_step(in_turf, travel)
+	if(!next && travel == UP && power >= EXPLODE_LIGHT && in_turf.zPassOut(UP))
+		var/turf/ceiling = GET_TURF_ABOVE(in_turf)
+		if(!ceiling || ceiling.get_cell(type))
+			return
+		var/threshold = ceiling.blast_breach_threshold()
+		if(power < threshold)
+			return
+		ceiling.collapse_building_tile()
+		deck_cost = threshold * 0.5
+		next = get_multiz_shot_step(in_turf, UP)
+	var/remaining = power - power_falloff - deck_cost
+	if(remaining <= 0)
+		return
 	if(!next || (next.z in reached_levels) || next.get_cell(type))
 		return
 	reached_levels += next.z
 	var/datum/automata_cell/explosion/front = new(next)
 	front.reached_levels = reached_levels
-	front.power = (power - power_falloff) * 0.6
+	front.power = remaining * 0.6
 	front.power_falloff = power_falloff
 	front.falloff_shape = falloff_shape
 	setup_new_cell(front)
@@ -303,7 +323,12 @@ as having entered the turf.
 		for(var/mob/our_mob as anything in GLOB.player_list|GLOB.aiEyes)
 			// Double check for client
 			var/turf/mob_turf = get_turf(our_mob)
-			if(mob_turf?.z != epicenter.z)
+			if(!mob_turf)
+				continue
+			if(mob_turf.z != epicenter.z)
+				var/gain = sound_transmission(epicenter, mob_turf, max(round(power), far_dist))
+				if(75 * gain >= SOUND_AUDIBLE_VOLUME_MIN)
+					our_mob.playsound_local(epicenter, explosion_sound, 75 * gain, 1, frequency, falloff = 5)
 				continue
 			var/dist = get_dist(mob_turf, epicenter)
 			if(dist <= max(round(power, 1)))

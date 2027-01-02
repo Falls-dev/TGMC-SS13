@@ -776,8 +776,10 @@
 		ammo_equipped.ammo_count = max(ammo_equipped.ammo_count-ammo_equipped.ammo_used_per_firing, 0)
 	update_icon()
 
-/obj/structure/dropship_equipment/cas/weapon/proc/open_fire(obj/selected_target, attackdir)
-	var/turf/target_turf = get_turf(selected_target)
+/obj/structure/dropship_equipment/cas/weapon/proc/open_fire(atom/selected_target, attackdir)
+	var/turf/target_turf = airstrike_surface(get_turf(selected_target))
+	if(!target_turf)
+		return FALSE
 	if(firing_sound)
 		playsound(loc, firing_sound, 70, 1)
 	var/obj/structure/ship_ammo/SA = ammo_equipped //necessary because we nullify ammo_equipped when firing big rockets
@@ -797,10 +799,13 @@
 	//Marine-only visuals
 	var/predicted_dangerous_turfs = SA.get_turfs_to_impact(target_turf, attackdir)
 	for(var/turf/impact in predicted_dangerous_turfs)
-		effects_to_delete += new /obj/effect/overlay/blinking_laser/marine/lines(impact)
+		var/turf/surface = airstrike_surface(impact)
+		if(surface)
+			effects_to_delete += new /obj/effect/overlay/blinking_laser/marine/lines(surface)
 
-	addtimer(CALLBACK(SA, TYPE_PROC_REF(/obj/structure/ship_ammo, detonate_on), target_turf, attackdir), ammo_travelling_time)
+	addtimer(CALLBACK(SA, TYPE_PROC_REF(/obj/structure/ship_ammo, impact_from_sky), target_turf, attackdir), ammo_travelling_time)
 	QDEL_LIST_IN(effects_to_delete, ammo_travelling_time)
+	return TRUE
 
 /obj/structure/dropship_equipment/cas/weapon/heavygun
 	name = "\improper GAU-21 30mm cannon"

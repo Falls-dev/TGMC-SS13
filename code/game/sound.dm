@@ -72,37 +72,30 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 
 	var/list/listeners
 
-	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
-	var/turf/below_turf = GET_TURF_BELOW(turf_source)
-
 	if(ignore_walls)
 		listeners = get_hearers_in_range(sound_range, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS)
-		if(above_turf)
-			listeners += get_hearers_in_range(sound_range, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
-
-		if(below_turf)
-			listeners += get_hearers_in_range(sound_range, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
-
 	else //these sounds don't carry through walls
 		listeners = get_hearers_in_view(sound_range, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS)
-
-		if(above_turf)
-			listeners += get_hearers_in_view(sound_range, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
-
-		if(below_turf)
-			listeners += get_hearers_in_view(sound_range, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS)
 		for(var/mob/listening_ghost as anything in SSmobs.dead_players_by_zlevel[source_z])
 			if(get_dist(listening_ghost, turf_source) <= sound_range)
 				listeners += listening_ghost
+
+	for(var/level in SSmapping.get_connected_levels(source_z))
+		if(level == source_z || 3 * abs(level - source_z) > sound_range)
+			continue
+		var/turf/projected = locate(turf_source.x, turf_source.y, level)
+		if(ignore_walls)
+			listeners += get_hearers_in_range(sound_range, projected, RECURSIVE_CONTENTS_CLIENT_MOBS)
+		else
+			listeners += get_hearers_in_view(sound_range, projected, RECURSIVE_CONTENTS_CLIENT_MOBS)
 
 	// snowflake, ai eyes dont have a client
 	// this also ignores walls cus I cant be assed rn
 	for(var/mob/ai_eye AS in GLOB.aiEyes)
 		var/turf/eye_turf = get_turf(ai_eye)
-		if(!eye_turf || eye_turf.z != turf_source.z)
+		if(!eye_turf || !is_on_connected_level(turf_source, eye_turf))
 			continue
-		if(get_dist(eye_turf, turf_source) <= sound_range)
-			listeners += ai_eye
+		listeners |= ai_eye
 
 
 	for(var/mob/listener AS in listeners)
@@ -111,20 +104,23 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 		var/turf/mob_turf = get_turf(listener)
 		if(!mob_turf)
 			continue
-		if(get_dist_euclidean(mob_turf, turf_source) > sound_range)
+		var/gain = sound_transmission(turf_source, mob_turf, sound_range, ignore_walls)
+		if(vol * gain < SOUND_AUDIBLE_VOLUME_MIN)
 			continue
-		listener.playsound_local(turf_source, soundin, vol, vary, frequency, falloff, is_global, channel, S)
+		listener.playsound_local(turf_source, soundin, vol * gain, vary, frequency, falloff, is_global, channel, S)
 
 	//We do tanks separately, since they are not actually on the source z, and we need some other stuff to get accurate directional sound
 	//todo stop ignoring walls
 	for(var/obj/vehicle/sealed/armored/armor AS in GLOB.tank_list)
-		var/is_same_z = (armor.z == source_z) || (armor.z == above_turf?.z) || (armor.z == below_turf?.z)
-		if(!armor.interior || !is_same_z || get_dist_euclidean(armor.loc, turf_source) > sound_range)
+		if(!armor.interior)
 			continue
 		// sounds vehicles with interiors make must be played inside the tank, see /obj/vehicle/sealed/armored/proc/play_interior_sound(...)
 		if(armor == source)
 			continue
 		if(!length(armor.interior.occupants))
+			continue
+		var/gain = sound_transmission(turf_source, get_turf(armor), sound_range, ignore_walls)
+		if(!gain)
 			continue
 		var/turf/middle_turf = armor.interior.loaded_turfs[floor(length(armor.interior.loaded_turfs) * 0.5)]
 		var/turf/origin_point = locate(clamp(middle_turf.x - armor.x + turf_source.x, 1, world.maxx), clamp(middle_turf.y - armor.y + turf_source.y, 1, world.maxy), middle_turf.z)
@@ -135,7 +131,30 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 				continue
 			if(ambient_sound && !crew.client?.prefs.volume_ambience)
 				continue
-			crew.playsound_local(origin_point, soundin, vol * 0.5 * (crew.client.prefs.volume_ambience / 100), vary, frequency, falloff, is_global, channel, S)
+			crew.playsound_local(origin_point, soundin, vol * gain * 0.5 * (crew.client.prefs.volume_ambience / 100), vary, frequency, falloff, is_global, channel, S)
+
+/// One storey costs three tiles of range. Sample both ends of each crossing
+/// so a listener or source at a shaft can hear across it without a flood fill.
+/proc/sound_transmission(turf/origin, turf/listener, radius, ignore_walls = TRUE)
+	if(!origin || !listener)
+		return 0
+	if(origin.z == listener.z)
+		return get_dist_euclidean_square(origin, listener) <= radius ** 2
+	if(!is_on_connected_level(origin, listener))
+		return 0
+	if((origin.x - listener.x) ** 2 + (origin.y - listener.y) ** 2 + (3 * (origin.z - listener.z)) ** 2 > radius ** 2)
+		return 0
+	var/gain = 1
+	for(var/level in min(origin.z, listener.z) + 1 to max(origin.z, listener.z))
+		var/turf/first = locate(origin.x, origin.y, level)
+		var/turf/second = locate(listener.x, listener.y, level)
+		if(get_multiz_shot_step(first, DOWN) || get_multiz_shot_step(second, DOWN))
+			gain *= 0.8
+		else if(ignore_walls)
+			gain *= 0.35
+		else
+			return 0
+	return gain
 
 /**
  * Plays a sound locally
@@ -176,8 +195,7 @@ A good representation is: 'byond applies a volume reduction to the sound every X
 		sound_to_use.x = dx * distance_multiplier
 		var/dz = turf_source.y - turf_loc.y // Hearing from infront/behind
 		sound_to_use.z = dz * distance_multiplier
-		//The y value is for above your head, but there is no ceiling in 2d spessmens.
-		sound_to_use.y = 1
+		sound_to_use.y = (turf_source.z != turf_loc.z && is_on_connected_level(turf_source, turf_loc)) ? 3 * (turf_source.z - turf_loc.z) : 1
 		sound_to_use.falloff = falloff ? falloff : FALLOFF_SOUNDS * max(round(sound_to_use.volume * 0.05), 1)
 
 	if(!is_global)

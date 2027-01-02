@@ -63,6 +63,21 @@
 /obj/structure/ship_ammo/proc/show_loaded_desc(mob/user)
 	return "It's loaded with \a [src]."
 
+/// Apply targeting restrictions to the actual surface, including scattered rounds.
+/proc/airstrike_surface(turf/column)
+	var/turf/impact = overhead_impact_turf(column)
+	if(!impact)
+		return
+	var/area/landing = get_area(impact)
+	if(landing.ceiling < CEILING_UNDERGROUND && !(landing.area_flags & OB_CAS_IMMUNE))
+		return impact
+
+/// Recheck on arrival: a previous round may have removed the roof.
+/obj/structure/ship_ammo/proc/impact_from_sky(turf/column, attackdir = NORTH)
+	var/turf/impact = airstrike_surface(column)
+	if(impact)
+		detonate_on(impact, attackdir)
+
 /obj/structure/ship_ammo/proc/detonate_on(turf/impact, attackdir = NORTH)
 	return
 
@@ -235,11 +250,15 @@
 
 ///Takes the top 3 turfs and miniguns them, then repeats until none left
 /obj/structure/ship_ammo/cas/heavygun/proc/strafe_turfs(list/strafelist)
-	var/turf/strafed
-	playsound(strafelist[1], get_sfx("explosion"), 40, 1, LOUD_SOUND_RANGE, falloff = 3)
-	for(var/i=1 to attack_width)
-		strafed = strafelist[1]
-		strafelist -= strafed
+	var/played_sound = FALSE
+	for(var/i in 1 to min(attack_width, length(strafelist)))
+		var/turf/strafed = airstrike_surface(strafelist[1])
+		strafelist.Cut(1, 2)
+		if(!strafed)
+			continue
+		if(!played_sound)
+			playsound(strafed, get_sfx("explosion"), 40, 1, LOUD_SOUND_RANGE, falloff = 3)
+			played_sound = TRUE
 		strafed.ex_act(EXPLODE_LIGHT)
 		new /obj/effect/temp_visual/heavyimpact(strafed)
 		for(var/atom/movable/AM AS in strafed)
@@ -334,8 +353,10 @@
 
 ///takes the top lazertarget on the stack and fires the lazer at it
 /obj/structure/ship_ammo/cas/laser_battery/proc/process_lazer(list/lazertargets)
-	laser_burn(lazertargets[1])
-	lazertargets -= lazertargets[1]
+	var/turf/impact = airstrike_surface(lazertargets[1])
+	if(impact)
+		laser_burn(impact)
+	lazertargets.Cut(1, 2)
 	if(length(lazertargets))
 		INVOKE_NEXT_TICK(src, PROC_REF(process_lazer), lazertargets)
 
@@ -458,7 +479,9 @@
 	var/list/impact_coords = list(list(-3, 3), list(0, 4), list(3,3), list(-4, 0), list(4, 0), list(-3, -3), list(0, -4), list(3, -3))
 	for(var/i = 1 to 8)
 		var/list/coords = impact_coords[i]
-		var/turf/detonation_target = locate(impact.x + coords[1],impact.y + coords[2], impact.z)
+		var/turf/detonation_target = airstrike_surface(locate(impact.x + coords[1], impact.y + coords[2], impact.z))
+		if(!detonation_target)
+			continue
 		detonation_target.ceiling_debris_check(2)
 		cell_explosion(detonation_target, explosion_power, explosion_falloff, adminlog = FALSE)
 	qdel(src)
@@ -649,7 +672,9 @@
 		QDEL_IN(src, travelling_time) //deleted after last minirocket has fired and impacted the ground.
 
 /obj/structure/ship_ammo/cas/minirocket/illumination/proc/drop_cas_flare(turf/impact)
-	new /obj/effect/temp_visual/above_flare(impact)
+	impact = airstrike_surface(impact)
+	if(impact)
+		new /obj/effect/temp_visual/above_flare(impact)
 
 /obj/structure/ship_ammo/cas/bomblet
 	name = "\improper AOE-50lb 'Dandelions' stack"
