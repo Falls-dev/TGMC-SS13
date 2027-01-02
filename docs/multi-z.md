@@ -57,7 +57,7 @@ Fire from open sky. Incoming shells and orbital strikes hit the highest intact s
 
 #### AD-71E Blackfoot
 
-Spawn `/obj/vehicle/blackfoot` on a clear 3×3 ground-map site. The base aircraft has a Chimera launcher and Hornet door gun. The `/minigun`, `/transport` and `/pararescue` variants replace the rear module. No round-start placements or role changes are required.
+Spawn `/obj/vehicle/sealed/blackfoot` on a clear 3×3 ground-map site. The base aircraft has a Chimera launcher and Hornet door gun. The `/minigun`, `/transport` and `/pararescue` variants replace the rear module. No round-start placements or role changes are required.
 
 1. Drag yourself onto the hull. Buckle into the pilot seat at the south end of the cabin. **Large vehicle skill 3** is required only for the pilot. Resist to leave a seat. Click a side exit on the ground.
 2. Use **Blackfoot flight controls** to deploy wings, start engines and take off (21 seconds). Hover uses movement keys and burns three fuel units per second. Forward flight moves automatically and burns one per second. Turn with movement keys. Return to hover to land (18 seconds). Leave the entire landing zone clear.
@@ -325,7 +325,7 @@ Shift + клик через прицельный бинокль показыва
 
 #### AD-71E Blackfoot
 
-Создайте `/obj/vehicle/blackfoot` на свободной площадке 3×3 на наземной карте. Базовая комплектация — пусковая установка Chimera и кормовой гранатомёт Hornet. Варианты `/minigun`, `/transport` и `/pararescue` отличаются кормовым модулем.
+Создайте `/obj/vehicle/sealed/blackfoot` на свободной площадке 3×3 на наземной карте. Базовая комплектация — пусковая установка Chimera и кормовой гранатомёт Hornet. Варианты `/minigun`, `/transport` и `/pararescue` отличаются кормовым модулем.
 
 1. Перетащите персонажа на корпус. Пристегнитесь в кресле пилота на южном конце салона. **Навык управления крупной техникой 3** нужен только пилоту. Чтобы отстегнуться, используйте Resist. На земле нажмите на боковой выход.
 2. В меню **Blackfoot flight controls** разложите крылья, запустите двигатели и взлетите (21 секунда). В висении управляйте движением клавишами направления. Расход топлива — три единицы в секунду. В горизонтальном полёте аппарат движется сам, расходует одну единицу в секунду и поворачивает по нажатию клавиш. Перед посадкой (18 секунд) перейдите в висение. Площадка должна оставаться свободной.

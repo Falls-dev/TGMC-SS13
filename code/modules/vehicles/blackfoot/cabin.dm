@@ -8,17 +8,21 @@
 
 /turf/closed/interior/blackfoot
 	name = "airframe"
-	icon_state = ""
+	icon = 'icons/turf/floors.dmi'
+	icon_state = "transparent"
 	opacity = FALSE
 
 /turf/open/interior/blackfoot
 	name = "cabin deck"
-	icon_state = ""
+	icon = 'icons/turf/floors.dmi'
+	icon_state = "transparent"
+	allow_construction = FALSE
 
 /obj/structure/blackfoot_chassis
 	name = "Blackfoot cabin"
 	icon = 'icons/obj/vehicles/interiors/blackfoot_chassis.dmi'
 	icon_state = "chassis"
+	plane = GAME_PLANE
 	layer = ABOVE_NORMAL_TURF_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	anchored = TRUE
@@ -40,7 +44,7 @@
 		return
 	QDEL_LIST(fittings)
 	fittings = list()
-	var/obj/vehicle/blackfoot/craft = container
+	var/obj/vehicle/sealed/blackfoot/craft = container
 	for(var/side in list(EAST, WEST))
 		var/turf/door = get_step(aisle, side)
 		for(var/row in list(NORTH, SOUTH))
@@ -51,9 +55,12 @@
 				fittings += cot
 				fittings += new /obj/structure/blackfoot_med(door)
 				continue
-			for(var/offset in list(-7, 7))
+			var/list/offsets = row == NORTH ? list(-6, 10) : list(3, 16)
+			for(var/offset in offsets)
 				var/obj/structure/bed/chair/blackfoot_passenger/seat = new(seat_tile)
 				seat.setDir(REVERSE_DIR(side))
+				seat.pixel_x = side == EAST ? -12 : 12
+				seat.buckling_x = seat.pixel_x
 				seat.pixel_y = offset
 				seat.buckling_y = offset
 				fittings += seat
@@ -61,6 +68,7 @@
 			var/obj/structure/bed/chair/blackfoot/bar/station = new(door)
 			station.aircraft = craft
 			station.outboard = side
+			station.setDir(side)
 			fittings += station
 	if(craft.bay?.ammo_type)
 		var/obj/structure/bed/chair/blackfoot/gunner/gun = new(get_turf(ramp))
@@ -81,27 +89,45 @@
 	ramp = null
 	fittings = null
 
-/obj/vehicle/blackfoot/MouseDrop_T(atom/dropping, mob/user)
+/obj/vehicle/sealed/blackfoot/MouseDrop_T(atom/dropping, mob/user)
 	if(istype(dropping, /obj/structure/blackfoot_tug) && !user.incapacitated() && user.Adjacent(dropping) && Adjacent(user))
 		if(flight_state == BF_STOWED && !tug)
 			tug = dropping
 			tug.forceMove(src)
 			update_appearance()
 		return TRUE
-	if(!isliving(dropping) || !user.Adjacent(dropping) || user.incapacitated())
+	if(!isliving(dropping))
 		return ..()
-	var/mob/living/passenger = dropping
-	if(passenger != user && !passenger.incapacitated())
-		return
-	if(!can_board(passenger, user))
-		return
-	if(do_after(user, 2 SECONDS, target = passenger) && can_board(passenger, user))
-		cabin.mob_enter(passenger)
+	return mob_try_enter(dropping, user)
 
-/obj/vehicle/blackfoot/proc/can_board(mob/living/passenger, mob/user)
-	return cabin?.aisle && !passenger.buckled && (ishuman(passenger) || isxeno(passenger)) && !airborne() && flight_state != BF_TAKEOFF && user.Adjacent(passenger) && get_dist(user, src) <= 2 && user.z == z && length(cabin.occupants) < max_occupants
+/obj/vehicle/sealed/blackfoot/mob_try_enter(mob/entering_mob, mob/user, loc_override = FALSE)
+	if(!user)
+		user = entering_mob
+	if(!isliving(entering_mob) || user.incapacitated() || !can_board(entering_mob, user))
+		return FALSE
+	if(!do_after(user, get_enter_delay(entering_mob), target = entering_mob) || !can_board(entering_mob, user))
+		return FALSE
+	return mob_enter(entering_mob)
 
-/obj/vehicle/blackfoot/proc/disembark(mob/living/passenger, datum/interior/inside, teleport)
+/obj/vehicle/sealed/blackfoot/mob_enter(mob/M, silent = FALSE)
+	if(!isliving(M) || !enter_checks(M))
+		return FALSE
+	cabin.mob_enter(M)
+	return M in cabin.occupants
+
+/obj/vehicle/sealed/blackfoot/enter_checks(mob/entering_mob, loc_override = FALSE)
+	return cabin?.aisle && !entering_mob.buckled && (ishuman(entering_mob) || isxeno(entering_mob)) && !airborne() && flight_state != BF_TAKEOFF && length(cabin.occupants) < max_occupants
+
+/obj/vehicle/sealed/blackfoot/mob_exit(mob/M, silent = FALSE, randomstep = FALSE)
+	if(!cabin || !(M in cabin.occupants) || airborne() || flight_state == BF_TAKEOFF)
+		return FALSE
+	cabin.mob_leave(M)
+	return TRUE
+
+/obj/vehicle/sealed/blackfoot/proc/can_board(mob/living/passenger, mob/user)
+	return enter_checks(passenger) && (passenger == user || passenger.incapacitated()) && user.Adjacent(passenger) && Adjacent(user)
+
+/obj/vehicle/sealed/blackfoot/proc/disembark(mob/living/passenger, datum/interior/inside, teleport)
 	if(passenger.buckled)
 		passenger.buckled.unbuckle_mob(passenger)
 	if(!teleport || QDELETED(passenger))
@@ -120,15 +146,16 @@
 	name = "Blackfoot side exit"
 	icon = 'icons/obj/vehicles/interiors/blackfoot.dmi'
 	icon_state = "door left"
-	pixel_x = -12
+	pixel_x = 15
+	pixel_y = 5
 	anchored = TRUE
 	density = FALSE
 	resistance_flags = RESIST_ALL
-	var/obj/vehicle/blackfoot/aircraft
+	var/obj/vehicle/sealed/blackfoot/aircraft
 
 /obj/structure/blackfoot_door/right
 	icon_state = "door right"
-	pixel_x = 12
+	pixel_x = -15
 
 /obj/structure/blackfoot_door/rear
 	name = "rear ramp and rappel winch"
@@ -161,13 +188,13 @@
 	if(!aircraft.airborne() && aircraft.flight_state != BF_TAKEOFF)
 		aircraft.cabin.mob_leave(user)
 
-/obj/vehicle/blackfoot/proc/toggle_ramp()
+/obj/vehicle/sealed/blackfoot/proc/toggle_ramp()
 	QDEL_NULL(line)
 	rear_open = !rear_open
 	cabin.ramp.icon_state = rear_open ? "rear door open" : "rear door closed"
 	playsound(cabin.ramp, 'sound/vehicles/vtol/mechanical.ogg', 35)
 
-/obj/vehicle/blackfoot/proc/deploy_line()
+/obj/vehicle/sealed/blackfoot/proc/deploy_line()
 	if(!istype(bay, /obj/item/blackfoot_module/cabin/rescue) || !rear_open || flight_state != BF_HOVER)
 		return
 	var/turf/site = overhead_impact_turf(get_step(get_step(src, REVERSE_DIR(dir)), REVERSE_DIR(dir)))
@@ -217,10 +244,12 @@
 	name = "Blackfoot pilot seat"
 	icon = 'icons/obj/vehicles/interiors/blackfoot.dmi'
 	icon_state = "pilot-chair"
+	pixel_y = -5
+	buckling_y = -5
 	anchored = TRUE
 	buildstacktype = null
 	resistance_flags = RESIST_ALL
-	var/obj/vehicle/blackfoot/aircraft
+	var/obj/vehicle/sealed/blackfoot/aircraft
 	var/control = VEHICLE_CONTROL_DRIVE
 	var/outboard
 	var/list/gauges = list()
@@ -232,11 +261,14 @@
 	icon_state = "doorgun"
 	pixel_x = -16
 	pixel_y = -15
+	buckling_y = 0
 	control = VEHICLE_CONTROL_EQUIPMENT
 
 /obj/structure/bed/chair/blackfoot/bar
 	name = "Blackfoot firing bar"
 	icon_state = "bars"
+	pixel_y = 0
+	buckling_y = 0
 	control = VEHICLE_CONTROL_SETTINGS
 
 /obj/structure/bed/chair/blackfoot/link_interior(datum/interior/link)
@@ -250,8 +282,13 @@
 		return FALSE
 	return ..()
 
-/obj/vehicle/blackfoot/auto_assign_occupant_flags(mob/M)
+/obj/vehicle/sealed/blackfoot/auto_assign_occupant_flags(mob/M)
 	return
+
+// Crew remain on cabin turfs and need their hands for controls and firing bars.
+/obj/vehicle/sealed/blackfoot/after_add_occupant(mob/M)
+	. = ..()
+	REMOVE_TRAIT(M, TRAIT_HANDS_BLOCKED, VEHICLE_TRAIT)
 
 /obj/structure/bed/chair/blackfoot/post_buckle_mob(mob/user)
 	. = ..()

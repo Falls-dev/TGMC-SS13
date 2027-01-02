@@ -894,7 +894,7 @@
 		var/obj/structure/bed/chair/blackfoot/bar = gun_user.buckled
 		if(!bar.outboard)
 			return NONE
-		var/obj/vehicle/blackfoot/aircraft = bar.aircraft
+		var/obj/vehicle/sealed/blackfoot/aircraft = bar.aircraft
 		var/heading = turn(aircraft.dir, bar.outboard == EAST ? 90 : -90)
 		port_target = aircraft.shot_destination(target, heading)
 		if(!port_target)

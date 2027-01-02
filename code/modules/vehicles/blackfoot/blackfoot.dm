@@ -7,7 +7,7 @@
 #define BF_FLIGHT "Forward flight"
 #define BF_LANDING "Landing"
 
-/obj/vehicle/blackfoot
+/obj/vehicle/sealed/blackfoot
 	name = "\improper AD-71E Blackfoot"
 	desc = "Twin tilt-jet VTOL. Drag yourself onto the hull to board. A veteran vehicle operator can fly from the cockpit."
 	icon = 'icons/obj/vehicles/blackfoot.dmi'
@@ -42,16 +42,16 @@
 	var/obj/structure/blackfoot_tug/tug
 	var/list/radar_blips = list()
 
-/obj/vehicle/blackfoot/transport
+/obj/vehicle/sealed/blackfoot/transport
 	bay = /obj/item/blackfoot_module/cabin/transport
 
-/obj/vehicle/blackfoot/pararescue
+/obj/vehicle/sealed/blackfoot/pararescue
 	bay = /obj/item/blackfoot_module/cabin/rescue
 
-/obj/vehicle/blackfoot/minigun
+/obj/vehicle/sealed/blackfoot/minigun
 	bay = /obj/item/blackfoot_module/cabin/minigun
 
-/obj/vehicle/blackfoot/Initialize(mapload)
+/obj/vehicle/sealed/blackfoot/Initialize(mapload)
 	. = ..()
 	engine = new(src)
 	sensors = new(src)
@@ -60,7 +60,7 @@
 	cabin = new(src, CALLBACK(src, PROC_REF(disembark)))
 	update_appearance()
 
-/obj/vehicle/blackfoot/Destroy()
+/obj/vehicle/sealed/blackfoot/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
 	QDEL_LIST(radar_blips)
 	QDEL_NULL(wash)
@@ -78,20 +78,20 @@
 	QDEL_NULL(bay)
 	return ..()
 
-/obj/vehicle/blackfoot/proc/airborne()
+/obj/vehicle/sealed/blackfoot/proc/airborne()
 	return flight_state == BF_HOVER || flight_state == BF_FLIGHT || flight_state == BF_LANDING
 
-/obj/vehicle/blackfoot/proc/qualified(mob/living/user)
+/obj/vehicle/sealed/blackfoot/proc/qualified(mob/living/user)
 	return ishuman(user) && user.skills.getRating(SKILL_LARGE_VEHICLE) >= SKILL_LARGE_VEHICLE_VETERAN
 
-/obj/vehicle/blackfoot/proc/pilot_ready(mob/living/user)
+/obj/vehicle/sealed/blackfoot/proc/pilot_ready(mob/living/user)
 	return qualified(user) && is_driver(user) && !user.incapacitated() && !crashing
 
-/obj/vehicle/blackfoot/update_icon_state()
+/obj/vehicle/sealed/blackfoot/update_icon_state()
 	. = ..()
 	icon_state = flight_state == BF_STOWED ? "stowed" : (flight_state == BF_HOVER || flight_state == BF_LANDING ? "vtol" : "flight")
 
-/obj/vehicle/blackfoot/update_overlays()
+/obj/vehicle/sealed/blackfoot/update_overlays()
 	. = ..()
 	for(var/obj/item/blackfoot_module/module in list(engine, sensors, primary, bay))
 		if(module.overlay_prefix)
@@ -104,7 +104,7 @@
 	if(tug)
 		. += mutable_appearance(icon, "tug_underlay")
 
-/obj/vehicle/blackfoot/proc/set_flight_state(new_state)
+/obj/vehicle/sealed/blackfoot/proc/set_flight_state(new_state)
 	flight_state = new_state
 	QDEL_NULL(line)
 	QDEL_NULL(wash)
@@ -122,7 +122,7 @@
 		to_chat(crew, span_notice("Blackfoot: [flight_state]."))
 
 /// Check the whole 3x3 footprint, including intermediate floors and the touchdown surface.
-/obj/vehicle/blackfoot/proc/landing_site(turf/column)
+/obj/vehicle/sealed/blackfoot/proc/landing_site(turf/column)
 	var/turf/site = overhead_impact_turf(column)
 	if(!site || !is_ground_level(site.z) || site.x < 2 || site.y < 2 || site.x >= world.maxx || site.y >= world.maxy)
 		return
@@ -138,7 +138,7 @@
 			check = GET_TURF_ABOVE(check)
 	return site
 
-/obj/vehicle/blackfoot/proc/toggle_altitude(mob/living/pilot)
+/obj/vehicle/sealed/blackfoot/proc/toggle_altitude(mob/living/pilot)
 	if(!pilot_ready(pilot) || !(flight_state in list(BF_IDLE, BF_HOVER)) || !engine || !fuel)
 		return
 	var/turf/site = landing_site(get_turf(src))
@@ -151,7 +151,7 @@
 	playsound(site, taking_off ? 'sound/vehicles/vtol/takeoff.ogg' : 'sound/vehicles/vtol/landing.ogg', 60)
 	addtimer(CALLBACK(src, PROC_REF(finish_altitude), site, taking_off), taking_off ? 21 SECONDS : 18 SECONDS)
 
-/obj/vehicle/blackfoot/proc/finish_altitude(turf/site, taking_off)
+/obj/vehicle/sealed/blackfoot/proc/finish_altitude(turf/site, taking_off)
 	if(flight_state != (taking_off ? BF_TAKEOFF : BF_LANDING))
 		return
 	if(!site || landing_site(get_turf(src)) != site || !engine || !fuel)
@@ -175,7 +175,7 @@
 	for(var/mob/crew AS in occupants)
 		crew.reset_perspective(src)
 
-/obj/vehicle/blackfoot/relaymove(mob/living/user, direction)
+/obj/vehicle/sealed/blackfoot/relaymove(mob/living/user, direction)
 	if(!pilot_ready(user) || !(direction in GLOB.cardinals))
 		return FALSE
 	if(tug && flight_state == BF_STOWED)
@@ -203,7 +203,7 @@
 		return fly_step(direction)
 	return FALSE
 
-/obj/vehicle/blackfoot/proc/fly_step(direction)
+/obj/vehicle/sealed/blackfoot/proc/fly_step(direction)
 	if(world.time < lastmove)
 		return FALSE
 	var/turf/destination = get_step(src, direction)
@@ -214,7 +214,7 @@
 		if(isspaceturf(tile) || zone.ceiling >= CEILING_UNDERGROUND || (tile.density && GET_TURF_BELOW(tile)))
 			return FALSE
 		for(var/obj/hitbox/other in tile)
-			if(other != hitbox && istype(other.root, /obj/vehicle/blackfoot))
+			if(other != hitbox && istype(other.root, /obj/vehicle/sealed/blackfoot))
 				return FALSE
 	QDEL_NULL(line)
 	setDir(direction)
@@ -222,11 +222,11 @@
 	forceMove(destination)
 	return TRUE
 
-/obj/vehicle/blackfoot/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+/obj/vehicle/sealed/blackfoot/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()
 	update_shadow()
 
-/obj/vehicle/blackfoot/proc/update_shadow()
+/obj/vehicle/sealed/blackfoot/proc/update_shadow()
 	if(!airborne())
 		return
 	var/turf/surface = overhead_impact_turf(get_turf(src))
@@ -241,7 +241,7 @@
 	shadow.setDir(dir)
 	shadow.icon_state = "[icon_state]_shadow"
 
-/obj/vehicle/blackfoot/process(delta_time)
+/obj/vehicle/sealed/blackfoot/process(delta_time)
 	if(flight_state == BF_FLIGHT && world.time >= lastmove && !fly_step(dir))
 		set_flight_state(BF_HOVER)
 	if(airborne())
@@ -266,13 +266,13 @@
 			if(istype(station))
 				station.refresh_hud()
 
-/obj/vehicle/blackfoot/obj_destruction(damage_amount, damage_type, damage_flag)
+/obj/vehicle/sealed/blackfoot/obj_destruction(damage_amount, damage_type, damage_flag)
 	if(airborne())
 		crash()
 		return
 	return ..()
 
-/obj/vehicle/blackfoot/proc/crash()
+/obj/vehicle/sealed/blackfoot/proc/crash()
 	if(crashing)
 		return
 	crashing = TRUE
@@ -282,7 +282,7 @@
 	qdel(src)
 	cell_explosion(impact, 400, 50)
 
-/obj/vehicle/blackfoot/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
+/obj/vehicle/sealed/blackfoot/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
 	if(proj.shot_from == src || is_occupant(proj.firer))
 		return FALSE
 	if(proj.original_target == src)
@@ -299,7 +299,7 @@
 	anchored = TRUE
 	obj_flags = CAN_BE_HIT
 	resistance_flags = RESIST_ALL
-	var/obj/vehicle/blackfoot/aircraft
+	var/obj/vehicle/sealed/blackfoot/aircraft
 
 /obj/blackfoot_shadow/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
 	return aircraft && proj.original_target == src && proj.shot_from != aircraft
@@ -319,7 +319,7 @@
 	pixel_y = -64
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
-/obj/vehicle/blackfoot/generate_actions()
+/obj/vehicle/sealed/blackfoot/generate_actions()
 	initialize_controller_action_type(/datum/action/vehicle/blackfoot, VEHICLE_CONTROL_DRIVE)
 	initialize_controller_action_type(/datum/action/vehicle/blackfoot/flight, VEHICLE_CONTROL_DRIVE)
 	initialize_controller_action_type(/datum/action/vehicle/blackfoot/targeting, VEHICLE_CONTROL_DRIVE)
@@ -330,7 +330,7 @@
 	action_icon_state = "engines"
 
 /datum/action/vehicle/blackfoot/action_activate()
-	var/obj/vehicle/blackfoot/craft = vehicle_target
+	var/obj/vehicle/sealed/blackfoot/craft = vehicle_target
 	if(craft?.pilot_ready(owner))
 		craft.controls(owner)
 
@@ -339,7 +339,7 @@
 	action_icon_state = "transport-module"
 
 /datum/action/vehicle/blackfoot/flight/action_activate()
-	var/obj/vehicle/blackfoot/craft = vehicle_target
+	var/obj/vehicle/sealed/blackfoot/craft = vehicle_target
 	if(!craft?.pilot_ready(owner) || !(craft.flight_state in list(BF_HOVER, BF_FLIGHT)))
 		return
 	craft.set_flight_state(craft.flight_state == BF_HOVER ? BF_FLIGHT : BF_HOVER)
@@ -351,13 +351,13 @@
 	action_icon_state = "targeting-reticle"
 
 /datum/action/vehicle/blackfoot/targeting/action_activate()
-	var/obj/vehicle/blackfoot/craft = vehicle_target
+	var/obj/vehicle/sealed/blackfoot/craft = vehicle_target
 	if(!craft?.pilot_ready(owner) || !craft.airborne())
 		return
 	craft.targeting = !craft.targeting
 	to_chat(owner, span_notice("Primary targeting [craft.targeting ? "enabled" : "disabled"]."))
 
-/obj/vehicle/blackfoot/proc/controls(mob/living/user)
+/obj/vehicle/sealed/blackfoot/proc/controls(mob/living/user)
 	var/list/options = list("Toggle rear ramp")
 	switch(flight_state)
 		if(BF_STOWED)
@@ -409,7 +409,7 @@
 		if("Sensors off")
 			set_sensor(null)
 
-/obj/vehicle/blackfoot/proc/set_sensor(mode)
+/obj/vehicle/sealed/blackfoot/proc/set_sensor(mode)
 	QDEL_LIST(radar_blips)
 	radar_blips = list()
 	for(var/mob/living/pilot AS in return_drivers())
@@ -420,7 +420,7 @@
 		pilot.update_sight()
 	sensor_mode = mode
 
-/obj/vehicle/blackfoot/proc/scan_contacts()
+/obj/vehicle/sealed/blackfoot/proc/scan_contacts()
 	QDEL_LIST(radar_blips)
 	radar_blips = list()
 	for(var/mob/living/carbon/xenomorph/contact AS in GLOB.alive_xeno_list)

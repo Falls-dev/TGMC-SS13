@@ -176,17 +176,17 @@
 	name = "M866 minigun belt"
 	icon_state = "doorgun-holo-ammo"
 
-/obj/vehicle/blackfoot/examine(mob/user)
+/obj/vehicle/sealed/blackfoot/examine(mob/user)
 	. = ..()
 	. += "State: [flight_state]. Fuel [round(fuel)]/600, battery [round(battery)]/600."
 	. += "[engine], [sensors], [primary] ([primary?.rounds]), [bay] ([bay?.rounds])."
 	. += "Use a replacement hardpoint on the empty stowed aircraft to refit it. Use a matching ammo packet to reload."
 
-/obj/vehicle/blackfoot/welder_act(mob/living/user, obj/item/I)
+/obj/vehicle/sealed/blackfoot/welder_act(mob/living/user, obj/item/I)
 	if(!airborne())
 		return welder_repair_act(user, I, 35, 2 SECONDS, fuel_req = 1)
 
-/obj/vehicle/blackfoot/attack_hand(mob/living/user)
+/obj/vehicle/sealed/blackfoot/attack_hand(mob/living/user)
 	if(!airborne())
 		var/obj/structure/blackfoot_pad/pad = locate() in loc
 		if(pad)
@@ -194,7 +194,7 @@
 			return
 	return ..()
 
-/obj/vehicle/blackfoot/attackby(obj/item/I, mob/user, params)
+/obj/vehicle/sealed/blackfoot/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/blackfoot_ammo))
 		if(!airborne())
 			reload_mount(I, user)
@@ -226,7 +226,7 @@
 	update_appearance()
 	return TRUE
 
-/obj/vehicle/blackfoot/proc/reload_mount(obj/item/blackfoot_ammo/pack, mob/user)
+/obj/vehicle/sealed/blackfoot/proc/reload_mount(obj/item/blackfoot_ammo/pack, mob/user)
 	for(var/obj/item/blackfoot_module/module in list(primary, bay))
 		var/chimera = module.type == /obj/item/blackfoot_module/primary
 		var/he = pack.type == /obj/item/blackfoot_ammo/he
@@ -288,7 +288,7 @@
 		return
 	addtimer(CALLBACK(src, PROC_REF(fire_burst), user), aircraft.bay.fire_delay, TIMER_UNIQUE)
 
-/obj/vehicle/blackfoot/proc/shot_destination(atom/target, heading)
+/obj/vehicle/sealed/blackfoot/proc/shot_destination(atom/target, heading)
 	var/turf/tile = get_turf(target)
 	if(!tile || !is_on_connected_level(src, tile))
 		return
@@ -300,7 +300,7 @@
 		return
 	return tile == surface ? target : surface
 
-/obj/vehicle/blackfoot/proc/shoot(mob/living/user, atom/target, obj/item/blackfoot_module/mount, heading)
+/obj/vehicle/sealed/blackfoot/proc/shoot(mob/living/user, atom/target, obj/item/blackfoot_module/mount, heading)
 	if(!mount?.ammo_type || world.time < mount.next_shot)
 		return
 	var/atom/aim = shot_destination(target, heading)
@@ -329,7 +329,7 @@
 	pixel_x = -32
 	pixel_y = -32
 	layer = ABOVE_NORMAL_TURF_LAYER
-	var/obj/vehicle/blackfoot/parked
+	var/obj/vehicle/sealed/blackfoot/parked
 
 /obj/structure/blackfoot_pad/attack_hand(mob/living/user)
 	if(parked)
