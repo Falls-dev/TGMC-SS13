@@ -42,11 +42,11 @@
 /area/slumbridge/inside/houses/nwcargo)
 "acK" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "acL" = (
 /obj/structure/flora/stump,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "acW" = (
 /obj/effect/landmark/corpsespawner/engineer/regular,
@@ -130,7 +130,7 @@
 /area/slumbridge/inside/sombase/hangar)
 "agi" = (
 /obj/item/ore/gold,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "agC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -176,7 +176,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "aih" = (
 /obj/structure/table/reinforced,
@@ -209,7 +209,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/west)
 "aka" = (
-/turf/open/floor/plating/ground,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/mining)
 "aku" = (
 /obj/effect/decal/cleanable/blood,
@@ -274,7 +274,7 @@
 "amS" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "anI" = (
 /obj/structure/barricade/guardrail{
@@ -296,7 +296,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "aoP" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -364,11 +364,11 @@
 /area/slumbridge/inside/prison/outerringsouth)
 "arg" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/rock)
 "arq" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "ars" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -435,7 +435,7 @@
 /area/slumbridge/inside/sombase/hangar)
 "aul" = (
 /obj/structure/prop/mainship/doorblocker/patrol_base/wide_left,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/inside/zeta/north)
 "aup" = (
 /obj/structure/prop/mainship/generator/tesla_coil,
@@ -507,14 +507,12 @@
 /turf/open/floor/wood,
 /area/slumbridge/inside/colony/bar)
 "axs" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "axx" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "axD" = (
 /obj/effect/decal/cleanable/dirt,
@@ -872,13 +870,13 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "aMN" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "aMY" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "aNe" = (
 /obj/item/ore/coal{
@@ -888,9 +886,7 @@
 	pixel_x = 10;
 	pixel_y = -11
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "aNi" = (
 /obj/machinery/power/apc/drained,
@@ -899,7 +895,7 @@
 /area/slumbridge/inside/colony/dorms)
 "aNr" = (
 /obj/effect/landmark/corpsespawner/pirate,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "aNv" = (
 /obj/item/trash/cigbutt,
@@ -924,11 +920,13 @@
 /turf/open/floor/tile/blue,
 /area/slumbridge/inside/houses/surgery)
 "aOA" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "aOP" = (
 /obj/structure/inflatable/wall,
@@ -965,7 +963,7 @@
 "aPt" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "aPv" = (
 /obj/machinery/vending/coffee,
@@ -985,10 +983,10 @@
 /area/slumbridge/inside/colony/oreprocess)
 "aQQ" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "aQX" = (
 /obj/effect/turf_decal/warning_stripes/smallstripe,
@@ -1104,13 +1102,11 @@
 	},
 /area/slumbridge/inside/zeta/south)
 "aTK" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 4
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/lavaland/basalt/dirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "aTP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1131,9 +1127,7 @@
 	},
 /area/slumbridge/inside/zeta/entrance)
 "aUd" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "aUM" = (
 /obj/structure/cable,
@@ -1173,14 +1167,14 @@
 	},
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "aVW" = (
 /turf/open/floor/iron/freezer,
 /area/slumbridge/inside/sombase/west)
 "aWd" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "aWt" = (
 /obj/effect/decal/cleanable/blood,
@@ -1216,7 +1210,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "aXO" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -1239,7 +1233,7 @@
 /area/slumbridge/inside/colony/northerndome)
 "aYk" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "aYt" = (
 /obj/machinery/door/window/right{
@@ -1355,7 +1349,7 @@
 	},
 /area/slumbridge/inside/prison/innerring)
 "bcU" = (
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "bdW" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -1416,7 +1410,7 @@
 /area/slumbridge/inside/engi/engineroom)
 "bfK" = (
 /obj/structure/flora/bush,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "bfM" = (
 /obj/structure/cable,
@@ -1470,12 +1464,14 @@
 /turf/open/floor/tile/dark/purple2,
 /area/slumbridge/inside/zeta/south)
 "bhZ" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "bie" = (
 /obj/machinery/light,
@@ -1619,7 +1615,7 @@
 	pixel_y = 9
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "bmo" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
@@ -1776,7 +1772,7 @@
 /area/slumbridge/outside/southwest)
 "bqL" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/northeastcaves)
 "bqP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1807,7 +1803,7 @@
 /area/slumbridge/inside/houses/nwcargo)
 "bsl" = (
 /obj/item/clothing/head/warning_cone,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "bsp" = (
 /obj/machinery/light{
@@ -1818,13 +1814,13 @@
 /area/slumbridge/inside/engi/south)
 "bsR" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "btR" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "btV" = (
 /obj/machinery/flasher,
@@ -1907,9 +1903,7 @@
 	},
 /area/slumbridge/outside/northeast)
 "bxv" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "bxG" = (
 /obj/machinery/processor{
@@ -1993,7 +1987,7 @@
 /area/slumbridge/inside/sombase/east)
 "bzN" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/mining)
 "bzT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2230,7 +2224,7 @@
 /area/slumbridge/inside/medical/storage)
 "bHC" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "bHG" = (
 /obj/machinery/vending/snack,
@@ -2285,7 +2279,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "bJa" = (
 /obj/effect/turf_decal/warning_stripes/smallstripe,
@@ -2304,7 +2298,7 @@
 /obj/structure/rock/basalt/pile/alt3,
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "bJA" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2330,7 +2324,7 @@
 	dir = 6
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "bKi" = (
 /obj/effect/landmark/weed_node,
@@ -2338,7 +2332,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "bKo" = (
 /obj/structure/table,
@@ -2365,7 +2359,7 @@
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	dir = 2
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "bKJ" = (
 /obj/structure/disposalpipe/segment/corner,
@@ -2391,7 +2385,6 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/west)
 "bKZ" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/mainship/red{
 	dir = 1
 	},
@@ -2400,7 +2393,7 @@
 /obj/structure/prop/mainship/gelida/rails{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "bLo" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -2413,8 +2406,8 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/central)
 "bLN" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/closed/gm/dense,
+/obj/structure/flora/grass/brown,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/slumbridge/caves/rock)
 "bLR" = (
 /obj/machinery/door/airlock/multi_tile/mainship/secdoor/glass,
@@ -2523,7 +2516,7 @@
 /area/slumbridge/landingzonetwo)
 "bQt" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "bQG" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -2546,14 +2539,16 @@
 /turf/open/floor/plating/ground/concrete,
 /area/slumbridge/outside/northeast)
 "bRA" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "bSF" = (
 /turf/open/floor/bcircuit,
 /area/slumbridge/inside/engi/engineroom)
 "bSJ" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/slumbridge/inside/medical/chemistry)
 "bSL" = (
@@ -2623,8 +2618,8 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/colony/construction)
 "bVF" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "bVK" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -2688,13 +2683,13 @@
 	dir = 5
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "bXQ" = (
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "bYh" = (
 /turf/closed/wall/r_wall,
@@ -2836,7 +2831,7 @@
 /obj/structure/sign/securearea{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "cdK" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -2848,7 +2843,7 @@
 "ces" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "ceW" = (
 /obj/item/lightstick/red/anchored,
@@ -2872,7 +2867,7 @@
 /area/slumbridge/landingzonetwo)
 "cfj" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/slumbridge/caves/rock)
 "cfn" = (
 /obj/effect/turf_decal/warning_stripes/box,
@@ -2939,8 +2934,8 @@
 	},
 /area/slumbridge/inside/zeta/south)
 "chZ" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "cim" = (
 /obj/structure/barricade/folding{
@@ -2962,14 +2957,14 @@
 /obj/item/explosive/plastique{
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "ciI" = (
 /obj/item/ore/slag,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "cjc" = (
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "cju" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3011,7 +3006,7 @@
 /area/slumbridge/inside/sombase/east)
 "ckV" = (
 /obj/structure/fence,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "ckW" = (
 /turf/open/floor/tile/dark/red2{
@@ -3072,7 +3067,7 @@
 	pixel_x = 5;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "cmw" = (
 /obj/machinery/vending/engineering,
@@ -3157,7 +3152,9 @@
 	},
 /area/slumbridge/inside/sombase/west)
 "cph" = (
-/obj/structure/flora/jungle/vines/heavy,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
 /obj/structure/fence/broken,
 /turf/open/floor/plating,
@@ -3407,9 +3404,7 @@
 	pixel_x = -7;
 	pixel_y = -11
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "czt" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -3430,7 +3425,7 @@
 /area/slumbridge/inside/zeta/south)
 "czE" = (
 /obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "czO" = (
 /turf/open/floor/tile/dark/red2{
@@ -3482,7 +3477,7 @@
 	dir = 10
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "cCv" = (
 /obj/machinery/light,
@@ -3504,7 +3499,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "cDR" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access{
@@ -3526,9 +3521,9 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/foyer)
 "cEi" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "cEk" = (
 /obj/machinery/light{
@@ -3592,8 +3587,8 @@
 /turf/open/floor/prison,
 /area/slumbridge/inside/prison/outerringsouth)
 "cGN" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "cHa" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3607,7 +3602,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "cHf" = (
 /turf/open/floor/tile/blue/whiteblue{
@@ -3658,7 +3653,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "cIK" = (
 /obj/machinery/door/airlock/multi_tile/mainship/maint/free_access{
@@ -3673,18 +3668,18 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/central)
 "cJj" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "cJo" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "cJM" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "cJY" = (
 /obj/structure/rock/basalt/pile/alt3,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "cKw" = (
 /obj/structure/bed/chair/wood/normal,
@@ -3737,7 +3732,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "cNd" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3757,7 +3752,7 @@
 /area/slumbridge/inside/medical/foyer)
 "cNt" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "cNy" = (
 /obj/structure/closet/crate/supply,
@@ -3778,7 +3773,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/outside/southwest)
 "cNL" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "cOe" = (
 /obj/structure/sink/kitchen{
@@ -3837,9 +3832,11 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/colony/pharmacy)
 "cPL" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "cQc" = (
 /obj/effect/ai_node,
@@ -3850,7 +3847,7 @@
 /area/slumbridge/inside/colony/vault)
 "cQJ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/northeastcaves)
 "cQT" = (
 /obj/effect/ai_node,
@@ -3891,7 +3888,7 @@
 /area/slumbridge/inside/medical/foyer)
 "cSs" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "cSH" = (
 /obj/structure/prop/mainship/holobarrier/passthrough,
@@ -3944,7 +3941,7 @@
 	pixel_y = -5
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "cVU" = (
 /turf/open/floor/stairs/rampbottom,
@@ -3973,7 +3970,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "cXe" = (
 /obj/structure/sink,
@@ -4028,7 +4025,7 @@
 /area/slumbridge/inside/colony/headoffice)
 "cZS" = (
 /obj/item/stack/sheet/metal,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/outside)
 "cZW" = (
 /obj/machinery/light{
@@ -4048,7 +4045,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "daf" = (
 /obj/structure/platform/metalplatform/nondense{
@@ -4116,12 +4113,11 @@
 /turf/open/floor/prison/plate,
 /area/slumbridge/inside/prison/outerringnorth)
 "dcV" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "ddk" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/secureweighted,
@@ -4157,7 +4153,7 @@
 /area/slumbridge/outside/northeast)
 "del" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest/nearlz)
 "deB" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4173,7 +4169,7 @@
 /area/slumbridge/inside/engi/central)
 "dfy" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "dfF" = (
 /obj/structure/closet/secure_closet/guncabinet/nt_lab,
@@ -4182,7 +4178,7 @@
 /area/slumbridge/inside/engi/west)
 "dfL" = (
 /obj/item/stack/sheet/metal,
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/outside)
 "dgi" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4193,9 +4189,9 @@
 	},
 /area/slumbridge/inside/sombase/east)
 "dgj" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "dgF" = (
 /turf/closed/wall/r_wall,
@@ -4207,7 +4203,7 @@
 "dhf" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/weaponry/gun/sidearms,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "dhm" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4298,7 +4294,7 @@
 "dkT" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "dkW" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4314,9 +4310,7 @@
 "dlp" = (
 /obj/item/tool/pickaxe,
 /obj/structure/mine_structure/wooden/support_wall,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "dlz" = (
 /obj/item/tool/surgery/suture,
@@ -4428,7 +4422,7 @@
 /area/slumbridge/landingzonetwo)
 "doM" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "dpc" = (
 /obj/structure/platform/nondense{
@@ -4468,7 +4462,7 @@
 /area/slumbridge/outside/northeast)
 "dqB" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "dqC" = (
 /obj/structure/platform/rockcliff/icycliff/nondense{
@@ -4483,9 +4477,7 @@
 /turf/open/floor/elevatorshaft,
 /area/slumbridge/inside/zeta/north)
 "drD" = (
-/turf/open/lavaland/basalt/dirt/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "dsd" = (
 /turf/open/floor/tile/white,
@@ -4519,10 +4511,12 @@
 "dtU" = (
 /obj/effect/spawner/random/misc/structure/supplycrate,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "duf" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/liquid/water/river/autosmooth,
 /area/slumbridge/outside/northeast)
 "duq" = (
@@ -4602,7 +4596,7 @@
 /area/slumbridge/inside/colony/construction)
 "dxX" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "dyi" = (
 /obj/item/ore/gold{
@@ -4621,9 +4615,7 @@
 	pixel_x = -10;
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "dym" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4702,7 +4694,7 @@
 	pixel_x = -1;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "dBA" = (
 /obj/effect/ai_node,
@@ -4755,10 +4747,10 @@
 /area/slumbridge/inside/prison/outerringsouth)
 "dDa" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "dDp" = (
 /obj/effect/mist,
@@ -4793,7 +4785,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "dEV" = (
 /obj/structure/barricade/snow,
@@ -4864,7 +4856,7 @@
 /turf/open/floor/plating/dmg1,
 /area/slumbridge/caves/mining/dropship)
 "dHe" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/rock)
 "dHs" = (
 /obj/structure/barricade/snow{
@@ -4964,7 +4956,7 @@
 "dJG" = (
 /obj/structure/rock/basalt/pile,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "dJH" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -5040,7 +5032,7 @@
 	},
 /area/slumbridge/inside/sombase/hangar)
 "dNc" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/inside/medical/storage)
 "dNm" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
@@ -5091,7 +5083,7 @@
 "dQk" = (
 /obj/effect/landmark/corpsespawner/pmc,
 /obj/item/weapon/gun/pistol/vp70,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "dQp" = (
 /obj/structure/mecha_wreckage/ripley/lv624,
@@ -5101,7 +5093,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "dQz" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5252,7 +5244,7 @@
 /obj/structure/prop/mainship/gelida/powerccable{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "dUn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5412,8 +5404,10 @@
 /turf/open/floor/tile/blue,
 /area/slumbridge/inside/houses/surgery)
 "eaP" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "ebh" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5429,7 +5423,7 @@
 /area/slumbridge/outside/southwest/nearlz)
 "ebA" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "ebJ" = (
 /obj/item/stack/sheet/metal{
@@ -5500,9 +5494,7 @@
 /area/slumbridge/inside/medical/storage)
 "efU" = (
 /obj/structure/mine_structure/wooden/support_wall/above,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "efW" = (
 /obj/effect/decal/cleanable/glass/plastic,
@@ -5556,7 +5548,7 @@
 /obj/structure/sign/safety/vacuum{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "ejB" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5565,7 +5557,7 @@
 /area/slumbridge/inside/sombase/east)
 "ekj" = (
 /obj/structure/fence/broken,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "ekz" = (
 /obj/structure/cable,
@@ -5616,7 +5608,7 @@
 "emR" = (
 /obj/structure/rock/basalt/pile,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "emS" = (
 /obj/structure/mecha_wreckage/durand,
@@ -5643,7 +5635,7 @@
 /area/slumbridge/inside/houses/recreational)
 "enx" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "enF" = (
 /obj/structure/prop/mainship/radiationcollector{
@@ -5722,11 +5714,11 @@
 "eqG" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "eqL" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "eqO" = (
 /obj/structure/prop/mainship/gelida/powercconnectortwosidealt{
@@ -5821,7 +5813,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/hydrotreatment/mining)
 "eun" = (
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/northeastcaves)
 "eur" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/normalweighted,
@@ -5859,7 +5851,7 @@
 /area/slumbridge/inside/engi/south)
 "evz" = (
 /obj/structure/prop/mainship/gelida/rails,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "evC" = (
 /obj/structure/rack,
@@ -5926,7 +5918,7 @@
 /area/slumbridge/inside/colony/bar)
 "exZ" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "eyd" = (
 /obj/effect/spawner/gibspawner/human,
@@ -5972,9 +5964,11 @@
 /turf/open/floor/plating/dmg3,
 /area/slumbridge/caves/mining)
 "ezR" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "eAz" = (
 /turf/closed/wall,
@@ -5994,8 +5988,10 @@
 /turf/open/floor/plating/mainship,
 /area/slumbridge/inside/sombase/east)
 "eCb" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/mineral/smooth/indestructible,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/rock)
 "eCj" = (
 /obj/effect/decal/cleanable/glass/plastic,
@@ -6003,9 +5999,7 @@
 /area/slumbridge/inside/engi/west)
 "eCF" = (
 /obj/structure/mine_structure/wooden/support_wall/t_bar/above,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "eCM" = (
 /obj/machinery/vending/boozeomat,
@@ -6050,7 +6044,6 @@
 /area/slumbridge/outside/northeast)
 "eFk" = (
 /obj/structure/reagent_dispensers/beerkeg,
-/obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating,
 /area/slumbridge/caves/mining)
 "eFy" = (
@@ -6060,10 +6053,9 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/landingzonetwo)
 "eFX" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "eGV" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6112,7 +6104,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "eJg" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -6126,14 +6118,14 @@
 /area/slumbridge/inside/zeta/south)
 "eJF" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "eJV" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "eKs" = (
 /obj/structure/table,
@@ -6156,7 +6148,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "eLG" = (
 /turf/closed/shuttle/ert/engines/left{
@@ -6174,7 +6166,7 @@
 /area/slumbridge/inside/houses/nwcargo)
 "eMn" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "eMW" = (
 /obj/structure/lattice,
@@ -6255,7 +6247,7 @@
 /obj/structure/sign/securearea{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "eQb" = (
 /obj/structure/girder/reinforced,
@@ -6266,12 +6258,12 @@
 /area/slumbridge/inside/houses/car)
 "eQH" = (
 /obj/structure/mine_structure/wooden/support_wall/above,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "eQY" = (
 /obj/structure/mine_structure/wooden/support_wall/above,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "eRi" = (
 /obj/machinery/door/airlock/mainship/research/free_access{
@@ -6306,11 +6298,11 @@
 /area/slumbridge/inside/medical/surgery)
 "eSk" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "eSm" = (
 /obj/structure/reagent_dispensers/beerkeg,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "eSw" = (
 /turf/open/liquid/lava/side,
@@ -6435,7 +6427,7 @@
 /obj/structure/cargo_container/hd{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "eWB" = (
 /turf/open/floor/mainship/red/corner{
@@ -6446,7 +6438,7 @@
 /obj/structure/cargo_container/green{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "eXg" = (
 /obj/structure/prop/mainship/gelida/powerccable,
@@ -6494,8 +6486,10 @@
 	},
 /area/slumbridge/inside/zeta/north)
 "eZd" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "eZf" = (
 /obj/structure/sign/electricshock{
@@ -6510,7 +6504,7 @@
 	},
 /area/slumbridge/outside/southwest)
 "eZH" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "fai" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -6535,7 +6529,7 @@
 /obj/structure/sign/biohazard{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "fbY" = (
 /obj/structure/window_frame/colony,
@@ -6600,7 +6594,7 @@
 /area/slumbridge/inside/engi/west)
 "feJ" = (
 /obj/item/ammo_casing/bullet,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "feL" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -6612,9 +6606,11 @@
 	},
 /area/slumbridge/inside/houses/dorms)
 "feV" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/girder/displaced,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "feW" = (
 /turf/open/liquid/water/river,
@@ -6667,9 +6663,9 @@
 /turf/open/floor/wood/fancy,
 /area/slumbridge/inside/houses/dorms)
 "fim" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "fiH" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -6690,7 +6686,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest/nearlz)
 "fjN" = (
 /obj/machinery/door/poddoor{
@@ -6710,7 +6706,7 @@
 "fkd" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "fkh" = (
 /obj/effect/decal/cleanable/cobweb,
@@ -6772,7 +6768,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "fmY" = (
 /obj/structure/cable,
@@ -6798,10 +6794,12 @@
 /turf/open/floor/plating,
 /area/slumbridge/landingzonetwo)
 "fnD" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/mining)
 "fnR" = (
-/obj/structure/flora/jungle/vines/heavy,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
 /turf/closed/wall/r_wall,
 /area/slumbridge/outside/northeast)
 "fod" = (
@@ -6832,7 +6830,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "foY" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6861,7 +6859,7 @@
 	pixel_x = -1;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "fpy" = (
 /obj/structure/rack{
@@ -6889,7 +6887,7 @@
 /turf/open/floor/iron/freezer,
 /area/slumbridge/inside/sombase/west)
 "fqe" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northwest)
 "fqI" = (
 /obj/machinery/atmospherics/pipe/manifold4w/green/hidden,
@@ -7084,9 +7082,9 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/southern)
 "fyQ" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "fzf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7170,7 +7168,7 @@
 "fBu" = (
 /obj/structure/rock/basalt/pile/alt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "fBA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7249,9 +7247,11 @@
 /turf/open/floor/tile/white,
 /area/slumbridge/inside/pmcdome)
 "fFr" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "fFz" = (
 /obj/structure/closet/crate/secure/gear,
@@ -7315,7 +7315,7 @@
 /area/slumbridge/inside/zeta/entrance)
 "fKc" = (
 /obj/structure/flora/stump,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "fKx" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7323,7 +7323,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "fKC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7351,10 +7351,10 @@
 /area/slumbridge/landingzonetwo)
 "fLE" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 4
+	dir = 4;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "fMG" = (
 /obj/structure/barricade/snow{
@@ -7369,7 +7369,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "fNc" = (
 /obj/effect/landmark/weed_node,
@@ -7495,7 +7495,9 @@
 /turf/open/floor/tile/blue/whiteblue,
 /area/slumbridge/inside/medical/foyer)
 "fPR" = (
-/obj/structure/flora/jungle/vines/heavy,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
 /obj/structure/fence/broken,
 /turf/open/floor/plating,
 /area/slumbridge/outside/northeast)
@@ -7506,8 +7508,8 @@
 	},
 /area/slumbridge/inside/houses/recreational)
 "fPW" = (
-/obj/structure/flora/tree/joshua,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "fQb" = (
 /obj/structure/bed/chair,
@@ -7546,7 +7548,6 @@
 /turf/open/floor/wood,
 /area/slumbridge/inside/sombase/east)
 "fQI" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/mainship/floor,
 /area/slumbridge/inside/sombase/east)
 "fQO" = (
@@ -7644,7 +7645,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "fUh" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -7855,11 +7856,13 @@
 	},
 /area/slumbridge/inside/sombase/west)
 "gbt" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/sign/safety/medical{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "gbC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7970,7 +7973,6 @@
 	},
 /area/slumbridge/inside/medical/morgue)
 "gfM" = (
-/obj/effect/turf_decal/sandytile,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
@@ -7979,14 +7981,14 @@
 /area/slumbridge/inside/sombase/east)
 "gge" = (
 /obj/structure/mine_structure/wooden/support_wall/broken/above,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "ggx" = (
 /obj/effect/ai_node,
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "ggF" = (
 /obj/structure/window/framed/wood,
@@ -8020,7 +8022,7 @@
 /area/slumbridge/inside/houses/recreational)
 "giC" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "giG" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -8042,7 +8044,7 @@
 /obj/structure/stairs,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "gjA" = (
 /obj/machinery/light{
@@ -8097,7 +8099,7 @@
 /area/slumbridge/inside/zeta/south)
 "gkI" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "gkU" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -8115,7 +8117,7 @@
 /area/slumbridge/inside/engi/engineroom)
 "gle" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "gll" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8125,7 +8127,6 @@
 /turf/open/floor/tile/brown/full,
 /area/slumbridge/inside/colony/southerndome)
 "gln" = (
-/obj/effect/turf_decal/sandytile/sandyplating,
 /obj/effect/turf_decal/tracks/wheels/bloody{
 	dir = 4
 	},
@@ -8205,7 +8206,7 @@
 /obj/structure/sign/safety/hazard{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "gnY" = (
 /obj/effect/ai_node,
@@ -8261,7 +8262,7 @@
 /area/slumbridge/inside/houses/dorms)
 "gpX" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "gpZ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -8274,9 +8275,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "gqn" = (
-/turf/open/lavaland/basalt/dirt/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "gqx" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -8284,8 +8283,10 @@
 	},
 /area/slumbridge/outside/northwest/nearlz)
 "gqD" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/outside/northeast)
 "gqN" = (
 /obj/structure/table,
@@ -8324,7 +8325,7 @@
 /area/slumbridge/inside/medical/storage)
 "gsR" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "gta" = (
 /obj/effect/decal/cleanable/blood/xeno,
@@ -8338,7 +8339,7 @@
 /area/slumbridge/inside/houses/recreational)
 "gtj" = (
 /obj/structure/mine_structure/wooden/support_wall/beams/above,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "gtn" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8346,9 +8347,11 @@
 /turf/open/floor/plating/mainship/striped,
 /area/slumbridge/inside/houses/car)
 "gto" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "gtN" = (
 /obj/machinery/light{
@@ -8371,7 +8374,7 @@
 /turf/open/floor/tile/green/full,
 /area/slumbridge/inside/colony/pharmacy)
 "guo" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "gup" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8393,13 +8396,13 @@
 /area/slumbridge/inside/houses/dorms)
 "gwc" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "gwe" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "gwm" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/outside/northeast)
 "gwM" = (
 /obj/structure/bedsheetbin,
@@ -8511,12 +8514,14 @@
 /area/slumbridge/inside/zeta/south)
 "gzB" = (
 /obj/effect/landmark/corpsespawner/miner/regular,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "gzC" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "gzI" = (
 /obj/structure/bed/chair/comfy{
@@ -8530,7 +8535,7 @@
 /area/slumbridge/outside/southwest)
 "gAr" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/corner,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "gAs" = (
 /obj/structure/bed/chair/comfy/brown{
@@ -8550,7 +8555,7 @@
 /area/slumbridge/inside/houses/recreational)
 "gCa" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northwest)
 "gCf" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
@@ -8610,20 +8615,19 @@
 /area/slumbridge/inside/engi/central)
 "gEq" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "gEy" = (
 /obj/item/ore/slag{
 	pixel_x = -6;
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "gEA" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -8659,7 +8663,7 @@
 /obj/structure/prop/mainship/gelida/powerccable{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest)
 "gGe" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8690,7 +8694,7 @@
 /area/slumbridge/landingzonetwo)
 "gGU" = (
 /obj/structure/prop/mainship/holobarrier/passthrough,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "gGX" = (
 /obj/structure/table/reinforced,
@@ -8747,12 +8751,12 @@
 "gIJ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "gIS" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "gJA" = (
 /obj/machinery/power/port_gen/pacman/mrs,
@@ -8803,9 +8807,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/pmcdome)
 "gLa" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "gLe" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher{
@@ -8818,7 +8820,7 @@
 /area/slumbridge/inside/prison/innerring)
 "gLi" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "gLu" = (
 /obj/structure/window/reinforced,
@@ -8859,7 +8861,7 @@
 /obj/structure/prop/mainship/gelida/powerccable{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "gMn" = (
 /obj/effect/ai_node,
@@ -8926,7 +8928,7 @@
 /area/slumbridge/inside/prison/innerring)
 "gPJ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/innerring)
 "gPV" = (
 /obj/effect/decal/cleanable/blood,
@@ -8941,7 +8943,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/slumbridge/inside/sombase/east)
 "gQS" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "gQT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -8997,7 +8999,7 @@
 "gTH" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/rock)
 "gTS" = (
 /obj/structure/closet/cabinet,
@@ -9011,7 +9013,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "gUz" = (
 /obj/structure/bed/chair/sofa/right{
@@ -9102,7 +9104,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/slumbridge/inside/sombase/west)
 "gWV" = (
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "gXd" = (
 /obj/effect/turf_decal/trimline/green/filled/line,
@@ -9180,7 +9182,7 @@
 /turf/open/floor/plating/heatinggrate,
 /area/slumbridge/inside/colony/dorms)
 "gZN" = (
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/outside)
 "hah" = (
 /obj/structure/bed/chair{
@@ -9292,7 +9294,7 @@
 /obj/structure/cargo_container/green{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "hej" = (
 /obj/machinery/pipedispenser,
@@ -9360,9 +9362,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/colony/orestorage)
 "hgU" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "hgW" = (
 /obj/item/trash/pillpacket,
@@ -9477,14 +9477,14 @@
 /obj/effect/spawner/random/food_or_drink/outdoors_snacks,
 /obj/effect/spawner/random/food_or_drink/outdoors_snacks,
 /obj/effect/spawner/random/food_or_drink/outdoors_snacks,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "hlE" = (
 /obj/structure/mine_structure/wooden/plank/alt{
 	pixel_x = -8;
 	pixel_y = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "hlQ" = (
 /obj/machinery/light{
@@ -9509,7 +9509,7 @@
 /area/slumbridge/inside/medical/surgery)
 "hmM" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "hno" = (
 /obj/structure/bed/fancy,
@@ -9549,7 +9549,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "hob" = (
 /obj/machinery/vending/tool,
@@ -9650,7 +9650,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "hrt" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher{
@@ -9682,7 +9682,7 @@
 /area/slumbridge/inside/pmcdome/weaponvault)
 "hss" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "hsJ" = (
 /obj/structure/table,
@@ -9711,9 +9711,11 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/foyer)
 "htI" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "htL" = (
 /obj/item/trash/cigbutt,
@@ -9767,7 +9769,7 @@
 /area/slumbridge/inside/medical/southern)
 "hvB" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "hvQ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -9839,7 +9841,7 @@
 /obj/structure/prop/mainship/gelida/powerccable{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "hxI" = (
 /obj/structure/cable,
@@ -9951,7 +9953,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "hBo" = (
 /obj/structure/table/mainship,
@@ -9965,7 +9967,7 @@
 	pixel_x = -7;
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "hBr" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9991,7 +9993,7 @@
 	},
 /area/slumbridge/inside/zeta/north)
 "hBG" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/inside/medical/foyer)
 "hBM" = (
 /obj/structure/bed/chair/sofa/left{
@@ -10059,7 +10061,7 @@
 /area/slumbridge/outside/northeast)
 "hDt" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "hDv" = (
 /obj/structure/window/reinforced{
@@ -10157,7 +10159,7 @@
 /turf/open/floor/wood/variable/mosaic,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "hHf" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/rock)
 "hHq" = (
 /obj/effect/decal/cleanable/dirt,
@@ -10202,8 +10204,10 @@
 /turf/open/floor/plating,
 /area/slumbridge/caves/northeastcaves)
 "hJk" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "hJy" = (
 /turf/open/floor/tile/red/whitered/full,
@@ -10265,7 +10269,7 @@
 	pixel_x = -4;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "hMo" = (
 /obj/structure/prop/mainship/holobarrier/passthrough,
@@ -10287,9 +10291,7 @@
 	},
 /area/slumbridge/inside/prison/outerringsouth)
 "hNa" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "hNd" = (
 /obj/effect/turf_decal/trimline/dark_blue/filled/shrink_cw{
@@ -10323,12 +10325,10 @@
 /area/slumbridge/inside/houses/surgery)
 "hOs" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "hOw" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "hOy" = (
 /obj/machinery/computer/body_scanconsole,
@@ -10346,12 +10346,11 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/colony/southerndome)
 "hOU" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/mining)
 "hOX" = (
 /obj/effect/decal/remains/xeno,
@@ -10395,9 +10394,7 @@
 /area/slumbridge/inside/houses/recreational)
 "hQi" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "hQu" = (
 /turf/closed/wall/r_wall/unmeltable,
@@ -10428,7 +10425,7 @@
 /obj/structure/prop/mainship/gelida/rails,
 /obj/structure/mine_structure/wooden/support_wall/beams/above,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "hRQ" = (
 /obj/structure/prop/mainship/holobarrier/passthrough,
@@ -10479,7 +10476,7 @@
 /obj/structure/cargo_container/hd_blue{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "hUh" = (
 /obj/effect/decal/cleanable/dirt,
@@ -10599,7 +10596,7 @@
 /area/slumbridge/inside/engi/central)
 "hXt" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "hXC" = (
 /obj/structure/grille/smoothing,
@@ -10697,7 +10694,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "iaC" = (
 /obj/structure/stairs{
@@ -10840,7 +10837,7 @@
 /area/slumbridge/inside/sombase/west)
 "ifE" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "ifK" = (
 /obj/structure/barricade/wood{
@@ -10986,7 +10983,9 @@
 /turf/open/floor/tile/dark/brown2,
 /area/slumbridge/inside/colony/oreprocess)
 "ikp" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/slumbridge/inside/medical/southern)
 "iky" = (
@@ -11095,7 +11094,7 @@
 	dir = 6
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "inz" = (
 /obj/machinery/light{
@@ -11106,13 +11105,12 @@
 /turf/open/floor/prison,
 /area/slumbridge/inside/prison/outerringnorth)
 "inN" = (
-/obj/effect/turf_decal/sandytile,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
 "iof" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "ioi" = (
 /obj/effect/spawner/random/engineering/structure/tank/fuelweighted,
@@ -11170,7 +11168,7 @@
 /area/slumbridge/inside/houses/recreational)
 "ipx" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "ipI" = (
 /obj/effect/turf_decal/tracks/wheels/bloody{
@@ -11314,7 +11312,7 @@
 /area/slumbridge/caves/mining)
 "ius" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "iuJ" = (
 /obj/structure/toilet{
@@ -11330,7 +11328,7 @@
 /area/slumbridge/inside/colony/bar)
 "iuN" = (
 /obj/structure/fence,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "ivc" = (
 /obj/structure/table,
@@ -11400,7 +11398,7 @@
 /area/slumbridge/inside/engi/south)
 "ixq" = (
 /obj/item/clothing/head/warning_cone,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "ixu" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -11497,7 +11495,7 @@
 /area/slumbridge/inside/prison/outerringnorth)
 "iAV" = (
 /obj/effect/ai_node,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "iAZ" = (
 /obj/structure/cable,
@@ -11591,8 +11589,8 @@
 /turf/open/floor/plating/icefloor,
 /area/shuttle/drop2/lz2)
 "iEl" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "iEG" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass,
@@ -11647,12 +11645,16 @@
 /turf/open/floor/prison/plate,
 /area/slumbridge/inside/prison/outerringnorth)
 "iHI" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "iHV" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/fence/broken,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/slumbridge/outside/northeast)
@@ -11702,7 +11704,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "iJF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -11787,7 +11789,7 @@
 /area/slumbridge/caves/mining)
 "iMz" = (
 /obj/structure/mine_structure/wooden/support_wall/t_bar/above,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "iMJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -11902,7 +11904,7 @@
 /obj/item/tool/pickaxe,
 /obj/item/tool/pickaxe,
 /obj/structure/rack,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "iQU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -11930,7 +11932,7 @@
 /area/slumbridge/inside/engi/engine)
 "iSf" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves)
 "iSw" = (
 /obj/structure/window_frame/wood,
@@ -11958,7 +11960,7 @@
 /area/shuttle/drop2/lz2)
 "iTJ" = (
 /obj/structure/rock,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "iTK" = (
 /obj/effect/decal/cleanable/dirt,
@@ -12004,7 +12006,7 @@
 	pixel_x = -6;
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "iVf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -12074,7 +12076,6 @@
 /turf/open/floor/mainship/mono,
 /area/slumbridge/inside/houses/recreational)
 "iXM" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/mainship/red{
 	dir = 4
 	},
@@ -12191,9 +12192,7 @@
 /area/slumbridge/inside/engi/west)
 "jen" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "jep" = (
 /obj/effect/decal/cleanable/dirt,
@@ -12240,7 +12239,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "jfS" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -12272,7 +12271,7 @@
 /obj/structure/sign/biohazard{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "jhV" = (
 /obj/structure/cable,
@@ -12314,7 +12313,7 @@
 /turf/open/floor/prison,
 /area/slumbridge/inside/prison/outerringnorth)
 "jjU" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/inside/engi/west)
 "jkc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -12372,7 +12371,7 @@
 "jlR" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "jmg" = (
 /obj/structure/table/wood/fancy,
@@ -12403,7 +12402,7 @@
 /area/slumbridge/inside/prison/innerring)
 "jmH" = (
 /obj/structure/mine_structure/wooden/plank/alt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "jmI" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -12474,7 +12473,7 @@
 /area/shuttle/drop1/lz1)
 "jpd" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "jpq" = (
 /obj/structure/cable,
@@ -12494,7 +12493,7 @@
 /area/slumbridge/landingzonetwo)
 "jpQ" = (
 /obj/structure/rock/basalt/pile/alt3,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "jqv" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -12544,7 +12543,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "jrI" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/minedrock)
 "jsg" = (
 /obj/structure/bed/bunkbed,
@@ -12571,7 +12570,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock/nearlz)
 "jsu" = (
 /obj/machinery/light{
@@ -12603,8 +12602,8 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/zeta/north)
 "jtj" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "jtm" = (
 /obj/structure/cable,
@@ -12735,13 +12734,11 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "jya" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "jym" = (
 /obj/machinery/camera/autoname/lz_camera,
@@ -12757,7 +12754,7 @@
 "jyF" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "jyW" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -12807,9 +12804,7 @@
 /area/slumbridge/inside/sombase/west)
 "jAA" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt/dirt/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "jAC" = (
 /obj/effect/turf_decal/tracks/claw2/bloody{
@@ -12882,7 +12877,7 @@
 /area/slumbridge/inside/medical/southern)
 "jDX" = (
 /obj/effect/decal/remains/xeno,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "jEh" = (
 /obj/machinery/vending/snack,
@@ -12897,7 +12892,7 @@
 "jFo" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "jFr" = (
 /obj/structure/disposalpipe/segment,
@@ -12927,13 +12922,13 @@
 /turf/open/floor/mainship/som/s,
 /area/slumbridge/inside/sombase/hangar)
 "jFK" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "jFT" = (
 /obj/effect/landmark/weed_node,
@@ -13046,7 +13041,7 @@
 /area/slumbridge/inside/houses/dorms)
 "jJU" = (
 /obj/effect/decal/cleanable/blood/xeno,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "jKs" = (
 /obj/structure/window/reinforced{
@@ -13134,9 +13129,7 @@
 /area/slumbridge/inside/engi/west)
 "jMX" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "jNA" = (
 /obj/machinery/door/airlock/mainship/marine,
@@ -13166,7 +13159,7 @@
 /area/slumbridge/inside/zeta/north)
 "jOJ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "jOW" = (
 /obj/structure/window_frame/colony,
@@ -13202,7 +13195,7 @@
 "jQq" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "jQs" = (
 /obj/structure/bed/chair/office/light{
@@ -13223,16 +13216,14 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/southern)
 "jRq" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 1
 	},
-/turf/open/lavaland/basalt/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "jRs" = (
 /obj/structure/prison_sign,
-/turf/open/lavaland/basalt/dirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "jRv" = (
 /obj/structure/table,
@@ -13260,9 +13251,9 @@
 /turf/open/floor/prison/kitchen,
 /area/slumbridge/inside/colony/kitchen)
 "jSd" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/docking_port/stationary/crashmode,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "jSi" = (
 /obj/effect/decal/cleanable/dirt,
@@ -13303,8 +13294,8 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/hydrotreatment)
 "jTo" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "jTp" = (
 /obj/structure/cable,
@@ -13333,7 +13324,7 @@
 "jUF" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "jUL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -13351,7 +13342,7 @@
 "jVk" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "jWJ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -13371,12 +13362,10 @@
 /turf/open/floor/plating/ground/snow,
 /area/slumbridge/outside/southwest)
 "jXN" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 6
 	},
-/turf/open/lavaland/basalt/dirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "jXX" = (
 /obj/machinery/door/airlock/mainship/generic{
@@ -13409,8 +13398,8 @@
 /turf/open/floor/mainship/green/full,
 /area/slumbridge/inside/sombase/west)
 "jYq" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "jYP" = (
 /obj/structure/sign/electricshock{
@@ -13425,7 +13414,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "jZs" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -13455,11 +13444,11 @@
 /area/slumbridge/inside/engi/south)
 "jZU" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "jZV" = (
 /obj/structure/cable,
@@ -13470,21 +13459,19 @@
 /area/slumbridge/inside/pmcdome/nukevault)
 "kag" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "kao" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 4
 	},
-/turf/open/lavaland/basalt/dirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "kbn" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "kbL" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass{
@@ -13627,7 +13614,7 @@
 /area/slumbridge/inside/sombase/west)
 "kgs" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "khd" = (
 /obj/effect/decal/cleanable/dirt,
@@ -13663,9 +13650,7 @@
 /turf/open/floor/plating/platebotc,
 /area/shuttle/drop2/lz2)
 "kip" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "kiu" = (
 /obj/effect/landmark/corpsespawner/miner/regular,
@@ -13697,9 +13682,9 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/bush,
 /obj/structure/cable,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "kjU" = (
 /obj/structure/cable,
@@ -13822,17 +13807,18 @@
 /turf/open/floor/prison/green,
 /area/slumbridge/inside/prison/innerring)
 "koF" = (
-/obj/structure/flora/ausbushes/brflowers,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/bush,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "koO" = (
 /obj/structure/inflatable/door,
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/zeta/south)
 "koR" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "koX" = (
 /obj/structure/platform/metalplatform/nondense{
@@ -13852,7 +13838,7 @@
 /area/slumbridge/inside/houses/swcargo)
 "kqp" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "kqv" = (
 /obj/structure/lattice,
@@ -13866,7 +13852,7 @@
 	},
 /area/slumbridge/inside/colony/southerndome)
 "kqR" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "kqY" = (
 /obj/effect/spawner/random/misc/trash,
@@ -13903,8 +13889,10 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "ksj" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "ksr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -13915,7 +13903,7 @@
 	pixel_x = -1;
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "kth" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/on{
@@ -13958,7 +13946,7 @@
 /area/slumbridge/inside/houses/car)
 "kui" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "kus" = (
 /obj/effect/spawner/random/misc/plant,
@@ -14064,7 +14052,7 @@
 "kyZ" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "kzb" = (
 /obj/structure/disposalpipe/segment,
@@ -14123,7 +14111,9 @@
 /turf/open/floor/wood/variable/mosaic/damaged,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "kBV" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/mist,
 /turf/open/liquid/water/river/autosmooth,
 /area/slumbridge/outside/northeast)
@@ -14140,7 +14130,7 @@
 "kCw" = (
 /obj/structure/rock/basalt/pile,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "kCH" = (
 /obj/structure/bed/chair{
@@ -14290,7 +14280,7 @@
 /area/slumbridge/inside/engi/engineroom)
 "kIy" = (
 /obj/structure/girder/displaced,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "kIL" = (
 /obj/effect/landmark/weed_node,
@@ -14414,7 +14404,6 @@
 /turf/open/floor/vault,
 /area/slumbridge/inside/pmcdome/nukevault)
 "kNw" = (
-/obj/effect/turf_decal/sandytile,
 /obj/structure/largecrate/random/case/double,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
@@ -14539,7 +14528,7 @@
 "kQL" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "kQS" = (
 /obj/machinery/light{
@@ -14633,11 +14622,11 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/west)
 "kRW" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "kSa" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest/nearlz)
 "kSB" = (
 /obj/structure/cable,
@@ -14723,7 +14712,7 @@
 /area/slumbridge/inside/colony/orestorage)
 "kVI" = (
 /obj/machinery/light,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "kVJ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -14746,7 +14735,7 @@
 /area/slumbridge/outside/southwest)
 "kWc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/northeastcaves)
 "kWl" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -14760,7 +14749,7 @@
 /area/slumbridge/outside/southwest)
 "kWF" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock/nearlz)
 "kWG" = (
 /turf/closed/wall,
@@ -14827,7 +14816,7 @@
 "kYK" = (
 /obj/effect/landmark/weed_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "kYY" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -14944,9 +14933,9 @@
 /turf/open/floor/prison/plate,
 /area/slumbridge/inside/prison/innerring)
 "ldp" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush,
 /obj/effect/ai_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "lea" = (
 /obj/effect/landmark/weed_node,
@@ -14958,11 +14947,11 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/slumbridge/inside/sombase/hangar)
 "leg" = (
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "leo" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "ley" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -15053,9 +15042,7 @@
 /area/slumbridge/inside/sombase/east)
 "lhH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "lhV" = (
 /obj/machinery/light,
@@ -15070,7 +15057,7 @@
 /obj/effect/turf_decal/tracks/wheels/bloody{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "liu" = (
 /obj/machinery/light,
@@ -15122,7 +15109,7 @@
 /obj/structure/sign/safety/hazard{
 	dir = 8
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "lka" = (
 /obj/structure/prop/mainship/telecomms/hub,
@@ -15278,7 +15265,7 @@
 /turf/open/floor/tile/yellow/full,
 /area/slumbridge/inside/engi/central)
 "lrN" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "lrO" = (
 /obj/machinery/atmospherics/pipe/layer_manifold,
@@ -15304,17 +15291,17 @@
 /area/slumbridge/inside/engi/west)
 "lsi" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "lsN" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "lsU" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "lsX" = (
 /obj/structure/closet/secure_closet/medical2,
@@ -15360,7 +15347,7 @@
 	},
 /area/slumbridge/inside/houses/dorms)
 "luJ" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "luM" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -15410,7 +15397,7 @@
 /area/slumbridge/inside/houses/recreational)
 "lwr" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "lwC" = (
 /obj/effect/decal/cleanable/dirt,
@@ -15491,9 +15478,7 @@
 /turf/closed/wall,
 /area/slumbridge/inside/hydrotreatment)
 "lzy" = (
-/turf/open/lavaland/basalt/dirt/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "lzG" = (
 /obj/structure/cable,
@@ -15521,7 +15506,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "lBc" = (
 /turf/closed/wall/sulaco,
@@ -15576,7 +15561,6 @@
 /turf/open/floor/tile/green/whitegreenfull,
 /area/slumbridge/inside/hydrotreatment)
 "lDq" = (
-/obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating,
 /area/slumbridge/caves/mining)
 "lDI" = (
@@ -15628,7 +15612,7 @@
 /turf/open/floor/prison/cellstripe,
 /area/slumbridge/inside/prison/innerring)
 "lDY" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/mining)
 "lDZ" = (
 /obj/structure/prop/mainship/gelida/smallwire,
@@ -15704,11 +15688,11 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/outside/southwest)
 "lGS" = (
-/turf/open/lavaland/basalt/dirt/corner,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "lGV" = (
 /obj/structure/mine_structure/cart,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "lGX" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -15734,7 +15718,7 @@
 "lHZ" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "lIG" = (
 /obj/structure/barricade/wood{
@@ -15775,7 +15759,7 @@
 /turf/open/floor/stairs,
 /area/slumbridge/outside/northwest/nearlz)
 "lJL" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "lJS" = (
 /obj/effect/landmark/weed_node,
@@ -15865,7 +15849,7 @@
 /area/slumbridge/inside/prison/innerring)
 "lLC" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "lLJ" = (
 /obj/machinery/light,
@@ -15937,9 +15921,7 @@
 	pixel_x = 10;
 	pixel_y = 12
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "lNQ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -16068,7 +16050,7 @@
 	dir = 4
 	},
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "lSI" = (
 /obj/effect/decal/cleanable/blood,
@@ -16118,7 +16100,7 @@
 /area/slumbridge/caves/mining)
 "lUO" = (
 /obj/effect/landmark/corpsespawner/miner/regular,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "lUS" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -16137,11 +16119,11 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "lVB" = (
 /obj/structure/cargo_container/red,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "lVG" = (
 /turf/open/floor/tile/dark,
@@ -16154,7 +16136,7 @@
 /area/slumbridge/inside/sombase/west)
 "lWc" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "lWp" = (
 /obj/effect/decal/cleanable/dirt,
@@ -16170,7 +16152,7 @@
 /area/slumbridge/caves/rock)
 "lXk" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "lXF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -16264,7 +16246,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "mbw" = (
 /turf/open/floor/tile/yellow{
@@ -16287,7 +16269,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/colony/northerndome)
 "mca" = (
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "mcb" = (
 /obj/structure/closet/secure_closet/engineering_welding,
@@ -16300,8 +16282,8 @@
 /turf/open/floor/prison/kitchen,
 /area/slumbridge/inside/colony/kitchen)
 "mcg" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "mcD" = (
 /obj/item/ore/slag{
@@ -16310,7 +16292,7 @@
 	},
 /obj/structure/mine_structure/wooden/support_wall/above,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "mcE" = (
 /obj/structure/cable,
@@ -16352,7 +16334,7 @@
 /area/slumbridge/inside/sombase/east)
 "mdz" = (
 /obj/structure/mine_structure/wooden/support_wall/t_bar,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "mdP" = (
 /obj/structure/table,
@@ -16417,7 +16399,7 @@
 /area/slumbridge/inside/medical/cmo)
 "mfW" = (
 /obj/structure/cargo_container/green,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "mgf" = (
 /obj/effect/landmark/miner_platinum,
@@ -16474,7 +16456,7 @@
 /area/slumbridge/inside/colony/hydro)
 "mhV" = (
 /obj/structure/rock/basalt/alt3,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "mid" = (
 /obj/machinery/computer/general_air_control/large_tank_control,
@@ -16506,9 +16488,9 @@
 /turf/open/floor/plating,
 /area/shuttle/drop1/lz1)
 "miQ" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "mje" = (
 /obj/effect/ai_node,
@@ -16564,7 +16546,7 @@
 /turf/open/floor/mainship/floor,
 /area/slumbridge/inside/sombase/west)
 "mkf" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "mku" = (
 /obj/item/shard,
@@ -16584,8 +16566,10 @@
 /turf/open/floor/vault,
 /area/slumbridge/inside/sombase/east)
 "mkO" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "mkV" = (
 /obj/effect/landmark/corpsespawner/som,
@@ -16597,8 +16581,10 @@
 /turf/open/shuttle/escapepod/eight,
 /area/slumbridge/inside/zeta/entrance)
 "mlq" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "mlv" = (
 /obj/item/stack/sheet/metal{
@@ -16637,7 +16623,7 @@
 /area/slumbridge/outside/southwest)
 "mmN" = (
 /obj/item/ammo_casing/bullet,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "mmY" = (
 /obj/effect/ai_node,
@@ -16645,9 +16631,7 @@
 /area/slumbridge/inside/engi/west)
 "mng" = (
 /obj/machinery/floodlight,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "mnj" = (
 /obj/item/ammo_casing,
@@ -16726,7 +16710,7 @@
 /area/slumbridge/outside/southeast)
 "mpo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "mpt" = (
 /obj/machinery/door/airlock/multi_tile/secure,
@@ -16758,11 +16742,11 @@
 "mqG" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "mqW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest/nearlz)
 "mrs" = (
 /obj/effect/decal/cleanable/blood/oil,
@@ -16782,7 +16766,7 @@
 /area/slumbridge/outside/southeast)
 "msm" = (
 /obj/effect/landmark/corpsespawner/PMC/regular,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "mtn" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -16794,7 +16778,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/landingzoneone)
 "mua" = (
 /obj/effect/landmark/weed_node,
@@ -16914,7 +16898,7 @@
 "mxO" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "mxP" = (
 /obj/structure/bed/chair{
@@ -16923,9 +16907,11 @@
 /turf/open/floor/plating,
 /area/slumbridge/outside/northeast)
 "mxS" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "myl" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -17010,7 +16996,7 @@
 /area/slumbridge/inside/medical/southern)
 "mAU" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "mAZ" = (
 /obj/machinery/portable_atmospherics/canister/air,
@@ -17029,8 +17015,8 @@
 /turf/open/floor/tile/showroom,
 /area/slumbridge/inside/engi/west)
 "mCd" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "mCh" = (
 /obj/effect/decal/cleanable/dirt,
@@ -17071,7 +17057,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "mDk" = (
 /obj/effect/decal/cleanable/dirt,
@@ -17219,7 +17205,7 @@
 "mLv" = (
 /obj/structure/rock/basalt/pile/alt,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "mLD" = (
 /obj/effect/decal/cleanable/dirt,
@@ -17353,7 +17339,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "mQR" = (
 /obj/effect/spawner/gibspawner/robot,
@@ -17417,7 +17403,6 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/outside/southwest)
 "mSv" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/ai_node,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
@@ -17432,7 +17417,7 @@
 /area/slumbridge/inside/prison/outside)
 "mSU" = (
 /obj/item/ore/iron,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "mTu" = (
 /obj/structure/closet/secure_closet/security,
@@ -17474,8 +17459,10 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/slumbridge/caves/mining/dropship)
 "mUL" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/mineral/smooth/bigred,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "mVc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -17516,7 +17503,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/outside/southwest)
 "mWu" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "mWZ" = (
 /obj/effect/spawner/random/misc/structure/broken_window/colonyspawn,
@@ -17620,9 +17607,7 @@
 /area/slumbridge/landingzonetwo)
 "nar" = (
 /obj/item/ore/glass,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "nav" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -17644,7 +17629,7 @@
 /area/slumbridge/caves/mining/dropship)
 "naD" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "nbk" = (
 /obj/effect/ai_node,
@@ -17743,7 +17728,6 @@
 /turf/open/floor/vault,
 /area/slumbridge/inside/sombase/east)
 "nez" = (
-/obj/effect/turf_decal/sandytile/sandyplating,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
@@ -17784,16 +17768,14 @@
 /area/slumbridge/inside/hydrotreatment)
 "ngL" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "ngY" = (
-/obj/structure/platform/rockcliff,
-/turf/open/lavaland/basalt/dirt{
-	dir = 1
-	},
+/obj/structure/platform/rockcliff/icycliff,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "nhj" = (
 /obj/structure/inflatable/wall,
@@ -17821,14 +17803,16 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/west)
 "nhH" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "nhK" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "nit" = (
 /obj/effect/spawner/random/misc/structure/broken_reinforced_window/colonyspawn,
@@ -17911,7 +17895,7 @@
 	dir = 9
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "nkG" = (
 /obj/effect/decal/cleanable/dirt,
@@ -18013,12 +17997,12 @@
 /area/slumbridge/outside/southwest)
 "nmM" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "nmX" = (
 /obj/effect/landmark/excavation_site_spawner,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "nna" = (
 /obj/structure/toilet,
@@ -18048,9 +18032,11 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/south)
 "nof" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "non" = (
 /obj/structure/barricade/wood,
@@ -18157,7 +18143,7 @@
 "nsV" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "nsY" = (
 /obj/item/ore/slag{
@@ -18165,7 +18151,7 @@
 	pixel_y = -8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "nsZ" = (
 /obj/structure/bed/chair/wood/normal{
@@ -18177,7 +18163,7 @@
 /area/slumbridge/inside/colony/bar)
 "ntc" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "nth" = (
 /obj/structure/rack,
@@ -18194,7 +18180,7 @@
 "nto" = (
 /obj/structure/rock/basalt/pile/alt2,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "ntx" = (
 /obj/structure/barricade/wood{
@@ -18315,7 +18301,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "nwL" = (
 /obj/effect/spawner/random/misc/structure/broken_window/colonyspawn,
@@ -18326,9 +18312,9 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/pmcdome/dorms)
 "nwR" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "nxb" = (
 /turf/open/floor/tile/dark/purple2{
@@ -18455,15 +18441,17 @@
 /turf/open/floor/mainship/plate,
 /area/slumbridge/inside/sombase/hangar)
 "nAS" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "nAT" = (
 /obj/item/ore/glass{
 	pixel_x = 10;
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "nBp" = (
 /obj/structure/cable,
@@ -18504,7 +18492,7 @@
 /turf/open/floor/wood/broken,
 /area/slumbridge/inside/colony/bar)
 "nCW" = (
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/outside)
 "nCY" = (
 /obj/effect/landmark/corpsespawner/pirate,
@@ -18580,7 +18568,7 @@
 /area/slumbridge/inside/prison/outerringnorth)
 "nEV" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "nEZ" = (
 /obj/machinery/vending/cola,
@@ -18633,7 +18621,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/south)
 "nGK" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "nHh" = (
 /obj/structure/girder/reinforced,
@@ -18653,7 +18641,7 @@
 "nHt" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "nHy" = (
 /obj/effect/decal/cleanable/dirt,
@@ -18673,7 +18661,7 @@
 /area/slumbridge/inside/prison/outerringnorth)
 "nHL" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "nHW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -18778,12 +18766,9 @@
 /area/slumbridge/outside/southwest)
 "nLs" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/landingzoneone)
 "nLw" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/spawner/gibspawner/human,
 /obj/structure/cable,
 /turf/open/floor/plating,
@@ -18797,12 +18782,12 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/slumbridge/inside/sombase/hangar)
 "nMd" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "nMf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "nMq" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -18859,7 +18844,9 @@
 /area/slumbridge/inside/colony/headoffice)
 "nOF" = (
 /obj/effect/spawner/random/misc/structure/broken_window/colonyspawn,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/chemistry)
 "nOH" = (
@@ -18873,7 +18860,7 @@
 /area/slumbridge/outside/northwest)
 "nPb" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "nPt" = (
 /obj/structure/bookcase/manuals/research_and_development,
@@ -18882,16 +18869,18 @@
 	},
 /area/slumbridge/inside/zeta/north)
 "nPC" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "nPO" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "nQb" = (
 /obj/structure/girder,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "nQc" = (
 /obj/machinery/vending/cola,
@@ -18969,11 +18958,11 @@
 /area/slumbridge/inside/pmcdome)
 "nUJ" = (
 /obj/structure/rock/basalt/alt3,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "nUL" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "nUU" = (
 /obj/effect/decal/cleanable/blood/oil/armorblood,
@@ -18990,7 +18979,7 @@
 	pixel_x = -1
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "nVc" = (
 /turf/open/floor/plating,
@@ -19081,7 +19070,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "nXu" = (
 /obj/machinery/door/airlock/mainship/security/locked/free_access{
@@ -19170,7 +19159,7 @@
 "obb" = (
 /obj/effect/landmark/weed_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "obn" = (
 /turf/open/shuttle/escapepod/plain,
@@ -19220,7 +19209,7 @@
 	},
 /area/slumbridge/inside/colony/northerndome)
 "obR" = (
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "obU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -19309,7 +19298,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "oge" = (
 /turf/open/floor/plating/ground/snow/layer2{
@@ -19320,10 +19309,12 @@
 /turf/closed/wall/sulaco,
 /area/slumbridge/outside/northeast/bridges)
 "ogG" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "ogM" = (
 /obj/structure/platform/rockcliff/icycliff/nondense{
@@ -19384,9 +19375,11 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/central)
 "oin" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "oiu" = (
 /obj/machinery/light,
@@ -19414,9 +19407,7 @@
 	},
 /area/slumbridge/inside/pmcdome)
 "oiK" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "ojJ" = (
 /obj/structure/table,
@@ -19429,12 +19420,10 @@
 /area/slumbridge/inside/engi/west)
 "okz" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "okV" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "old" = (
 /obj/machinery/computer/body_scanconsole,
@@ -19460,7 +19449,7 @@
 /turf/open/floor/mainship/cargo,
 /area/slumbridge/inside/sombase/hangar)
 "olI" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "olR" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -19498,7 +19487,7 @@
 /obj/item/ore/glass{
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "ooo" = (
 /obj/structure/closet/toolcloset,
@@ -19528,7 +19517,7 @@
 /area/slumbridge/landingzonetwo)
 "ooY" = (
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "ope" = (
 /obj/machinery/door/airlock/mainship/secure/free_access{
@@ -19594,7 +19583,7 @@
 /obj/structure/sign/safety/medical{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "oqF" = (
 /turf/open/floor/tile/yellow,
@@ -19648,7 +19637,7 @@
 /area/slumbridge/inside/hydrotreatment)
 "osU" = (
 /obj/structure/rock,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "osY" = (
 /obj/machinery/light{
@@ -19670,7 +19659,6 @@
 /area/slumbridge/inside/houses/car)
 "otE" = (
 /obj/structure/largecrate/random/case,
-/obj/effect/turf_decal/sandytile,
 /obj/machinery/light{
 	dir = 4
 	},
@@ -19725,7 +19713,7 @@
 /area/slumbridge/inside/engi/central)
 "ove" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/outside)
 "owi" = (
 /turf/open/floor/prison/darkred/full,
@@ -19752,7 +19740,7 @@
 /area/slumbridge/inside/houses/dorms)
 "owL" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest/nearlz)
 "owR" = (
 /obj/structure/window/framed/colony,
@@ -19823,7 +19811,7 @@
 /turf/open/floor/prison/darkred/full,
 /area/slumbridge/inside/prison/outerringnorth)
 "ozh" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "ozr" = (
 /obj/structure/platform/metalplatform/nondense,
@@ -19901,7 +19889,7 @@
 /area/slumbridge/inside/colony/northerndome)
 "oCu" = (
 /obj/structure/cargo_container/hd_blue,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "oCE" = (
 /obj/effect/turf_decal/warning_stripes/thick,
@@ -19931,10 +19919,10 @@
 /turf/open/floor/mainship_hull,
 /area/slumbridge/inside/zeta/south)
 "oEU" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/inside/medical/surgery)
 "oFd" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves)
 "oFm" = (
 /obj/structure/girder/displaced,
@@ -19942,15 +19930,15 @@
 /area/slumbridge/inside/sombase/hangar)
 "oFn" = (
 /obj/effect/landmark/corpsespawner/miner/regular,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "oFB" = (
 /obj/structure/largecrate/random/case/double,
 /turf/open/floor,
 /area/slumbridge/inside/engi/west)
 "oFD" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "oFG" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -20224,7 +20212,7 @@
 /area/slumbridge/outside/northeast)
 "oRr" = (
 /obj/structure/prop/mainship/gelida/railbumper,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "oRE" = (
 /turf/open/floor/wood,
@@ -20296,7 +20284,7 @@
 /turf/open/floor/tile/dark/brown2,
 /area/slumbridge/inside/colony/orestorage)
 "oTq" = (
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/slumbridge/caves/rock)
 "oTr" = (
 /obj/machinery/door/airlock/highsecurity,
@@ -20342,7 +20330,7 @@
 "oVn" = (
 /obj/item/weapon/sword/machete,
 /obj/effect/decal/cleanable/blood/xeno,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "oVq" = (
 /obj/structure/flora/pottedplant/twentytwo,
@@ -20419,7 +20407,7 @@
 /area/slumbridge/inside/sombase/hangar)
 "oZn" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/innerring)
 "oZv" = (
 /obj/structure/table,
@@ -20483,7 +20471,7 @@
 	},
 /area/slumbridge/inside/zeta/north)
 "pby" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "pbz" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -20499,7 +20487,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "pbQ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -20614,7 +20602,7 @@
 /area/slumbridge/outside/northwest)
 "peL" = (
 /obj/item/reagent_containers/cup/glass/drinking_glass,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "pff" = (
 /obj/item/shard,
@@ -20624,7 +20612,7 @@
 "pfz" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "pgn" = (
 /obj/structure/prop/turbine,
@@ -20686,7 +20674,7 @@
 /area/slumbridge/inside/medical/morgue)
 "piv" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "piQ" = (
 /obj/machinery/bodyscanner{
@@ -20785,11 +20773,15 @@
 /area/slumbridge/inside/medical/foyer)
 "pmR" = (
 /obj/effect/turf_decal/riverdecal,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/liquid/water/river/autosmooth,
 /area/slumbridge/outside/northeast)
 "pne" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/slumbridge/outside/southeast)
 "png" = (
@@ -20829,7 +20821,7 @@
 /obj/item/ore/slag{
 	pixel_x = -1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "ppE" = (
 /obj/structure/table/wood,
@@ -20879,16 +20871,16 @@
 /turf/open/floor/tile/dark/blue2,
 /area/slumbridge/inside/zeta/north)
 "pqR" = (
-/turf/open/floor/plating/ground/dirt/dug,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/medical/southern)
 "pqY" = (
 /obj/effect/spawner/random/engineering/mineral,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "prb" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "prd" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -20962,7 +20954,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/prison/outerringnorth)
 "psK" = (
-/turf/open/floor/plating/ground/dirt/dug,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "psZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -20973,7 +20965,7 @@
 /area/slumbridge/inside/prison/innerring)
 "ptb" = (
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "ptr" = (
 /obj/structure/closet/bodybag,
@@ -21018,7 +21010,6 @@
 	},
 /area/slumbridge/inside/zeta/north)
 "pux" = (
-/obj/effect/turf_decal/sandytile/sandyplating,
 /obj/effect/turf_decal/tracks/wheels/bloody{
 	dir = 4
 	},
@@ -21130,7 +21121,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "pxx" = (
 /obj/structure/bed/stool,
@@ -21154,7 +21145,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "pyy" = (
 /obj/structure/prop/mainship/mission_planning_system{
@@ -21177,12 +21168,12 @@
 /area/slumbridge/inside/colony/construction)
 "pzz" = (
 /obj/item/ore/slag,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "pzF" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "pzJ" = (
 /turf/open/floor/tile/dark/yellow2{
@@ -21219,7 +21210,7 @@
 /area/slumbridge/outside/northeast/bridges)
 "pBb" = (
 /obj/structure/lattice,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "pBm" = (
 /obj/effect/spawner/random/misc/plant,
@@ -21279,7 +21270,7 @@
 /turf/open/floor/mainship/floor,
 /area/slumbridge/inside/sombase/west)
 "pEK" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "pFd" = (
 /obj/effect/decal/cleanable/dirt,
@@ -21304,7 +21295,7 @@
 "pGz" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "pGF" = (
 /obj/structure/platform/rockcliff/icycliff/nondense{
@@ -21353,7 +21344,7 @@
 /area/slumbridge/inside/hydrotreatment)
 "pIV" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "pJX" = (
 /obj/machinery/light{
@@ -21381,8 +21372,8 @@
 	},
 /area/slumbridge/inside/prison/outside)
 "pLm" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "pLI" = (
 /obj/effect/turf_decal/tracks/wheels/bloody{
@@ -21423,7 +21414,7 @@
 	},
 /area/slumbridge/inside/medical/foyer)
 "pMs" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
@@ -21458,7 +21449,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "pNz" = (
 /obj/effect/decal/cleanable/dirt,
@@ -21574,7 +21565,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "pRb" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "pRo" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -21629,7 +21620,7 @@
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "pTA" = (
 /obj/machinery/computer3/server/rack,
@@ -21705,7 +21696,7 @@
 /area/slumbridge/outside/northwest)
 "pWf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "pWl" = (
 /obj/structure/table,
@@ -21726,7 +21717,7 @@
 /area/slumbridge/inside/prison/innerring)
 "pXb" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/landingzoneone)
 "pXg" = (
 /obj/effect/decal/cleanable/blood,
@@ -21742,7 +21733,7 @@
 /area/slumbridge/inside/zeta/north)
 "pXp" = (
 /obj/structure/cargo_container/hd,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "pXL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -21893,10 +21884,10 @@
 /area/slumbridge/inside/engi/west)
 "qck" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "qcr" = (
 /obj/item/toy/plush/moth,
@@ -21910,7 +21901,7 @@
 /area/slumbridge/inside/colony/northerndome)
 "qcu" = (
 /obj/structure/mine_structure/wooden/support_wall/t_bar/above,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "qcw" = (
 /obj/structure/prop/mainship/holobarrier/passthrough,
@@ -22000,7 +21991,7 @@
 	},
 /area/slumbridge/inside/zeta/south)
 "qgS" = (
-/turf/open/lavaland/basalt/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "qgT" = (
 /obj/effect/decal/cleanable/dirt,
@@ -22112,7 +22103,7 @@
 /area/slumbridge/inside/medical/southern)
 "qjg" = (
 /obj/structure/mine_structure/wooden/plank/alt/horizontal,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "qjh" = (
 /obj/structure/cable,
@@ -22264,7 +22255,7 @@
 /area/shuttle/drop2/lz2)
 "qpw" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "qqg" = (
 /obj/structure/table,
@@ -22287,7 +22278,7 @@
 /area/slumbridge/inside/sombase/hangar)
 "qqM" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "qqT" = (
 /obj/structure/table,
@@ -22776,7 +22767,7 @@
 /area/slumbridge/inside/colony/northerndome)
 "qJo" = (
 /obj/structure/window/framed/colony/reinforced,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "qJx" = (
 /obj/machinery/computer/intel_computer,
@@ -22792,7 +22783,7 @@
 /area/slumbridge/inside/colony/vault)
 "qJD" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "qJG" = (
 /obj/effect/spawner/random/engineering/structure/powergenerator/superweighted,
@@ -22803,7 +22794,7 @@
 "qJH" = (
 /obj/structure/mine_structure/wooden/plank/alt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "qJK" = (
 /obj/structure/cable,
@@ -22825,7 +22816,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/caves/mining)
 "qKi" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "qKk" = (
 /obj/effect/spawner/random/misc/structure/directional_window/west,
@@ -22865,7 +22856,7 @@
 /area/slumbridge/inside/engi/engineroom)
 "qMb" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "qMc" = (
 /obj/structure/bookcase/manuals/engineering,
@@ -23073,7 +23064,7 @@
 /area/slumbridge/inside/houses/recreational)
 "qTt" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "qTu" = (
 /obj/machinery/light{
@@ -23146,19 +23137,21 @@
 /area/slumbridge/outside/southwest)
 "qVK" = (
 /obj/structure/largecrate/random/case/small,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "qVN" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "qVZ" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "qWa" = (
 /obj/structure/cable,
@@ -23173,9 +23166,7 @@
 /area/slumbridge/inside/sombase/hangar)
 "qWv" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "qWU" = (
 /obj/machinery/landinglight/lz2{
@@ -23218,15 +23209,15 @@
 /area/slumbridge/inside/sombase/east)
 "qYu" = (
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "qYy" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "qYR" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "qZa" = (
 /obj/structure/cryofeed{
@@ -23295,15 +23286,15 @@
 /area/slumbridge/outside/southwest/nearlz)
 "rbq" = (
 /obj/structure/razorwire,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "rbu" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/structure/sign/safety/vacuum{
 	dir = 4
 	},
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "rbI" = (
 /obj/structure/bed/chair/wood/normal,
@@ -23315,16 +23306,18 @@
 /turf/open/floor/tile/purple/taupepurple/corner,
 /area/slumbridge/inside/houses/recreational)
 "rcI" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/disposalpipe/segment,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "rcQ" = (
 /obj/item/ore/glass{
 	pixel_x = 10;
 	pixel_y = 12
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "rcS" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -23421,14 +23414,14 @@
 /area/slumbridge/inside/colony/vault)
 "rgP" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54";
-	dir = 8
+	dir = 8;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "rhc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/northeastcaves)
 "rhw" = (
 /obj/structure/bed/chair/wood/normal{
@@ -23457,9 +23450,7 @@
 /area/slumbridge/inside/engi/south)
 "rim" = (
 /obj/structure/mine_structure/wooden/support_wall,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "riM" = (
 /obj/structure/platform/nondense{
@@ -23493,7 +23484,7 @@
 /obj/structure/cargo_container/red{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "rju" = (
 /obj/structure/girder/displaced,
@@ -23510,7 +23501,7 @@
 /obj/structure/sign/safety/vacuum{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "rjS" = (
 /obj/effect/decal/cleanable/dirt,
@@ -23560,7 +23551,7 @@
 /area/slumbridge/inside/prison/outerringsouth)
 "rlj" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "rlA" = (
 /obj/structure/cable,
@@ -23666,7 +23657,7 @@
 /area/slumbridge/inside/engi/central)
 "rpi" = (
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "rpj" = (
 /obj/machinery/door/airlock/mainship/secure/free_access{
@@ -23683,7 +23674,7 @@
 "rpA" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "rpC" = (
 /obj/structure/cable,
@@ -23747,11 +23738,11 @@
 	pixel_x = -1;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "rrG" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest)
 "rrK" = (
 /turf/closed/wall/r_wall,
@@ -23780,7 +23771,7 @@
 /area/slumbridge/outside/northeast)
 "rtv" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/caves/rock)
 "rul" = (
 /obj/structure/cable,
@@ -23789,7 +23780,6 @@
 /area/slumbridge/inside/pmcdome)
 "rum" = (
 /obj/item/reagent_containers/cup/glass/drinking_glass,
-/obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating,
 /area/slumbridge/caves/mining)
 "ruq" = (
@@ -23827,7 +23817,7 @@
 "ruP" = (
 /obj/structure/mine_structure/wooden/support_wall/t_bar/above,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "ruS" = (
 /obj/machinery/conveyor/auto{
@@ -23851,8 +23841,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/central)
 "rvF" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/inside/zeta/south)
 "rvN" = (
 /obj/effect/turf_decal/riverdecal,
@@ -23868,7 +23857,7 @@
 /area/slumbridge/landingzonetwo)
 "rvU" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "rvY" = (
 /obj/machinery/light{
@@ -23880,7 +23869,9 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/west)
 "rwa" = (
-/obj/structure/flora/jungle/vines/heavy,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
 /turf/closed/mineral/smooth/snowrock,
 /area/slumbridge/caves/rock)
 "rwr" = (
@@ -23896,9 +23887,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "rwJ" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "rwN" = (
 /obj/effect/decal/cleanable/dirt,
@@ -23946,7 +23935,7 @@
 /area/slumbridge/inside/sombase/east)
 "rzf" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "rzy" = (
 /obj/structure/closet/basketball,
@@ -24019,7 +24008,7 @@
 /area/slumbridge/inside/pmcdome)
 "rCf" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "rCj" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -24046,7 +24035,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/west)
 "rCP" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "rCW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -24078,7 +24067,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "rDy" = (
 /obj/structure/cable,
@@ -24134,7 +24123,6 @@
 /turf/open/floor/plating/ground/concrete,
 /area/slumbridge/outside/northeast)
 "rFV" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/landmark/excavation_site_spawner,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
@@ -24174,7 +24162,7 @@
 /area/slumbridge/inside/engi/central)
 "rHK" = (
 /obj/structure/prison_sign,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "rHM" = (
 /turf/open/floor/tile/dark/blue2{
@@ -24442,7 +24430,7 @@
 /area/slumbridge/inside/houses/dorms)
 "rRT" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "rRV" = (
 /obj/effect/decal/cleanable/dirt,
@@ -24474,7 +24462,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/colony/orestorage)
 "rUk" = (
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/innerring)
 "rUn" = (
 /turf/open/floor/plating,
@@ -24524,7 +24512,7 @@
 /area/slumbridge/inside/engi/south)
 "rVF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest)
 "rVQ" = (
 /turf/open/floor/tile/dark/purple2/corner{
@@ -24536,7 +24524,7 @@
 /obj/machinery/power/apc/drained{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "rWl" = (
 /obj/machinery/light{
@@ -24595,7 +24583,7 @@
 /area/slumbridge/landingzoneone)
 "rXs" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "rXz" = (
 /obj/structure/closet/secure_closet/engineering_personal,
@@ -24648,7 +24636,7 @@
 /area/slumbridge/inside/sombase/east)
 "rYV" = (
 /obj/structure/tachi_sign,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "rYY" = (
 /turf/open/liquid/lava/side,
@@ -24779,7 +24767,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "sde" = (
 /obj/machinery/light{
@@ -25061,11 +25049,11 @@
 /area/slumbridge/inside/zeta/south)
 "spI" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "spM" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "spX" = (
 /obj/structure/table/reinforced,
@@ -25089,7 +25077,7 @@
 /obj/effect/landmark/weed_node,
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "sqz" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -25104,7 +25092,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "srf" = (
 /obj/effect/decal/cleanable/dirt,
@@ -25233,7 +25221,7 @@
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "swv" = (
 /obj/structure/prop/mainship/gelida/powerccable,
@@ -25258,7 +25246,7 @@
 /area/slumbridge/inside/pmcdome/nukevault)
 "sxe" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "sxF" = (
 /obj/structure/bed/chair/dropship/pilot{
@@ -25307,7 +25295,6 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/landingzonetwo)
 "szJ" = (
-/obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
 "szL" = (
@@ -25318,7 +25305,7 @@
 /obj/structure/prop/mainship/gelida/powerccable{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "sAf" = (
 /obj/structure/cable,
@@ -25406,7 +25393,7 @@
 /area/slumbridge/inside/engi/engineroom)
 "sDd" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "sDj" = (
 /obj/structure/rack,
@@ -25454,7 +25441,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/zeta/north)
 "sFm" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/inside/medical/chemistry)
 "sFr" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -25462,16 +25449,14 @@
 	},
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "sFE" = (
 /obj/structure/bed/chair,
 /turf/open/floor/tile/blue,
 /area/slumbridge/inside/houses/surgery)
 "sFG" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "sFU" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -25517,9 +25502,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/engineroom)
 "sHB" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "sHO" = (
 /turf/closed/wall,
@@ -25574,7 +25557,7 @@
 /area/slumbridge/inside/medical/southern)
 "sJu" = (
 /obj/item/tool/pickaxe,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "sJw" = (
 /obj/structure/mineral_door/wood,
@@ -25621,8 +25604,10 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/south)
 "sMt" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "sMG" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -25660,7 +25645,7 @@
 /turf/open/floor/scorched/two,
 /area/slumbridge/inside/pmcdome)
 "sOn" = (
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/slumbridge/outside/southeast)
 "sOo" = (
 /obj/effect/spawner/random/misc/structure/chair_or_metal/east,
@@ -25714,7 +25699,7 @@
 /area/slumbridge/inside/houses/car)
 "sPZ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "sQm" = (
 /obj/effect/decal/cleanable/dirt,
@@ -25742,9 +25727,7 @@
 	},
 /area/slumbridge/inside/prison/outerringnorth)
 "sQF" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "sQU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -25760,7 +25743,7 @@
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "sRE" = (
 /obj/structure/window/framed/colony,
@@ -25826,17 +25809,19 @@
 /turf/open/floor/prison/darkbrown/full,
 /area/slumbridge/inside/houses/nwcargo)
 "sTe" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "sTu" = (
 /obj/effect/spawner/random/misc/structure/supplycrate,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "sUj" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "sUw" = (
 /obj/effect/ai_node,
@@ -25913,7 +25898,7 @@
 /turf/open/floor/plating/fake_space,
 /area/slumbridge/outside/northeast/bridges)
 "sXo" = (
-/turf/open/lavaland/basalt/glowing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/inside/prison/innerring)
 "sXr" = (
 /obj/structure/window/reinforced{
@@ -25967,7 +25952,7 @@
 /area/slumbridge/caves/mining/dropship)
 "sYV" = (
 /obj/structure/platform_decoration,
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "sZa" = (
 /turf/open/liquid/lava/side{
@@ -25981,7 +25966,7 @@
 "sZi" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "sZI" = (
 /obj/structure/prop/mainship/research/tankcompressor,
@@ -26003,7 +25988,7 @@
 /area/slumbridge/inside/hydrotreatment)
 "taC" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "tbj" = (
 /obj/structure/girder,
@@ -26063,7 +26048,7 @@
 /turf/open/floor/tile/white,
 /area/slumbridge/inside/pmcdome/dorms)
 "tdQ" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "tec" = (
 /obj/effect/decal/cleanable/dirt,
@@ -26074,8 +26059,10 @@
 /turf/open/floor/tile/bar,
 /area/slumbridge/inside/medical/foyer)
 "tel" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "ter" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -26155,9 +26142,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/pmcdome/dorms)
 "thH" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "thJ" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -26169,7 +26154,7 @@
 	pixel_x = 5;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "tid" = (
 /obj/structure/closet/fireaxecabinet{
@@ -26197,7 +26182,7 @@
 /area/slumbridge/outside/southeast)
 "tjJ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "tjQ" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -26219,13 +26204,13 @@
 /area/slumbridge/outside/southwest)
 "tlS" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "tmc" = (
 /obj/structure/prop/mainship/gelida/rails{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "tmf" = (
 /obj/item/clothing/suit/monkeysuit{
@@ -26258,7 +26243,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "tmW" = (
 /turf/open/liquid/lava/corner{
@@ -26267,7 +26252,7 @@
 /area/slumbridge/inside/prison/outside)
 "tnj" = (
 /obj/structure/mine_structure/wooden/support_wall/above,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "tnl" = (
 /obj/machinery/power/terminal{
@@ -26354,7 +26339,6 @@
 /turf/open/floor/tile/barber,
 /area/slumbridge/inside/houses/surgery)
 "tpJ" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/plating,
 /area/slumbridge/inside/sombase/east)
 "tqd" = (
@@ -26447,7 +26431,7 @@
 	dir = 4
 	},
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "tti" = (
 /turf/closed/wall,
@@ -26455,7 +26439,7 @@
 "ttT" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "ttW" = (
 /obj/effect/decal/cleanable/dirt,
@@ -26501,7 +26485,7 @@
 "tvN" = (
 /obj/structure/rock,
 /obj/structure/prop/mainship/holobarrier/passthrough,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "tvO" = (
 /obj/machinery/light{
@@ -26536,7 +26520,7 @@
 /obj/structure/platform_decoration{
 	dir = 1
 	},
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "txe" = (
 /obj/structure/prop/mainship/gelida/powerconnector{
@@ -26545,7 +26529,7 @@
 /obj/machinery/mining/brace{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "txg" = (
 /turf/open/liquid/lava/single/end{
@@ -26630,7 +26614,7 @@
 /area/slumbridge/inside/engi/west)
 "tAl" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "tAC" = (
 /obj/machinery/door/airlock/mainship/secure/free_access{
@@ -26706,7 +26690,7 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/central)
 "tDe" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/caves/northeastcaves)
 "tDh" = (
 /obj/structure/closet/cabinet,
@@ -26723,7 +26707,7 @@
 "tDs" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "tDt" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -26780,7 +26764,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "tFo" = (
 /obj/structure/cable,
@@ -26808,7 +26792,7 @@
 "tGX" = (
 /obj/structure/rock/basalt/pile/alt,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "tHp" = (
 /obj/structure/bed/fancy,
@@ -26996,7 +26980,7 @@
 /obj/item/ore/slag{
 	pixel_x = -3
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "tPO" = (
 /obj/effect/decal/cleanable/blood/humanimprint/five,
@@ -27143,7 +27127,6 @@
 /obj/structure/bed/chair{
 	dir = 8
 	},
-/obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating,
 /area/slumbridge/caves/mining)
 "tVc" = (
@@ -27225,7 +27208,7 @@
 /area/slumbridge/outside/southwest)
 "tXA" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/rock)
 "tXM" = (
 /obj/item/trash/used_stasis_bag,
@@ -27278,9 +27261,9 @@
 /turf/open/floor/tile/green/whitegreenfull,
 /area/slumbridge/inside/hydrotreatment)
 "tZi" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/corpsespawner/miner/regular,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "tZp" = (
 /obj/structure/table/wood/fancy,
@@ -27290,12 +27273,11 @@
 	},
 /area/slumbridge/inside/colony/bar)
 "uat" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/cable,
 /obj/machinery/power/apc/drained{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "uaR" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
@@ -27305,7 +27287,7 @@
 /area/slumbridge/inside/zeta/north)
 "uaX" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "ubh" = (
 /obj/machinery/door/airlock/mining,
@@ -27320,8 +27302,10 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/south)
 "ubD" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/slumbridge/caves/rock)
 "ubH" = (
 /obj/effect/ai_node,
@@ -27329,7 +27313,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "ucw" = (
 /obj/machinery/light{
@@ -27381,7 +27365,7 @@
 /area/slumbridge/outside/northwest)
 "udK" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "uee" = (
 /turf/closed/wall/r_wall,
@@ -27472,7 +27456,7 @@
 /area/slumbridge/inside/hydrotreatment)
 "uhJ" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "uhY" = (
 /obj/item/clothing/head/warning_cone,
@@ -27527,9 +27511,11 @@
 /turf/open/floor/plating/ground/concrete,
 /area/slumbridge/outside/northeast)
 "ujh" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves)
 "ujs" = (
 /obj/effect/spawner/random/misc/structure/broken_window,
@@ -27606,12 +27592,11 @@
 /turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southwest)
 "ulT" = (
-/obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "unb" = (
 /obj/effect/landmark/weed_node,
@@ -27656,7 +27641,7 @@
 	pixel_x = -1;
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "unZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -27696,7 +27681,7 @@
 	dir = 10
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "uoY" = (
 /obj/structure/grille/smoothing,
@@ -27738,9 +27723,7 @@
 /obj/item/ore/slag{
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "urb" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -27776,8 +27759,10 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/colony/pharmacy)
 "utz" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "utM" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -27794,7 +27779,7 @@
 "uuF" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "uuH" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
@@ -27837,7 +27822,7 @@
 /area/slumbridge/inside/engi/south)
 "uwj" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "uws" = (
 /obj/structure/cable,
@@ -27852,8 +27837,10 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/prison/innerring)
 "uxi" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "uxw" = (
 /obj/effect/decal/cleanable/dirt,
@@ -27877,8 +27864,10 @@
 /turf/open/floor/tile/bar,
 /area/slumbridge/inside/houses/recreational)
 "uyx" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/rock)
 "uyD" = (
 /obj/effect/turf_decal/tracks/claw2/bloody,
@@ -27920,8 +27909,8 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/inside/colony/orestorage)
 "uAn" = (
-/obj/structure/flora/desert/cactus,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "uAC" = (
 /obj/effect/turf_decal/tracks/wheels/bloody,
@@ -28045,7 +28034,7 @@
 	pixel_y = -8
 	},
 /obj/structure/mine_structure/wooden/support_wall/beams/above,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "uFq" = (
 /obj/effect/spawner/random/engineering/structure/tank/fuelweighted,
@@ -28057,7 +28046,7 @@
 /area/slumbridge/inside/medical/foyer)
 "uFN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "uGf" = (
 /obj/effect/spawner/random/misc/trash,
@@ -28173,9 +28162,11 @@
 /turf/open/floor/mainship/mono,
 /area/slumbridge/inside/colony/northerndome)
 "uKu" = (
-/obj/structure/flora/jungle/vines,
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "uKD" = (
 /obj/machinery/door/airlock/mainship/maint/free_access,
@@ -28196,7 +28187,7 @@
 /area/slumbridge/inside/prison/outerringnorth)
 "uLL" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "uMa" = (
 /obj/structure/girder/reinforced,
@@ -28211,7 +28202,7 @@
 /obj/structure/cargo_container/hd_blue{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "uMM" = (
 /turf/open/liquid/lava/single_intersection/direction{
@@ -28235,7 +28226,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "uNk" = (
 /obj/machinery/vending/tool,
@@ -28248,7 +28239,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "uNy" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -28261,7 +28252,7 @@
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/food_or_drink/beer,
 /obj/effect/spawner/random/food_or_drink/beer,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "uNI" = (
 /obj/machinery/door/airlock/mainship/engineering/free_access,
@@ -28282,8 +28273,8 @@
 	},
 /area/slumbridge/inside/colony/hydro)
 "uOA" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "uOI" = (
 /obj/machinery/recharge_station,
@@ -28398,13 +28389,17 @@
 /turf/open/floor,
 /area/slumbridge/inside/engi/south)
 "uSv" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/mineral/smooth/snowrock,
 /area/slumbridge/caves/rock)
 "uSw" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "uSH" = (
 /turf/open/floor/plating/platebot,
@@ -28427,9 +28422,7 @@
 /area/slumbridge/inside/zeta/south)
 "uTT" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt/dirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "uTW" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -28502,7 +28495,7 @@
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/lavaland/basalt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "uWA" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -28529,9 +28522,7 @@
 /area/slumbridge/outside/southwest)
 "uXW" = (
 /obj/structure/mine_structure/wooden/support_wall/above,
-/turf/open/floor/plating/ground/mars/random/cave/rock{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "uYv" = (
 /turf/open/floor/wood/broken,
@@ -28553,14 +28544,14 @@
 /area/slumbridge/inside/sombase/east)
 "uZp" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "uZq" = (
 /obj/structure/bed/stool,
 /turf/open/floor/prison,
 /area/slumbridge/inside/prison/outerringsouth)
 "uZM" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/outside/southeast)
 "uZQ" = (
 /turf/open/floor/prison/darkyellow/corner{
@@ -28637,16 +28628,16 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/engineroom)
 "vdl" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "vdE" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/southwestcaves)
 "vdJ" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "vdS" = (
 /obj/machinery/vending/medical,
@@ -28675,7 +28666,7 @@
 /area/slumbridge/inside/prison/innerring)
 "vew" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "vez" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -28732,9 +28723,11 @@
 /turf/open/floor/mech_bay_recharge_floor,
 /area/shuttle/drop1/lz1)
 "vgv" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "vgR" = (
 /obj/structure/bed/chair{
@@ -28791,7 +28784,7 @@
 /turf/open/floor/tile/green/greentaupe,
 /area/slumbridge/inside/hydrotreatment)
 "vig" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "viB" = (
 /obj/structure/table/wood,
@@ -28820,7 +28813,7 @@
 	dir = 9
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "vjs" = (
 /obj/structure/cable,
@@ -28896,9 +28889,9 @@
 /turf/open/floor/mainship/floor,
 /area/slumbridge/inside/sombase/west)
 "vmw" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves)
 "vmx" = (
 /obj/effect/decal/cleanable/dirt,
@@ -28926,7 +28919,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "vnm" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
@@ -28962,7 +28955,7 @@
 	pixel_x = 3;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "vof" = (
 /obj/structure/cable,
@@ -28988,7 +28981,7 @@
 /area/slumbridge/inside/engi/west)
 "voS" = (
 /obj/structure/prop/mainship/doorblocker/patrol_base/wide_right,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/slumbridge/inside/zeta/north)
 "voT" = (
 /obj/structure/window/framed/colony,
@@ -29015,7 +29008,7 @@
 	pixel_x = 4;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "vpz" = (
 /turf/closed/wall/r_wall,
@@ -29036,7 +29029,7 @@
 /obj/effect/landmark/xeno_resin_door{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "vrg" = (
 /obj/structure/bed/stool,
@@ -29063,14 +29056,14 @@
 /obj/structure/sign/safety/vent{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "vrK" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/food_or_drink/beer,
 /obj/effect/spawner/random/food_or_drink/beer,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "vsl" = (
 /obj/structure/prop/brokenvendor/brokencorpsmanvendor,
@@ -29110,7 +29103,7 @@
 /obj/structure/prop/mainship/gelida/rails{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "vtw" = (
 /obj/structure/closet/wardrobe/engineering_yellow,
@@ -29178,7 +29171,7 @@
 	},
 /area/slumbridge/inside/engi/west)
 "vvK" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "vwb" = (
 /obj/structure/inflatable/wall,
@@ -29383,7 +29376,9 @@
 /area/slumbridge/inside/colony/hydro)
 "vDF" = (
 /obj/effect/mist,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/liquid/water/river/autosmooth,
 /area/slumbridge/caves/southeastcaves)
 "vDH" = (
@@ -29409,7 +29404,7 @@
 /area/slumbridge/inside/prison/outerringnorth)
 "vDN" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest)
 "vEa" = (
 /obj/machinery/vending/tool,
@@ -29481,7 +29476,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "vHC" = (
 /obj/structure/cable,
@@ -29589,7 +29584,7 @@
 /turf/open/floor/mainship/emerald,
 /area/slumbridge/inside/colony/northerndome)
 "vJW" = (
-/turf/closed/gm,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "vJZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -29627,7 +29622,7 @@
 "vLq" = (
 /obj/structure/mine_structure/wooden/support_wall/beams/above,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "vLs" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -29648,7 +29643,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "vMK" = (
 /obj/machinery/floodlight/landing,
@@ -29694,10 +29689,10 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/foyer)
 "vOI" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "vOK" = (
 /obj/structure/rack,
@@ -29760,7 +29755,7 @@
 /area/slumbridge/inside/engi/engineroom)
 "vQG" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "vRu" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -29782,8 +29777,8 @@
 /turf/open/floor/prison/sterilewhite,
 /area/slumbridge/inside/prison/outerringsouth)
 "vRJ" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "vSo" = (
 /obj/effect/spawner/random/misc/plant,
@@ -29889,7 +29884,7 @@
 "vUl" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "vUn" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -29900,8 +29895,7 @@
 	},
 /area/slumbridge/inside/prison/outerringnorth)
 "vUr" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "vUt" = (
 /obj/structure/bed/chair/office/light{
@@ -29992,7 +29986,7 @@
 /area/slumbridge/inside/hydrotreatment/mining)
 "vWO" = (
 /obj/structure/chigusa_sign,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "vWV" = (
 /obj/effect/decal/cleanable/blood/xtracks,
@@ -30008,12 +30002,10 @@
 	},
 /area/slumbridge/inside/prison/innerring)
 "vYk" = (
-/obj/structure/platform/rockcliff{
+/obj/structure/platform/rockcliff/icycliff{
 	dir = 5
 	},
-/turf/open/lavaland/basalt/dirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "vYs" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -30043,11 +30035,11 @@
 /area/slumbridge/outside/southwest/nearlz)
 "waD" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "waI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "waJ" = (
 /obj/machinery/vending/coffee,
@@ -30062,7 +30054,7 @@
 	pixel_x = -3;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "wbc" = (
 /obj/effect/spawner/random/misc/structure/supplycrate/normalweighted,
@@ -30137,7 +30129,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "wcz" = (
 /obj/structure/bed/chair/office/light{
@@ -30164,9 +30156,9 @@
 /turf/open/floor/tile/dark/green2,
 /area/slumbridge/inside/colony/bar)
 "wdA" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/outside/northeast)
 "wdB" = (
 /obj/structure/cable,
@@ -30183,13 +30175,13 @@
 	pixel_x = -3;
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "weC" = (
 /obj/item/ore/slag{
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "weQ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -30202,7 +30194,7 @@
 /obj/structure/cargo_container/red{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "wfg" = (
 /obj/machinery/door/airlock/prison/horizontal/open,
@@ -30271,7 +30263,7 @@
 /area/slumbridge/inside/colony/southerndome)
 "wgK" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "whB" = (
 /obj/effect/decal/cleanable/blood,
@@ -30298,7 +30290,7 @@
 /area/shuttle/drop2/lz2)
 "wic" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/southeast)
 "wiq" = (
 /obj/structure/cable,
@@ -30358,7 +30350,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "wjO" = (
 /obj/effect/decal/cleanable/dirt,
@@ -30411,8 +30403,8 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/south)
 "wlw" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "wlC" = (
 /turf/open/floor/scorched,
@@ -30597,7 +30589,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/inside/sombase/east)
 "wrB" = (
 /obj/effect/decal/cleanable/blood,
@@ -30608,7 +30600,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidplating,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northeast/bridges)
 "wss" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -30658,7 +30650,7 @@
 /area/slumbridge/inside/medical/southern)
 "wur" = (
 /obj/structure/cable,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "wuD" = (
 /obj/structure/closet/crate/hydroponics,
@@ -30746,7 +30738,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/engi/central)
 "wxv" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river/autosmooth,
 /area/slumbridge/outside/northeast)
 "wyG" = (
@@ -30778,7 +30770,7 @@
 /area/slumbridge/outside/northeast/bridges)
 "wzK" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "wzL" = (
 /obj/effect/decal/cleanable/dirt,
@@ -30855,7 +30847,7 @@
 /turf/open/floor/tile/green,
 /area/slumbridge/inside/medical/surgery)
 "wCc" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "wCi" = (
 /obj/structure/prop/mainship/holobarrier/passthrough,
@@ -30876,10 +30868,10 @@
 /area/slumbridge/inside/colony/dorms)
 "wCB" = (
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "wCH" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/rock)
 "wDe" = (
 /obj/effect/landmark/weed_node,
@@ -30891,7 +30883,7 @@
 	pixel_x = -4;
 	pixel_y = -2
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "wDD" = (
 /obj/machinery/light{
@@ -30946,7 +30938,7 @@
 	dir = 9
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "wFx" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible,
@@ -30964,13 +30956,15 @@
 /area/slumbridge/inside/colony/vault)
 "wGx" = (
 /obj/structure/girder/displaced,
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "wGS" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "wHj" = (
 /obj/machinery/vending/cola,
@@ -30990,9 +30984,9 @@
 /area/slumbridge/inside/colony/southerndome)
 "wHu" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#7a8c54"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "wHO" = (
 /obj/structure/girder,
@@ -31177,14 +31171,13 @@
 /obj/item/ore/slag{
 	pixel_x = 5
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "wNS" = (
 /obj/machinery/chem_master,
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/slumbridge/inside/medical/chemistry)
 "wOd" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/spawner/gibspawner/human,
 /turf/open/floor/mainship/red/full,
 /area/slumbridge/inside/sombase/east)
@@ -31260,13 +31253,15 @@
 	},
 /area/slumbridge/outside/northwest)
 "wRG" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves)
 "wRP" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "wSl" = (
 /obj/structure/table/reinforced,
@@ -31350,7 +31345,7 @@
 /area/slumbridge/landingzonetwo)
 "wUB" = (
 /obj/effect/landmark/corpsespawner/colonist/regular,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "wUD" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -31439,7 +31434,7 @@
 "wXa" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northeastcaves)
 "wXb" = (
 /obj/effect/landmark/weed_node,
@@ -31465,7 +31460,7 @@
 "wXL" = (
 /obj/structure/mine_structure/wooden/support_wall/t_bar/above,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/northwestcaves)
 "wXN" = (
 /obj/structure/morgue{
@@ -31510,7 +31505,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/outside/northwest/nearlz)
 "wZz" = (
 /obj/structure/disposalpipe/up{
@@ -31534,8 +31529,10 @@
 /turf/open/floor/tile/green/greentaupe,
 /area/slumbridge/inside/medical/surgery)
 "wZU" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/mineral/smooth,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "wZW" = (
 /obj/structure/barricade/guardrail{
@@ -31800,7 +31797,7 @@
 /turf/open/floor/prison,
 /area/slumbridge/inside/prison/innerring)
 "xmG" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/northeastcaves)
 "xmM" = (
 /obj/structure/table,
@@ -31814,7 +31811,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "xnx" = (
 /obj/effect/decal/cleanable/dirt,
@@ -31856,8 +31853,8 @@
 	},
 /area/slumbridge/inside/sombase/west)
 "xpK" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/ground/grass/weedable/patch,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "xpQ" = (
 /obj/structure/girder,
@@ -31886,7 +31883,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "xqy" = (
 /obj/structure/flora/pottedplant/eighteen,
@@ -31942,7 +31939,7 @@
 "xsd" = (
 /obj/structure/disposalpipe/segment/corner,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "xsl" = (
 /obj/effect/decal/cleanable/dirt,
@@ -31958,7 +31955,7 @@
 	},
 /area/slumbridge/inside/engi/west)
 "xtk" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/slumbridge/outside/northeast)
 "xtK" = (
@@ -32008,8 +32005,8 @@
 /turf/open/floor/tile/blue/whiteblue,
 /area/slumbridge/inside/medical/foyer)
 "xvy" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/mining)
 "xvK" = (
 /obj/item/tool/wrench,
@@ -32032,7 +32029,7 @@
 	},
 /area/slumbridge/outside/southwest)
 "xxD" = (
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "xxE" = (
 /obj/structure/cable,
@@ -32215,7 +32212,9 @@
 /turf/open/floor/plating/ground/desertdam/asphalt,
 /area/slumbridge/outside/northeast)
 "xDR" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall/r_wall,
 /area/slumbridge/outside/northeast)
 "xDV" = (
@@ -32276,7 +32275,7 @@
 /area/slumbridge/inside/medical/storage)
 "xFU" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/caves/southeastcaves)
 "xGd" = (
 /obj/machinery/constructable_frame/state_2,
@@ -32307,8 +32306,10 @@
 /turf/open/floor/marking/bot,
 /area/slumbridge/inside/engi/west)
 "xGL" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/caves/southeastcaves/garbledradio)
 "xGM" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -32424,7 +32425,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest/nearlz)
 "xKZ" = (
 /obj/machinery/telecomms/server,
@@ -32442,7 +32443,7 @@
 /obj/structure/prop/mainship/gelida/powerccable{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "xLA" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -32562,7 +32563,7 @@
 /obj/structure/sign/engie{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest)
 "xPZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -32728,9 +32729,7 @@
 /turf/open/floor/stairs/rampbottom,
 /area/slumbridge/caves/mining)
 "xVP" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest/nearlz)
 "xVX" = (
 /obj/effect/turf_decal/tracks/wheels/bloody{
@@ -32747,9 +32746,9 @@
 /turf/open/floor/tile/dark/brown2,
 /area/slumbridge/inside/colony/orestorage)
 "xWv" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable/patch,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northeast)
 "xWP" = (
 /obj/machinery/light{
@@ -32807,7 +32806,7 @@
 /obj/structure/cargo_container/hd{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/slumbridge/landingzoneone)
 "xYR" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -32815,7 +32814,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/southeast)
 "xZd" = (
 /obj/machinery/light{
@@ -32828,7 +32827,7 @@
 "xZe" = (
 /obj/item/ore/gold,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/minedrock)
 "xZj" = (
 /obj/effect/decal/cleanable/dirt,
@@ -32901,7 +32900,7 @@
 /turf/open/floor/tile/dark,
 /area/slumbridge/outside/southwest)
 "ycB" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/slumbridge/outside/northwest)
 "ycD" = (
 /turf/open/floor/prison/darkred{
@@ -32930,7 +32929,6 @@
 /turf/open/liquid/water/river,
 /area/slumbridge/inside/zeta/entrance)
 "ydG" = (
-/obj/effect/turf_decal/sandytile,
 /obj/structure/cable,
 /turf/open/floor/mainship/red/corner,
 /area/slumbridge/inside/sombase/east)
@@ -32985,7 +32983,6 @@
 	},
 /area/slumbridge/inside/prison/outerringnorth)
 "yeC" = (
-/obj/effect/turf_decal/sandytile,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
@@ -33066,9 +33063,7 @@
 /turf/open/floor/plating,
 /area/slumbridge/inside/medical/foyer)
 "yhK" = (
-/turf/open/lavaland/basalt/dirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/slumbridge/outside/northwest)
 "yif" = (
 /turf/open/floor,
@@ -33081,7 +33076,6 @@
 /turf/open/floor/prison,
 /area/slumbridge/inside/houses/swcargo)
 "yim" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/mainship/red{
 	dir = 9
 	},
@@ -33089,7 +33083,7 @@
 "yin" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave/darker,
+/turf/open/floor/plating/ground/ice,
 /area/slumbridge/caves/mining)
 "yiq" = (
 /obj/effect/landmark/weed_node,
@@ -33188,8 +33182,10 @@
 /turf/open/floor/tile/dark/brown2,
 /area/slumbridge/inside/colony/orestorage)
 "ylg" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/closed/gm,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/slumbridge/caves/rock)
 "yll" = (
 /obj/effect/decal/cleanable/dirt,

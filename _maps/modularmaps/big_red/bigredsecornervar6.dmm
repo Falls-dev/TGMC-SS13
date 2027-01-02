@@ -37,11 +37,11 @@
 /area/bigredv2/caves/secomplex)
 "cY" = (
 /obj/docking_port/stationary/crashmode,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "dk" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "dI" = (
 /obj/machinery/prop/computer/rdservercontrol,
@@ -49,7 +49,7 @@
 /area/bigredv2/caves/secomplex)
 "eE" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/south)
 "eM" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -67,7 +67,6 @@
 /turf/template_noop,
 /area/space)
 "fG" = (
-/obj/effect/turf_decal/sandedge,
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/plating/plating_catwalk,
 /area/bigredv2/caves/secomplex)
@@ -77,7 +76,7 @@
 /area/bigredv2/caves/secomplex)
 "ga" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "gd" = (
 /obj/effect/landmark/weed_node,
@@ -103,19 +102,19 @@
 /area/bigredv2/caves/secomplex)
 "gP" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "gZ" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "hw" = (
 /obj/structure/largecrate/random/case/double,
 /turf/open/shuttle/escapepod,
 /area/bigredv2/caves/secomplex)
 "im" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "iB" = (
 /turf/open/floor/tile/blue/taupeblue{
@@ -123,9 +122,6 @@
 	},
 /area/bigredv2/caves/secomplex)
 "iU" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/tile/damaged/panel,
 /area/bigredv2/caves/secomplex)
 "iV" = (
@@ -163,9 +159,6 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/secomplex)
 "kt" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
 /turf/open/floor/tile/damaged/panel,
 /area/bigredv2/caves/secomplex)
 "ku" = (
@@ -242,7 +235,7 @@
 /area/bigredv2/caves/secomplex)
 "ov" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "oB" = (
 /turf/open/shuttle/escapepod,
@@ -262,7 +255,7 @@
 /area/bigredv2/caves/secomplex)
 "qY" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "rm" = (
 /turf/open/floor/tile/blue/taupeblue{
@@ -296,7 +289,6 @@
 /area/bigredv2/caves/secomplex)
 "tb" = (
 /obj/effect/landmark/xeno_resin_door,
-/obj/effect/turf_decal/sandedge,
 /turf/open/floor/tile/dark,
 /area/bigredv2/caves/secomplex)
 "te" = (
@@ -305,12 +297,9 @@
 /area/bigredv2/caves/secomplex)
 "ti" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "tp" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/secomplex)
 "tu" = (
@@ -366,9 +355,6 @@
 /turf/open/floor/tile/blue,
 /area/bigredv2/caves/secomplex)
 "vT" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/tile/blue/taupeblue{
 	dir = 6
 	},
@@ -379,9 +365,6 @@
 /area/bigredv2/caves/secomplex)
 "wL" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
 /turf/open/floor/tile/blue/taupeblue{
 	dir = 5
 	},
@@ -398,7 +381,7 @@
 /area/bigredv2/caves/secomplex)
 "xg" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "xl" = (
 /obj/effect/decal/cleanable/blood/gibs/core,
@@ -441,7 +424,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/caves/secomplex)
 "zI" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/space)
 "Ac" = (
 /obj/effect/landmark/weed_node,
@@ -454,10 +437,9 @@
 /area/bigredv2/caves/secomplex)
 "Ap" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/secomplex)
 "BF" = (
-/obj/effect/turf_decal/sandedge/corner2,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/secomplex)
@@ -467,7 +449,7 @@
 /area/bigredv2/caves/secomplex)
 "CM" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "CP" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
@@ -479,14 +461,14 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/caves/secomplex)
 "Dx" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "DE" = (
 /obj/structure/largecrate/random/case,
 /turf/open/shuttle/escapepod,
 /area/bigredv2/caves/secomplex)
 "Em" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Eq" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -494,11 +476,11 @@
 /area/bigredv2/caves/secomplex)
 "EN" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "EW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "EX" = (
 /obj/effect/landmark/corpsespawner,
@@ -515,7 +497,7 @@
 /area/bigredv2/caves/secomplex)
 "Ge" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Gn" = (
 /turf/open/shuttle/elevator/grating,
@@ -550,7 +532,7 @@
 /area/bigredv2/caves/secomplex)
 "Ir" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Iu" = (
 /obj/machinery/door/airlock/mainship/maint/free_access,
@@ -565,15 +547,14 @@
 /turf/open/shuttle/elevator/grating,
 /area/bigredv2/caves/secomplex)
 "Ja" = (
-/obj/effect/turf_decal/sandedge,
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/secomplex)
 "Jt" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "Jw" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/east)
 "JW" = (
 /obj/effect/spawner/random/misc/structure/table_parts,
@@ -599,7 +580,7 @@
 /area/bigredv2/caves/secomplex)
 "Le" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Lq" = (
 /obj/item/limb/l_hand,
@@ -618,15 +599,15 @@
 "Mh" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "My" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "MY" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Nr" = (
 /obj/effect/decal/cleanable/cobweb,
@@ -645,7 +626,7 @@
 /area/bigredv2/caves/secomplex)
 "OC" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast/garbledradio)
 "OG" = (
 /obj/effect/landmark/weed_node,
@@ -656,7 +637,7 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/bigredv2/caves/secomplex)
 "Pz" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/secomplex)
 "PF" = (
 /obj/effect/landmark/weed_node,
@@ -670,7 +651,7 @@
 /area/bigredv2/caves/secomplex)
 "PY" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Qa" = (
 /obj/structure/table/mainship,
@@ -705,10 +686,10 @@
 /area/bigredv2/caves/secomplex)
 "Rf" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Ro" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "Rx" = (
 /obj/effect/decal/cleanable/blood/gibs/up,
@@ -804,12 +785,9 @@
 "WX" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southeast)
 "XX" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 4
-	},
 /turf/open/floor/mainship/mono,
 /area/bigredv2/caves/secomplex)
 "Ya" = (

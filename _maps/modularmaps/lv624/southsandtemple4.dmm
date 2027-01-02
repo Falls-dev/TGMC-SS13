@@ -1,6 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aw" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand6)
 "aS" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -43,29 +43,27 @@
 /area/lv624/ground/sand9)
 "cT" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "dD" = (
 /obj/machinery/floodlight/colony,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "dH" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/sand9)
 "er" = (
 /obj/structure/table,
 /obj/effect/spawner/random/misc/paperbin,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "fi" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "hm" = (
-/obj/structure/flora/jungle/plantbot1/alien,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "iB" = (
 /turf/closed/wall/r_wall/chigusa,
@@ -77,26 +75,22 @@
 	},
 /area/lv624/ground/sand9)
 "kA" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "ls" = (
-/obj/effect/turf_decal/sandytile,
-/obj/effect/turf_decal/sandytile,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "lD" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "oc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "oo" = (
-/obj/structure/flora/ausbushes/palebush,
+/obj/structure/flora/bush,
 /obj/effect/ai_node,
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/river3)
@@ -116,7 +110,6 @@
 /turf/closed/wall/r_wall/chigusa,
 /area/lv624/lazarus/sandtemple)
 "qV" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/decal/cleanable/blood/gibs/xeno/body,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
@@ -138,15 +131,15 @@
 /obj/structure/stairs/seamless{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "sb" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand3)
 "sZ" = (
 /obj/effect/spawner/random/engineering/pickaxe,
 /obj/effect/turf_decal/tracks/human2/bloody,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "td" = (
 /obj/effect/decal/remains/xeno{
@@ -154,17 +147,13 @@
 	pixel_y = 31
 	},
 /obj/structure/showcase,
-/obj/effect/turf_decal/sandytile,
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
 "ti" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "tX" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/ai_node,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
@@ -189,29 +178,26 @@
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt/dug,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand6)
 "uN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand6)
 "uO" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "uX" = (
 /obj/structure/inflatable/door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "vU" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand6)
 "wv" = (
-/obj/effect/turf_decal/sandytile,
-/obj/effect/turf_decal/sandytile,
 /obj/effect/landmark/corpsespawner/scientist,
 /obj/item/clipboard,
 /turf/open/floor/tile/whiteyellow/full,
@@ -234,13 +220,13 @@
 /obj/structure/stairs/seamless{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "xO" = (
 /obj/structure/platform_decoration{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "yn" = (
 /turf/closed/wall/r_wall/chigusa,
@@ -255,7 +241,7 @@
 /turf/open/floor,
 /area/lv624/ground/sand9)
 "yu" = (
-/turf/open/ground/grass/grass2,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "yW" = (
 /obj/effect/landmark/corpsespawner/scientist,
@@ -264,12 +250,10 @@
 	},
 /area/lv624/ground/sand9)
 "zx" = (
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "zE" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "Am" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -278,20 +262,19 @@
 /turf/open/floor,
 /area/lv624/ground/sand9)
 "AA" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
 	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "AP" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "Bd" = (
 /obj/effect/decal/cleanable/blood/gibs/limb,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand6)
 "Bi" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/landmark/weed_node,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
@@ -303,14 +286,14 @@
 /turf/closed/wall,
 /area/lv624/ground/sand9)
 "CB" = (
-/obj/effect/turf_decal/sandytile,
-/obj/effect/turf_decal/sandytile,
 /obj/effect/decal/cleanable/blood/writing,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
 "Dk" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/open/ground/grass,
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "Dr" = (
 /obj/structure/stairs/seamless{
@@ -326,8 +309,6 @@
 /turf/open/floor,
 /area/lv624/ground/sand9)
 "EE" = (
-/obj/effect/turf_decal/sandytile,
-/obj/effect/turf_decal/sandytile,
 /obj/structure/table,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
@@ -336,7 +317,7 @@
 "EJ" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "ES" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access{
@@ -349,17 +330,19 @@
 /obj/structure/stairs/corner_seamless{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "Fm" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/river3)
 "Gj" = (
 /obj/structure/stairs/seamless{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Gw" = (
 /obj/structure/stairs/seamless{
@@ -378,7 +361,7 @@
 /area/lv624/ground/sand9)
 "GR" = (
 /obj/effect/landmark/corpsespawner/scientist,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "GT" = (
 /turf/open/floor,
@@ -391,22 +374,22 @@
 /area/lv624/ground/sand9)
 "Hu" = (
 /obj/effect/landmark/corpsespawner/scientist,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "HW" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "Io" = (
 /obj/structure/stairs/seamless{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "Ix" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 1
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
 	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "ID" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/body,
@@ -450,7 +433,7 @@
 /area/lv624/ground/sand6)
 "KR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand3)
 "LN" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -477,7 +460,7 @@
 	},
 /area/lv624/ground/sand9)
 "NK" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "NU" = (
 /obj/effect/decal/remains/xeno{
@@ -485,7 +468,6 @@
 	pixel_y = 31
 	},
 /obj/structure/showcase,
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
 "Ow" = (
@@ -495,19 +477,20 @@
 "OA" = (
 /obj/effect/decal/cleanable/blood/writing,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Pb" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/ai_node,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Pw" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand3)
 "PR" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/sand6)
 "PV" = (
@@ -518,10 +501,9 @@
 /obj/structure/stairs/seamless{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Qr" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
 "Qt" = (
@@ -530,26 +512,26 @@
 	},
 /area/lv624/ground/sand9)
 "QK" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall/r_wall/chigusa,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "QQ" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/river3)
 "Ri" = (
 /obj/structure/stairs/seamless,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "Rx" = (
 /obj/structure/table,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "RZ" = (
 /obj/effect/landmark/corpsespawner/scientist,
 /obj/effect/spawner/random/engineering/pickaxe,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "SL" = (
 /turf/open/liquid/water/river/autosmooth,
@@ -570,24 +552,19 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Ue" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/river3)
 "Vd" = (
 /obj/structure/platform_decoration{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/sand9)
 "Vj" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle8)
 "Vu" = (
-/obj/effect/turf_decal/sandytile,
 /obj/structure/inflatable/wall,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
@@ -595,17 +572,18 @@
 /obj/structure/stairs/corner_seamless{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand9)
 "Ww" = (
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/sand6)
 "WD" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/mineral/smooth,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "WV" = (
-/obj/effect/turf_decal/sandytile,
 /obj/effect/decal/cleanable/blood/gibs,
 /obj/effect/turf_decal/tracks/claw1/bloody,
 /turf/open/floor/tile/whiteyellow/full,
@@ -620,31 +598,29 @@
 /turf/open/floor,
 /area/lv624/ground/sand9)
 "XN" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/river3)
 "Ya" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Yf" = (
 /obj/structure/inflatable/wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "Yg" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand6)
 "YA" = (
 /obj/item/clothing/suit/armor/vest/admiral,
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/ground/sand9)
 "YR" = (
 /turf/open/liquid/water/river/autosmooth,
 /area/lv624/ground/river3)
 "Zk" = (
-/obj/effect/turf_decal/sandytile,
 /turf/open/floor/tile/whiteyellow/full,
 /area/lv624/lazarus/sandtemple/garbledradio)
 "ZE" = (
@@ -654,8 +630,10 @@
 	},
 /area/lv624/ground/sand9)
 "ZM" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/sand6)
 "ZP" = (
 /obj/structure/table,
@@ -667,7 +645,7 @@
 "ZZ" = (
 /obj/effect/landmark/weed_node,
 /obj/structure/table,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/sandtemple/garbledradio)
 
 (1,1,1) = {"

@@ -3,76 +3,68 @@
 /turf/template_noop,
 /area/deathmatch)
 "ab" = (
-/turf/closed/mineral/smooth/indestructible,
-/area/deathmatch)
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
+/area/deathmatch/outdoors)
 "ac" = (
 /obj/structure/largecrate/guns/russian,
 /obj/item/tool/crowbar,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ad" = (
-/turf/open/floor/plating/ground/dirt,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "ae" = (
 /obj/structure/fence,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "af" = (
 /obj/structure/largecrate/guns/merc,
 /obj/item/tool/crowbar,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ag" = (
-/turf/open/ground/coast/corner,
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "ah" = (
 /obj/effect/landmark/deathmatch,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "ai" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "aj" = (
-/turf/open/ground/coast{
-	dir = 8
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "ak" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "al" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "am" = (
 /turf/closed/shuttle,
 /area/deathmatch)
 "an" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer1,
+/area/deathmatch/outdoors)
 "ao" = (
 /obj/structure/grille/broken,
 /obj/item/shard,
 /turf/open/floor/plating,
 /area/deathmatch)
 "ap" = (
-/turf/open/ground/coast{
-	dir = 9
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "aq" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "ar" = (
-/turf/open/ground/coast/corner{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "as" = (
 /turf/closed/wall,
 /area/deathmatch)
@@ -82,9 +74,9 @@
 /turf/open/shuttle/brig,
 /area/deathmatch)
 "au" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "av" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 4
@@ -94,7 +86,7 @@
 "aw" = (
 /obj/effect/ai_node,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "ax" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/shuttle/brig,
@@ -110,10 +102,8 @@
 /turf/open/shuttle/brig,
 /area/deathmatch)
 "aA" = (
-/turf/open/ground/coast{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "aB" = (
 /turf/open/shuttle/brig,
 /area/deathmatch)
@@ -126,10 +116,8 @@
 /area/deathmatch)
 "aD" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "aE" = (
 /obj/structure/table,
 /obj/machinery/light,
@@ -139,10 +127,10 @@
 "aF" = (
 /obj/effect/landmark/weapon_spawn/tier4_weapon_spawn,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "aG" = (
-/turf/open/ground/coast,
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "aH" = (
 /obj/structure/bed/chair/dropship/passenger,
 /turf/open/shuttle/brig,
@@ -154,12 +142,14 @@
 /turf/open/shuttle/brig,
 /area/deathmatch)
 "aJ" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "aK" = (
-/obj/structure/flora/jungle/vines/heavy,
-/turf/open/floor/plating/ground/dirtgrassborder/corner2,
-/area/deathmatch)
+/obj/structure/flora/jungle/vines/heavy{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "aL" = (
 /obj/machinery/door/airlock/mainship/generic,
 /turf/open/shuttle/brig,
@@ -203,10 +193,8 @@
 /turf/open/floor,
 /area/deathmatch)
 "aU" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "aV" = (
 /obj/structure/bed/chair/dropship/passenger{
 	dir = 8
@@ -251,10 +239,8 @@
 /turf/open/floor,
 /area/deathmatch)
 "bb" = (
-/turf/open/ground/coast/corner2{
-	dir = 2
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/ice/riverbank,
+/area/deathmatch/outdoors)
 "bc" = (
 /obj/machinery/light{
 	dir = 1
@@ -270,10 +256,8 @@
 /turf/open/floor,
 /area/deathmatch)
 "bf" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bg" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor,
@@ -295,14 +279,12 @@
 /turf/open/floor,
 /area/deathmatch)
 "bk" = (
-/turf/open/floor/plating/ground/dirtgrassborder/corner2{
-	dir = 1
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bl" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bm" = (
 /obj/structure/closet/cabinet,
 /turf/open/floor,
@@ -314,7 +296,7 @@
 /area/deathmatch)
 "bo" = (
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "bp" = (
 /obj/effect/ai_node,
 /turf/open/floor/plating/dmg1,
@@ -327,8 +309,8 @@
 /obj/machinery/floodlight{
 	name = "Floodlight"
 	},
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bs" = (
 /obj/machinery/light{
 	dir = 1
@@ -337,11 +319,11 @@
 /area/deathmatch)
 "bt" = (
 /obj/structure/lattice,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bu" = (
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bv" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor,
@@ -427,10 +409,8 @@
 /area/deathmatch)
 "bL" = (
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 8
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bM" = (
 /obj/machinery/light,
 /turf/open/shuttle/brig,
@@ -457,9 +437,9 @@
 /turf/open/floor/plating,
 /area/deathmatch)
 "bR" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "bS" = (
 /turf/open/floor/mainship/orange{
 	dir = 1
@@ -551,7 +531,7 @@
 "cn" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "co" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/mainship/orange{
@@ -559,21 +539,19 @@
 	},
 /area/deathmatch)
 "cs" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/ground/grass,
-/area/deathmatch)
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "cy" = (
 /turf/open/floor/plating/dmg3,
 /area/deathmatch)
 "do" = (
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
 /turf/open/liquid/water/river,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "dw" = (
-/turf/open/floor/plating/ground/dirtgrassborder{
-	dir = 4
-	},
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "fY" = (
 /turf/closed/wall/sulaco,
 /area/deathmatch)
@@ -594,13 +572,13 @@
 "qa" = (
 /obj/structure/lattice,
 /obj/effect/ai_node,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "rB" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/effect/ai_node,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "uq" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/mainship/emerald{
@@ -617,8 +595,8 @@
 "ya" = (
 /obj/structure/largecrate/guns,
 /obj/item/tool/crowbar,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 "Ab" = (
 /obj/structure/bed,
 /obj/item/bedsheet,
@@ -648,10 +626,10 @@
 /turf/open/floor,
 /area/deathmatch)
 "Sp" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
-/turf/open/ground/grass,
-/area/deathmatch)
+/turf/open/floor/plating/ground/snow/layer2,
+/area/deathmatch/outdoors)
 
 (1,1,1) = {"
 aa

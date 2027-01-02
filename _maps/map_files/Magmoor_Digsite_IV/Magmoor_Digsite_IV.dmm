@@ -29,7 +29,7 @@
 /area/magmoor/command/lobby/east)
 "aaG" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "aaJ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -58,7 +58,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "acr" = (
 /obj/structure/cargo_container/wy{
@@ -152,7 +152,7 @@
 /area/magmoor/compound/east)
 "aeR" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "afh" = (
 /obj/structure/stairs/seamless/edge_vert{
@@ -173,7 +173,7 @@
 "afn" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "aft" = (
 /obj/structure/barricade/folding{
@@ -271,7 +271,7 @@
 /area/magmoor/civilian/dorms)
 "aic" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "aix" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -290,7 +290,7 @@
 /area/magmoor/security/infocenter)
 "aje" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "ajf" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -344,9 +344,7 @@
 	},
 /area/magmoor/security/infocenter)
 "alo" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "alw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -382,7 +380,7 @@
 /area/magmoor/civilian/arrival/east)
 "amb" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "amd" = (
 /obj/machinery/light,
@@ -566,9 +564,7 @@
 /area/magmoor/compound/southwest)
 "asm" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "asq" = (
 /obj/structure/disposalpipe/segment,
@@ -616,7 +612,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/north)
 "auv" = (
 /obj/structure/cable,
@@ -654,7 +650,7 @@
 /area/magmoor/mining)
 "avf" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "avN" = (
 /obj/effect/ai_node,
@@ -678,7 +674,7 @@
 /area/magmoor/cargo/processing/south)
 "awr" = (
 /obj/structure/rock/basalt/pile/alt3,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "awJ" = (
 /obj/machinery/computer3/server/rack,
@@ -716,7 +712,7 @@
 /area/magmoor/landing)
 "axs" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "axT" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -746,7 +742,7 @@
 /area/magmoor/mining/garage)
 "ays" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "ayv" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic/rnr{
@@ -885,9 +881,7 @@
 	},
 /area/magmoor/compound/northeast)
 "aDB" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "aDQ" = (
 /obj/structure/table/mainship,
@@ -978,7 +972,7 @@
 /obj/machinery/mining/brace/active{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "aIw" = (
 /obj/machinery/prop/r_n_d/protolathe,
@@ -1004,7 +998,7 @@
 /area/magmoor/compound/northeast)
 "aKa" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/south)
 "aKn" = (
 /obj/machinery/light,
@@ -1075,7 +1069,7 @@
 	dir = 4
 	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "aMe" = (
 /obj/structure/rack,
@@ -1085,7 +1079,7 @@
 "aMi" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "aMv" = (
 /obj/effect/landmark/start/job/survivor,
@@ -1115,7 +1109,7 @@
 "aNg" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "aNl" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden,
@@ -1148,7 +1142,7 @@
 /area/magmoor/medical/chemistry)
 "aOY" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "aPs" = (
 /obj/effect/landmark/start/job/xenomorph,
@@ -1222,7 +1216,7 @@
 /area/magmoor/civilian/rnr)
 "aRs" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "aRx" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -1246,9 +1240,9 @@
 /turf/open/floor/mainship/tcomms,
 /area/magmoor/command/commandroom)
 "aSk" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "aSm" = (
 /obj/structure/table/reinforced,
@@ -1383,9 +1377,7 @@
 /turf/closed/wall/r_wall,
 /area/magmoor/medical/surgery)
 "aXw" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "aXE" = (
 /obj/structure/bed/chair{
@@ -1425,7 +1417,7 @@
 /turf/open/floor/tile/dark2,
 /area/magmoor/civilian/mosque)
 "aZd" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "aZg" = (
 /obj/machinery/air_alarm{
@@ -1669,8 +1661,8 @@
 	},
 /area/magmoor/compound)
 "beH" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "beI" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -1717,7 +1709,7 @@
 /area/magmoor/hydroponics/south)
 "bgh" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "bgk" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -1752,9 +1744,7 @@
 /area/magmoor/cargo/processing/south)
 "bhl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "bhF" = (
 /turf/open/floor/tile/red/redtaupe{
@@ -1915,9 +1905,7 @@
 /area/magmoor/mining)
 "bou" = (
 /obj/structure/closet/crate,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "boC" = (
 /obj/machinery/light,
@@ -1930,11 +1918,11 @@
 	},
 /area/magmoor/research)
 "bpb" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 7
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "bpg" = (
 /obj/structure/table/mainship,
@@ -2056,7 +2044,7 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "bso" = (
 /turf/open/floor/plating/ground/concrete,
@@ -2066,7 +2054,7 @@
 /area/magmoor/landing)
 "bsu" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "bsG" = (
 /obj/structure/filingcabinet/medical,
@@ -2094,7 +2082,7 @@
 /turf/open/floor/freezer,
 /area/magmoor/civilian/clean/shower)
 "bur" = (
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "buY" = (
 /obj/effect/landmark/weed_node,
@@ -2254,7 +2242,7 @@
 "bAI" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "bBj" = (
 /obj/effect/decal/cleanable/blood/drip,
@@ -2290,9 +2278,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/compound)
 "bCl" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "bCK" = (
 /obj/machinery/shower{
@@ -2313,7 +2299,7 @@
 	id = "engi_garage";
 	name = "Engineering Garage"
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "bDf" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -2336,7 +2322,7 @@
 /area/magmoor/engi/storage)
 "bDD" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "bDF" = (
 /obj/structure/cable,
@@ -2410,7 +2396,7 @@
 /area/magmoor/landing)
 "bGc" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "bGd" = (
 /obj/structure/bed/chair{
@@ -2423,9 +2409,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/magmoor/medical/treatment)
 "bGe" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "bGS" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -2495,7 +2479,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "bJW" = (
 /obj/structure/prop/mainship/research/destructive_analyzer,
@@ -2700,13 +2684,11 @@
 /turf/open/floor/mainship/tcomms,
 /area/magmoor/engi/thermal)
 "bOC" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "bPS" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "bPT" = (
 /turf/open/floor/mainship/purple/corner,
@@ -2740,9 +2722,7 @@
 	},
 /area/magmoor/cargo/processing/south)
 "bQv" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "bQx" = (
 /obj/structure/window/reinforced/tinted{
@@ -2889,7 +2869,7 @@
 /area/magmoor/civilian/cook)
 "bXw" = (
 /obj/structure/barricade/guardrail,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "bXD" = (
 /obj/structure/bed/chair/sofa/corsat/verticalsouth{
@@ -2948,7 +2928,7 @@
 /area/magmoor/security/arrivals/east)
 "bZr" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "bZu" = (
 /obj/structure/stairs/seamless{
@@ -2997,7 +2977,7 @@
 /area/magmoor/command/conference)
 "caN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "cbr" = (
 /turf/open/floor/mainship/green{
@@ -3039,7 +3019,7 @@
 /area/magmoor/engi/thermal)
 "ccw" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "cdc" = (
 /turf/open/floor/mainship/mono,
@@ -3346,7 +3326,7 @@
 /area/magmoor/landing/two)
 "cna" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "cnh" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -3377,7 +3357,7 @@
 /area/magmoor/research)
 "cnE" = (
 /obj/item/shard,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "cnM" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -3413,9 +3393,7 @@
 /turf/open/floor/mainship/blue,
 /area/magmoor/civilian/arrival/east)
 "cpt" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "cpG" = (
 /obj/effect/decal/cleanable/cobweb{
@@ -3486,7 +3464,7 @@
 /area/magmoor/compound/north)
 "crp" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "crS" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -3733,7 +3711,7 @@
 "cCj" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "cCT" = (
 /obj/effect/landmark/weed_node,
@@ -3753,7 +3731,7 @@
 /area/magmoor/compound/south)
 "cDl" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "cEo" = (
 /obj/structure/largecrate/random,
@@ -3773,9 +3751,7 @@
 /area/magmoor/medical/surgery)
 "cEW" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "cFa" = (
 /obj/structure/window/reinforced/tinted{
@@ -3792,13 +3768,11 @@
 /area/magmoor/engi/storage)
 "cFc" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "cFo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "cFB" = (
 /obj/effect/ai_node,
@@ -3916,14 +3890,10 @@
 /turf/open/floor/freezer,
 /area/magmoor/civilian/cook)
 "cJW" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "cKB" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "cKI" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -3945,7 +3915,7 @@
 "cNn" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "cNu" = (
 /turf/open/floor/mainship/blue{
@@ -3959,7 +3929,7 @@
 /area/magmoor/research/rnd/lobby)
 "cNJ" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "cOa" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -3993,7 +3963,7 @@
 /turf/open/floor/mainship,
 /area/magmoor/landing/two)
 "cOx" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "cOF" = (
 /obj/machinery/door/airlock/multi_tile/mainship/comdoor/free_access{
@@ -4063,11 +4033,11 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "cRP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "cRU" = (
 /obj/structure/sink{
@@ -4084,7 +4054,7 @@
 /obj/structure/stairs/seamless/edge_vert{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "cSh" = (
 /obj/structure/closet/crate/trashcart,
@@ -4155,7 +4125,7 @@
 /obj/structure/sign/mait{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/west)
 "cUV" = (
 /turf/open/floor/mainship/blue{
@@ -4184,7 +4154,7 @@
 	},
 /area/magmoor/engi/power)
 "cVH" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "cVK" = (
 /obj/structure/cable,
@@ -4311,8 +4281,8 @@
 	},
 /area/magmoor/command/lobby)
 "cZk" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "cZz" = (
 /obj/effect/landmark/weed_node,
@@ -4320,9 +4290,7 @@
 /area/magmoor/civilian/jani)
 "cZI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "cZW" = (
 /obj/item/stack/sheet/wood,
@@ -4390,7 +4358,7 @@
 /obj/structure/stairs/seamless/edge_vert{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "dcP" = (
 /obj/structure/closet/wardrobe/engineering_yellow,
@@ -4428,9 +4396,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "dej" = (
 /obj/structure/window_frame/colony/reinforced,
@@ -4453,7 +4419,7 @@
 /area/magmoor/civilian/clean)
 "deR" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "dff" = (
 /turf/closed/wall,
@@ -4621,7 +4587,7 @@
 /area/magmoor/civilian/cryostasis)
 "dkb" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "dko" = (
 /obj/effect/landmark/corpsespawner/scientist,
@@ -4650,9 +4616,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/engi/storage)
 "dls" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "dlJ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -4832,7 +4796,7 @@
 /obj/structure/sign/engie{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "drP" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -4893,7 +4857,7 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "dsZ" = (
 /obj/structure/table/mainship,
@@ -4913,9 +4877,7 @@
 "dtj" = (
 /obj/structure/rock/basalt/pile/alt3,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "dui" = (
 /turf/open/floor/tile/dark/blue2{
@@ -4923,7 +4885,7 @@
 	},
 /area/magmoor/medical/surgery)
 "dum" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/south)
 "duC" = (
 /obj/effect/decal/cleanable/blood/gibs/limb,
@@ -4968,10 +4930,10 @@
 "dwt" = (
 /obj/structure/rock/basalt/pile/alt2,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/south)
 "dwS" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "dwT" = (
 /turf/open/floor/mainship/floor,
@@ -5046,7 +5008,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/engi/storage)
 "dze" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "dzo" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -5057,11 +5019,11 @@
 /obj/machinery/mining/brace/active{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "dzM" = (
 /obj/structure/rock/basalt/alt3,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "dzU" = (
 /turf/open/floor/mainship/emerald,
@@ -5175,8 +5137,8 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold4w/scrubbers/hidden,
 /obj/machinery/atmospherics/pipe/manifold4w/supply/hidden/layer1,
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "dCz" = (
 /obj/effect/ai_node,
@@ -5185,7 +5147,7 @@
 	},
 /area/magmoor/compound)
 "dCD" = (
-/turf/open/ground/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/arrival)
 "dCI" = (
 /obj/machinery/landinglight/lz2{
@@ -5496,7 +5458,7 @@
 /area/magmoor/engi/thermal)
 "dMd" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "dMQ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -5528,7 +5490,7 @@
 "dNJ" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "dNW" = (
 /obj/structure/bed/chair/alt{
@@ -5551,7 +5513,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/magmoor/mining/storage)
 "dOn" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/storage/testroom)
 "dPd" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -5573,7 +5535,7 @@
 	},
 /area/magmoor/command/commandroom)
 "dPK" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "dPP" = (
 /obj/item/trash/buritto,
@@ -5608,9 +5570,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/mining)
 "dRz" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "dRH" = (
 /obj/machinery/air_alarm{
@@ -5634,7 +5594,7 @@
 /turf/open/floor/mech_bay_recharge_floor,
 /area/magmoor/cargo/processing/south)
 "dSo" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "dSr" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -5645,11 +5605,11 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "dTm" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "dTq" = (
 /obj/structure/morgue/crematorium,
@@ -5768,7 +5728,7 @@
 /turf/open/floor/wood,
 /area/magmoor/command/office)
 "dXE" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "dXL" = (
 /obj/machinery/iv_drip,
@@ -5876,11 +5836,11 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/mining)
 "ebH" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform/metalplatform{
 	dir = 11
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "ecy" = (
 /obj/structure/curtain/medical,
@@ -5935,7 +5895,7 @@
 "eeE" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "eeK" = (
 /obj/structure/table/wood,
@@ -5958,7 +5918,7 @@
 	},
 /area/magmoor/civilian/cryostasis)
 "efw" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "efM" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
@@ -5969,7 +5929,7 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "efU" = (
 /obj/structure/bed/chair{
@@ -6011,9 +5971,7 @@
 /turf/open/floor/mainship/cargo,
 /area/magmoor/cargo/storage/south)
 "eiA" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "eiK" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -6030,7 +5988,7 @@
 /area/magmoor/research/serverroom)
 "eiQ" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "ejf" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -6242,13 +6200,11 @@
 /area/magmoor/compound)
 "esA" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "esV" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "etj" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1,
@@ -6264,8 +6220,7 @@
 /turf/open/floor/mainship/sterile/purple,
 /area/magmoor/research/rnd)
 "etS" = (
-/obj/effect/turf_decal/sandedge/corner2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "eub" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -6289,7 +6244,7 @@
 /area/magmoor/cargo/storage/secure/south)
 "euk" = (
 /obj/structure/barricade/guardrail,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "eum" = (
 /obj/structure/table/mainship,
@@ -6341,7 +6296,7 @@
 "evv" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "evV" = (
 /obj/structure/bed,
@@ -6390,9 +6345,9 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
-/obj/structure/flora/tree/jungle/small,
+/obj/structure/flora/tree/pine,
 /obj/effect/ai_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "exa" = (
 /turf/open/floor/mainship/blue{
@@ -6464,9 +6419,7 @@
 /area/magmoor/command/lobby)
 "eyI" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "eyU" = (
 /obj/structure/closet/crate/freezer/rations,
@@ -6541,7 +6494,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "eCl" = (
 /obj/structure/nuke_disk_candidate,
@@ -6556,9 +6509,7 @@
 /turf/open/floor/mainship/floor,
 /area/magmoor/landing/two)
 "eCB" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "eCD" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -6664,10 +6615,7 @@
 /turf/open/floor/plating,
 /area/magmoor/volcano)
 "eFY" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "eGp" = (
 /obj/machinery/door/airlock/mainship/engineering{
@@ -6726,9 +6674,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/magmoor/medical/chemistry)
 "eHD" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "eHJ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -7075,7 +7021,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/engi)
 "eTo" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "eTz" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -7132,7 +7078,7 @@
 /area/magmoor/cargo/processing/south)
 "eVC" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "eVI" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -7224,13 +7170,13 @@
 /turf/open/floor/mainship,
 /area/magmoor/landing)
 "eYR" = (
-/obj/structure/flora/ausbushes/brflowers,
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/bush,
+/obj/structure/flora/grass/brown,
 /obj/item/grown/sunflower,
 /obj/structure/platform/metalplatform{
 	dir = 5
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "eZt" = (
 /obj/machinery/air_alarm,
@@ -7242,7 +7188,7 @@
 /turf/open/floor/prison/kitchen,
 /area/magmoor/engi/storage)
 "faq" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "fav" = (
 /obj/effect/ai_node,
@@ -7272,7 +7218,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "fcp" = (
 /obj/machinery/computer/aifixer,
@@ -7362,7 +7308,7 @@
 /area/magmoor/landing)
 "ffI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "ffN" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -7394,9 +7340,7 @@
 	},
 /area/magmoor/landing)
 "fgq" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "fgC" = (
 /turf/open/floor/mainship/green{
@@ -7431,7 +7375,7 @@
 /obj/structure/sign/poster{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "fie" = (
 /obj/machinery/air_alarm{
@@ -7503,13 +7447,11 @@
 	},
 /area/magmoor/engi)
 "fkP" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "fkU" = (
 /obj/effect/spawner/random/misc/plushie/fiftyfifty,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "fkW" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -7933,7 +7875,7 @@
 	},
 /area/magmoor/engi/power)
 "fCK" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/northwest)
 "fCN" = (
 /obj/effect/ai_node,
@@ -8070,9 +8012,9 @@
 	},
 /area/magmoor/medical/lobby)
 "fGJ" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/light/small,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "fGV" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -8140,7 +8082,7 @@
 /obj/machinery/floodlight/colony{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southeast)
 "fJb" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
@@ -8166,7 +8108,7 @@
 	},
 /area/magmoor/compound/north)
 "fJO" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "fJT" = (
 /obj/structure/cable,
@@ -8192,9 +8134,7 @@
 /area/magmoor/engi/power)
 "fKo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "fKG" = (
 /obj/machinery/power/apc/drained{
@@ -8229,9 +8169,7 @@
 /area/magmoor/engi)
 "fLz" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "fLC" = (
 /obj/structure/cable,
@@ -8244,11 +8182,11 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/compound/east)
 "fLU" = (
-/obj/structure/flora/ausbushes/pointybush,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 4
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "fLV" = (
 /obj/structure/table/mainship,
@@ -8320,7 +8258,7 @@
 /area/magmoor/research/containment)
 "fOS" = (
 /obj/effect/ai_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "fOZ" = (
 /obj/structure/cable,
@@ -8524,7 +8462,7 @@
 /area/magmoor/research/rnd)
 "fVB" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "fVD" = (
 /obj/structure/closet/wardrobe/green,
@@ -8596,7 +8534,7 @@
 "fYi" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "fYp" = (
 /obj/machinery/vending/nanomed,
@@ -8654,18 +8592,16 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/cargo/storage/secure/south)
 "gab" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 6
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "gad" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "gaP" = (
 /obj/structure/closet/crate/hydroponics,
@@ -8807,9 +8743,7 @@
 	},
 /area/magmoor/civilian/dorms)
 "ggZ" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "ghf" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
@@ -8851,9 +8785,7 @@
 /turf/open/floor/wood,
 /area/magmoor/civilian/bar)
 "ghU" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "gij" = (
 /obj/structure/bed,
@@ -8940,9 +8872,7 @@
 /turf/open/floor/tile/blue/whitebluecorner,
 /area/magmoor/civilian/clean)
 "gmf" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "gmm" = (
 /obj/effect/landmark/weed_node,
@@ -8965,7 +8895,7 @@
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "gns" = (
 /obj/effect/landmark/start/job/xenomorph,
@@ -9142,9 +9072,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "guy" = (
 /turf/open/floor/tile/red/redtaupecorner{
@@ -9300,7 +9228,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "gxS" = (
 /obj/structure/cable,
@@ -9448,9 +9376,7 @@
 	},
 /area/magmoor/medical/treatment)
 "gDI" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "gEe" = (
 /obj/structure/cable,
@@ -9580,8 +9506,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/civilian/basket)
 "gJw" = (
-/obj/effect/turf_decal/sandedge/corner,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "gJB" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -9598,7 +9523,7 @@
 /turf/open/floor/tile/purple,
 /area/magmoor/civilian/dorms)
 "gKh" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "gKr" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -9612,18 +9537,15 @@
 	id = "req_sec_storage";
 	name = "Requesition Secure Storage"
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "gKI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/compound/west)
 "gKV" = (
 /obj/effect/ai_node,
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "gLf" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden{
@@ -9684,7 +9606,7 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "gMt" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -9707,7 +9629,7 @@
 /area/magmoor/compound/north)
 "gNZ" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "gOD" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -9889,7 +9811,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "hbM" = (
 /obj/structure/table/mainship,
@@ -9924,7 +9846,7 @@
 /area/magmoor/civilian/arrival/east)
 "hdk" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "hdl" = (
 /turf/open/floor/tile/arrival,
@@ -10006,7 +9928,7 @@
 "hgM" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "hgS" = (
 /obj/item/trash/cigbutt,
@@ -10044,7 +9966,7 @@
 /turf/closed/wall,
 /area/magmoor/research/rnd/lobby)
 "hiG" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "hji" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -10062,9 +9984,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/landing)
 "hjA" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "hjC" = (
 /obj/structure/noticeboard,
@@ -10097,7 +10017,7 @@
 "hko" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "hkH" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -10246,7 +10166,7 @@
 /area/magmoor/cave/north)
 "hrp" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "hrq" = (
 /obj/effect/ai_node,
@@ -10277,7 +10197,7 @@
 /area/magmoor/landing)
 "htj" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "htm" = (
 /obj/machinery/light{
@@ -10422,7 +10342,7 @@
 /area/magmoor/civilian/rnr)
 "hyF" = (
 /obj/effect/decal/cleanable/blood/drip,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "hyG" = (
 /obj/structure/bed/chair/wood/normal,
@@ -10536,7 +10456,7 @@
 "hDy" = (
 /obj/structure/rock/basalt/pile/alt3,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "hDz" = (
 /obj/effect/ai_node,
@@ -10637,7 +10557,7 @@
 /area/magmoor/command/office/main)
 "hHW" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "hIg" = (
 /obj/structure/cable,
@@ -10664,7 +10584,7 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/magmoor/engi/power)
 "hIT" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "hJL" = (
 /turf/open/floor/plating/ground/concrete,
@@ -10694,7 +10614,7 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "hKM" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -10880,9 +10800,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/magmoor/medical/treatment)
 "hSF" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "hTt" = (
 /obj/structure/cable,
@@ -10897,7 +10815,7 @@
 "hTB" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "hTH" = (
 /obj/structure/closet/secure_closet/guncabinet/highpower,
@@ -11060,7 +10978,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "hZR" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -11130,7 +11048,7 @@
 /area/magmoor/compound/north)
 "ibO" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "icI" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -11168,7 +11086,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "idG" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -11301,8 +11219,8 @@
 /area/magmoor/engi/atmos)
 "igV" = (
 /obj/machinery/door/window/secure,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "ihb" = (
 /obj/effect/landmark/weed_node,
@@ -11335,10 +11253,10 @@
 /turf/open/floor/plating/ground/concrete/edge,
 /area/magmoor/compound/east)
 "ije" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "ijk" = (
 /obj/structure/closet/secure_closet/personal,
@@ -11374,7 +11292,7 @@
 "ike" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "ikk" = (
 /obj/effect/landmark/corpsespawner/bridgeofficer,
@@ -11397,9 +11315,7 @@
 /turf/open/floor/mainship/floor,
 /area/magmoor/research/containment)
 "iks" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "ikv" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -11426,7 +11342,7 @@
 	dir = 4
 	},
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "ilf" = (
 /obj/structure/table/mainship,
@@ -11471,7 +11387,7 @@
 /area/magmoor/civilian/bar)
 "imp" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "imu" = (
 /obj/structure/cable,
@@ -11507,7 +11423,7 @@
 /area/magmoor/civilian/clean/shower)
 "inz" = (
 /obj/effect/ai_node,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "inQ" = (
 /obj/structure/bed/chair/sofa/left{
@@ -11669,18 +11585,16 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/magmoor/mining/storage)
 "iui" = (
-/obj/structure/flora/ausbushes/grassybush,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "iuq" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "ivv" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "ivO" = (
 /obj/machinery/shower{
@@ -11716,7 +11630,7 @@
 /area/magmoor/command/conference)
 "iwE" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "ixr" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -11752,9 +11666,7 @@
 	},
 /area/magmoor/civilian/dorms)
 "iyf" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "iyp" = (
 /obj/structure/table/mainship,
@@ -11819,11 +11731,11 @@
 /obj/structure/stairs/seamless{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "iAc" = (
 /obj/effect/landmark/sensor_tower_infestation_ground,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "iAl" = (
 /obj/structure/prop/mainship/brokengen,
@@ -11882,7 +11794,7 @@
 /area/magmoor/civilian/mosque)
 "iCe" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "iCh" = (
 /obj/machinery/door/window/secure{
@@ -11916,9 +11828,7 @@
 /area/magmoor/compound/northeast)
 "iDm" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "iDJ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -11973,7 +11883,7 @@
 /area/magmoor/command/conference)
 "iGu" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "iGy" = (
 /obj/structure/largecrate/random,
@@ -12077,7 +11987,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "iLB" = (
 /obj/machinery/landinglight/lz1{
@@ -12101,7 +12011,7 @@
 	},
 /area/magmoor/research/rnd/lobby)
 "iNq" = (
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "iNr" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -12187,11 +12097,11 @@
 /area/magmoor/medical/treatment)
 "iPB" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "iPD" = (
 /obj/structure/rock,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "iPE" = (
 /obj/machinery/air_alarm,
@@ -12201,11 +12111,11 @@
 /area/magmoor/research/rnd/lobby)
 "iPJ" = (
 /obj/structure/disposalpipe/segment,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "iPP" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southeast)
 "iQx" = (
 /obj/structure/table/mainship,
@@ -12294,12 +12204,10 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/cargo/processing/south)
 "iUi" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "iUC" = (
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/north)
 "iUD" = (
 /obj/effect/decal/cleanable/blood/splatter/animated,
@@ -12316,13 +12224,13 @@
 /turf/open/floor/tile/red/redtaupe,
 /area/magmoor/security/infocenter)
 "iVj" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "iVH" = (
 /obj/structure/barricade/guardrail{
 	dir = 4
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "iVV" = (
 /obj/structure/largecrate/supply/medicine/iv,
@@ -12369,7 +12277,7 @@
 /area/magmoor/medical/treatment)
 "iXx" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "iXz" = (
 /obj/structure/table/wood,
@@ -12406,7 +12314,7 @@
 /turf/open/floor/prison/kitchen,
 /area/magmoor/civilian/cook)
 "iZq" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "iZx" = (
 /obj/effect/ai_node,
@@ -12456,9 +12364,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/cargo/processing/south)
 "jaT" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "jba" = (
 /obj/structure/cable,
@@ -12637,7 +12543,7 @@
 /area/magmoor/medical/patient)
 "jgJ" = (
 /obj/machinery/floodlight/colony,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "jhg" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -12708,7 +12614,7 @@
 /area/magmoor/civilian/clean/shower)
 "jiF" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "jiI" = (
 /obj/structure/cable,
@@ -13114,12 +13020,12 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/mining)
 "jxj" = (
-/obj/structure/flora/ausbushes/palebush,
+/obj/structure/flora/bush,
 /obj/item/grown/sunflower,
 /obj/structure/platform/metalplatform{
 	dir = 9
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "jxK" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -13151,12 +13057,10 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "jyA" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "jzo" = (
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor/medbay/free_access,
@@ -13184,7 +13088,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "jAh" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -13216,7 +13120,7 @@
 /area/magmoor/civilian/jani)
 "jAG" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "jAU" = (
 /obj/structure/cable,
@@ -13322,9 +13226,7 @@
 	},
 /area/magmoor/engi/power)
 "jDX" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "jEv" = (
 /obj/effect/landmark/weed_node,
@@ -13355,7 +13257,7 @@
 /area/magmoor/landing)
 "jEV" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "jFd" = (
 /obj/effect/landmark/weed_node,
@@ -13411,9 +13313,7 @@
 /area/magmoor/command/lobby)
 "jGF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "jGH" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -13456,7 +13356,7 @@
 /area/magmoor/engi/garage)
 "jHZ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "jIa" = (
 /obj/machinery/vending/engivend,
@@ -13501,7 +13401,7 @@
 /area/magmoor/engi)
 "jIN" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "jJl" = (
 /obj/structure/cable,
@@ -13689,7 +13589,7 @@
 "jPz" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "jPJ" = (
 /obj/effect/ai_node,
@@ -13732,7 +13632,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/compound)
 "jRL" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "jRM" = (
 /obj/machinery/door/airlock/mainship/command/free_access{
@@ -13763,9 +13663,7 @@
 /area/magmoor/civilian/dorms)
 "jSk" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "jSu" = (
 /obj/machinery/light{
@@ -13777,7 +13675,7 @@
 /area/magmoor/command/commandroom)
 "jSB" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "jTB" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden{
@@ -13874,7 +13772,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "jWg" = (
 /obj/machinery/air_alarm{
@@ -13886,7 +13784,7 @@
 	},
 /area/magmoor/medical/treatment)
 "jWj" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "jXe" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -13963,7 +13861,7 @@
 /area/magmoor/research/rnd/lobby)
 "kae" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "kan" = (
 /obj/effect/ai_node,
@@ -13990,7 +13888,7 @@
 /area/magmoor/compound/northeast)
 "kaF" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "kaN" = (
 /obj/structure/closet/secure_closet/scientist,
@@ -14003,12 +13901,12 @@
 /area/magmoor/mining)
 "kbo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/east)
 "kbt" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "kbE" = (
 /turf/open/floor/plating/icefloor/warnplate,
@@ -14031,7 +13929,7 @@
 	},
 /area/magmoor/compound/east)
 "kcd" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "kcu" = (
 /turf/open/floor/mainship/cargo,
@@ -14206,9 +14104,7 @@
 /turf/open/floor/wood,
 /area/magmoor/civilian/bar)
 "kik" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "kil" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -14237,9 +14133,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/security/storage)
 "kkl" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "kky" = (
 /obj/structure/table/reinforced,
@@ -14302,7 +14196,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "kmh" = (
 /obj/structure/bed,
@@ -14364,7 +14258,7 @@
 /area/magmoor/compound)
 "kpw" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "kpz" = (
 /obj/effect/landmark/weed_node,
@@ -14453,7 +14347,7 @@
 /area/magmoor/compound/south)
 "kua" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "kuh" = (
 /obj/machinery/door/airlock/multi_tile/mainship/research{
@@ -14518,7 +14412,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "kxl" = (
 /turf/open/floor/mainship/mono,
@@ -14545,7 +14439,7 @@
 /area/magmoor/volcano)
 "kxx" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "kxY" = (
 /obj/effect/turf_decal/tile/blue{
@@ -14785,7 +14679,7 @@
 "kEA" = (
 /obj/item/lightstick/anchored,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "kEI" = (
 /obj/effect/decal/cleanable/blood/splatter/animated,
@@ -14929,7 +14823,7 @@
 /area/magmoor/landing/two)
 "kKp" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "kKw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -14974,7 +14868,7 @@
 "kMK" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "kMM" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -15035,7 +14929,7 @@
 /area/magmoor/compound/southeast)
 "kPl" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "kPs" = (
 /obj/structure/window/reinforced/tinted{
@@ -15217,9 +15111,7 @@
 	},
 /area/magmoor/engi/thermal)
 "kUH" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "kVa" = (
 /obj/structure/stairs/seamless{
@@ -15237,12 +15129,12 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/structure/flora/ausbushes/grassybush,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "kVV" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "kWg" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -15267,7 +15159,7 @@
 /area/magmoor/civilian/basket)
 "kXi" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "kXj" = (
 /obj/effect/landmark/weed_node,
@@ -15354,9 +15246,7 @@
 	},
 /area/magmoor/engi)
 "lbq" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "lbB" = (
 /obj/structure/rack,
@@ -15486,7 +15376,7 @@
 /area/magmoor/engi/atmos)
 "lfn" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "lfP" = (
 /obj/effect/decal/cleanable/blood/splatter,
@@ -15559,7 +15449,7 @@
 	},
 /obj/docking_port/stationary/crashmode,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "liW" = (
 /obj/structure/table/reinforced,
@@ -15731,8 +15621,8 @@
 /area/magmoor/engi/atmos)
 "loS" = (
 /mob/living/simple_animal/cow,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "loU" = (
 /obj/structure/xenoautopsy/tank/escaped,
@@ -15811,15 +15701,13 @@
 /turf/open/floor/engine,
 /area/magmoor/engi/atmos)
 "lqI" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "lqM" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "lrb" = (
 /obj/structure/bed/chair/office/dark{
@@ -15840,7 +15728,7 @@
 	id = "req_sec_storage2";
 	name = "Requesition Secure Storage"
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "lrr" = (
 /obj/effect/landmark/weed_node,
@@ -15875,7 +15763,7 @@
 /area/magmoor/engi/thermal)
 "ltu" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "ltz" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -15941,7 +15829,7 @@
 /turf/open/floor/tile/purple,
 /area/magmoor/civilian/dorms)
 "lwH" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "lxk" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -15993,7 +15881,7 @@
 /area/magmoor/civilian/dorms)
 "lzg" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "lzj" = (
 /obj/machinery/computer/body_scanconsole,
@@ -16037,7 +15925,7 @@
 /area/magmoor/research/rnd/lobby)
 "lAc" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "lAH" = (
 /obj/structure/closet/toolcloset,
@@ -16074,7 +15962,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "lCG" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -16101,9 +15989,7 @@
 /obj/structure/prop/vehicle/truck/truckcargo{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "lEj" = (
 /obj/structure/window/framed/colony,
@@ -16233,7 +16119,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "lJq" = (
 /turf/open/floor/mainship/emerald/corner{
@@ -16306,7 +16192,7 @@
 /area/magmoor/civilian/clean/shower)
 "lKQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "lLH" = (
 /turf/open/floor/mainship/cargo,
@@ -16477,10 +16363,7 @@
 	},
 /area/magmoor/engi)
 "lQY" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "lRr" = (
 /obj/structure/cable,
@@ -16534,7 +16417,7 @@
 /area/magmoor/compound/north)
 "lST" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "lTp" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -16567,7 +16450,7 @@
 /area/magmoor/engi/power)
 "lTR" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "lTV" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -16586,7 +16469,7 @@
 /area/magmoor/medical/chemistry)
 "lUC" = (
 /obj/structure/stairs/seamless/edge_vert,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "lUZ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -16646,9 +16529,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/compound)
 "lWM" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "lXq" = (
 /obj/machinery/door/airlock/mainship/engineering{
@@ -16678,7 +16559,7 @@
 /area/magmoor/security/storage)
 "lYo" = (
 /obj/structure/sign/greencross,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/northeast)
 "lYC" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -16708,7 +16589,7 @@
 "lZb" = (
 /obj/structure/rock/basalt/pile,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "lZd" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible{
@@ -16970,7 +16851,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "mjE" = (
 /obj/structure/largecrate/chick,
@@ -17026,7 +16907,7 @@
 /turf/open/floor/tile/red,
 /area/magmoor/security/infocenter)
 "mlB" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "mlP" = (
 /obj/effect/landmark/weed_node,
@@ -17064,12 +16945,12 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "moc" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "mof" = (
 /obj/structure/bed/chair{
@@ -17089,7 +16970,7 @@
 /area/magmoor/security/infocenter)
 "mou" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "mow" = (
 /obj/machinery/computer/arcade,
@@ -17273,7 +17154,7 @@
 /area/magmoor/civilian/arrival)
 "mxy" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "mxC" = (
 /turf/open/floor/tile/red/redtaupe{
@@ -17404,7 +17285,7 @@
 /area/magmoor/civilian/arrival)
 "mCF" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "mCN" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -17425,7 +17306,7 @@
 /area/magmoor/landing/two)
 "mDi" = (
 /obj/item/weapon/gun/revolver/cmb,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "mDr" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -17473,7 +17354,7 @@
 /area/magmoor/cargo/storage/south)
 "mEN" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "mEV" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -17540,8 +17421,8 @@
 	},
 /area/magmoor/civilian/clean/shower)
 "mHk" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "mHy" = (
 /obj/item/ammo_casing/shell,
@@ -17557,9 +17438,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "mII" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -17660,16 +17539,16 @@
 	},
 /area/magmoor/medical/treatment)
 "mMM" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/ground/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/arrival)
 "mMN" = (
 /obj/machinery/conveyor,
 /turf/open/floor/plating,
 /area/magmoor/cargo/processing/south)
 "mNd" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "mNx" = (
 /obj/structure/table/wood,
@@ -17679,11 +17558,11 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "mNO" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "mNR" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -17753,13 +17632,10 @@
 	dir = 4;
 	pixel_y = 7
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "mPu" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "mPF" = (
 /obj/effect/decal/cleanable/blood/gibs,
@@ -17810,7 +17686,7 @@
 /turf/open/floor/tile/white,
 /area/magmoor/civilian/pool)
 "mQq" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "mQt" = (
 /obj/structure/barricade/guardrail,
@@ -17892,11 +17768,11 @@
 	},
 /area/magmoor/compound/north)
 "mTT" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/landing)
 "mTX" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "mUk" = (
 /obj/structure/filingcabinet,
@@ -18060,7 +17936,7 @@
 /area/magmoor/landing)
 "mZS" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "mZY" = (
 /obj/machinery/power/terminal{
@@ -18236,7 +18112,7 @@
 /area/magmoor/research/containment)
 "ngM" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "ngQ" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -18268,9 +18144,7 @@
 	},
 /area/magmoor/civilian/rnr)
 "nio" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/landing)
 "nix" = (
 /obj/structure/cable,
@@ -18284,7 +18158,7 @@
 /area/magmoor/engi)
 "niA" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "niO" = (
 /obj/structure/bed/chair{
@@ -18381,9 +18255,7 @@
 "nnp" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "noa" = (
 /obj/structure/closet/crate,
@@ -18391,14 +18263,12 @@
 /area/magmoor/landing)
 "noo" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "nop" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "nov" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -18531,7 +18401,7 @@
 "ntC" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "ntN" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -18590,15 +18460,13 @@
 /turf/open/floor/plating,
 /area/magmoor/civilian/jani)
 "nvR" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "nwa" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "nwM" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -18652,7 +18520,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "nAd" = (
 /obj/structure/closet/secure_closet/miner,
@@ -18730,7 +18598,7 @@
 /area/magmoor/landing)
 "nCz" = (
 /obj/structure/girder/reinforced,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "nDA" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -18802,7 +18670,7 @@
 	},
 /area/magmoor/civilian/rnr)
 "nEG" = (
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "nEH" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -18816,7 +18684,7 @@
 "nEK" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "nFE" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -18870,7 +18738,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "nHH" = (
 /turf/closed/wall/r_wall,
@@ -18887,18 +18755,16 @@
 	},
 /area/magmoor/civilian/dorms)
 "nHJ" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 8
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "nIo" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "nIV" = (
 /obj/machinery/light/small,
@@ -18990,7 +18856,7 @@
 /obj/structure/platform/metalplatform{
 	dir = 9
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "nOb" = (
 /obj/machinery/bodyscanner,
@@ -19068,7 +18934,7 @@
 /turf/open/floor/mainship/stripesquare,
 /area/magmoor/compound/northeast)
 "nRk" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "nRJ" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -19114,11 +18980,11 @@
 /turf/open/floor/tile/dark2,
 /area/magmoor/civilian/mosque)
 "nTk" = (
-/obj/structure/flora/ausbushes/sunnybush,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 10
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "nTv" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -19185,7 +19051,7 @@
 /area/magmoor/medical/storage)
 "nXu" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "nXw" = (
 /obj/machinery/power/apc/drained,
@@ -19252,7 +19118,7 @@
 /area/magmoor/civilian/bar)
 "nZz" = (
 /obj/effect/landmark/sensor_tower_infestation_ground,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "nZC" = (
 /obj/structure/table/wood,
@@ -19322,9 +19188,7 @@
 /turf/open/floor/prison/kitchen,
 /area/magmoor/civilian/cook)
 "obs" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "obJ" = (
 /obj/effect/decal/cleanable/blood,
@@ -19353,11 +19217,11 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/engi/atmos)
 "ods" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "odB" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "odU" = (
 /obj/structure/disposalpipe/segment/corner{
@@ -19428,9 +19292,7 @@
 /area/magmoor/cave/north)
 "ogP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "ogQ" = (
 /obj/structure/bed/chair/office/dark{
@@ -19511,7 +19373,7 @@
 /area/magmoor/engi/power)
 "oiu" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/northeast)
 "oiv" = (
 /obj/structure/bed/chair{
@@ -19553,7 +19415,7 @@
 /area/magmoor/compound/southwest)
 "ojW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "okn" = (
 /obj/effect/ai_node,
@@ -19562,9 +19424,7 @@
 /area/magmoor/medical/patient)
 "oku" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "okI" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -19678,7 +19538,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/security/arrivals/east)
 "oqv" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/research)
 "oqK" = (
 /obj/structure/stairs/seamless/platform{
@@ -19704,9 +19564,7 @@
 /area/magmoor/civilian/arrival/east)
 "orf" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "orD" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -19753,11 +19611,11 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/command/lobby/east)
 "osD" = (
-/obj/structure/flora/ausbushes/genericbush,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 1
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "osT" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -19813,7 +19671,7 @@
 /area/magmoor/compound/north)
 "otk" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "ots" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -19857,7 +19715,7 @@
 /area/magmoor/civilian/basket)
 "ovA" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "ovG" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -20186,7 +20044,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "oEu" = (
 /obj/structure/cable,
@@ -20204,7 +20062,7 @@
 "oFF" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/east)
 "oFK" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -20220,7 +20078,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/civilian/arrival/east)
 "oGr" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "oGw" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -20275,7 +20133,7 @@
 /area/magmoor/command/lobby/east)
 "oIm" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "oIN" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -20426,9 +20284,7 @@
 /turf/open/floor/tile/white,
 /area/magmoor/civilian/pool)
 "oMI" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "oMK" = (
 /turf/open/floor/plating,
@@ -20509,7 +20365,7 @@
 /area/magmoor/compound/south)
 "oPq" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "oPt" = (
 /obj/structure/cable,
@@ -20581,11 +20437,11 @@
 	},
 /area/magmoor/engi/storage)
 "oQQ" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform/metalplatform{
 	dir = 4
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "oQR" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -20669,17 +20525,15 @@
 /area/magmoor/civilian/clean/shower)
 "oSZ" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "oTh" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "oTk" = (
 /obj/structure/girder/reinforced,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "oTl" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -20714,9 +20568,7 @@
 /area/magmoor/civilian/arrival)
 "oUZ" = (
 /obj/effect/turf_decal/warning_stripes/thick/corner,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "oVi" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -20879,22 +20731,22 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/light/small,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "paE" = (
 /obj/machinery/floodlight/colony,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "paQ" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "pbk" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "pbw" = (
 /obj/machinery/door/poddoor/shutters/mainship/open{
@@ -20967,7 +20819,7 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "peb" = (
 /obj/structure/table/wood,
@@ -21001,7 +20853,7 @@
 	},
 /area/magmoor/engi/atmos)
 "pet" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/east)
 "pfg" = (
 /obj/effect/ai_node,
@@ -21122,15 +20974,11 @@
 /area/magmoor/landing)
 "pjp" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "pjC" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "pjH" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -21178,9 +21026,7 @@
 /turf/open/floor/tile/red/redtaupe,
 /area/magmoor/security/lobby)
 "plZ" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "pma" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -21241,18 +21087,16 @@
 /turf/open/floor/tile/white,
 /area/magmoor/civilian/pool)
 "pnC" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "pnI" = (
-/obj/structure/flora/ausbushes/pointybush,
-/turf/open/ground/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/arrival)
 "pnM" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "pof" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -21315,7 +21159,7 @@
 /area/magmoor/command/commandroom)
 "ppN" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "pqc" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -21365,11 +21209,11 @@
 "prw" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "prG" = (
 /obj/machinery/light/small,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/north)
 "prK" = (
 /obj/effect/landmark/corpsespawner/engineer,
@@ -21405,7 +21249,7 @@
 /area/magmoor/civilian/arrival/east)
 "pss" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "psD" = (
 /obj/structure/dispenser,
@@ -21486,9 +21330,7 @@
 /turf/open/floor/plating,
 /area/magmoor/engi/atmos)
 "pve" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "pvG" = (
 /obj/structure/filingcabinet/medical,
@@ -21522,7 +21364,7 @@
 "pvY" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "pwd" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -21637,7 +21479,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "pBO" = (
 /obj/structure/cable,
@@ -21679,7 +21521,7 @@
 /area/magmoor/cargo/storage/secure/south)
 "pCC" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "pCE" = (
 /obj/structure/bed/chair{
@@ -21737,7 +21579,7 @@
 "pEj" = (
 /obj/structure/rock/basalt/pile/alt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "pEo" = (
 /obj/structure/closet/secure_closet/engineering_personal,
@@ -21822,7 +21664,7 @@
 /obj/item/shard{
 	pixel_x = -9
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "pHp" = (
 /obj/structure/table/reinforced,
@@ -21880,9 +21722,7 @@
 /turf/open/floor/plating/ground/concrete/lines,
 /area/magmoor/compound/northwest)
 "pJc" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "pJf" = (
 /turf/open/floor/tile/blue/whiteblue{
@@ -21902,9 +21742,7 @@
 /turf/open/floor/plating,
 /area/magmoor/engi/thermal)
 "pKb" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "pKU" = (
 /obj/structure/window/framed/colony,
@@ -21926,11 +21764,11 @@
 /area/magmoor/research/rnd/lobby)
 "pLo" = (
 /obj/machinery/floodlight/colony,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "pLJ" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "pLK" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1{
@@ -21972,7 +21810,7 @@
 "pMw" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "pMR" = (
 /obj/structure/table/reinforced,
@@ -21992,7 +21830,7 @@
 /area/magmoor/civilian/cook)
 "pNC" = (
 /obj/structure/largecrate/random,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "pNN" = (
 /obj/machinery/light{
@@ -22037,7 +21875,7 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "pOW" = (
 /obj/structure/reagent_dispensers/beerkeg,
@@ -22198,7 +22036,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/civilian/arrival)
 "pSY" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "pTv" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -22236,10 +22074,10 @@
 /area/magmoor/medical/surgery)
 "pUu" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "pUx" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "pUA" = (
 /obj/structure/sink,
@@ -22256,9 +22094,7 @@
 /turf/open/floor/wood,
 /area/magmoor/command/office)
 "pVy" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "pVR" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -22332,7 +22168,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "pZu" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -22417,7 +22253,7 @@
 "qdo" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "qdB" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -22428,7 +22264,7 @@
 /area/magmoor/civilian/mosque)
 "qel" = (
 /obj/effect/ai_node,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/northwest)
 "qeo" = (
 /obj/structure/table/mainship,
@@ -22445,10 +22281,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/cargo/processing/south)
 "qeA" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "qeS" = (
 /obj/item/storage/bible/booze{
@@ -22616,7 +22449,7 @@
 /area/magmoor/civilian/pool)
 "qjS" = (
 /obj/structure/disposalpipe/segment,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "qjT" = (
 /obj/machinery/door/airlock/mainship/maint{
@@ -22633,9 +22466,7 @@
 /area/magmoor/civilian/dorms)
 "qkn" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "qkS" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -22813,7 +22644,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 4
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "qrE" = (
 /obj/machinery/door/airlock/mainship/engineering{
@@ -23071,7 +22902,7 @@
 /area/magmoor/landing)
 "qyP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "qyU" = (
 /obj/structure/flora/pottedplant/one,
@@ -23170,7 +23001,7 @@
 /area/magmoor/compound/north)
 "qDf" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "qDg" = (
 /turf/open/floor/mainship/black,
@@ -23180,9 +23011,7 @@
 /area/magmoor/medical/storage)
 "qFv" = (
 /obj/structure/rock/basalt/pile,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "qGi" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -23219,8 +23048,8 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
 	dir = 4
 	},
-/obj/structure/flora/tree/jungle,
-/turf/open/floor/grass,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "qHi" = (
 /obj/effect/landmark/weed_node,
@@ -23344,9 +23173,6 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/volcano)
 "qMz" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/closed/wall/r_wall,
 /area/magmoor/landing)
 "qMS" = (
@@ -23363,7 +23189,7 @@
 /area/magmoor/civilian/arrival)
 "qNa" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "qNj" = (
 /obj/structure/window_frame/colony,
@@ -23485,7 +23311,7 @@
 /area/magmoor/security/infocenter)
 "qSZ" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "qTD" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -23503,7 +23329,7 @@
 /area/magmoor/medical/cmo)
 "qUy" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "qUL" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -23534,7 +23360,7 @@
 /area/magmoor/engi/atmos)
 "qVu" = (
 /obj/structure/barricade/guardrail,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "qVx" = (
 /obj/structure/plasticflaps,
@@ -23542,9 +23368,7 @@
 /area/magmoor/hydroponics/north)
 "qWg" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "qWt" = (
 /turf/open/floor/mainship/red,
@@ -23662,7 +23486,7 @@
 /area/magmoor/civilian/clean/toilet)
 "rah" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "raC" = (
 /obj/structure/closet/crate/trashcart,
@@ -23784,7 +23608,7 @@
 /area/magmoor/command/lobby/east)
 "reC" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "reO" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -23805,26 +23629,26 @@
 "rfq" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "rfA" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "rfB" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "rfN" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "rge" = (
 /obj/structure/largecrate/random,
 /turf/open/floor/plating,
 /area/magmoor/cargo/processing/south)
 "rgm" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "rgr" = (
 /obj/effect/ai_node,
@@ -23847,7 +23671,7 @@
 /area/magmoor/civilian/pool)
 "rgy" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "rgK" = (
 /obj/machinery/light{
@@ -23888,7 +23712,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/mining)
 "rjq" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "rju" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -24201,7 +24025,7 @@
 /area/magmoor/security/arrivals/east)
 "rum" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southwest)
 "rus" = (
 /obj/item/tank/emergency_oxygen/engi{
@@ -24356,9 +24180,7 @@
 /turf/open/floor/freezer,
 /area/magmoor/cargo/freezer)
 "rBD" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "rBF" = (
 /obj/effect/decal/cleanable/blood/splatter/animated,
@@ -24421,9 +24243,9 @@
 /turf/open/floor/tile/red/full,
 /area/magmoor/security/infocenter)
 "rDU" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "rDX" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher{
@@ -24457,23 +24279,21 @@
 "rEp" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "rEw" = (
 /obj/machinery/mining/brace/active{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "rEU" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "rEV" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "rEZ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -24552,7 +24372,7 @@
 /obj/machinery/mining/brace/active{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "rIS" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber,
@@ -24583,9 +24403,7 @@
 /turf/open/liquid/lava/autosmoothing,
 /area/magmoor/compound/north)
 "rKd" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "rKG" = (
 /obj/structure/table/reinforced,
@@ -24645,9 +24463,7 @@
 	},
 /area/magmoor/compound/south)
 "rMC" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "rMI" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden{
@@ -24736,11 +24552,11 @@
 /area/magmoor/mining/storage)
 "rQl" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "rQD" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "rQE" = (
 /obj/structure/table/mainship,
@@ -24781,7 +24597,7 @@
 /area/magmoor/research)
 "rSf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "rSq" = (
 /obj/effect/landmark/weed_node,
@@ -24917,7 +24733,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "rWh" = (
 /obj/machinery/conveyor,
@@ -24925,15 +24741,11 @@
 /turf/open/floor/plating,
 /area/magmoor/cargo/processing/south)
 "rWP" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "rWR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "rWX" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -24960,7 +24772,7 @@
 /area/magmoor/landing)
 "rYc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/northwest)
 "rYF" = (
 /obj/structure/bed/chair/comfy/brown{
@@ -25069,7 +24881,7 @@
 "sds" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "sdx" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -25148,13 +24960,11 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/civilian/arrival/east)
 "sgz" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "sgB" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "sgF" = (
 /obj/structure/disposalpipe/junction/flipped{
@@ -25200,7 +25010,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "shY" = (
 /obj/machinery/light{
@@ -25211,7 +25021,7 @@
 	},
 /area/magmoor/engi/atmos)
 "sih" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/landing/two)
 "siA" = (
 /obj/structure/closet/crate,
@@ -25305,8 +25115,8 @@
 /turf/open/floor/freezer,
 /area/magmoor/civilian/cook)
 "slp" = (
-/obj/structure/flora/ausbushes/pointybush,
-/turf/open/floor/grass,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "slF" = (
 /obj/effect/ai_node,
@@ -25391,9 +25201,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "soz" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -25485,7 +25293,7 @@
 	},
 /area/magmoor/research/containment)
 "squ" = (
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/landing)
 "sqV" = (
 /obj/structure/table/wood,
@@ -25709,12 +25517,12 @@
 /area/magmoor/civilian/bar)
 "szx" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "szy" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "szA" = (
 /obj/effect/ai_node,
@@ -25757,7 +25565,7 @@
 /area/magmoor/volcano)
 "sBd" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "sBk" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -25801,7 +25609,7 @@
 /area/magmoor/compound)
 "sCp" = (
 /obj/structure/powerloader_wreckage,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "sCA" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -25872,7 +25680,7 @@
 /area/magmoor/compound/south)
 "sEr" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "sEt" = (
 /obj/structure/reagent_dispensers/water_cooler,
@@ -25965,7 +25773,7 @@
 /area/magmoor/mining/garage)
 "sHt" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/northeast)
 "sHu" = (
 /obj/machinery/prop/autolathe,
@@ -26012,7 +25820,7 @@
 "sIO" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "sIZ" = (
 /obj/effect/decal/cleanable/blood/splatter,
@@ -26084,9 +25892,7 @@
 /area/magmoor/civilian/cook)
 "sNJ" = (
 /obj/structure/rock/basalt/pile/alt2,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "sNM" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -26109,17 +25915,17 @@
 /turf/open/liquid/lava/autosmoothing,
 /area/magmoor/compound/south)
 "sOy" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform/metalplatform{
 	dir = 8
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "sOI" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 4
 	},
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "sOL" = (
 /turf/open/floor/mainship/sterile/side,
@@ -26213,8 +26019,8 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/engi)
 "sSg" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "sSj" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden,
@@ -26258,7 +26064,7 @@
 /area/magmoor/command/commandroom)
 "sUk" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "sUt" = (
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer{
@@ -26343,10 +26149,7 @@
 /turf/open/floor/mainship/floor,
 /area/magmoor/civilian/cryostasis)
 "sWL" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "sWR" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -26406,12 +26209,10 @@
 "sYo" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "sYz" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "sYM" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -26452,7 +26253,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "tbh" = (
 /obj/structure/disposalconstruct,
@@ -26460,7 +26261,7 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "tbO" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -26488,9 +26289,7 @@
 /area/magmoor/civilian/bar)
 "tcA" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "tcE" = (
 /obj/item/trash/boonie,
@@ -26500,7 +26299,7 @@
 	},
 /area/magmoor/compound/east)
 "tcG" = (
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/engi/power)
 "tcL" = (
 /obj/structure/sign/science,
@@ -26549,9 +26348,7 @@
 /area/magmoor/mining)
 "teP" = (
 /obj/structure/largecrate/random,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "teT" = (
 /turf/closed/wall/r_wall,
@@ -26593,12 +26390,12 @@
 /turf/open/floor/wood,
 /area/magmoor/civilian/bar)
 "tgr" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 5
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "tgW" = (
 /obj/structure/table/mainship,
@@ -26653,7 +26450,7 @@
 /area/magmoor/security/arrivals/east)
 "tik" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "tio" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -26699,7 +26496,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 8
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "tjO" = (
 /obj/structure/toilet{
@@ -26715,7 +26512,7 @@
 /turf/open/floor/mainship/wylogo/wy3,
 /area/magmoor/civilian/arrival/east)
 "tky" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "tkF" = (
 /obj/structure/table/wood,
@@ -26789,7 +26586,7 @@
 /area/magmoor/civilian/rnr)
 "tmo" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "tmw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -26907,7 +26704,7 @@
 /area/magmoor/compound/northeast)
 "tqG" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "tqO" = (
 /obj/effect/decal/cleanable/blood/writing,
@@ -26924,7 +26721,7 @@
 /area/magmoor/compound/north)
 "try" = (
 /obj/structure/ore_box,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "tsh" = (
 /obj/machinery/conveyor,
@@ -26976,12 +26773,10 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/engi/atmos)
 "tva" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/north)
 "tvj" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "tvm" = (
 /obj/effect/landmark/sensor_tower_infestation_ground,
@@ -27031,7 +26826,7 @@
 /area/magmoor/medical/treatment)
 "tyf" = (
 /obj/structure/sign/custodian,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/south)
 "tyi" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -27044,7 +26839,7 @@
 /area/magmoor/landing/two)
 "tyo" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "tyw" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -27102,7 +26897,7 @@
 /turf/open/floor/freezer,
 /area/magmoor/cargo/freezer)
 "tzg" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/engi/power)
 "tzn" = (
 /obj/machinery/vending/coffee,
@@ -27127,12 +26922,10 @@
 /area/magmoor/research/rnd)
 "tzP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southwest)
 "tzT" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "tAz" = (
 /obj/structure/prop/oresilo,
@@ -27171,9 +26964,7 @@
 	},
 /area/magmoor/compound/south)
 "tBj" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "tBm" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -27221,7 +27012,7 @@
 /area/magmoor/research)
 "tDo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/north)
 "tDx" = (
 /obj/machinery/air_alarm{
@@ -27276,7 +27067,7 @@
 	pixel_x = 12;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "tGC" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/layer1{
@@ -27348,7 +27139,7 @@
 	desc = "You can't get in. Heh.";
 	name = "Blocker"
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/west)
 "tII" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -27451,7 +27242,7 @@
 "tMJ" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/compound/west)
 "tMP" = (
 /obj/structure/closet/secure_closet/personal,
@@ -27594,7 +27385,7 @@
 /area/magmoor/engi/thermal)
 "tQH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/northwest)
 "tQU" = (
 /turf/closed/wall,
@@ -27621,9 +27412,7 @@
 /area/magmoor/civilian/basket)
 "tRN" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "tSd" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -27669,10 +27458,10 @@
 /turf/open/floor/tile/blue/whitebluefull,
 /area/magmoor/civilian/clean/toilet)
 "tUU" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "tVo" = (
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "tVH" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -27698,13 +27487,11 @@
 /turf/open/floor/freezer,
 /area/magmoor/civilian/clean/shower)
 "tWr" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "tWN" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "tWO" = (
 /obj/machinery/door/airlock/maintenance{
@@ -27732,10 +27519,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/research)
 "tXG" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "tYc" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -27747,17 +27531,17 @@
 /area/magmoor/civilian/dorms)
 "tYo" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "tYu" = (
 /turf/open/liquid/lava/autosmoothing,
 /area/magmoor/cave/northwest)
 "tYF" = (
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/northeast)
 "tYP" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "tYY" = (
 /obj/effect/ai_node,
@@ -27830,9 +27614,7 @@
 /area/magmoor/hydroponics/south)
 "ubr" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "ubx" = (
 /turf/open/floor/bcircuit/off,
@@ -27890,7 +27672,7 @@
 /area/magmoor/engi/atmos)
 "ucN" = (
 /obj/effect/landmark/dropship_start_location,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "ucS" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -27912,11 +27694,11 @@
 	},
 /area/magmoor/medical/treatment)
 "udO" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform/metalplatform{
 	dir = 1
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "udS" = (
 /obj/machinery/light{
@@ -27996,9 +27778,7 @@
 	},
 /area/magmoor/medical/treatment)
 "ugf" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "ugl" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -28008,7 +27788,7 @@
 /area/magmoor/civilian/clean/toilet)
 "ugo" = (
 /obj/structure/rock,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "ugp" = (
 /obj/machinery/landinglight/lz2{
@@ -28025,7 +27805,7 @@
 /area/magmoor/hydroponics/south)
 "ugO" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "ugW" = (
 /turf/open/floor/mainship/mono,
@@ -28175,7 +27955,7 @@
 /area/magmoor/cargo/storage/south)
 "ukX" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "ulA" = (
 /obj/structure/closet/crate/internals,
@@ -28218,9 +27998,9 @@
 /turf/open/floor/plating/mainship,
 /area/magmoor/mining)
 "umw" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "umS" = (
 /obj/machinery/computer3,
@@ -28272,7 +28052,7 @@
 /area/magmoor/landing)
 "uob" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "uof" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -28284,11 +28064,11 @@
 /area/magmoor/hydroponics/south)
 "uoK" = (
 /obj/structure/stairs/seamless,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "upH" = (
 /obj/machinery/telecomms/relay/preset/telecomms/ground,
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/storage/testroom)
 "upJ" = (
 /obj/structure/cable,
@@ -28379,7 +28159,7 @@
 /area/magmoor/security/arrivals/east)
 "urG" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/volcano)
 "usb" = (
 /obj/structure/cable,
@@ -28505,7 +28285,7 @@
 /obj/structure/stairs/seamless/edge_vert{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "uwV" = (
 /obj/structure/window/reinforced/tinted{
@@ -28677,7 +28457,7 @@
 	},
 /area/magmoor/compound/north)
 "uBj" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "uBy" = (
 /obj/structure/bed/chair{
@@ -28695,7 +28475,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/civilian/rnr)
 "uBT" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/compound/west)
 "uBU" = (
 /obj/machinery/light,
@@ -28838,7 +28618,7 @@
 /area/magmoor/command/lobby)
 "uIQ" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "uJa" = (
 /obj/machinery/portable_atmospherics/scrubber/huge,
@@ -28849,9 +28629,7 @@
 /area/magmoor/engi)
 "uJi" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "uJz" = (
 /turf/open/floor/tile/blue/taupeblue,
@@ -28971,7 +28749,7 @@
 "uOD" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "uOU" = (
 /turf/open/floor/plating/ground/concrete/edge{
@@ -29031,9 +28809,7 @@
 /area/magmoor/command/lobby)
 "uRB" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "uRD" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -29130,7 +28906,7 @@
 "uUg" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "uUt" = (
 /obj/machinery/light/small{
@@ -29219,7 +28995,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "uVx" = (
 /obj/machinery/vending/hydronutrients,
@@ -29292,7 +29068,7 @@
 	},
 /area/magmoor/command/commandroom)
 "uYj" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/research/containment)
 "uYk" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -29320,7 +29096,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/compound)
 "uYH" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "uZb" = (
 /obj/structure/bed/chair,
@@ -29431,10 +29207,7 @@
 /turf/open/floor/freezer,
 /area/magmoor/cargo/freezer)
 "vcB" = (
-/obj/effect/turf_decal/sandedge/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "vcM" = (
 /obj/effect/landmark/corpsespawner/colonist,
@@ -29460,7 +29233,7 @@
 /area/magmoor/cargo/processing/south)
 "vdo" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/southeast)
 "vdz" = (
 /obj/effect/landmark/corpsespawner/doctor,
@@ -29471,9 +29244,7 @@
 /area/magmoor/medical/chemistry)
 "vdU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "vdX" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -29494,7 +29265,7 @@
 /area/magmoor/medical/patient)
 "vew" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/east)
 "vfg" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -29515,7 +29286,7 @@
 /area/magmoor/cave/northeast)
 "vfM" = (
 /obj/structure/rock/basalt/alt3,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "vfO" = (
 /obj/effect/ai_node,
@@ -29534,7 +29305,7 @@
 /turf/open/floor/mainship/silver,
 /area/magmoor/civilian/arrival)
 "vgf" = (
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/northwest)
 "vij" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -29686,7 +29457,7 @@
 /turf/open/floor/freezer,
 /area/magmoor/civilian/clean/shower)
 "vqD" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "vre" = (
 /obj/structure/stairs/seamless/edge_vert{
@@ -29712,8 +29483,8 @@
 /turf/open/floor/tile/white,
 /area/magmoor/civilian/pool)
 "vrl" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "vrn" = (
 /obj/effect/landmark/weed_node,
@@ -29773,9 +29544,7 @@
 /turf/open/floor/wood,
 /area/magmoor/civilian/basket)
 "vto" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "vtv" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -29838,9 +29607,7 @@
 /area/magmoor/medical/treatment)
 "vuW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "vvs" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -29864,9 +29631,7 @@
 /area/magmoor/command/lobby)
 "vwF" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "vwH" = (
 /turf/open/floor/mainship/mono,
@@ -29881,7 +29646,7 @@
 /area/magmoor/hydroponics/south)
 "vxh" = (
 /obj/machinery/light/small,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "vxk" = (
 /obj/structure/table/mainship,
@@ -29892,11 +29657,11 @@
 /area/magmoor/medical/storage)
 "vye" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "vyi" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "vyy" = (
 /turf/open/floor/plating/ground/concrete/lines,
@@ -29939,7 +29704,7 @@
 /area/magmoor/civilian/dorms)
 "vzO" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/west)
 "vzP" = (
 /obj/structure/platform{
@@ -30001,7 +29766,7 @@
 /area/magmoor/mining/storage)
 "vBZ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "vCx" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -30084,7 +29849,7 @@
 /obj/structure/barricade/guardrail{
 	dir = 1
 	},
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "vEX" = (
 /obj/effect/decal/cleanable/cobweb{
@@ -30112,7 +29877,7 @@
 	},
 /area/magmoor/compound/north)
 "vFy" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "vFQ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -30128,7 +29893,7 @@
 	},
 /area/magmoor/medical/patient)
 "vGi" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "vGp" = (
 /obj/structure/cable,
@@ -30142,20 +29907,18 @@
 "vGw" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "vHe" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "vHX" = (
 /obj/effect/landmark/weed_node,
-/turf/closed/mineral/smooth/lavawall,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/north)
 "vIa" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "vIc" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -30214,13 +29977,13 @@
 /area/magmoor/research/rnd/lobby)
 "vKs" = (
 /obj/machinery/light/small,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/engi/power)
 "vKz" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "vKO" = (
 /obj/machinery/door/airlock/maintenance{
@@ -30260,9 +30023,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "vMK" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden{
@@ -30288,10 +30049,7 @@
 /turf/open/floor/plating/mainship,
 /area/magmoor/mining/garage)
 "vNi" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 1
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "vNq" = (
 /obj/structure/cable,
@@ -30304,9 +30062,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/compound/north)
 "vNT" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "vOo" = (
 /obj/effect/turf_decal/tile/blue{
@@ -30407,7 +30163,7 @@
 /turf/open/floor/mainship/orange,
 /area/magmoor/cargo/processing/south)
 "vRc" = (
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/cave/north)
 "vRg" = (
 /obj/structure/bed,
@@ -30469,9 +30225,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "vSu" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -30506,7 +30260,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "vTP" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -30621,9 +30375,7 @@
 /area/magmoor/landing/two)
 "vWA" = (
 /obj/structure/rock/basalt/pile/alt,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "vWI" = (
 /obj/effect/turf_decal/tile/pink{
@@ -30632,7 +30384,7 @@
 /turf/open/floor/tile/bar,
 /area/magmoor/civilian/clean/shower)
 "vWS" = (
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "vWT" = (
 /turf/open/floor/tile/chapel{
@@ -30762,7 +30514,7 @@
 /area/magmoor/research/containment)
 "wbH" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/east)
 "wca" = (
 /obj/effect/ai_node,
@@ -30788,9 +30540,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/cargo/processing/south)
 "wcP" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "wdK" = (
 /obj/structure/bed/chair{
@@ -30854,7 +30604,7 @@
 	dir = 8
 	},
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "wfK" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -30931,7 +30681,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "wjZ" = (
 /obj/structure/cable,
@@ -30943,7 +30693,7 @@
 "wke" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "wkk" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -30962,7 +30712,7 @@
 /area/magmoor/civilian/cook)
 "wlj" = (
 /obj/structure/closet/crate/trashcart,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "wlE" = (
 /obj/effect/landmark/sensor_tower_infestation_ground,
@@ -31139,7 +30889,7 @@
 	},
 /area/magmoor/civilian/jani)
 "wpU" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "wqc" = (
 /obj/effect/landmark/start/job/survivor,
@@ -31194,9 +30944,7 @@
 /obj/structure/closet/walllocker/hydrant/extinguisher{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "wsx" = (
 /obj/machinery/door/airlock/multi_tile/mainship/blackgeneric/glass{
@@ -31283,7 +31031,7 @@
 	},
 /area/magmoor/medical/treatment)
 "wvE" = (
-/turf/closed/mineral/smooth/lavawall/outdoor,
+/turf/closed/mineral/smooth/snowrock,
 /area/magmoor/cave/rock)
 "wvH" = (
 /turf/open/floor/plating/ground/concrete/lines{
@@ -31296,9 +31044,9 @@
 	},
 /area/magmoor/engi/storage)
 "wwa" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/structure/platform/metalplatform,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "wwg" = (
 /turf/closed/wall/r_wall,
@@ -31398,9 +31146,7 @@
 /area/magmoor/engi/atmos)
 "wzH" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "wAt" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -31604,7 +31350,7 @@
 /turf/open/floor/plating/ground/concrete,
 /area/magmoor/cave/north)
 "wFB" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/southeast)
 "wFR" = (
 /turf/open/floor/mainship/orange{
@@ -31659,13 +31405,11 @@
 /area/magmoor/landing)
 "wIm" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "wIw" = (
 /obj/structure/closet/walllocker/hydrant/extinguisher,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "wIx" = (
 /obj/structure/table/mainship,
@@ -31691,9 +31435,7 @@
 /area/magmoor/security/infocenter)
 "wIA" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "wIH" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -31760,7 +31502,7 @@
 "wKg" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "wKB" = (
 /obj/machinery/door/airlock/multi_tile/mainship/engineering/glass{
@@ -31810,9 +31552,7 @@
 	},
 /area/magmoor/civilian/dorms)
 "wNd" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "wNj" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -31840,7 +31580,7 @@
 /area/magmoor/engi/storage)
 "wOe" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "wOk" = (
 /obj/structure/closet/secure_closet/freezer/fridge,
@@ -31896,9 +31636,7 @@
 /area/magmoor/cargo/storage/south)
 "wQq" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "wQt" = (
 /obj/structure/closet/crate/trashcart,
@@ -31936,14 +31674,12 @@
 /area/magmoor/medical/storage)
 "wRr" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "wRt" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "wRz" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -32002,10 +31738,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/magmoor/medical/surgery)
 "wSQ" = (
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "wSW" = (
 /obj/structure/fence,
@@ -32017,15 +31750,13 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/magmoor/medical/chemistry)
 "wTg" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/south)
 "wTw" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/item/grown/sunflower,
 /obj/structure/platform/metalplatform,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "wTG" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -32060,9 +31791,7 @@
 /turf/open/floor/plating,
 /area/magmoor/cargo/processing/south)
 "wUY" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "wVe" = (
 /obj/effect/spawner/random/misc/plant,
@@ -32086,12 +31815,12 @@
 	},
 /area/magmoor/civilian/rnr)
 "wWk" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/ywflowers,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
 /obj/structure/platform/metalplatform{
 	dir = 10
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "wWo" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -32155,7 +31884,7 @@
 /turf/open/floor/mainship/mono,
 /area/magmoor/command/lobby/east)
 "wXM" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "wXX" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -32187,7 +31916,7 @@
 /area/magmoor/research/containment)
 "wZm" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northeast)
 "wZv" = (
 /obj/machinery/reagentgrinder,
@@ -32252,7 +31981,7 @@
 /area/magmoor/landing/two)
 "xaR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "xaU" = (
 /obj/structure/closet/secure_closet/miner,
@@ -32377,7 +32106,7 @@
 /area/magmoor/civilian/clean/shower)
 "xeq" = (
 /obj/structure/barricade/guardrail,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/east)
 "xeB" = (
 /obj/structure/window/framed/colony,
@@ -32431,7 +32160,7 @@
 	},
 /area/magmoor/research/containment)
 "xfT" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "xfX" = (
 /obj/machinery/power/apc/drained{
@@ -32575,9 +32304,7 @@
 /area/magmoor/landing/two)
 "xkI" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "xkR" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/layer1{
@@ -32609,9 +32336,7 @@
 /turf/open/floor/wood,
 /area/magmoor/command/conference)
 "xlX" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "xma" = (
 /obj/structure/closet/radiation,
@@ -32646,7 +32371,7 @@
 /area/magmoor/engi/power)
 "xmU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "xmW" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -32736,10 +32461,7 @@
 /turf/open/floor/plating/mainship,
 /area/magmoor/engi)
 "xqq" = (
-/obj/effect/turf_decal/sandedge/corner2{
-	dir = 8
-	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "xqz" = (
 /obj/machinery/camera/autoname/lz_camera,
@@ -32769,7 +32491,7 @@
 /area/magmoor/landing)
 "xrp" = (
 /obj/structure/rock/basalt/alt,
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/north)
 "xrx" = (
 /obj/structure/rack,
@@ -32953,7 +32675,7 @@
 "xwy" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northwest)
 "xwR" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
@@ -33046,7 +32768,7 @@
 /area/magmoor/compound/south)
 "xzj" = (
 /obj/structure/barricade/guardrail,
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "xzy" = (
 /obj/structure/table/wood/gambling,
@@ -33094,7 +32816,7 @@
 /turf/closed/wall,
 /area/magmoor/command/conference)
 "xAr" = (
-/turf/open/lavaland/basalt/cave/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/volcano)
 "xAu" = (
 /obj/effect/decal/cleanable/blood/splatter/animated,
@@ -33253,7 +32975,7 @@
 /area/magmoor/civilian/clean)
 "xFY" = (
 /obj/structure/rock/basalt/alt2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/south)
 "xGc" = (
 /obj/structure/closet/radiation,
@@ -33306,7 +33028,7 @@
 /obj/machinery/mining/brace/active{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/north)
 "xHS" = (
 /obj/effect/ai_node,
@@ -33320,7 +33042,7 @@
 	},
 /area/magmoor/civilian/pool)
 "xHZ" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/northeast)
 "xIO" = (
 /obj/item/ammo_magazine/rifle/m16,
@@ -33352,7 +33074,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southwest)
 "xJV" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1{
@@ -33429,7 +33151,7 @@
 /turf/open/liquid/lava/autosmoothing,
 /area/magmoor/compound/southwest)
 "xMR" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "xNg" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -33520,7 +33242,7 @@
 /area/magmoor/command/lobby)
 "xPI" = (
 /obj/effect/landmark/xeno_tunnel_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/northeast)
 "xPN" = (
 /obj/structure/cable,
@@ -33531,7 +33253,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "xPY" = (
 /obj/structure/closet/wardrobe/engineering_yellow,
@@ -33541,18 +33263,18 @@
 /obj/machinery/floodlight/colony{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound)
 "xQq" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "xQu" = (
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/grass,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/hydroponics/south)
 "xQw" = (
 /obj/structure/bed,
@@ -33611,7 +33333,7 @@
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/west)
 "xSL" = (
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden{
@@ -33676,12 +33398,10 @@
 /turf/open/floor/mainship/green,
 /area/magmoor/civilian/rnr)
 "xUd" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/southeast)
 "xUt" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/northwest)
 "xVa" = (
 /obj/structure/barricade/guardrail{
@@ -33745,9 +33465,7 @@
 /area/magmoor/engi/storage)
 "xXv" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound)
 "xXw" = (
 /turf/open/liquid/lava/autosmoothing,
@@ -33761,13 +33479,13 @@
 /turf/open/floor/tile/red/full,
 /area/magmoor/security/infocenter)
 "xXN" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/corpsespawner/colonist,
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/structure/platform/metalplatform{
 	dir = 6
 	},
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/rnr)
 "xXT" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -33884,10 +33602,10 @@
 /area/magmoor/command/conference)
 "ybJ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/civilian/clean)
 "ybU" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/west)
 "ybY" = (
 /obj/structure/window/reinforced/tinted{
@@ -34016,22 +33734,22 @@
 	},
 /area/magmoor/engi/atmos)
 "yge" = (
-/turf/open/lavaland/basalt/dirt/autosmoothing,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/magmoor/compound/west)
 "ygh" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/lavawall/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/magmoor/cave/rock)
 "ygU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/magmoor/compound/west)
 "ygW" = (
 /obj/structure/rock,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/magmoor/cave/north)
 "yhm" = (
 /obj/effect/turf_decal/warning_stripes/thin{

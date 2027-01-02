@@ -135,6 +135,8 @@
 	icon_state = "snowwall-0"
 	walltype = "snowwall"
 	base_icon_state = "snowwall"
+	baseturfs = /turf/open/floor/plating/ground/snow/layer1
+	open_turf_type = /turf/open/floor/plating/ground/snow/layer1
 
 /turf/closed/mineral/smooth/snowrock/indestructible
 	resistance_flags = RESIST_ALL
@@ -145,6 +147,8 @@
 	icon_state = "frostwall-0"
 	walltype = "frostwall"
 	base_icon_state = "frostwall"
+	baseturfs = /turf/open/floor/plating/ground/ice
+	open_turf_type = /turf/open/floor/plating/ground/ice
 
 /turf/closed/mineral/smooth/frostwall/indestructible
 	resistance_flags = RESIST_ALL
@@ -155,6 +159,8 @@
 	icon_state = "darkfrostwall-0"
 	walltype = "darkfrostwall"
 	base_icon_state = "darkfrostwall"
+	baseturfs = /turf/open/floor/plating/ground/ice
+	open_turf_type = /turf/open/floor/plating/ground/ice
 	resistance_flags = PLASMACUTTER_IMMUNE|UNACIDABLE
 
 /turf/closed/mineral/smooth/darkfrostwall/indestructible
@@ -166,6 +172,8 @@
 	icon_state = "bluefrostwall-0"
 	walltype = "bluefrostwall"
 	base_icon_state = "bluefrostwall"
+	baseturfs = /turf/open/floor/plating/ground/ice
+	open_turf_type = /turf/open/floor/plating/ground/ice
 	smoothing_groups = list(SMOOTH_GROUP_ICE_WALL)
 	canSmoothWith = list(SMOOTH_GROUP_ICE_WALL)
 

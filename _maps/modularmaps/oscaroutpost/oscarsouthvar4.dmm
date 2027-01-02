@@ -1,7 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ao" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/village/abandonedbase)
 "aB" = (
 /obj/machinery/camera/autoname/mainship{
@@ -166,7 +166,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "db" = (
 /obj/structure/barricade/solid,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/village/abandonedbase)
 "di" = (
 /obj/structure/table/mainship,
@@ -224,8 +224,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost/village/abandonedbase)
 "dO" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "dQ" = (
 /obj/effect/landmark/corpsespawner/bridgeofficer/regular,
@@ -270,7 +269,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/village/abandonedbase)
 "eR" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -284,7 +283,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/village/abandonedbase)
 "fa" = (
 /turf/open/floor/carpet,
@@ -469,7 +468,7 @@
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 8
 	},
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "jd" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1169,7 +1168,7 @@
 /turf/open/floor/grayscale/black,
 /area/oscar_outpost/village/abandonedbase)
 "AT" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "AV" = (
 /obj/machinery/power/fusion_engine/preset,
@@ -1554,7 +1553,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "LE" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "LG" = (
 /obj/structure/rack,
@@ -1696,7 +1695,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "OR" = (
 /obj/effect/decal/cleanable/blood/oil,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "OY" = (
 /obj/structure/bookcase,
@@ -1768,7 +1767,7 @@
 /turf/open/floor/grayscale/black,
 /area/oscar_outpost/village/abandonedbase)
 "Re" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/village/abandonedbase)
 "Rn" = (
 /obj/structure/table/wood/fancy{
@@ -1857,7 +1856,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost/village/abandonedbase)
 "Tp" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/oscar_outpost/outside/rock)
 "TG" = (
 /obj/structure/bed,
@@ -1987,7 +1986,7 @@
 /turf/open/floor/grayscale/black,
 /area/oscar_outpost/village/abandonedbase)
 "Xn" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "Xp" = (
 /obj/machinery/light{
@@ -2119,7 +2118,7 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "ZG" = (
 /obj/effect/decal/cleanable/dirt,

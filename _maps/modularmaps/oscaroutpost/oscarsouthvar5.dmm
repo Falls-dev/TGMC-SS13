@@ -2022,7 +2022,7 @@
 /turf/open/floor/grayscale/black,
 /area/oscar_outpost/village/abandonedbase)
 "AT" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "AV" = (
 /obj/machinery/power/fusion_engine/preset,
@@ -2627,7 +2627,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "LE" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "LG" = (
 /obj/structure/rack,
@@ -2854,7 +2854,7 @@
 /area/oscar_outpost/village/abandonedbase)
 "OR" = (
 /obj/effect/decal/cleanable/blood/oil,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "OY" = (
 /obj/structure/bookcase,
@@ -3129,7 +3129,7 @@
 /turf/open/floor/mainship/sterile/dark,
 /area/oscar_outpost/village/abandonedbase)
 "Tp" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/oscar_outpost/outside/rock)
 "TG" = (
 /obj/structure/bed,
@@ -3361,7 +3361,7 @@
 /turf/open/floor/grayscale/black,
 /area/oscar_outpost/village/abandonedbase)
 "Xn" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/oscar_outpost/outside/rock)
 "Xp" = (
 /obj/machinery/light{
@@ -3588,7 +3588,7 @@
 /obj/machinery/camera/autoname/mainship{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/oscar_outpost/outside/underground)
 "ZG" = (
 /obj/machinery/vending/medical,

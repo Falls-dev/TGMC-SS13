@@ -18,7 +18,7 @@
 /area/bigredv2/outside/general_offices)
 "bi" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "bT" = (
 /obj/effect/ai_node,
@@ -58,14 +58,13 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/ne)
 "es" = (
 /turf/closed/wall/r_wall,
 /area/bigredv2/outside/general_offices)
 "eB" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/ne)
 "eD" = (
 /obj/prop/hydroponics,
@@ -156,7 +155,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "hM" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/caves/northeast/garbledradio)
 "hZ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -226,7 +225,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "kq" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/ne)
 "kC" = (
 /obj/effect/spawner/random/misc/structure/broken_reinforced_window/colonyspawn,
@@ -248,11 +247,11 @@
 /area/bigredv2/outside/general_offices)
 "mi" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/caves/northeast/garbledradio)
 "mu" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/ne)
 "mz" = (
 /obj/effect/spawner/random/misc/structure/broken_window/colonyspawn,
@@ -263,8 +262,7 @@
 /turf/open/floor/freezer,
 /area/bigredv2/outside/general_offices)
 "mU" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/general_offices)
 "nv" = (
 /obj/machinery/washing_machine,
@@ -304,9 +302,8 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/ne)
 "ot" = (
 /obj/effect/landmark/corpsespawner/security,
@@ -326,11 +323,11 @@
 	},
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/general_offices)
 "oQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/n)
 "oY" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -339,7 +336,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/ne)
 "pO" = (
 /obj/structure/bed/chair{
@@ -363,7 +360,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/general_offices)
 "rW" = (
 /obj/structure/rack,
@@ -426,7 +423,7 @@
 "tW" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/general_offices)
 "tY" = (
 /obj/item/stack/sheet/plasteel,
@@ -502,7 +499,7 @@
 /turf/open/floor/freezer,
 /area/bigredv2/outside/general_offices)
 "wu" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/ne)
 "wz" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -520,7 +517,7 @@
 /area/bigredv2/outside/general_offices)
 "wE" = (
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/caves/northeast/garbledradio)
 "xa" = (
 /turf/closed/wall,
@@ -553,9 +550,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "xR" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/caves/northeast/garbledradio)
 "xV" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -621,9 +616,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/hydroponics)
 "AT" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/ne)
 "Bj" = (
 /obj/machinery/washing_machine,
@@ -693,7 +686,7 @@
 /area/bigredv2/outside/general_offices)
 "Ev" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/ne)
 "Ex" = (
 /obj/structure/rack,
@@ -715,7 +708,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "Fo" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/caves/northeast/garbledradio)
 "FY" = (
 /obj/machinery/vending/engivend,
@@ -801,7 +794,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "In" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Ir" = (
 /obj/effect/landmark/fog_blocker,
@@ -860,7 +853,7 @@
 "KG" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/ne)
 "KK" = (
 /turf/closed/wall,
@@ -875,7 +868,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "NO" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/general_offices)
 "NW" = (
 /obj/structure/barricade/wood,
@@ -902,11 +895,11 @@
 	},
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/ne)
 "Pa" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/caves/northeast/garbledradio)
 "PP" = (
 /obj/effect/decal/cleanable/dirt,
@@ -963,7 +956,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/ne)
 "Th" = (
 /obj/machinery/light{
@@ -985,7 +978,7 @@
 /turf/open/floor/tile/dark,
 /area/bigredv2/outside/general_offices)
 "TI" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/n)
 "TU" = (
 /obj/structure/table,
@@ -1034,7 +1027,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/hydroponics)
 "YS" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/general_offices)
 "Zc" = (
 /obj/effect/decal/cleanable/dirt,

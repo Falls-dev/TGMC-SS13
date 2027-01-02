@@ -245,6 +245,9 @@
 /turf/open/floor/plating/ground/ice/get_dirt_type()
 	return NO_DIRT
 
+/turf/open/floor/plating/ground/ice/riverbank
+	smoothing_groups = list(SMOOTH_GROUP_RIVER)
+
 // Colony tiles
 /turf/open/floor/plating/ground/concrete
 	name = "concrete"

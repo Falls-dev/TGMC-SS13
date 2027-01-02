@@ -16,8 +16,21 @@
 	end_message = span_danger("The snowfall begins to slow.")
 
 	area_type = /area
+	protected_areas = list(/area/space)
 	protect_indoors = TRUE
 	target_trait = ZTRAIT_SNOWSTORM
 	aesthetic = TRUE
 
 	barometer_predictable = TRUE
+
+/datum/weather/snow_storm/can_affect_area(area/target_area)
+	return ..() && (target_area.ceiling == CEILING_NONE || target_area.ceiling == CEILING_OBSTRUCTED)
+
+/datum/weather/snow_storm/arena
+	name = "arena snowfall"
+	area_type = /area/deathmatch/outdoors
+	probability = 0
+	barometer_predictable = FALSE
+	telegraph_message = null
+	weather_message = null
+	end_message = null

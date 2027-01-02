@@ -17,7 +17,9 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/quartstorage/dome)
 "gi" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/lv624/lazarus/quartstorage/dome)
 "gJ" = (

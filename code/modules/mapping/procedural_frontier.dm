@@ -186,16 +186,15 @@
 	// separate wall-distance test below ensures these are not cave boundaries.
 	var/hard_ridge_cutoff = 0.35
 	var/deep_wall_separation = 2
-	// Terrain type paths are configurable so a new Frontier biome can replace
-	// materials without changing the generation routines below.
+	// Terrain used by both Frontier variants.
 	var/open_turf_type = /turf/open
-	var/cave_wall_type = /turf/closed/mineral/smooth/bigred
-	var/deep_cave_wall_type = /turf/closed/mineral/smooth/bigred/indestructible
+	var/cave_wall_type = /turf/closed/mineral/smooth/bluefrostwall
+	var/deep_cave_wall_type = /turf/closed/mineral/smooth/bluefrostwall/indestructible
 	var/reinforced_wall_type = /turf/closed/wall/r_wall
 	var/gold_wall_type = /turf/closed/wall/mineral/gold
 	var/plating_floor_type = /turf/open/floor/plating
-	var/asteroid_floor_type = /turf/open/floor/asteroidfloor
-	var/cave_floor_type = /turf/open/floor/plating/ground/mars/random/cave
+	var/ice_floor_type = /turf/open/floor/plating/icefloor
+	var/cave_floor_type = /turf/open/floor/plating/ground/snow/layer2
 	var/wood_floor_type = /turf/open/floor/wood
 	var/mainship_gray_floor_type = /turf/open/floor/mainship/metal/gray
 	var/toilet_floor_type = /turf/open/floor/prison/darkyellow/full
@@ -234,9 +233,6 @@
 	// The ground telecomms relay is intentionally sealed inside this square of
 	// indestructible deep rock; it is not intended to be physically reachable.
 	var/telecomms_relay_wall_radius = 1
-	// Selected biome preset is applied once per generation using the round seed.
-	var/selected_biome_name = ""
-	var/selected_weather_trait
 	// Central geothermal room. It is carved after cave reachability is known,
 	// then linked back to the live cave network through two opposite entrances.
 	var/generator_room_width = 12
@@ -262,7 +258,6 @@
 	var/datum/procedural_frontier_layout/layout = create_layout(seed)
 	if(!layout)
 		return
-	select_biome_preset(seed)
 	var/area/cave_area = new /area/procedural_frontier
 	var/area/landing_area = new /area/procedural_frontier/landing/lz1
 	var/area/generator_area = new /area/procedural_frontier/generator_room
@@ -297,55 +292,6 @@
 
 	smooth_zlevel(layout.z_level)
 	log_game("Procedural Frontier caves generated: [map_width]x[map_height], landing at ([layout.landing_center_x],[layout.landing_center_y]), seed [seed]")
-
-/obj/effect/landmark/procedural_frontier_generator/proc/select_biome_preset(seed)
-	var/list/presets = list(
-		list("name" = "Jungle", "weather" = ZTRAIT_ACIDRAIN, "wall" = /turf/closed/mineral/smooth, "deep_wall" = /turf/closed/mineral/smooth/indestructible, "floor" = /turf/open/floor/plating/ground/dirt),
-		list("name" = "Desert", "weather" = ZTRAIT_SANDSTORM, "wall" = /turf/closed/mineral/smooth/bigred, "deep_wall" = /turf/closed/mineral/smooth/bigred/indestructible, "floor" = /turf/open/floor/plating/ground/mars/random/cave),
-		list("name" = "Taiga", "weather" = ZTRAIT_SNOWSTORM, "wall" = /turf/closed/mineral/smooth/bluefrostwall, "deep_wall" = /turf/closed/mineral/smooth/darkfrostwall/indestructible, "floor" = /turf/open/floor/plating/ground/snow/layer2)
-	)
-	// Use equal-width buckets. `round(hash * (count - 1))` would make the
-	// middle preset twice as likely as the first and last ones.
-	var/preset_index = 1 + floor(procedural_frontier_hash(3601, 41, seed) * length(presets))
-	var/list/preset = presets[preset_index]
-	selected_biome_name = preset["name"]
-	selected_weather_trait = preset["weather"]
-	cave_wall_type = preset["wall"]
-	deep_cave_wall_type = preset["deep_wall"]
-	cave_floor_type = preset["floor"]
-	configure_biome_weather(selected_weather_trait)
-	log_game("Procedural Frontier biome preset: [selected_biome_name]")
-
-/obj/effect/landmark/procedural_frontier_generator/proc/configure_biome_weather(weather_trait)
-	var/datum/space_level/current_level = SSmapping.get_level(z)
-	if(!current_level)
-		return
-	var/list/weather_traits = list(ZTRAIT_ACIDRAIN, ZTRAIT_SANDSTORM, ZTRAIT_SNOWSTORM)
-	for(var/trait in weather_traits)
-		if(current_level.traits[trait])
-			current_level.traits -= trait
-		var/list/trait_levels = SSmapping.z_trait_levels[trait]
-		if(islist(trait_levels))
-			trait_levels -= z
-	current_level.traits[weather_trait] = TRUE
-	var/list/selected_trait_levels = SSmapping.z_trait_levels[weather_trait]
-	if(!islist(selected_trait_levels))
-		selected_trait_levels = list()
-		SSmapping.z_trait_levels[weather_trait] = selected_trait_levels
-	if(!(z in selected_trait_levels))
-		selected_trait_levels += z
-	if(SSweather?.initialized)
-		var/list/eligible = SSweather.eligible_zlevels["[z]"]
-		if(!eligible)
-			eligible = list()
-		for(var/weather_type_path in subtypesof(/datum/weather))
-			var/datum/weather/weather_type = weather_type_path
-			var/target_trait = initial(weather_type.target_trait)
-			if(target_trait == weather_trait)
-				eligible[weather_type_path] = initial(weather_type.probability)
-			else
-				eligible -= weather_type_path
-		SSweather.eligible_zlevels["[z]"] = eligible
 
 /obj/effect/landmark/procedural_frontier_generator/proc/create_layout(seed)
 	var/datum/procedural_frontier_layout/layout = new
@@ -527,7 +473,7 @@
 				else if(layout.is_pad(tile_x, tile_y))
 					set_turf_and_area(current_turf, plating_floor_type, landing_area)
 				else
-					set_turf_and_area(current_turf, asteroid_floor_type, landing_area)
+					set_turf_and_area(current_turf, ice_floor_type, landing_area)
 				continue
 			if(layout.is_border(tile_x, tile_y))
 				set_turf_and_area(current_turf, deep_cave_wall_type, cave_area)
@@ -599,7 +545,7 @@
 					continue
 				var/turf/exit_turf = locate(exit_x, exit_y, layout.z_level)
 				if(exit_turf)
-					set_turf_and_area(exit_turf, asteroid_floor_type, cave_area)
+					set_turf_and_area(exit_turf, ice_floor_type, cave_area)
 			var/turf/wall_gap
 			if(layout.landing_exit_direction == NORTH)
 				wall_gap = locate(exit_center + offset, layout.landing_max_y, layout.z_level)
@@ -754,7 +700,7 @@
 	var/room_min_y = room_origin[2]
 	var/room_max_x = room_min_x + engineering_room_width - 1
 	var/room_max_y = room_min_y + engineering_room_height - 1
-	build_lz_room(layout, landing_area, room_min_x, room_min_y, room_max_x, room_max_y, asteroid_floor_type)
+	build_lz_room(layout, landing_area, room_min_x, room_min_y, room_max_x, room_max_y, ice_floor_type)
 	for(var/tile_x in room_min_x + 1 to room_max_x - 1)
 		for(var/tile_y in room_min_y + 1 to room_max_y - 1)
 			var/turf/decal_turf = locate(tile_x, tile_y, layout.z_level)
@@ -773,7 +719,7 @@
 	if(rack_turf)
 		new /obj/structure/rack(rack_turf)
 		new /obj/item/tool/pickaxe/plasmacutter(rack_turf)
-	place_lz_room_airlock(get_lz_room_airlock_turf(layout, room_min_x, room_min_y, room_max_x, room_max_y), asteroid_floor_type, landing_area)
+	place_lz_room_airlock(get_lz_room_airlock_turf(layout, room_min_x, room_min_y, room_max_x, room_max_y), ice_floor_type, landing_area)
 	place_room_lights(layout, room_min_x, room_min_y, room_max_x, room_max_y)
 
 /obj/effect/landmark/procedural_frontier_generator/proc/place_weapon_room(datum/procedural_frontier_layout/layout, area/landing_area, seed)
@@ -1039,7 +985,7 @@
 			if(!room_turf)
 				continue
 			var/is_border = tile_x == min_x || tile_x == max_x || tile_y == min_y || tile_y == max_y
-			set_turf_and_area(room_turf, is_border ? reinforced_wall_type : asteroid_floor_type, generator_area)
+			set_turf_and_area(room_turf, is_border ? reinforced_wall_type : ice_floor_type, generator_area)
 	// APC is mounted against the east wall. The generators are three adjacent
 	// machines on one line, leaving clear space around the feature.
 	var/turf/apc_turf = locate(max_x, room_center_y, layout.z_level)
@@ -1072,7 +1018,7 @@
 		return
 	var/door_turf = locate(entry_x, entry_y, layout.z_level)
 	if(door_turf)
-		set_turf_and_area(door_turf, asteroid_floor_type, generator_area)
+		set_turf_and_area(door_turf, ice_floor_type, generator_area)
 		new /obj/machinery/door/airlock/mainship/engineering/free_access(door_turf)
 	var/path_x = entry_x
 	var/path_y = entry_y
@@ -1080,12 +1026,12 @@
 		path_x += path_x < target.x ? 1 : -1
 		var/turf/path_turf = locate(path_x, path_y, layout.z_level)
 		if(path_turf)
-			set_turf_and_area(path_turf, asteroid_floor_type, cave_area)
+			set_turf_and_area(path_turf, ice_floor_type, cave_area)
 	while(path_y != target.y)
 		path_y += path_y < target.y ? 1 : -1
 		var/turf/path_turf = locate(path_x, path_y, layout.z_level)
 		if(path_turf)
-			set_turf_and_area(path_turf, asteroid_floor_type, cave_area)
+			set_turf_and_area(path_turf, ice_floor_type, cave_area)
 
 /obj/effect/landmark/procedural_frontier_generator/proc/place_weed_nodes(list/open_cave_tiles)
 	for(var/turf/cave_turf in open_cave_tiles)

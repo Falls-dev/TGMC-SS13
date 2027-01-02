@@ -77,7 +77,7 @@
 "m" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "n" = (
 /obj/structure/cable,
@@ -105,7 +105,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "s" = (
 /obj/structure/largecrate/supply/medicine/medkits,
@@ -122,11 +122,11 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "v" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "w" = (
 /obj/structure/table/holotable,
@@ -147,7 +147,7 @@
 "z" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "A" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -175,7 +175,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/storage)
 "F" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "G" = (
 /obj/structure/cable,
@@ -221,10 +221,10 @@
 	dir = 1
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "P" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Q" = (
 /obj/structure/table/holotable,
@@ -257,7 +257,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "V" = (
 /obj/structure/table/holotable,

@@ -26,11 +26,10 @@
 /turf/closed/wall,
 /area/bigredv2/caves/rock)
 "U" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "W" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 
 (1,1,1) = {"

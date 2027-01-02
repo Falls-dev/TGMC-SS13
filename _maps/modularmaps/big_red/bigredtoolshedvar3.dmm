@@ -52,7 +52,7 @@
 "j" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "k" = (
 /obj/structure/cable,
@@ -60,7 +60,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "l" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -77,7 +77,7 @@
 "n" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "o" = (
 /obj/structure/rack,
@@ -86,21 +86,21 @@
 /turf/open/floor,
 /area/bigredv2/outside/storage)
 "q" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "r" = (
 /turf/closed/wall/r_wall,
 /area/bigredv2/outside/storage)
 "s" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "t" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "u" = (
 /obj/effect/ai_node,
@@ -125,7 +125,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/storage)
 "y" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "A" = (
 /obj/structure/rack,
@@ -154,7 +154,7 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "F" = (
 /obj/structure/cable,
@@ -201,14 +201,14 @@
 	},
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "O" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "P" = (
 /turf/open/floor/marking/asteroidwarning{

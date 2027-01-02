@@ -1,7 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "c" = (
 /obj/effect/landmark/fog_blocker,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "e" = (
 /obj/structure/curtain/medical,
@@ -18,7 +18,7 @@
 /area/bigredv2/caves/lambda_lab)
 "j" = (
 /obj/effect/landmark/fog_blocker,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast)
 "n" = (
 /obj/structure/bed,
@@ -29,7 +29,7 @@
 /area/bigredv2/caves/lambda_lab)
 "o" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast)
 "p" = (
 /turf/open/floor/tile/darkgreen/darkgreen2{
@@ -37,7 +37,7 @@
 	},
 /area/bigredv2/caves/lambda_lab)
 "q" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast)
 "u" = (
 /obj/structure/table/reinforced,
@@ -52,7 +52,7 @@
 /area/bigredv2/caves/lambda_lab)
 "A" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "D" = (
 /obj/structure/curtain/medical,
@@ -64,7 +64,7 @@
 	},
 /area/bigredv2/caves/lambda_lab)
 "I" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "N" = (
 /obj/structure/curtain/medical,
@@ -74,7 +74,7 @@
 /area/bigredv2/caves/lambda_lab)
 "S" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "T" = (
 /obj/effect/landmark/corpsespawner/doctor,
@@ -90,16 +90,13 @@
 /area/bigredv2/caves/lambda_lab)
 "X" = (
 /obj/effect/landmark/xeno_resin_door,
-/obj/effect/turf_decal/sandedge{
-	dir = 4
-	},
 /turf/open/floor/plating/dmg2,
 /area/bigredv2/caves/lambda_lab)
 "Y" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/northeast/garbledradio)
 "Z" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 
 (1,1,1) = {"

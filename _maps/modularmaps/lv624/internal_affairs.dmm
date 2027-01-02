@@ -29,7 +29,7 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/internal_affairs)
 "dG" = (
-/obj/structure/flora/ausbushes/ywflowers,
+/obj/structure/flora/bush,
 /obj/structure/window/reinforced{
 	dir = 4
 	},
@@ -41,7 +41,7 @@
 	dir = 8
 	},
 /obj/effect/ai_node,
-/turf/open/floor/grass,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/internal_affairs)
 "eq" = (
 /obj/structure/table/wood,
@@ -638,7 +638,9 @@
 	},
 /area/lv624/lazarus/internal_affairs)
 "YZ" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall/r_wall,
 /area/lv624/lazarus/internal_affairs)
 

@@ -19,9 +19,7 @@
 	},
 /area/outpost/hallway/west)
 "ae" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "af" = (
 /turf/open/floor/tile/dark/purple2{
@@ -41,7 +39,7 @@
 	},
 /area/outpost/brig/wardens_office)
 "ai" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "aj" = (
 /obj/structure/table,
@@ -74,9 +72,7 @@
 /area/outpost/science/research)
 "ao" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "aq" = (
 /obj/structure/cable,
@@ -101,7 +97,7 @@
 "at" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "au" = (
 /obj/structure/cable,
@@ -193,7 +189,7 @@
 /area/outpost/science/security)
 "aT" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/cargo)
 "aU" = (
 /obj/structure/closet/cabinet,
@@ -247,7 +243,7 @@
 	dir = 6
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "bg" = (
 /obj/structure/largecrate/random/secure,
@@ -280,7 +276,7 @@
 /area/outpost/yard/east)
 "bm" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "bn" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -315,7 +311,7 @@
 /area/outpost/hallway/south_east)
 "bv" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south_east)
 "bw" = (
 /obj/structure/table,
@@ -355,11 +351,11 @@
 "bF" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/cargo)
 "bG" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "bH" = (
 /turf/open/floor/tile/dark/brown2{
@@ -390,16 +386,14 @@
 /turf/open/floor/tile/dark,
 /area/outpost/dormitories)
 "bP" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/central)
 "bQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/west)
 "bR" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "bS" = (
 /turf/open/floor/tile/dark,
@@ -440,7 +434,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/hallway/south_east)
 "cc" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "cf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -449,9 +443,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/brig/gear_room)
 "ch" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "ci" = (
 /obj/structure/barricade/folding{
@@ -469,7 +461,7 @@
 /area/outpost/brig)
 "cm" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "cn" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -488,7 +480,7 @@
 /area/outpost/brig/armoury)
 "ct" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "cu" = (
 /obj/structure/cable,
@@ -512,12 +504,10 @@
 /area/outpost/hallway/south_west)
 "cz" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east/underground)
 "cB" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "cC" = (
 /obj/structure/table,
@@ -554,7 +544,7 @@
 /area/outpost/hallway/south_cent)
 "cM" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "cO" = (
 /obj/structure/bed/roller,
@@ -593,9 +583,7 @@
 	},
 /area/outpost/hallway/central)
 "cU" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "cV" = (
 /obj/effect/spawner/random/machinery/random_broken_computer/crewmonitor,
@@ -620,7 +608,7 @@
 "cZ" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "da" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -650,9 +638,7 @@
 /area/outpost/medbay)
 "dh" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "dj" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -665,7 +651,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "dl" = (
 /obj/structure/cable,
@@ -683,7 +669,7 @@
 /area/outpost/brig/wardens_office)
 "dn" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/west)
 "do" = (
 /obj/machinery/vending/medical,
@@ -693,7 +679,7 @@
 /area/outpost/medbay)
 "dp" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "dq" = (
 /obj/effect/landmark/weed_node,
@@ -702,7 +688,7 @@
 	},
 /area/outpost/hallway/northern)
 "dr" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/lz1)
 "ds" = (
 /obj/effect/landmark/weed_node,
@@ -712,7 +698,7 @@
 /area/outpost/brig)
 "du" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/south_east)
 "dw" = (
 /turf/open/floor/plating/dmg2,
@@ -731,9 +717,7 @@
 	},
 /area/outpost/science/rd_office)
 "dz" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "dE" = (
 /obj/structure/barricade/folding{
@@ -744,9 +728,7 @@
 	},
 /area/outpost/lz1)
 "dF" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "dG" = (
 /obj/structure/filingcabinet/security,
@@ -767,7 +749,7 @@
 	corpsesuit = /obj/item/clothing/suit/storage/snow_suit/doctor;
 	name = "Colonist Doctor"
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "dJ" = (
 /obj/structure/rack,
@@ -803,7 +785,7 @@
 /area/outpost/hallway/south_west)
 "dP" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/arrivals)
 "dQ" = (
 /obj/structure/cable,
@@ -819,11 +801,11 @@
 	},
 /area/outpost/brig/wardens_office)
 "dV" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/east)
 "dW" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "dY" = (
 /obj/machinery/light{
@@ -862,7 +844,7 @@
 "ef" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east)
 "eg" = (
 /obj/machinery/door/airlock/mainship/research/glass/free_access{
@@ -913,27 +895,23 @@
 	},
 /area/outpost/hallway/south_west)
 "ep" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "er" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "et" = (
 /obj/structure/barricade/solid{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz2)
 "eu" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "ev" = (
 /obj/effect/landmark/weed_node,
@@ -964,9 +942,7 @@
 /area/outpost/cargo/security)
 "eA" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "eB" = (
 /obj/machinery/prop/autolathe,
@@ -1003,7 +979,7 @@
 /area/outpost/science/xenobiology)
 "eH" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east)
 "eI" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -1016,12 +992,10 @@
 /obj/structure/barricade/folding{
 	dir = 8
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz2)
 "eK" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "eM" = (
 /obj/item/tool/pen,
@@ -1063,7 +1037,7 @@
 /area/outpost/hallway/south_west)
 "eV" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "eX" = (
 /turf/closed/wall/r_wall,
@@ -1105,17 +1079,15 @@
 /area/outpost/arrivals/securitylz2)
 "fe" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "ff" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "fg" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "fi" = (
 /obj/structure/cable,
@@ -1154,9 +1126,7 @@
 /area/outpost/hallway/south_west)
 "fo" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "fp" = (
 /obj/structure/table,
@@ -1250,7 +1220,7 @@
 /obj/machinery/landinglight/lz2{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz2)
 "fK" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -1273,9 +1243,7 @@
 /area/outpost/hallway/central)
 "fP" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "fQ" = (
 /obj/structure/cable,
@@ -1300,11 +1268,11 @@
 /area/outpost/arrivals)
 "fU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/yard/west)
 "fV" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "fW" = (
 /obj/machinery/power/apc/drained{
@@ -1341,7 +1309,7 @@
 /area/outpost/medbay/surgery)
 "ga" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "gb" = (
 /obj/effect/decal/cleanable/blood,
@@ -1372,7 +1340,7 @@
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "gi" = (
 /obj/structure/table,
@@ -1446,7 +1414,7 @@
 	},
 /area/outpost/arrivals)
 "gw" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/space)
 "gx" = (
 /obj/machinery/light,
@@ -1487,7 +1455,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "gF" = (
 /obj/machinery/vending/cola,
@@ -1524,7 +1492,7 @@
 /turf/open/floor/tile/dark/brown2,
 /area/outpost/hallway/central)
 "gP" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/lv624/lazarus/console)
 "gQ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -1553,7 +1521,7 @@
 /area/outpost/engineering/hallway)
 "gV" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north_west)
 "gW" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -1595,9 +1563,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/brig/wardens_office)
 "he" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "hf" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -1624,7 +1590,7 @@
 /area/outpost/arrivals)
 "hj" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/east)
 "hl" = (
 /obj/machinery/power/apc/drained{
@@ -1638,16 +1604,14 @@
 "hm" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/shuttle/shuttle_control/dropship,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "hn" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "ho" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east/underground)
 "hq" = (
 /obj/effect/ai_node,
@@ -1679,7 +1643,7 @@
 /area/outpost/brig/armoury)
 "hE" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/south_east)
 "hF" = (
 /obj/structure/table,
@@ -1699,9 +1663,7 @@
 /area/outpost/engineering)
 "hG" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "hI" = (
 /obj/machinery/vending/cola,
@@ -1716,11 +1678,11 @@
 	},
 /area/outpost/cargo)
 "hK" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "hL" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "hM" = (
 /obj/structure/table,
@@ -1764,9 +1726,7 @@
 	},
 /area/outpost/dormitories)
 "hV" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "hW" = (
 /obj/structure/reagent_dispensers/water_cooler,
@@ -1775,7 +1735,7 @@
 	},
 /area/outpost/arrivals)
 "hY" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz2)
 "hZ" = (
 /obj/structure/largecrate/supply/medicine/iv,
@@ -1813,7 +1773,7 @@
 "ie" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "if" = (
 /obj/machinery/door/airlock/mainship/engineering/free_access{
@@ -1844,13 +1804,11 @@
 /turf/open/floor/tile/dark/brown2,
 /area/outpost/hallway/south_cent)
 "ij" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "ik" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north)
 "im" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -1861,7 +1819,7 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/outpost/yard/central)
 "io" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "ip" = (
 /obj/item/storage/pill_bottle/dylovene{
@@ -1885,7 +1843,7 @@
 /area/outpost/cargo/security)
 "is" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north)
 "it" = (
 /obj/machinery/vending/MarineMed/Blood,
@@ -1946,7 +1904,7 @@
 /area/outpost/engineering/hallway)
 "iF" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "iG" = (
 /obj/structure/cable,
@@ -1959,9 +1917,7 @@
 /turf/open/floor/tile/dark/brown2,
 /area/outpost/hallway/northern)
 "iH" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "iL" = (
 /turf/open/floor/tile/dark/brown2{
@@ -1982,9 +1938,7 @@
 /area/outpost/hallway/south_west)
 "iO" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "iQ" = (
 /obj/effect/landmark/corpsespawner/engineer{
@@ -2004,7 +1958,7 @@
 /area/outpost/hallway/central)
 "iT" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "iU" = (
 /obj/structure/largecrate/guns/russian,
@@ -2031,16 +1985,14 @@
 	},
 /area/outpost/science/xenobiology)
 "iZ" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "ja" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "jc" = (
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "jd" = (
 /obj/machinery/light/small{
@@ -2064,7 +2016,7 @@
 /area/outpost/brig/gear_room)
 "jg" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/north_east)
 "ji" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2109,7 +2061,7 @@
 "js" = (
 /obj/effect/decal/cleanable/blood/writing,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "jt" = (
 /obj/structure/cable,
@@ -2139,9 +2091,7 @@
 /area/outpost/cargo)
 "jz" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "jA" = (
 /obj/structure/cable,
@@ -2154,7 +2104,7 @@
 /obj/machinery/power/apc/drained{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "jC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2206,9 +2156,7 @@
 /area/outpost/hallway/central)
 "jL" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "jM" = (
 /obj/effect/ai_node,
@@ -2253,9 +2201,7 @@
 "jW" = (
 /obj/effect/landmark/excavation_site_spawner,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "jX" = (
 /obj/effect/ai_node,
@@ -2364,7 +2310,7 @@
 /area/outpost/science/hydponics)
 "kp" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "kq" = (
 /obj/structure/table,
@@ -2393,7 +2339,7 @@
 /turf/open/floor/tile/dark2,
 /area/outpost/cargo/office)
 "kx" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/cargo)
 "ky" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -2408,7 +2354,7 @@
 	dir = 8
 	},
 /obj/structure/window/reinforced,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "kC" = (
 /obj/effect/landmark/weed_node,
@@ -2461,10 +2407,10 @@
 /area/outpost/science)
 "kM" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/arrivals)
 "kN" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/south)
 "kO" = (
 /obj/machinery/prop/r_n_d/protolathe,
@@ -2508,9 +2454,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "kS" = (
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer,
@@ -2668,7 +2612,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/medbay/surgery)
 "lz" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz2)
 "lA" = (
 /turf/open/floor/tile/dark,
@@ -2681,9 +2625,7 @@
 /turf/open/floor/tile/dark/brown2,
 /area/outpost/hallway/west)
 "lD" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "lE" = (
 /obj/machinery/light{
@@ -2707,16 +2649,14 @@
 /area/outpost/science)
 "lH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "lJ" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/north_east)
 "lK" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "lL" = (
 /obj/machinery/light{
@@ -2756,7 +2696,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "lV" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -2768,9 +2708,7 @@
 /area/outpost/science/xenobiology)
 "lW" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "lX" = (
 /obj/structure/bed/chair/office{
@@ -2779,7 +2717,7 @@
 /turf/open/floor/plating,
 /area/outpost/engineering/engine)
 "lY" = (
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "lZ" = (
 /turf/open/floor/tile/dark/brown2{
@@ -2804,9 +2742,7 @@
 	},
 /area/outpost/hallway/south_east)
 "md" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "me" = (
 /obj/docking_port/stationary/marine_dropship/lz1,
@@ -2820,7 +2756,7 @@
 /area/outpost/yard/east)
 "mg" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "mh" = (
 /obj/structure/cable,
@@ -2862,17 +2798,13 @@
 /area/outpost/hallway/south_west)
 "mv" = (
 /obj/machinery/floodlight/landing,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz2)
 "mx" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "my" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "mz" = (
 /obj/structure/cable,
@@ -2896,16 +2828,14 @@
 /area/outpost/medbay)
 "mC" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "mF" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "mG" = (
 /turf/open/floor/tile/dark,
@@ -2928,19 +2858,17 @@
 "mL" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "mM" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "mN" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south)
 "mO" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/lz2)
 "mP" = (
 /obj/structure/cable,
@@ -2960,7 +2888,7 @@
 "mS" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "mU" = (
 /obj/effect/landmark/weed_node,
@@ -2980,7 +2908,7 @@
 /turf/open/floor/tile/dark/brown2,
 /area/outpost/hallway/south_cent)
 "na" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "nb" = (
 /obj/effect/decal/cleanable/dirt,
@@ -3075,7 +3003,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "nv" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -3087,9 +3015,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "nx" = (
 /turf/open/floor/tile/dark/blue2,
@@ -3124,7 +3050,7 @@
 /area/outpost/hallway/south_east)
 "nC" = (
 /obj/effect/landmark/sensor_tower,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "nE" = (
 /obj/structure/cable,
@@ -3147,7 +3073,7 @@
 /area/outpost/medbay)
 "nH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north)
 "nJ" = (
 /obj/effect/landmark/weed_node,
@@ -3186,7 +3112,7 @@
 /area/outpost/science)
 "nO" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north_west)
 "nQ" = (
 /obj/machinery/prop/autolathe,
@@ -3199,9 +3125,7 @@
 /area/outpost/engineering)
 "nR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "nS" = (
 /obj/structure/table,
@@ -3242,13 +3166,13 @@
 /area/outpost/medbay/storage)
 "nZ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "oa" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/lz2)
 "ob" = (
 /obj/machinery/computer/area_atmos,
@@ -3256,7 +3180,7 @@
 /area/outpost/engineering/engine)
 "oc" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "od" = (
 /obj/machinery/light{
@@ -3283,7 +3207,7 @@
 /area/outpost/cargo)
 "oi" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "oj" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -3361,13 +3285,11 @@
 /area/outpost/cargo)
 "oz" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "oA" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "oC" = (
 /obj/structure/cable,
@@ -3408,9 +3330,7 @@
 /area/outpost/yard/south_east)
 "oL" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "oM" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -3487,9 +3407,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/cargo)
 "pb" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "pd" = (
 /obj/structure/closet/radiation,
@@ -3555,7 +3473,7 @@
 /turf/open/floor/plating,
 /area/outpost/engineering/engine)
 "pv" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/north_east)
 "pw" = (
 /obj/structure/cable,
@@ -3566,13 +3484,11 @@
 /turf/open/floor/tile/dark,
 /area/outpost/hallway/south_cent)
 "py" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "pz" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "pA" = (
 /obj/machinery/light{
@@ -3648,7 +3564,7 @@
 /area/outpost/science/xenobiology)
 "pJ" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "pK" = (
 /turf/closed/wall/r_wall,
@@ -3662,7 +3578,7 @@
 /area/outpost/medbay/chemistry)
 "pM" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/west)
 "pN" = (
 /obj/machinery/light/small{
@@ -3730,7 +3646,7 @@
 /area/outpost/brig)
 "pZ" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "qb" = (
 /obj/effect/ai_node,
@@ -3780,7 +3696,7 @@
 "qp" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/shuttle/shuttle_control/dropship,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "qr" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -3919,7 +3835,7 @@
 /area/outpost/engineering/hallway)
 "qU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "qV" = (
 /obj/structure/cable,
@@ -3940,13 +3856,11 @@
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "qZ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/yard/south_east)
 "ra" = (
 /obj/structure/cable,
@@ -3973,7 +3887,7 @@
 /area/outpost/science/rd_office)
 "rd" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/cargo)
 "re" = (
 /obj/machinery/door/airlock/mainship/security/glass/free_access{
@@ -3990,7 +3904,7 @@
 /area/outpost/hallway/northern)
 "rg" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "ri" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -4018,7 +3932,7 @@
 	},
 /area/outpost/medbay)
 "rn" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "ro" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -4026,7 +3940,7 @@
 /area/outpost/science/xenobiology)
 "rq" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/cargo)
 "rr" = (
 /obj/structure/cable,
@@ -4086,7 +4000,7 @@
 	dir = 9
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "rC" = (
 /obj/machinery/light/small{
@@ -4097,9 +4011,7 @@
 	},
 /area/outpost/dormitories)
 "rD" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "rE" = (
 /turf/open/floor/tile/dark/brown2{
@@ -4130,9 +4042,7 @@
 	},
 /area/outpost/cargo)
 "rL" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "rM" = (
 /turf/closed/wall/r_wall,
@@ -4144,9 +4054,7 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/outpost/lz2)
 "rO" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "rP" = (
 /obj/machinery/light/small{
@@ -4165,13 +4073,11 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "rS" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "rU" = (
 /turf/open/floor/tile/dark,
@@ -4216,7 +4122,7 @@
 	},
 /area/outpost/yard/central)
 "se" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "sf" = (
 /obj/effect/spawner/random/engineering/toolbox,
@@ -4294,7 +4200,7 @@
 	},
 /area/outpost/hallway/south_west)
 "sv" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "sw" = (
 /obj/machinery/light{
@@ -4338,17 +4244,15 @@
 /turf/open/floor/tile/dark/brown2/corner,
 /area/outpost/dormitories)
 "sB" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "sE" = (
 /obj/effect/landmark/corpsespawner/chef,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/yard/south_east)
 "sH" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/west)
 "sJ" = (
 /obj/machinery/vending/cigarette,
@@ -4368,12 +4272,10 @@
 	},
 /area/outpost/hallway/south_east)
 "sM" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "sN" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "sO" = (
 /obj/structure/cable,
@@ -4382,7 +4284,7 @@
 	},
 /area/outpost/hallway/east)
 "sP" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/east)
 "sQ" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -4400,7 +4302,7 @@
 	},
 /area/outpost/medbay/security)
 "sV" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "sX" = (
 /turf/open/floor/tile/dark,
@@ -4456,7 +4358,7 @@
 /area/outpost/science)
 "tg" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "ti" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -4475,9 +4377,7 @@
 /turf/open/floor/marking/asteroidwarning,
 /area/outpost/cargo)
 "tm" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "tn" = (
 /obj/structure/window/framed/colony,
@@ -4494,13 +4394,11 @@
 	},
 /area/outpost/medbay)
 "tp" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "tq" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "tr" = (
 /obj/structure/window/framed/colony,
@@ -4566,7 +4464,7 @@
 /area/outpost/arrivals/securitylz2)
 "tC" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "tD" = (
 /obj/structure/largecrate/random/barrel,
@@ -4584,7 +4482,7 @@
 "tF" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "tJ" = (
 /obj/structure/cable,
@@ -4645,7 +4543,7 @@
 /area/outpost/hallway/south_cent)
 "tU" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "tW" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4677,7 +4575,7 @@
 /area/outpost/dormitories)
 "uf" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/south)
 "uh" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -4744,13 +4642,11 @@
 /turf/open/floor/wood,
 /area/outpost/dormitories)
 "uw" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "ux" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east/underground)
 "uB" = (
 /turf/open/floor/tile/dark/blue2{
@@ -4788,20 +4684,16 @@
 /area/outpost/arrivals)
 "uH" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/lz1)
 "uI" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "uJ" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "uK" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "uM" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -4828,7 +4720,7 @@
 /area/outpost/hallway/east)
 "uR" = (
 /obj/machinery/telecomms/relay/preset/telecomms/ground,
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/lv624/lazarus/console)
 "uS" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -4839,7 +4731,7 @@
 	},
 /area/outpost/hallway/south_west)
 "uU" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "uV" = (
 /obj/effect/ai_node,
@@ -4897,7 +4789,7 @@
 /area/outpost/cargo)
 "vl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/west)
 "vm" = (
 /obj/structure/prop/mainship/research/destructive_analyzer,
@@ -4917,7 +4809,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/south_west)
 "vq" = (
 /obj/machinery/light/small{
@@ -4947,7 +4839,7 @@
 /area/outpost/brig/armoury)
 "vu" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north)
 "vx" = (
 /obj/structure/cable,
@@ -4958,9 +4850,7 @@
 /area/outpost/hallway/south_east)
 "vy" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "vz" = (
 /obj/structure/cable,
@@ -5058,11 +4948,11 @@
 "vR" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "vS" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "vT" = (
 /obj/effect/landmark/weed_node,
@@ -5081,9 +4971,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/science)
 "vW" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "vZ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -5093,7 +4981,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/hallway/central)
 "wa" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "wb" = (
 /turf/open/floor/tile/dark/brown2{
@@ -5134,7 +5022,7 @@
 /area/outpost/yard/south)
 "wk" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "wl" = (
 /obj/structure/cable,
@@ -5151,7 +5039,7 @@
 /area/outpost/engineering)
 "wn" = (
 /obj/machinery/floodlight/landing,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz1)
 "wo" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -5181,21 +5069,17 @@
 	},
 /area/outpost/medbay)
 "wt" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "wu" = (
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "ww" = (
 /turf/closed/wall/r_wall,
 /area/outpost/hallway/central)
 "wy" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "wA" = (
 /obj/machinery/light,
@@ -5231,13 +5115,11 @@
 /area/outpost/medbay/security)
 "wE" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east/underground)
 "wF" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "wG" = (
 /obj/structure/cable,
@@ -5263,9 +5145,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/arrivals)
 "wM" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "wN" = (
 /obj/structure/cable,
@@ -5285,7 +5165,7 @@
 /area/outpost/science/xenobiology)
 "wQ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "wR" = (
 /obj/structure/closet/radiation,
@@ -5359,7 +5239,7 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/outpost/yard/north)
 "xg" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/rock)
 "xh" = (
 /obj/structure/cable,
@@ -5413,7 +5293,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "xq" = (
 /obj/structure/bed/chair/office/dark,
@@ -5422,7 +5302,7 @@
 /area/outpost/cargo/office)
 "xs" = (
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz1)
 "xt" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -5474,9 +5354,7 @@
 /area/outpost/cargo)
 "xF" = (
 /obj/effect/landmark/corpsespawner/doctor,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "xG" = (
 /obj/machinery/power/smes/buildable/empty/dist,
@@ -5519,9 +5397,7 @@
 /area/outpost/engineering)
 "xU" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "xW" = (
 /obj/structure/cable,
@@ -5648,16 +5524,14 @@
 /area/outpost/hallway/northern)
 "yr" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "ys" = (
 /turf/closed/wall/r_wall,
 /area/outpost/cargo/engineering)
 "yt" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "yu" = (
 /obj/effect/landmark/sensor_tower,
@@ -5675,14 +5549,14 @@
 "yy" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "yz" = (
 /turf/open/floor/tile/damaged/five,
 /area/outpost/cargo)
 "yA" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "yB" = (
 /turf/closed/wall/r_wall,
@@ -5728,7 +5602,7 @@
 "yJ" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/cargo)
 "yK" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -5743,7 +5617,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/arrivals)
 "yM" = (
 /obj/effect/landmark/weed_node,
@@ -5753,12 +5627,12 @@
 /obj/structure/barricade/folding{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz1)
 "yO" = (
 /obj/effect/landmark/excavation_site_spawner,
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/central)
 "yP" = (
 /obj/machinery/vending/cigarette,
@@ -5798,7 +5672,7 @@
 	},
 /area/outpost/engineering/hallway)
 "yW" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "yY" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -5841,7 +5715,7 @@
 	},
 /area/outpost/brig/wardens_office)
 "zh" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "zi" = (
 /obj/machinery/light{
@@ -5869,7 +5743,7 @@
 /area/outpost/hallway/west)
 "zl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "zm" = (
 /obj/machinery/light{
@@ -5895,7 +5769,7 @@
 /turf/open/floor/marking/asteroidwarning,
 /area/outpost/cargo)
 "zv" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "zx" = (
 /obj/structure/cable,
@@ -5917,9 +5791,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/brig)
 "zB" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "zC" = (
 /obj/structure/largecrate/random/case,
@@ -5957,7 +5829,7 @@
 /area/outpost/lz2)
 "zJ" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "zK" = (
 /obj/structure/closet/secure_closet/security,
@@ -5993,7 +5865,7 @@
 /area/outpost/arrivals/securitylz2)
 "zR" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "zT" = (
 /obj/structure/table,
@@ -6049,10 +5921,10 @@
 /obj/structure/barricade/solid{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz2)
 "Af" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north_east)
 "Ag" = (
 /obj/structure/rack,
@@ -6077,9 +5949,7 @@
 /area/outpost/lz1)
 "Aj" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "Al" = (
 /obj/machinery/atmospherics/components/unary/vent_pump,
@@ -6088,7 +5958,7 @@
 	},
 /area/outpost/hallway/northern)
 "Am" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/east)
 "An" = (
 /obj/structure/closet/cabinet,
@@ -6107,7 +5977,7 @@
 /area/outpost/cargo/engineering)
 "Ar" = (
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/central)
 "As" = (
 /obj/prop/hydroponics,
@@ -6121,7 +5991,7 @@
 	dir = 4
 	},
 /obj/structure/window/reinforced,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "Aw" = (
 /obj/machinery/light{
@@ -6133,7 +6003,7 @@
 /area/outpost/hallway/central)
 "Ax" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "Ay" = (
 /obj/structure/prop/mainship/hangar_stencil,
@@ -6143,7 +6013,7 @@
 /area/outpost/lz1)
 "Az" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "AD" = (
 /obj/structure/table,
@@ -6179,9 +6049,7 @@
 /area/outpost/yard/central)
 "AI" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "AK" = (
 /obj/structure/largecrate/random/barrel,
@@ -6190,7 +6058,7 @@
 	},
 /area/outpost/cargo)
 "AL" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north_west)
 "AO" = (
 /obj/structure/cable,
@@ -6219,17 +6087,13 @@
 /area/outpost/science/xenobiology)
 "AT" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "AW" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south_west)
 "AX" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -6267,7 +6131,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "Bg" = (
 /turf/open/floor/tile/dark,
@@ -6338,9 +6202,7 @@
 	},
 /area/outpost/cargo/engineering)
 "Bv" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Bw" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
@@ -6398,16 +6260,14 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "BJ" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south_east)
 "BK" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "BL" = (
 /obj/structure/table,
@@ -6439,7 +6299,7 @@
 /area/outpost/hallway/south_cent)
 "BR" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "BU" = (
 /obj/effect/landmark/weed_node,
@@ -6459,9 +6319,7 @@
 /area/outpost/science/xenobiology)
 "BY" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "BZ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -6482,11 +6340,11 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Ce" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "Cf" = (
 /turf/open/floor/tile/dark/brown2{
@@ -6509,9 +6367,7 @@
 	},
 /area/outpost/medbay/chemistry)
 "Ci" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "Cl" = (
 /obj/structure/cable,
@@ -6526,10 +6382,10 @@
 	},
 /area/outpost/brig/armoury)
 "Co" = (
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "Cp" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "Cq" = (
 /obj/structure/cable,
@@ -6542,7 +6398,7 @@
 /area/outpost/lz1)
 "Cs" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/west)
 "Ct" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -6562,12 +6418,10 @@
 /turf/open/floor/tile/dark/blue2/corner,
 /area/outpost/medbay/surgery)
 "Cy" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/south)
 "Cz" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "CB" = (
 /turf/open/floor/tile/dark/red2,
@@ -6588,9 +6442,7 @@
 	},
 /area/outpost/cargo)
 "CG" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "CI" = (
 /obj/structure/bed/chair/office/dark{
@@ -6654,7 +6506,7 @@
 /area/outpost/yard/central)
 "CZ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Db" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
@@ -6694,7 +6546,7 @@
 /obj/structure/barricade/folding{
 	dir = 1
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz1)
 "Do" = (
 /obj/effect/landmark/weed_node,
@@ -6703,7 +6555,7 @@
 "Dp" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Dq" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -6715,9 +6567,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "Dt" = (
 /obj/effect/landmark/start/job/survivor,
@@ -6779,9 +6629,7 @@
 	},
 /area/outpost/lz1)
 "DG" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "DH" = (
 /obj/machinery/landinglight/lz1,
@@ -6797,7 +6645,7 @@
 /area/outpost/medbay/surgery)
 "DK" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east)
 "DN" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -6889,14 +6737,10 @@
 /area/outpost/arrivals)
 "Eg" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south_east/underground)
 "Eh" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "Ei" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -6910,7 +6754,7 @@
 /area/outpost/engineering/engine)
 "Ek" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/south)
 "El" = (
 /obj/structure/barricade/folding{
@@ -6956,9 +6800,7 @@
 /area/outpost/engineering/engine)
 "Er" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south_east)
 "Es" = (
 /obj/structure/cable,
@@ -6975,9 +6817,7 @@
 /turf/open/floor/tile/dark/brown2,
 /area/outpost/dormitories)
 "Ev" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Ex" = (
 /obj/machinery/power/apc/drained,
@@ -6997,13 +6837,13 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/west)
 "EA" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "EB" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/west)
 "EC" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -7011,10 +6851,10 @@
 	},
 /area/outpost/lz2)
 "ED" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north)
 "EE" = (
-/turf/closed/mineral/smooth/bigred/indestructible,
+/turf/closed/mineral/smooth/bluefrostwall/indestructible,
 /area/bigredv2/caves/rock)
 "EG" = (
 /turf/closed/wall/r_wall,
@@ -7065,12 +6905,10 @@
 /area/outpost/cargo)
 "EQ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "ES" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "ET" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -7094,17 +6932,15 @@
 	},
 /area/outpost/hallway/west)
 "EX" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "EZ" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "Fa" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "Fb" = (
 /obj/effect/ai_node,
@@ -7164,9 +7000,7 @@
 /turf/open/floor/tile/dark/purple2,
 /area/outpost/science)
 "Fn" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "Fp" = (
 /obj/item/storage/belt/lifesaver/full,
@@ -7226,7 +7060,7 @@
 /area/outpost/engineering)
 "Fw" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Fy" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -7287,13 +7121,11 @@
 /turf/open/floor/plating,
 /area/outpost/engineering/engine)
 "FK" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "FM" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "FP" = (
 /obj/structure/cable,
@@ -7308,7 +7140,7 @@
 "FQ" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "FR" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -7324,9 +7156,7 @@
 /area/outpost/science)
 "FT" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "FX" = (
 /obj/effect/ai_node,
@@ -7338,27 +7168,21 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "FZ" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Gb" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "Gc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Ge" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "Gf" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -7376,9 +7200,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/science/research)
 "Gj" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "Gk" = (
 /obj/structure/cable,
@@ -7402,7 +7224,7 @@
 /area/outpost/arrivals/securitylz2)
 "Go" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south)
 "Gp" = (
 /obj/structure/cable,
@@ -7479,11 +7301,11 @@
 	corpseuniform = /obj/item/clothing/under/colonist;
 	name = "Colonist Chang Lin"
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "GI" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "GJ" = (
 /obj/structure/cable,
@@ -7533,16 +7355,14 @@
 	},
 /area/outpost/yard/north)
 "GY" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "Ha" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/south_west)
 "Hc" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "Hd" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7563,28 +7383,24 @@
 /area/outpost/engineering)
 "Hf" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Hg" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "Hh" = (
-/turf/open/floor/plating/ground/mars/random,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Hi" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south)
 "Hm" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east)
 "Hn" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Hp" = (
 /obj/structure/table,
@@ -7597,16 +7413,14 @@
 	},
 /area/outpost/hallway/east)
 "Hr" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "Hs" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/south)
 "Ht" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south_east/underground)
 "Hu" = (
 /obj/effect/landmark/weed_node,
@@ -7647,9 +7461,7 @@
 	},
 /area/outpost/hallway/west)
 "HD" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "HE" = (
 /obj/structure/rack,
@@ -7665,12 +7477,10 @@
 	corpseidjob = "Laborer";
 	name = "Colonist Roester Kalin"
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "HH" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "HI" = (
 /obj/structure/cable,
@@ -7705,7 +7515,7 @@
 /area/outpost/hallway/northern)
 "HN" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/lz1)
 "HO" = (
 /obj/structure/cable,
@@ -7713,29 +7523,23 @@
 /turf/open/floor/tile/dark/red2,
 /area/outpost/brig)
 "HP" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/south_east)
 "HQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "HR" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "HS" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "HT" = (
 /turf/open/floor/wood,
 /area/outpost/dormitories)
 "HU" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "HV" = (
 /obj/effect/ai_node,
@@ -7766,7 +7570,7 @@
 "Ic" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Id" = (
 /obj/machinery/light/small{
@@ -7804,7 +7608,7 @@
 /area/outpost/engineering)
 "Io" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north_east)
 "Ip" = (
 /turf/closed/wall/r_wall,
@@ -7882,13 +7686,11 @@
 /area/outpost/cargo)
 "IH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "II" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "IJ" = (
 /obj/machinery/vending/snack,
@@ -7903,17 +7705,17 @@
 /area/outpost/engineering/hallway)
 "IL" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "IM" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/central)
 "IN" = (
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz2)
 "IO" = (
 /obj/effect/landmark/weed_node,
@@ -7946,7 +7748,7 @@
 	},
 /area/outpost/hallway/west)
 "IY" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north)
 "IZ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/engineering/glass{
@@ -7964,7 +7766,7 @@
 	},
 /area/outpost/hallway/central)
 "Jb" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/west)
 "Jc" = (
 /turf/open/floor/tile/dark2,
@@ -7984,9 +7786,7 @@
 	},
 /area/outpost/lz2)
 "Jh" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "Ji" = (
 /obj/machinery/power/apc/drained{
@@ -7999,7 +7799,7 @@
 /area/outpost/medbay/surgery)
 "Jl" = (
 /obj/effect/landmark/corpsespawner/doctor,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Jn" = (
 /obj/machinery/light/small{
@@ -8018,9 +7818,7 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/outpost/lz2)
 "Js" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south_east)
 "Jt" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8053,7 +7851,7 @@
 /area/outpost/engineering)
 "Jy" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Jz" = (
 /obj/machinery/atmospherics/components/unary/vent_pump,
@@ -8077,7 +7875,7 @@
 /area/outpost/cargo)
 "JI" = (
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/east)
 "JJ" = (
 /obj/structure/table/reinforced,
@@ -8102,9 +7900,7 @@
 /area/outpost/medbay)
 "JM" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "JN" = (
 /obj/structure/table,
@@ -8118,13 +7914,11 @@
 	},
 /area/outpost/engineering/security)
 "JO" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south_east)
 "JP" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz1)
 "JQ" = (
 /obj/machinery/landinglight/lz2{
@@ -8210,12 +8004,10 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Kh" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north)
 "Ki" = (
 /obj/structure/cable,
@@ -8241,9 +8033,7 @@
 	},
 /area/outpost/arrivals)
 "Ko" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "Kq" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -8273,7 +8063,7 @@
 /area/outpost/science/xenobiology)
 "Kv" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south_east)
 "Kw" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -8299,7 +8089,7 @@
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "KB" = (
 /obj/structure/cable,
@@ -8313,7 +8103,7 @@
 "KC" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "KD" = (
 /turf/open/floor/tile/dark,
@@ -8420,10 +8210,10 @@
 /area/outpost/brig)
 "KY" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "KZ" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/yard/west)
 "La" = (
 /obj/structure/cable,
@@ -8445,12 +8235,12 @@
 /area/outpost/cargo/security)
 "Lf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Li" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Ll" = (
 /obj/structure/rack,
@@ -8475,13 +8265,13 @@
 /area/outpost/arrivals/securitylz2)
 "Lo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/east)
 "Lq" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Ls" = (
 /obj/structure/reagent_dispensers/fueltank/barrel,
@@ -8526,14 +8316,14 @@
 /area/outpost/cargo/engineering)
 "LA" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "LB" = (
 /obj/effect/landmark/xeno_resin_door,
 /turf/open/floor/plating/dmg3,
 /area/outpost/medbay)
 "LC" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/cargo)
 "LD" = (
 /obj/effect/landmark/weed_node,
@@ -8549,7 +8339,7 @@
 	},
 /area/outpost/science/xenobiology)
 "LF" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "LH" = (
 /turf/open/floor/tile/dark/brown2{
@@ -8566,7 +8356,7 @@
 	},
 /area/outpost/hallway/west)
 "LJ" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/north)
 "LL" = (
 /obj/structure/cable,
@@ -8604,20 +8394,18 @@
 "LQ" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
 /obj/structure/cable,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/yard/east)
 "LR" = (
 /obj/machinery/sleeper,
 /turf/open/floor/tile/dark,
 /area/outpost/medbay)
 "LS" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "LU" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "LV" = (
 /obj/structure/cable,
@@ -8709,9 +8497,7 @@
 /turf/open/floor/tile/dark2,
 /area/outpost/cargo/engineering)
 "Mm" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south_east)
 "Mn" = (
 /obj/structure/bed/roller,
@@ -8736,7 +8522,7 @@
 	},
 /area/outpost/arrivals)
 "Mr" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Ms" = (
 /turf/open/floor/tile/dark/brown2{
@@ -8755,7 +8541,7 @@
 /area/outpost/dormitories)
 "Mv" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/north)
 "Mx" = (
 /obj/structure/filingcabinet/security,
@@ -8765,7 +8551,7 @@
 /area/outpost/arrivals/securitylz1)
 "My" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/north_east)
 "Mz" = (
 /obj/structure/reagent_dispensers/water_cooler,
@@ -8817,9 +8603,7 @@
 /area/outpost/medbay)
 "MI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "MJ" = (
 /obj/machinery/botany/extractor,
@@ -8845,9 +8629,7 @@
 /turf/open/floor/plating/dmg1,
 /area/outpost/cargo/security)
 "MR" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "MS" = (
 /turf/open/floor/tile/dark/purple2{
@@ -8856,9 +8638,7 @@
 /area/outpost/science/research)
 "MT" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "MU" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -8908,7 +8688,7 @@
 "Ne" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Nf" = (
 /obj/structure/reagent_dispensers/water_cooler,
@@ -8918,7 +8698,7 @@
 /area/outpost/arrivals/securitylz1)
 "Ng" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/cargo)
 "Nh" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8941,7 +8721,7 @@
 /area/outpost/science/hydponics)
 "Nl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/north)
 "Nm" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -8990,27 +8770,21 @@
 	},
 /area/outpost/cargo/office)
 "Nu" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "Nv" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south_east)
 "Nw" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "Nx" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/south)
 "Ny" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Nz" = (
 /turf/open/floor/tile/dark/blue2{
@@ -9033,10 +8807,10 @@
 /turf/open/floor/tile/dark,
 /area/outpost/engineering/hallway)
 "NE" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/north_east)
 "NF" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/yard/south_east)
 "NG" = (
 /obj/structure/table,
@@ -9055,7 +8829,7 @@
 /area/outpost/hallway/east)
 "NI" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/east)
 "NJ" = (
 /obj/structure/bed/chair,
@@ -9087,11 +8861,11 @@
 /area/outpost/brig/gear_room)
 "NR" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "NS" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/east)
 "NU" = (
 /obj/structure/bed/chair,
@@ -9167,9 +8941,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/hallway/east)
 "Oi" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "Oj" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9228,7 +9000,7 @@
 /area/outpost/medbay)
 "Ou" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south)
 "Ov" = (
 /obj/effect/landmark/start/job/survivor,
@@ -9240,7 +9012,7 @@
 /obj/structure/barricade/solid{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/lz1)
 "Oy" = (
 /obj/structure/cable,
@@ -9315,7 +9087,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/medbay)
 "OO" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/east)
 "OP" = (
 /obj/machinery/power/apc/drained{
@@ -9333,14 +9105,14 @@
 	},
 /area/outpost/science/security)
 "OR" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "OS" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/tile/dark2,
 /area/outpost/cargo)
 "OT" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/yard/east)
 "OU" = (
 /obj/effect/landmark/weed_node,
@@ -9357,9 +9129,7 @@
 	},
 /area/outpost/hallway/central)
 "OW" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "OY" = (
 /obj/machinery/vending/engivend,
@@ -9369,7 +9139,7 @@
 /area/outpost/cargo)
 "OZ" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Pa" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -9387,7 +9157,7 @@
 /area/outpost/science/hydponics)
 "Pf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "Pg" = (
 /obj/effect/landmark/weed_node,
@@ -9400,7 +9170,7 @@
 	},
 /area/outpost/science/research)
 "Pj" = (
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/east)
 "Pk" = (
 /obj/structure/largecrate/supply/ammo/pistol,
@@ -9420,7 +9190,7 @@
 /area/outpost/brig/armoury)
 "Pn" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east)
 "Po" = (
 /obj/structure/cable,
@@ -9439,7 +9209,7 @@
 	},
 /area/outpost/cargo)
 "Pr" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/lz2)
 "Ps" = (
 /obj/structure/bed/chair/comfy,
@@ -9466,11 +9236,11 @@
 /area/outpost/medbay)
 "Pw" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/north_east)
 "Px" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Py" = (
 /obj/machinery/door/airlock/mainship/security/glass/free_access{
@@ -9482,9 +9252,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/brig/gear_room)
 "Pz" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz1)
 "PA" = (
 /obj/structure/largecrate/random/barrel,
@@ -9508,7 +9276,7 @@
 /obj/structure/barricade/folding{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/lz2)
 "PJ" = (
 /obj/structure/table,
@@ -9523,9 +9291,7 @@
 /area/outpost/hallway/east)
 "PK" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "PL" = (
 /obj/structure/cable,
@@ -9567,7 +9333,7 @@
 /area/outpost/yard/south_east)
 "PW" = (
 /obj/effect/landmark/dropship_start_location,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "PX" = (
 /obj/machinery/computer/body_scanconsole,
@@ -9587,13 +9353,13 @@
 /obj/structure/barricade/solid{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz1)
 "Qb" = (
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north_east)
 "Qc" = (
 /obj/structure/table,
@@ -9634,9 +9400,7 @@
 	},
 /area/outpost/cargo)
 "Qk" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "Ql" = (
 /turf/open/floor/plating,
@@ -9659,9 +9423,7 @@
 /turf/open/floor/tile/dark,
 /area/outpost/science/hydponics)
 "Qq" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/west)
 "Qs" = (
 /obj/machinery/vending/cigarette/colony,
@@ -9670,9 +9432,7 @@
 	},
 /area/outpost/engineering)
 "Qt" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "Qu" = (
 /turf/open/floor/tile/dark/brown2{
@@ -9693,13 +9453,11 @@
 /turf/open/floor/tile/dark,
 /area/outpost/engineering)
 "Qz" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "QA" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/east)
 "QB" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9767,7 +9525,7 @@
 /area/outpost/hallway/south_west)
 "QL" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/south)
 "QN" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -9776,11 +9534,11 @@
 /area/outpost/arrivals)
 "QO" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "QP" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "QQ" = (
 /obj/machinery/light{
@@ -9812,12 +9570,10 @@
 /turf/closed/wall/r_wall,
 /area/outpost/cargo)
 "QZ" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "Ra" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/north)
 "Rb" = (
 /obj/effect/landmark/xeno_resin_door,
@@ -9863,7 +9619,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/central)
 "Rk" = (
 /obj/structure/table,
@@ -9897,12 +9653,10 @@
 /area/outpost/hallway/west)
 "Rp" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "Rr" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "Rs" = (
 /turf/closed/wall/r_wall,
@@ -9967,7 +9721,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/outpost/caves/west)
 "RA" = (
 /obj/machinery/light{
@@ -9985,7 +9739,7 @@
 	},
 /area/outpost/hallway/south_cent)
 "RD" = (
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "RE" = (
 /obj/structure/cable,
@@ -10011,7 +9765,7 @@
 "RI" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "RJ" = (
 /obj/structure/table,
@@ -10019,16 +9773,14 @@
 /turf/open/floor/tile/dark/red2,
 /area/outpost/brig/gear_room)
 "RL" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "RM" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/decal/cleanable/blood/writing{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "RN" = (
 /turf/open/floor/marking/asteroidwarning,
@@ -10067,18 +9819,18 @@
 /area/outpost/science/xenobiology)
 "RV" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/west)
 "RW" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/arrivals)
 "RY" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "Sb" = (
 /turf/open/floor/tile/dark/brown2/corner{
@@ -10094,14 +9846,12 @@
 /area/outpost/arrivals/securitylz1)
 "Sd" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "Se" = (
 /obj/effect/landmark/excavation_site_spawner,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "Sf" = (
 /obj/structure/cable,
@@ -10130,14 +9880,10 @@
 /area/outpost/brig/gear_room)
 "Sl" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Sm" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/lz2)
 "So" = (
 /obj/structure/cable,
@@ -10186,7 +9932,7 @@
 /area/outpost/science/xenobiology)
 "Su" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north)
 "Sv" = (
 /obj/item/trash/barcaridine,
@@ -10208,15 +9954,11 @@
 /area/outpost/hallway/west)
 "SE" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "SF" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "SH" = (
 /obj/effect/landmark/weed_node,
@@ -10256,7 +9998,7 @@
 /area/outpost/science/xenobiology)
 "SQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/central)
 "SR" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
@@ -10318,7 +10060,7 @@
 /area/outpost/hallway/central)
 "Td" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/east)
 "Tg" = (
 /obj/structure/cable,
@@ -10386,7 +10128,7 @@
 /area/outpost/hallway/south_east)
 "Tt" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Tv" = (
 /turf/open/floor/tile/dark/brown2{
@@ -10427,7 +10169,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "TE" = (
 /obj/machinery/light{
@@ -10457,9 +10199,7 @@
 /area/outpost/brig)
 "TK" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "TL" = (
 /obj/effect/ai_node,
@@ -10477,7 +10217,7 @@
 /obj/machinery/landinglight/lz2{
 	dir = 4
 	},
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz2)
 "TO" = (
 /turf/open/floor/tile/dark/brown2{
@@ -10488,7 +10228,7 @@
 /obj/structure/barricade/folding{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/lz1)
 "TQ" = (
 /obj/structure/closet/secure_closet/security,
@@ -10516,7 +10256,7 @@
 "TW" = (
 /obj/effect/landmark/excavation_site_spawner,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "TX" = (
 /turf/closed/wall/r_wall,
@@ -10546,14 +10286,10 @@
 	},
 /area/outpost/yard/north_east)
 "Ud" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "Ue" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "Uf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -10562,7 +10298,7 @@
 /turf/open/floor/tile/dark2,
 /area/outpost/cargo)
 "Ug" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/north)
 "Uh" = (
 /obj/structure/cable,
@@ -10606,9 +10342,7 @@
 	},
 /area/outpost/science)
 "Uq" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "Us" = (
 /turf/open/floor/tile/dark/blue2/corner{
@@ -10617,12 +10351,10 @@
 /area/outpost/medbay)
 "Uu" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east/underground)
 "Uv" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Uw" = (
 /turf/open/floor/plating/asteroidwarning{
@@ -10676,9 +10408,7 @@
 /area/outpost/dormitories)
 "UI" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "UJ" = (
 /obj/effect/landmark/corpsespawner/miner{
@@ -10686,7 +10416,7 @@
 	corpseidjob = "Laborer";
 	name = "Colonist Bren Foras"
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/central)
 "UK" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -10709,9 +10439,7 @@
 	},
 /area/outpost/engineering)
 "UN" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "UO" = (
 /obj/effect/landmark/weed_node,
@@ -10743,7 +10471,7 @@
 /area/outpost/medbay/security)
 "UT" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "UU" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -10773,16 +10501,12 @@
 /turf/open/floor/plating,
 /area/outpost/engineering/engine)
 "Vb" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/east)
 "Vc" = (
 /obj/effect/ai_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Vd" = (
 /turf/closed/wall/r_wall,
@@ -10791,20 +10515,18 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "Vh" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "Vj" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/lz1)
 "Vk" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south)
 "Vl" = (
 /obj/effect/decal/cleanable/blood,
@@ -10963,9 +10685,7 @@
 	},
 /area/outpost/medbay)
 "VV" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/west)
 "VW" = (
 /obj/structure/cable,
@@ -10979,11 +10699,11 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "Wa" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "Wb" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -11010,9 +10730,7 @@
 	},
 /area/outpost/hallway/east)
 "Wg" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 10
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Wh" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -11027,9 +10745,7 @@
 /turf/open/floor/tile/dark2,
 /area/outpost/arrivals/securitylz2)
 "Wk" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "Wl" = (
 /obj/structure/cable,
@@ -11038,14 +10754,10 @@
 /area/outpost/arrivals)
 "Wm" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Wo" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 5
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "Wp" = (
 /obj/machinery/computer/robotics,
@@ -11066,14 +10778,12 @@
 	},
 /area/outpost/brig/gear_room)
 "Ws" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south)
 "Wt" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/decal/cleanable/blood/writing,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Wv" = (
 /obj/effect/landmark/weed_node,
@@ -11093,9 +10803,7 @@
 /obj/structure/prop/vehicle/crane{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "Wz" = (
 /obj/structure/cable,
@@ -11110,13 +10818,11 @@
 /area/outpost/hallway/central)
 "WB" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/south)
 "WE" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/south)
 "WH" = (
 /obj/machinery/atmospherics/components/unary/vent_pump,
@@ -11137,7 +10843,7 @@
 "WL" = (
 /obj/effect/landmark/start/job/xenomorph,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "WM" = (
 /obj/machinery/computer/intel_computer,
@@ -11147,7 +10853,7 @@
 /area/outpost/science/security)
 "WN" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "WO" = (
 /obj/structure/cable,
@@ -11181,12 +10887,12 @@
 /turf/open/floor/tile/dark/brown2/corner,
 /area/outpost/hallway/central)
 "WV" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/cargo)
 "WY" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "Xa" = (
 /obj/structure/cable,
@@ -11203,7 +10909,7 @@
 	},
 /area/outpost/hallway/west)
 "Xc" = (
-/turf/open/floor/plating/ground/mars/cavetodirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_west)
 "Xd" = (
 /obj/structure/largecrate/random/case,
@@ -11213,7 +10919,7 @@
 /area/outpost/cargo)
 "Xf" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/yard/south_east)
 "Xg" = (
 /obj/structure/bed/chair/comfy,
@@ -11233,7 +10939,7 @@
 "Xi" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/south_east)
 "Xj" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -11250,15 +10956,13 @@
 	},
 /area/outpost/brig/gear_room)
 "Xl" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "Xm" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/caves/west)
 "Xo" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -11271,7 +10975,7 @@
 /area/outpost/brig)
 "Xp" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/outpost/yard/east)
 "Xr" = (
 /turf/open/floor/tile/dark2,
@@ -11330,13 +11034,11 @@
 	},
 /area/outpost/medbay/chemistry)
 "XD" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north)
 "XE" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "XG" = (
 /obj/item/radio,
@@ -11434,11 +11136,11 @@
 	},
 /area/outpost/lz2)
 "XX" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/west)
 "XZ" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/east)
 "Ya" = (
 /obj/structure/closet/toolcloset,
@@ -11448,9 +11150,7 @@
 /area/outpost/cargo/engineering)
 "Yb" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "Yc" = (
 /obj/structure/cable,
@@ -11521,7 +11221,7 @@
 /area/outpost/medbay)
 "Yt" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/yard/south_east)
 "Yu" = (
 /obj/effect/landmark/weed_node,
@@ -11538,7 +11238,7 @@
 	},
 /area/outpost/hallway/central)
 "Yx" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "Yy" = (
 /obj/machinery/power/apc/drained,
@@ -11578,9 +11278,7 @@
 /area/outpost/hallway/northern)
 "YE" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "YG" = (
 /obj/structure/bed/chair{
@@ -11592,7 +11290,7 @@
 /area/outpost/arrivals)
 "YH" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "YI" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -11636,12 +11334,10 @@
 	dir = 9
 	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_east)
 "YR" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/central)
 "YT" = (
 /obj/effect/landmark/weed_node,
@@ -11699,7 +11395,7 @@
 /area/outpost/yard/south)
 "Zj" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "Zk" = (
 /obj/structure/largecrate/random/barrel,
@@ -11709,7 +11405,7 @@
 	},
 /area/outpost/cargo)
 "Zl" = (
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/arrivals)
 "Zm" = (
 /obj/structure/largecrate/random/case,
@@ -11733,9 +11429,7 @@
 /turf/open/floor/plating/asteroidwarning,
 /area/outpost/yard/central)
 "Zp" = (
-/turf/open/floor/plating/ground/mars/dirttosand{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/yard/south_east)
 "Zq" = (
 /obj/machinery/power/apc/drained{
@@ -11798,9 +11492,7 @@
 	},
 /area/outpost/science)
 "ZB" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/outpost/caves/north_east)
 "ZC" = (
 /turf/open/floor/tile/dark/brown2{
@@ -11854,7 +11546,7 @@
 "ZO" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
 /obj/structure/cable,
-/turf/open/floor/plating/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/outpost/cargo)
 "ZP" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -11909,7 +11601,7 @@
 /area/outpost/engineering)
 "ZX" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/outpost/caves/north_west)
 "ZZ" = (
 /obj/structure/cable,

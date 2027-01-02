@@ -15,7 +15,7 @@
 	dir = 10
 	},
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "aF" = (
 /obj/structure/table/wood,
 /obj/item/clipboard,
@@ -61,7 +61,7 @@
 	dir = 10
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "co" = (
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
 /obj/effect/decal/cleanable/dirt,
@@ -110,11 +110,11 @@
 	name = "Blocker"
 	},
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "ds" = (
 /obj/structure/prop/mainship/valmoric,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "dG" = (
 /obj/structure/table/wood,
 /obj/effect/spawner/random/misc/paperbin,
@@ -236,7 +236,7 @@
 "gE" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "gJ" = (
 /obj/structure/table,
 /obj/effect/spawner/random/misc/paperbin,
@@ -266,7 +266,7 @@
 	name = "Blocker"
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "hp" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/decal/cleanable/dirt,
@@ -387,7 +387,7 @@
 "kV" = (
 /obj/structure/prop/mainship/ship_memorial,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "kX" = (
 /obj/structure/bed/chair/comfy/black{
 	dir = 4
@@ -625,7 +625,7 @@
 	dir = 1
 	},
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "qe" = (
 /obj/structure/barricade/guardrail{
 	dir = 4
@@ -674,7 +674,7 @@
 "qW" = (
 /obj/structure/largecrate/random,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "rf" = (
 /obj/structure/inflatable/popped,
 /turf/open/floor/stairs,
@@ -689,7 +689,7 @@
 "rl" = (
 /obj/effect/spawner/random/engineering/ore_box,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "ro" = (
 /obj/structure/inflatable/wall,
 /turf/open/floor/tile/arrival,
@@ -725,7 +725,7 @@
 "rP" = (
 /obj/structure/prop/mainship/toolboxforacause2020,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "sa" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/tile/dark/gray,
@@ -748,7 +748,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "sw" = (
 /obj/effect/landmark/deathmatch,
 /turf/open/floor/tile/dark/gray,
@@ -790,7 +790,7 @@
 "tl" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "tn" = (
 /turf/open/floor/tile/dark/blue2,
 /area/deathmatch)
@@ -822,7 +822,7 @@
 	pixel_y = 4
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "tJ" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/stairs,
@@ -861,7 +861,7 @@
 /area/deathmatch)
 "uX" = (
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "vm" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
@@ -922,7 +922,7 @@
 "wn" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "wG" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/tile/arrival/corner{
@@ -969,7 +969,7 @@
 	name = "Blocker"
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "xD" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	name = "\improper Recreation Area"
@@ -1088,7 +1088,7 @@
 "zR" = (
 /obj/structure/cargo_container/hd,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "zV" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/kitchen_tray,
@@ -1163,7 +1163,7 @@
 	dir = 5
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "AR" = (
 /obj/structure/window/framed/mainship/requisitions,
 /turf/open/floor/mainship/mono,
@@ -1187,7 +1187,7 @@
 "Bx" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "BA" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/tile/dark/blue2/corner,
@@ -1354,7 +1354,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "Gh" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/tile/dark/gray,
@@ -1383,7 +1383,7 @@
 "GK" = (
 /obj/structure/largecrate/guns/merc,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "GO" = (
 /obj/structure/flora/pottedplant,
 /turf/open/floor/tile/dark/blue2{
@@ -1464,7 +1464,7 @@
 "IQ" = (
 /obj/effect/landmark/weapon_spawn/tier1_weapon_spawn,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "IV" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/tile/arrival{
@@ -1490,7 +1490,7 @@
 	dir = 9
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "JF" = (
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/tile/dark2,
@@ -1613,7 +1613,7 @@
 /obj/structure/inflatable/popped,
 /obj/effect/landmark/weapon_spawn/tier3_weapon_spawn,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "Mj" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/tile/dark/gray,
@@ -1680,7 +1680,7 @@
 "ND" = (
 /obj/effect/landmark/weapon_spawn/tier2_weapon_spawn,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "NF" = (
 /obj/structure/filingcabinet,
 /turf/open/floor/tile/dark/blue2{
@@ -1690,7 +1690,7 @@
 "NM" = (
 /obj/effect/landmark/weapon_spawn/tier5_weapon_spawn,
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "NN" = (
 /turf/open/floor/tile/arrival/corner{
 	dir = 4
@@ -1862,7 +1862,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "RK" = (
 /obj/structure/table,
 /obj/machinery/light{
@@ -1918,7 +1918,7 @@
 "SS" = (
 /obj/structure/inflatable/wall,
 /turf/open/floor/plating/ground/snow/layer1,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "To" = (
 /obj/machinery/light,
 /obj/effect/decal/cleanable/dirt,
@@ -2069,7 +2069,7 @@
 /area/deathmatch)
 "WK" = (
 /turf/open/floor/plating/ground/snow/layer2,
-/area/deathmatch)
+/area/deathmatch/outdoors)
 "WN" = (
 /obj/machinery/vending/marineFood,
 /turf/open/floor/tile/cmo,
@@ -2229,8 +2229,8 @@
 /turf/open/floor/stairs,
 /area/deathmatch)
 "ZD" = (
-/turf/closed/mineral/smooth/basalt,
-/area/deathmatch)
+/turf/closed/mineral/smooth/bluefrostwall,
+/area/deathmatch/outdoors)
 "ZF" = (
 /obj/structure/table,
 /obj/effect/spawner/random/misc/paperbin,

@@ -36,7 +36,7 @@
 /area/bigredv2/outside/medical)
 "bb" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "bg" = (
 /obj/effect/decal/cleanable/vomit,
@@ -130,7 +130,7 @@
 /area/bigredv2/outside/medical)
 "dv" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "dC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -994,7 +994,7 @@
 /turf/open/floor/tile/green/whitegreenfull,
 /area/bigredv2/outside/medical)
 "Aj" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Ak" = (
 /obj/structure/table/reinforced,
@@ -1152,7 +1152,7 @@
 "Fo" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Fs" = (
 /obj/structure/cable,

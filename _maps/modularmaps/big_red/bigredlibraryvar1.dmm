@@ -299,7 +299,7 @@
 	},
 /area/bigredv2/outside/library)
 "Z" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 
 (1,1,1) = {"

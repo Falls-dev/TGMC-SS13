@@ -121,7 +121,7 @@
 /turf/open/floor,
 /area/lv624/ground/river2)
 "C" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/structure/catwalk,
 /turf/open/liquid/water/river,
 /area/lv624/ground/river2)

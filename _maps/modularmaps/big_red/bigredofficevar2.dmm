@@ -43,7 +43,7 @@
 /area/bigredv2/outside/office_complex)
 "bc" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "bf" = (
 /obj/structure/window_frame/mainship/white,
@@ -66,7 +66,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "br" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "bu" = (
 /obj/item/ammo_casing,
@@ -77,7 +77,7 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/bigredv2/outside/office_complex)
 "bA" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "bB" = (
 /turf/open/floor,
@@ -212,7 +212,7 @@
 /area/bigredv2/outside/office_complex)
 "fY" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/c)
 "gJ" = (
 /obj/structure/table,
@@ -326,7 +326,7 @@
 /turf/open/floor/mainship/mono,
 /area/bigredv2/outside/office_complex)
 "jX" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/e)
 "jZ" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -533,7 +533,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/e)
 "qL" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "qN" = (
 /obj/effect/decal/cleanable/dirt,
@@ -590,7 +590,7 @@
 /turf/open/floor/mainship/red,
 /area/bigredv2/outside/office_complex)
 "sB" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "sP" = (
 /obj/machinery/fuelcell_recycler,
@@ -780,7 +780,7 @@
 /area/bigredv2/outside/office_complex)
 "xf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "xx" = (
 /obj/machinery/door/poddoor/mainship/open{
@@ -884,7 +884,7 @@
 /area/bigredv2/outside/office_complex)
 "zO" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Ag" = (
 /obj/structure/bed/chair/dropship/passenger,
@@ -997,7 +997,7 @@
 /area/bigredv2/outside/office_complex)
 "Dc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Dt" = (
 /obj/structure/table,
@@ -1014,7 +1014,6 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt,
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
@@ -1300,7 +1299,7 @@
 /area/bigredv2/outside/e)
 "NB" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "NH" = (
 /turf/open/floor/marking/asteroidwarning{
@@ -1323,8 +1322,7 @@
 /turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/office_complex)
 "Pn" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "PJ" = (
 /obj/item/shard,
@@ -1511,7 +1509,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/e)
 "TX" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "Uz" = (
 /turf/closed/wall/mainship,

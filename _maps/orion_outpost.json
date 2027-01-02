@@ -2,11 +2,17 @@
     "map_name": "Orion Military Outpost",
     "map_path": "map_files/Orion_Military_Outpost",
     "map_file": "orionoutpost.dmm",
+    "environment_traits": {
+        "COLD": true
+    },
 	"disk_sets": {
 		"basic": 1
 	},
-    "parallax_icon": "jungle",
-	"armor": "jungle",
+    "parallax_icon": "ice",
+	"armor": "ice",
 	"quickbuilds": 1000,
-	"announce_text": "На военном форпосте Ориона на луне Тривонус IV сработал автоматический аварийный маяк, вероятно нашествие ксеноморфов. Товарищи, приготовиться к бою!"
+	"announce_text": "На военном форпосте Ориона на луне Тривонус IV сработал автоматический аварийный маяк, вероятно нашествие ксеноморфов. Товарищи, приготовиться к бою!",
+	"traits":[{
+		"weather_snowstorm": true
+	}]
 }

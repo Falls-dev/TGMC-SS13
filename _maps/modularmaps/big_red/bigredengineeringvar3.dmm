@@ -46,7 +46,7 @@
 /area/bigredv2/outside/engineering)
 "ci" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/s)
 "cu" = (
 /obj/effect/decal/cleanable/dirt,
@@ -74,7 +74,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "dp" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southwest)
 "dI" = (
 /obj/structure/bed/chair/office/light{
@@ -130,9 +130,7 @@
 /area/bigredv2/outside/engineering)
 "gy" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/s)
 "gE" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -141,9 +139,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "gH" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/s)
 "hj" = (
 /obj/effect/landmark/weed_node,
@@ -183,12 +179,12 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "jq" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/s)
 "jr" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southwest)
 "jG" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -208,13 +204,13 @@
 /area/bigredv2/outside/engineering)
 "kp" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/s)
 "kq" = (
 /turf/closed/wall/r_wall,
 /area/bigredv2/outside/s)
 "kJ" = (
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southwest)
 "kS" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -276,12 +272,10 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "op" = (
-/turf/closed/mineral/smooth/bigred,
+/turf/closed/mineral/smooth/bluefrostwall,
 /area/bigredv2/caves/rock)
 "oE" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/sw)
 "oI" = (
 /obj/machinery/light{
@@ -297,7 +291,7 @@
 /area/bigredv2/outside/engineering)
 "pa" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "pe" = (
 /obj/effect/decal/cleanable/dirt,
@@ -380,7 +374,7 @@
 /area/bigredv2/outside/engineering)
 "sb" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/sw)
 "sf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -536,7 +530,7 @@
 /turf/open/floor/plating,
 /area/bigredv2/outside/engineering)
 "xu" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/s)
 "xT" = (
 /obj/machinery/door/airlock/mainship/engineering/free_access{
@@ -545,7 +539,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "yi" = (
-/turf/open/floor/plating/ground/mars/random/cave/rock,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/outside/s)
 "yk" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -568,9 +562,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "yS" = (
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/sw)
 "zo" = (
 /obj/effect/decal/cleanable/dirt,
@@ -614,7 +606,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "Co" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/s)
 "Cr" = (
 /obj/structure/table,
@@ -677,7 +669,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "Gl" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/sw)
 "Gr" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -707,9 +699,7 @@
 /turf/open/liquid/water/river,
 /area/bigredv2/outside/engineering)
 "Hz" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 9
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/s)
 "HF" = (
 /obj/structure/bed/chair{
@@ -800,10 +790,10 @@
 /area/bigredv2/outside/engineering)
 "Np" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/cave,
+/turf/open/floor/plating/ground/ice,
 /area/bigredv2/caves/southwest)
 "Nr" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/sw)
 "Nz" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -851,7 +841,7 @@
 /area/bigredv2/outside/engineering)
 "Pu" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/s)
 "Pz" = (
 /obj/machinery/door_control{
@@ -927,7 +917,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/engineering)
 "Si" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "Sy" = (
 /obj/machinery/bot/mulebot,
@@ -955,9 +945,7 @@
 "TY" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/cavetodirt{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/caves/southwest)
 "Uz" = (
 /obj/structure/rack,
@@ -1028,7 +1016,7 @@
 /area/bigredv2/outside/engineering)
 "Zo" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/sw)
 "Zs" = (
 /obj/structure/cable,

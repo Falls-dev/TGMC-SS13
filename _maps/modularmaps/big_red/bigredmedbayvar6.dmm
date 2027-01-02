@@ -187,7 +187,7 @@
 "dW" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "ec" = (
 /obj/machinery/iv_drip,
@@ -331,7 +331,7 @@
 /area/bigredv2/outside/medical)
 "gQ" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "gT" = (
 /obj/effect/decal/cleanable/blood/gibs/body,
@@ -764,7 +764,7 @@
 /turf/open/floor/tile/white,
 /area/bigredv2/outside/medical)
 "pQ" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "pS" = (
 /obj/effect/decal/cleanable/dirt,
@@ -2177,7 +2177,7 @@
 /area/bigredv2/outside/medical)
 "Ty" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "TA" = (
 /obj/structure/closet/secure_closet/medical2,

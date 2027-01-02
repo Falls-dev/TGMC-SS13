@@ -6,7 +6,7 @@
 /area/lv624/lazarus/chapel)
 "ac" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "ad" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -26,14 +26,14 @@
 	},
 /area/lv624/lazarus/quartstorage/outdoors)
 "ag" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_y = 11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "ah" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/lv624/ground/caves/rock)
 "ai" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -118,11 +118,11 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/chapel)
 "aO" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 5;
 	pixel_y = -9
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "aQ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -132,7 +132,7 @@
 "aS" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/central1)
 "aT" = (
 /obj/prop/hydroponics/slashable,
@@ -156,7 +156,7 @@
 /area/lv624/lazarus/security)
 "aW" = (
 /obj/structure/powerloader_wreckage,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "aZ" = (
 /obj/effect/landmark/corpsespawner/security/burst,
@@ -167,7 +167,7 @@
 	name = "metal fragments"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "bd" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -208,30 +208,30 @@
 /area/lv624/lazarus/crashed_ship/desparity)
 "bn" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "bo" = (
 /obj/effect/ai_node,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "bq" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "br" = (
 /turf/open/floor/plating,
 /area/lv624/lazarus/sleep_male)
 "bt" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_y = -15
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "bv" = (
 /obj/structure/cable,
@@ -239,17 +239,17 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "by" = (
-/obj/structure/flora/ausbushes/ppflowers{
+/obj/structure/flora/bush{
 	pixel_y = 13
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "bB" = (
 /obj/item/stack/rods,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "bD" = (
 /obj/effect/landmark/nuke_spawn,
@@ -257,12 +257,12 @@
 /area/lv624/lazarus/crashed_ship/desparity)
 "bE" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "bF" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "bG" = (
 /obj/structure/catwalk,
@@ -287,20 +287,18 @@
 /area/lv624/lazarus/security)
 "bN" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/central1)
 "bO" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "bQ" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "bR" = (
 /obj/machinery/door/window{
@@ -330,7 +328,7 @@
 "bW" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "bX" = (
 /obj/machinery/computer/intel_computer,
@@ -338,7 +336,7 @@
 /area/lv624/lazarus/crashed_ship/desparity)
 "bZ" = (
 /obj/structure/fence,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "ca" = (
 /turf/open/floor/tile/white/warningstripe{
@@ -368,7 +366,7 @@
 /turf/open/floor/grimy,
 /area/lv624/lazarus/captain)
 "ce" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport)
 "cf" = (
 /obj/effect/decal/cleanable/blood/xeno,
@@ -383,7 +381,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "ck" = (
 /obj/structure/cable,
@@ -408,7 +406,7 @@
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "cp" = (
 /obj/structure/cable,
@@ -438,11 +436,11 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "cu" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7;
 	pixel_y = 7
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "cw" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access,
@@ -477,16 +475,18 @@
 /area/lv624/lazarus/hydroponics)
 "cC" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "cF" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "cM" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "cN" = (
 /obj/docking_port/stationary/marine_dropship/lz1,
@@ -517,9 +517,11 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "cY" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "db" = (
 /obj/structure/cable,
@@ -547,7 +549,7 @@
 "dk" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "dl" = (
 /obj/machinery/light,
@@ -556,20 +558,20 @@
 /area/lv624/lazarus/crashed_ship/desparity)
 "dm" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "dn" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "do" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 5;
 	pixel_y = 5
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "dp" = (
 /obj/machinery/computer/intel_computer,
@@ -583,13 +585,15 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/canteen)
 "dr" = (
-/obj/structure/flora/jungle/vines,
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "du" = (
 /obj/structure/xenoautopsy/tank/broken,
@@ -605,14 +609,14 @@
 /area/lv624/lazarus/medbay)
 "dw" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "dx" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 9;
 	pixel_y = 11
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "dy" = (
 /obj/item/toy/beach_ball,
@@ -626,14 +630,14 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "dB" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "dD" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "dF" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -664,7 +668,9 @@
 /area/lv624/lazarus/crashed_ship/desparity)
 "dN" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/wood,
 /area/lv624/lazarus/spaceport)
 "dO" = (
@@ -673,11 +679,11 @@
 /turf/open/floor/tile/barber,
 /area/lv624/lazarus/canteen)
 "dP" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 7;
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "dR" = (
 /obj/structure/xenoautopsy/tank/broken,
@@ -709,7 +715,7 @@
 /area/lv624/lazarus/spaceport)
 "dX" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "dY" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -727,7 +733,7 @@
 /area/lv624/lazarus/spaceport)
 "eb" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "ec" = (
 /obj/machinery/light{
@@ -755,7 +761,7 @@
 "ei" = (
 /obj/structure/fence,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "ek" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -763,27 +769,27 @@
 	},
 /area/shuttle/drop2/lz2)
 "el" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "em" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = 5;
 	pixel_y = 9
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "en" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "eq" = (
-/obj/structure/flora/ausbushes/ppflowers{
+/obj/structure/flora/bush{
 	pixel_x = 14;
 	pixel_y = 17
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "er" = (
 /obj/machinery/photocopier,
@@ -811,7 +817,7 @@
 /area/lv624/lazarus/research/caves)
 "ex" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "ey" = (
 /obj/structure/table,
@@ -819,10 +825,10 @@
 /turf/open/floor/tile/dark/purple2,
 /area/lv624/lazarus/research/caves)
 "eB" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "eC" = (
 /obj/structure/bed/chair/office/light,
@@ -832,7 +838,7 @@
 "eD" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "eF" = (
 /obj/effect/landmark/weed_node,
@@ -869,8 +875,8 @@
 /turf/open/liquid/water/river,
 /area/lv624/lazarus/spaceport)
 "eK" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "eN" = (
 /obj/structure/table,
@@ -896,7 +902,7 @@
 /area/lv624/lazarus/research/caves)
 "eQ" = (
 /obj/structure/girder/displaced,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "eR" = (
 /obj/effect/landmark/corpsespawner/security/burst,
@@ -930,11 +936,11 @@
 	},
 /area/lv624/lazarus/spaceport)
 "eX" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -6;
 	pixel_y = 11
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "eY" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -951,7 +957,7 @@
 	dir = 5
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "fb" = (
 /obj/structure/bed/chair{
@@ -1004,7 +1010,7 @@
 /area/lv624/lazarus/engineering)
 "fl" = (
 /obj/structure/table,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "fn" = (
 /turf/open/floor,
@@ -1032,12 +1038,10 @@
 /turf/open/floor/tile/green/full,
 /area/lv624/lazarus/hydroponics)
 "ft" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "fu" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "fv" = (
 /obj/machinery/light{
@@ -1059,11 +1063,11 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport)
 "fB" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -8;
 	pixel_y = 9
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "fC" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -1076,15 +1080,15 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "fG" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 7;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "fH" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "fI" = (
 /obj/structure/table,
@@ -1095,9 +1099,9 @@
 	},
 /area/lv624/lazarus/research/caves)
 "fJ" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "fN" = (
 /obj/structure/largecrate/random,
@@ -1113,27 +1117,27 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "fP" = (
-/obj/structure/flora/ausbushes/brflowers{
+/obj/structure/flora/bush{
 	pixel_x = 5;
 	pixel_y = 2
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "fQ" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
 /turf/open/floor,
 /area/lv624/lazarus/spaceport2)
 "fR" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = -5;
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "fS" = (
 /obj/structure/girder,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "fT" = (
 /obj/effect/landmark/weed_node,
@@ -1146,17 +1150,17 @@
 /area/lv624/lazarus/security)
 "fV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "fX" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "gc" = (
 /turf/closed/wall,
@@ -1188,11 +1192,11 @@
 /turf/open/floor/marking/bot,
 /area/lv624/lazarus/quartstorage/outdoors)
 "gm" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -2;
 	pixel_y = -2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "gn" = (
 /obj/machinery/light/small{
@@ -1274,25 +1278,23 @@
 	},
 /area/lv624/lazarus/hydroponics)
 "gE" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "gF" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "gH" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = 8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "gI" = (
-/turf/open/ground/coast/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "gM" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -1328,7 +1330,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "gY" = (
 /obj/structure/cable,
@@ -1336,7 +1338,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "hd" = (
 /obj/effect/ai_node,
@@ -1363,7 +1365,7 @@
 /area/lv624/ground/jungle9)
 "hh" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "hj" = (
 /obj/machinery/door/airlock/mainship/generic/ert{
@@ -1378,10 +1380,10 @@
 /turf/open/floor/rcircuit/off,
 /area/lv624/ground/jungle9)
 "hn" = (
-/obj/structure/flora/ausbushes/palebush{
+/obj/structure/flora/bush{
 	pixel_x = 8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "ho" = (
 /obj/structure/table,
@@ -1392,7 +1394,9 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/canteen)
 "hq" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/atmospherics/components/unary/vent_pump{
 	dir = 8;
 	welded = 1
@@ -1410,7 +1414,7 @@
 /obj/structure/cargo_container{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "hu" = (
 /obj/machinery/light{
@@ -1430,20 +1434,20 @@
 	},
 /area/lv624/ground/jungle9)
 "hw" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor,
 /area/lv624/lazarus/spaceport2)
 "hx" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "hy" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "hA" = (
 /obj/effect/landmark/weed_node,
@@ -1455,14 +1459,14 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "hD" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/storage/testroom)
 "hE" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "hG" = (
 /obj/structure/closet/secure_closet/engineering_welding,
@@ -1470,14 +1474,14 @@
 /area/lv624/lazarus/engineering)
 "hJ" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "hK" = (
-/obj/structure/flora/ausbushes/pointybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "hL" = (
 /obj/machinery/floodlight/landing,
@@ -1486,8 +1490,8 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport)
 "hM" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "hN" = (
 /obj/structure/cable,
@@ -1499,11 +1503,11 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "hP" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -4;
 	pixel_y = -10
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "hQ" = (
 /turf/open/liquid/water/river/autosmooth,
@@ -1511,14 +1515,14 @@
 "hR" = (
 /obj/structure/lattice,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "hS" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "hU" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -1538,7 +1542,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "hY" = (
 /obj/structure/fence,
@@ -1558,11 +1562,11 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "id" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -9
 	},
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "ie" = (
 /obj/machinery/power/apc/drained{
@@ -1590,11 +1594,11 @@
 /area/lv624/lazarus/research/caves)
 "ik" = (
 /obj/item/shard,
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 6;
 	pixel_y = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "ip" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -1638,18 +1642,18 @@
 /turf/open/floor/tile/barber,
 /area/lv624/lazarus/canteen)
 "iA" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -10
 	},
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "iC" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = -3;
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "iD" = (
 /obj/structure/table,
@@ -1706,9 +1710,9 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
 "iM" = (
-/obj/structure/flora/tree/jungle,
+/obj/structure/flora/tree/pine,
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "iO" = (
 /obj/structure/window/framed/wood/reinforced,
@@ -1732,9 +1736,7 @@
 /turf/closed/wall/wood,
 /area/lv624/lazarus/chapel)
 "iX" = (
-/turf/open/ground/coast/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "iZ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -1745,8 +1747,8 @@
 	},
 /area/lv624/lazarus/fitness)
 "ja" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "jc" = (
 /obj/machinery/light/small,
@@ -1767,7 +1769,7 @@
 /area/lv624/lazarus/sleep_male)
 "jg" = (
 /obj/item/toy/plush/rouny,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/rock)
 "jh" = (
 /obj/machinery/power/geothermal,
@@ -1780,7 +1782,7 @@
 "jk" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "jl" = (
 /turf/closed/wall,
@@ -1794,10 +1796,10 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "jo" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = -11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "jp" = (
 /turf/open/floor/carpet/side{
@@ -1819,7 +1821,7 @@
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "jw" = (
 /obj/structure/bed/chair/pew{
@@ -1882,7 +1884,7 @@
 /obj/structure/sign/hydro{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "jG" = (
 /obj/machinery/vending/dinnerware,
@@ -1894,9 +1896,11 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport2)
 "jJ" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/cable,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport2)
 "jL" = (
 /obj/machinery/light{
@@ -1926,7 +1930,7 @@
 "jW" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "jX" = (
 /obj/structure/sign/safety/hazard,
@@ -1943,11 +1947,11 @@
 /turf/open/floor,
 /area/lv624/lazarus/quartstorage/outdoors)
 "kb" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -7;
 	pixel_y = 8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "kc" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -1958,19 +1962,19 @@
 /area/lv624/lazarus/research/caves)
 "kd" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "ke" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = -13
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "kj" = (
 /obj/structure/cargo_container{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "km" = (
 /turf/closed/wall,
@@ -1981,7 +1985,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "kq" = (
 /obj/effect/spawner/random/misc/shard,
@@ -2008,23 +2012,25 @@
 	},
 /area/lv624/lazarus/fitness)
 "kv" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "kw" = (
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "kx" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 10;
 	pixel_y = -14
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "ky" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "kA" = (
 /obj/machinery/vending/coffee,
@@ -2067,7 +2073,7 @@
 /area/lv624/lazarus/research/caves)
 "kL" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "kM" = (
 /obj/structure/bed/chair/office/light{
@@ -2083,14 +2089,14 @@
 /area/lv624/lazarus/fitness)
 "kQ" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "kR" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "kT" = (
 /turf/open/floor/tile/dark,
@@ -2103,8 +2109,8 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "kV" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/river3)
 "kY" = (
 /obj/machinery/door/airlock/mainship/research/glass/free_access,
@@ -2151,26 +2157,28 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "lg" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "lh" = (
 /obj/item/stack/rods,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "lj" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "lk" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "lm" = (
 /obj/vehicle/train/cargo/trolley,
@@ -2179,14 +2187,14 @@
 /area/lv624/lazarus/quartstorage/outdoors)
 "lo" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/river3)
 "lp" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -9;
 	pixel_y = -11
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "lq" = (
 /obj/machinery/light{
@@ -2196,22 +2204,22 @@
 /area/lv624/lazarus/fitness)
 "lr" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "ls" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = -5;
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "lt" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 12;
 	pixel_y = -3
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "lu" = (
 /turf/open/floor/plating/dmg3,
@@ -2221,23 +2229,23 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "lz" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "lA" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "lB" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "lD" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "lF" = (
 /obj/effect/ai_node,
@@ -2246,14 +2254,14 @@
 "lG" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "lJ" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "lK" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "lL" = (
 /obj/machinery/vending/boozeomat,
@@ -2286,9 +2294,7 @@
 /area/lv624/lazarus/research/caves)
 "lR" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "lS" = (
 /obj/effect/landmark/weed_node,
@@ -2296,7 +2302,7 @@
 /area/lv624/lazarus/medbay)
 "lT" = (
 /obj/structure/lattice,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/research/caves)
 "lV" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2310,17 +2316,17 @@
 	},
 /area/lv624/lazarus/research/caves)
 "lY" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "lZ" = (
 /obj/effect/landmark/weed_node,
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "ma" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "mc" = (
 /obj/structure/cable,
@@ -2330,7 +2336,7 @@
 /area/lv624/lazarus/engineering)
 "md" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "me" = (
 /obj/effect/ai_node,
@@ -2353,7 +2359,7 @@
 /obj/structure/barricade/wood{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "mi" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2363,8 +2369,10 @@
 /area/lv624/lazarus/research/caves)
 "mj" = (
 /obj/structure/girder,
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "mk" = (
 /obj/structure/cable,
@@ -2404,14 +2412,14 @@
 /area/lv624/lazarus/spaceport)
 "mr" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "ms" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "mt" = (
 /obj/structure/table,
@@ -2427,7 +2435,7 @@
 /area/lv624/lazarus/medbay)
 "mv" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "mw" = (
 /obj/effect/ai_node,
@@ -2480,9 +2488,7 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "mO" = (
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "mP" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -2516,22 +2522,22 @@
 "mZ" = (
 /obj/structure/lattice,
 /obj/item/shard,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/research/caves)
 "na" = (
 /obj/structure/sign/safety/storage{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "nb" = (
-/obj/structure/flora/ausbushes,
+/obj/structure/flora/bush,
 /obj/effect/spawner/gibspawner/human,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "nc" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "nd" = (
 /obj/machinery/vending/boozeomat,
@@ -2539,7 +2545,7 @@
 /area/lv624/lazarus/canteen)
 "ne" = (
 /obj/structure/razorwire,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "ng" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -2560,14 +2566,14 @@
 /turf/open/floor/tile/hydro,
 /area/lv624/lazarus/hydroponics)
 "nl" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -10
 	},
 /obj/machinery/light{
 	dir = 1
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "nm" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -2625,7 +2631,7 @@
 /area/lv624/lazarus/research/caves)
 "nC" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "nD" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2643,7 +2649,7 @@
 "nI" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "nJ" = (
 /obj/structure/cable,
@@ -2654,7 +2660,7 @@
 /area/lv624/lazarus/sleep_male)
 "nK" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "nN" = (
 /obj/effect/turf_decal/siding{
@@ -2672,7 +2678,7 @@
 /area/lv624/lazarus/engineering)
 "nR" = (
 /obj/effect/landmark/corpsespawner/colonist/regular,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "nS" = (
 /obj/structure/table,
@@ -2713,52 +2719,54 @@
 /area/lv624/lazarus/security)
 "nX" = (
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport)
 "nZ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "oa" = (
 /obj/effect/landmark/xeno_resin_door,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "od" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "oe" = (
 /obj/structure/window/framed/colony,
 /turf/open/floor/plating,
 /area/lv624/lazarus/medbay)
 "of" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -6;
 	pixel_y = -5
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "og" = (
 /obj/effect/ai_node,
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "oj" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 6;
 	pixel_y = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "ok" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "ol" = (
-/obj/structure/flora/ausbushes/stalkybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "on" = (
 /obj/machinery/light,
@@ -2780,7 +2788,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "ov" = (
 /obj/machinery/landinglight/lz1,
@@ -2795,12 +2803,10 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "oz" = (
-/turf/open/ground/coast{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "oB" = (
 /obj/structure/cable,
@@ -2809,23 +2815,23 @@
 /area/lv624/lazarus/chapel)
 "oC" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "oE" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 7;
 	pixel_y = 12
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "oG" = (
-/obj/structure/flora/ausbushes/genericbush,
+/obj/structure/flora/bush,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "oH" = (
 /obj/structure/closet/crate/secure,
@@ -2834,13 +2840,13 @@
 /area/lv624/lazarus/research/caves)
 "oI" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "oK" = (
 /obj/structure/cable,
@@ -2851,10 +2857,10 @@
 /obj/structure/lattice,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/research/caves)
 "oM" = (
-/turf/open/ground/coast/corner,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "oO" = (
 /obj/item/clothing/suit/armor/vest/warden,
@@ -2873,26 +2879,24 @@
 /turf/open/floor/tile/dark/blue2/corner,
 /area/lv624/lazarus/research/caves)
 "oS" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "oT" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "oU" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "oW" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "oY" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -2916,15 +2920,15 @@
 	},
 /area/lv624/lazarus/research/caves)
 "pb" = (
-/obj/structure/flora/ausbushes/leafybush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "pd" = (
 /obj/machinery/light/small{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "pf" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -2943,7 +2947,7 @@
 /turf/open/floor,
 /area/lv624/lazarus/spaceport)
 "pk" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river,
 /area/lv624/ground/river3)
 "pl" = (
@@ -2965,10 +2969,10 @@
 /turf/open/floor/tile/dark/red2/corner,
 /area/lv624/lazarus/research/caves)
 "pp" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "pq" = (
 /obj/structure/bed/chair{
@@ -2992,7 +2996,7 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "pz" = (
 /turf/open/floor/tile/green/greentaupe{
@@ -3001,7 +3005,7 @@
 /area/lv624/lazarus/hydroponics)
 "pA" = (
 /obj/docking_port/stationary/crashmode,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "pC" = (
 /turf/closed/shuttle/dropship_regular/interior_corner{
@@ -3037,20 +3041,20 @@
 /area/lv624/lazarus/medbay)
 "pJ" = (
 /obj/structure/girder/reinforced,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/research/caves)
 "pK" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_y = 11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "pL" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "pM" = (
 /obj/effect/landmark/weed_node,
@@ -3067,7 +3071,7 @@
 /area/lv624/lazarus/bar)
 "pQ" = (
 /obj/effect/spawner/random/engineering/tool,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "pX" = (
 /obj/effect/landmark/corpsespawner/security/regular,
@@ -3083,14 +3087,14 @@
 /area/lv624/lazarus/medbay)
 "pZ" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "qa" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "qb" = (
 /obj/machinery/light,
@@ -3128,12 +3132,12 @@
 /area/lv624/lazarus/engineering)
 "qk" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "qm" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/liquid/water/river,
 /area/lv624/lazarus/spaceport)
 "qo" = (
@@ -3142,13 +3146,13 @@
 /area/lv624/lazarus/hydroponics)
 "qp" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "qq" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -15
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "qs" = (
 /obj/machinery/floodlight/landing,
@@ -3163,7 +3167,7 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "qv" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
@@ -3182,7 +3186,9 @@
 	},
 /area/lv624/lazarus/spaceport2)
 "qz" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall,
 /area/lv624/lazarus/overgrown)
 "qA" = (
@@ -3201,14 +3207,14 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "qC" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "qD" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "qE" = (
 /turf/closed/wall/r_wall,
@@ -3223,28 +3229,28 @@
 "qH" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "qI" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "qJ" = (
-/obj/structure/flora/ausbushes/pointybush,
+/obj/structure/flora/bush,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "qK" = (
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "qM" = (
 /obj/structure/sign/redcross{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "qO" = (
 /turf/open/floor/tile/white,
@@ -3271,18 +3277,18 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
 "qT" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 4;
 	pixel_y = 6
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "qU" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "qW" = (
 /obj/structure/closet/bodybag,
@@ -3347,7 +3353,7 @@
 "rg" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "rh" = (
 /obj/machinery/vending/engivend,
@@ -3357,27 +3363,25 @@
 /obj/structure/barricade/solid{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "rj" = (
 /turf/open/floor/plating/icefloor/warnplate,
 /area/lv624/lazarus/spaceport)
 "rl" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 5;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "rm" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "rn" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "rq" = (
 /turf/closed/wall/r_wall,
@@ -3401,8 +3405,8 @@
 /turf/open/floor/plating/icefloor,
 /area/shuttle/drop2/lz2)
 "rB" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "rC" = (
 /obj/structure/cable,
@@ -3426,14 +3430,16 @@
 	},
 /area/lv624/lazarus/fitness)
 "rG" = (
-/obj/structure/flora/ausbushes/palebush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "rI" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "rJ" = (
 /obj/machinery/door/window/secure/right{
@@ -3467,12 +3473,12 @@
 /area/lv624/lazarus/security)
 "rO" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "rQ" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "rS" = (
 /obj/structure/rack,
@@ -3500,8 +3506,8 @@
 	},
 /area/lv624/lazarus/research/caves)
 "rZ" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "sa" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
@@ -3511,7 +3517,7 @@
 /obj/structure/prop/vehicle/truck{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "sd" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -3522,8 +3528,8 @@
 	},
 /area/lv624/lazarus/research/caves)
 "se" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "sf" = (
 /obj/structure/table,
@@ -3547,11 +3553,11 @@
 	},
 /area/lv624/lazarus/medbay)
 "sn" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = -5
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "so" = (
 /obj/machinery/landinglight/lz1{
@@ -3569,7 +3575,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "ss" = (
 /obj/effect/landmark/corpsespawner/pmc,
@@ -3581,7 +3587,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "su" = (
 /obj/machinery/light{
@@ -3616,13 +3622,13 @@
 /obj/structure/sign/hydro{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "sB" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -12
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "sC" = (
 /obj/structure/bed/chair{
@@ -3645,9 +3651,7 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/fitness)
 "sG" = (
-/turf/open/ground/coast/corner{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "sI" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -3660,7 +3664,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "sK" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -3691,18 +3695,18 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "sR" = (
 /turf/closed/wall/cult,
 /area/lv624/ground/caves/west1)
 "sT" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -22;
 	pixel_y = 13
 	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "sX" = (
 /obj/structure/barricade/solid/deployable{
@@ -3711,10 +3715,10 @@
 /turf/open/floor/plating/dmg1,
 /area/lv624/ground/jungle9)
 "sY" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_y = 17
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "sZ" = (
 /obj/structure/table,
@@ -3732,7 +3736,7 @@
 /area/lv624/lazarus/canteen)
 "tc" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "td" = (
 /obj/effect/decal/cleanable/blood,
@@ -3755,10 +3759,10 @@
 /turf/open/floor,
 /area/lv624/lazarus/spaceport)
 "tl" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "tm" = (
 /obj/structure/bed/chair/office/light,
@@ -3794,14 +3798,14 @@
 /area/lv624/lazarus/security)
 "tr" = (
 /obj/structure/fence,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "ts" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 10;
 	pixel_y = -10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "tt" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -3835,7 +3839,7 @@
 /area/lv624/lazarus/research/caves)
 "tE" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/research/caves)
 "tF" = (
 /obj/effect/spawner/random/misc/structure/cabinet,
@@ -3845,11 +3849,11 @@
 /obj/structure/sign/securearea{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "tH" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "tI" = (
 /turf/open/floor/plating,
@@ -3858,7 +3862,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "tK" = (
 /turf/open/floor/plating/dmg3,
@@ -3876,19 +3880,19 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/chapel)
 "tP" = (
-/obj/structure/flora/ausbushes,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "tQ" = (
 /obj/effect/spawner/random/misc/shard,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "tR" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "tT" = (
 /obj/machinery/power/apc/drained,
@@ -3911,7 +3915,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "tX" = (
 /obj/structure/cable,
@@ -3923,15 +3927,17 @@
 	},
 /area/lv624/lazarus/fitness)
 "tY" = (
-/obj/structure/flora/tree/jungle/small,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "ua" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "ub" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/lv624/lazarus/overgrown)
 "uc" = (
@@ -3947,27 +3953,27 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "ug" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "uj" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "uk" = (
 /obj/structure/prop/vehicle/truck{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "ul" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "um" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -3980,10 +3986,10 @@
 /turf/open/floor/plating/dmg2,
 /area/lv624/lazarus/research/caves)
 "ur" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_y = -12
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "us" = (
 /obj/machinery/light{
@@ -4001,11 +4007,11 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
 "uv" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -9;
 	pixel_y = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "uw" = (
 /turf/closed/wall/r_wall,
@@ -4061,14 +4067,14 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "uL" = (
-/obj/structure/flora/ausbushes/brflowers{
+/obj/structure/flora/bush{
 	pixel_x = -4;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "uM" = (
-/turf/open/ground/coast/corner2,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "uN" = (
 /obj/item/bodybag/cryobag,
@@ -4144,22 +4150,22 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "vc" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "ve" = (
 /obj/structure/window_frame/wood,
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport)
 "vf" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 6;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "vg" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4207,10 +4213,10 @@
 /turf/open/floor,
 /area/lv624/lazarus/spaceport2)
 "vo" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "vr" = (
 /obj/structure/cable,
@@ -4220,11 +4226,11 @@
 	},
 /area/lv624/lazarus/fitness)
 "vt" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "vu" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "vv" = (
 /obj/structure/largecrate/random/barrel/yellow,
@@ -4232,7 +4238,7 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/engineering)
 "vw" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "vy" = (
 /obj/structure/barricade/folding{
@@ -4241,7 +4247,9 @@
 /turf/open/floor,
 /area/lv624/lazarus/spaceport)
 "vA" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport2)
@@ -4255,7 +4263,7 @@
 	dir = 10
 	},
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "vE" = (
 /obj/machinery/light{
@@ -4277,17 +4285,17 @@
 /obj/structure/barricade/solid/deployable{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "vG" = (
 /obj/structure/closet/secure_closet/engineering_electrical,
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/engineering)
 "vJ" = (
-/obj/structure/flora/ausbushes/sparsegrass{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "vK" = (
 /turf/open/floor/tile/green/full,
@@ -4302,10 +4310,10 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/bar)
 "vN" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -11
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "vO" = (
 /obj/structure/largecrate/random,
@@ -4313,7 +4321,7 @@
 /area/lv624/lazarus/engineering)
 "vP" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "vR" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -4326,7 +4334,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "vV" = (
 /obj/structure/bed/chair/office/light,
@@ -4337,19 +4345,19 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "vW" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "vX" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "vZ" = (
 /turf/closed/wall,
 /area/lv624/ground/jungle9)
 "wb" = (
-/obj/structure/flora/ausbushes,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "wf" = (
 /obj/prop/hydroponics/slashable,
@@ -4364,29 +4372,33 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/security)
 "wh" = (
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/lv624/ground/caves/rock)
 "wl" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "wm" = (
-/turf/open/ground/coast,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "wp" = (
 /obj/machinery/door/airlock/multi_tile/mainship/comdoor/free_access,
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "wr" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "wx" = (
-/obj/structure/flora/ausbushes/brflowers{
+/obj/structure/flora/bush{
 	pixel_x = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "wy" = (
 /obj/structure/sign/fixedinplace/medical{
@@ -4447,9 +4459,9 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport2)
 "wI" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "wK" = (
 /obj/structure/table,
@@ -4459,10 +4471,10 @@
 /area/lv624/lazarus/hydroponics)
 "wL" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "wM" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "wN" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4475,7 +4487,7 @@
 /obj/structure/sign/security{
 	dir = 1
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "wP" = (
 /obj/item/storage/bible/booze,
@@ -4496,23 +4508,23 @@
 /turf/open/floor/tile/dark/blue2/corner,
 /area/lv624/lazarus/research/caves)
 "wV" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "wW" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "wX" = (
 /obj/effect/ai_node,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "wY" = (
 /obj/structure/table,
@@ -4520,30 +4532,30 @@
 /turf/open/floor/tile/dark/blue2/corner,
 /area/lv624/lazarus/research/caves)
 "xa" = (
-/obj/structure/flora/ausbushes/genericbush,
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "xb" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "xc" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 18;
 	pixel_y = -4
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "xd" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -5;
 	pixel_y = -6
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "xe" = (
 /obj/effect/landmark/corpsespawner/security/regular,
@@ -4554,7 +4566,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "xh" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -4600,11 +4612,13 @@
 /turf/open/floor/tile,
 /area/lv624/lazarus/medbay)
 "xz" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "xA" = (
 /obj/structure/table,
@@ -4632,19 +4646,19 @@
 /area/lv624/lazarus/bar)
 "xI" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "xJ" = (
 /obj/effect/landmark/corpsespawner/scientist,
 /turf/open/floor/plating/dmg1,
 /area/lv624/lazarus/crashed_ship/desparity)
 "xK" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/effect/turf_decal/riverdecal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport)
 "xL" = (
 /obj/machinery/door/airlock/mainship/security/free_access,
@@ -4708,11 +4722,11 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "xW" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 8;
 	pixel_y = -10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "xX" = (
 /obj/structure/cable,
@@ -4723,7 +4737,9 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/engineering)
 "xY" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport)
 "xZ" = (
@@ -4735,10 +4751,10 @@
 /area/lv624/lazarus/engineering)
 "ya" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "yc" = (
 /obj/effect/landmark/corpsespawner/chef/regular,
@@ -4757,11 +4773,11 @@
 "yf" = (
 /obj/structure/sign/safety/hazard,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "yh" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "yk" = (
 /obj/structure/xenoautopsy/tank/broken,
@@ -4774,7 +4790,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "yp" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -4806,8 +4822,8 @@
 /turf/open/floor/plating/dmg3,
 /area/lv624/lazarus/research/caves)
 "yw" = (
-/obj/structure/flora/ausbushes/sunnybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "yx" = (
 /obj/machinery/prop/autolathe,
@@ -4842,7 +4858,7 @@
 /area/lv624/lazarus/research/caves)
 "yD" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "yE" = (
 /obj/effect/spawner/random/engineering/tool,
@@ -4873,10 +4889,10 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/bar)
 "yK" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "yM" = (
 /obj/structure/table,
@@ -4887,9 +4903,7 @@
 /turf/open/floor/tile/dark/blue2/corner,
 /area/lv624/lazarus/research/caves)
 "yO" = (
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "yQ" = (
 /obj/machinery/light,
@@ -4906,11 +4920,11 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/canteen)
 "yT" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport)
 "yV" = (
 /obj/structure/table/mainship,
@@ -4939,22 +4953,22 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "za" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -8;
 	pixel_y = 15
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "zb" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "zc" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
 /obj/structure/sign/holy,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "ze" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -4995,15 +5009,15 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "zo" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "zp" = (
-/obj/structure/flora/ausbushes/ywflowers{
+/obj/structure/flora/bush{
 	pixel_x = -6;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "zr" = (
 /obj/item/trash/chips,
@@ -5015,11 +5029,11 @@
 /area/lv624/lazarus/security)
 "zs" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "zt" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "zv" = (
 /obj/machinery/light{
@@ -5043,24 +5057,24 @@
 /area/lv624/lazarus/research/caves)
 "zx" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "zy" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "zz" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "zA" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "zB" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "zD" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -5081,7 +5095,7 @@
 /area/lv624/lazarus/research/caves)
 "zF" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "zG" = (
 /obj/effect/turf_decal/siding{
@@ -5094,7 +5108,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "zI" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -5109,16 +5123,15 @@
 	},
 /area/lv624/lazarus/chapel)
 "zK" = (
-/obj/structure/flora/ausbushes/lavendergrass{
+/obj/structure/flora/grass/brown{
 	pixel_x = 6;
 	pixel_y = 7
 	},
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "zO" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "zP" = (
 /obj/machinery/light{
@@ -5130,10 +5143,12 @@
 "zR" = (
 /obj/item/stack/rods,
 /obj/effect/landmark/dropship_start_location,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "zU" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor,
 /area/lv624/lazarus/spaceport)
 "zV" = (
@@ -5149,34 +5164,34 @@
 /turf/open/floor/rcircuit/off,
 /area/lv624/ground/jungle9)
 "zW" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 11;
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "zX" = (
 /obj/structure/barricade/solid/deployable{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "zZ" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Aa" = (
 /obj/structure/closet/crate/construction,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Ab" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "Ac" = (
 /obj/effect/turf_decal/siding{
@@ -5205,8 +5220,8 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "Af" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Ag" = (
 /obj/effect/ai_node,
@@ -5215,9 +5230,9 @@
 /area/lv624/lazarus/research/caves)
 "Ah" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Aj" = (
 /obj/structure/noticeboard{
@@ -5255,15 +5270,15 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "As" = (
 /obj/structure/sign/safety/hazard,
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Au" = (
 /obj/structure/prop/mainship/hangar_stencil,
@@ -5282,7 +5297,7 @@
 /area/lv624/lazarus/spaceport)
 "Ay" = (
 /obj/machinery/telecomms/relay/preset/telecomms/ground,
-/turf/closed/mineral/smooth/indestructible,
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/storage/testroom)
 "AC" = (
 /obj/effect/landmark/weed_node,
@@ -5295,14 +5310,14 @@
 /area/lv624/lazarus/canteen)
 "AE" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "AG" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "AH" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5314,18 +5329,18 @@
 /area/lv624/lazarus/research/caves)
 "AO" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "AP" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "AQ" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "AT" = (
 /turf/open/floor/tile/dark,
@@ -5342,10 +5357,10 @@
 	},
 /area/lv624/lazarus/research/caves)
 "AY" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = -12
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "AZ" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -5361,9 +5376,7 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "Bb" = (
-/turf/open/ground/coast/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "Bc" = (
 /turf/open/floor/tile/darkgreen/darkgreen2{
@@ -5375,7 +5388,7 @@
 /area/lv624/ground/jungle9)
 "Be" = (
 /obj/effect/landmark/miner_platinum,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "Bf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -5386,12 +5399,14 @@
 /area/lv624/lazarus/research/caves)
 "Bg" = (
 /obj/structure/window_frame/colony,
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Bh" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "Bk" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5401,9 +5416,9 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "Bl" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Bn" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -5415,10 +5430,10 @@
 /area/lv624/lazarus/sleep_male)
 "Bo" = (
 /obj/item/stack/sheet/metal,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Bp" = (
-/obj/structure/flora/jungle/plantbot1/alien,
+/obj/structure/flora/bush,
 /turf/open/liquid/water/river,
 /area/lv624/ground/jungle9)
 "Bq" = (
@@ -5431,10 +5446,10 @@
 /area/lv624/lazarus/sleep_male)
 "Br" = (
 /obj/effect/landmark/start/job/xenomorph,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "Bt" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "Bv" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -5448,11 +5463,11 @@
 /turf/open/floor/podhatch,
 /area/lv624/ground/jungle9)
 "By" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 5;
 	pixel_y = 6
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "BA" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -5477,7 +5492,7 @@
 "BF" = (
 /obj/structure/cable,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "BG" = (
 /obj/structure/closet,
@@ -5496,7 +5511,7 @@
 /obj/structure/table/reinforced/flipped{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "BI" = (
 /obj/structure/closet/firecloset,
@@ -5512,8 +5527,8 @@
 /turf/open/floor/plating/dmg1,
 /area/lv624/ground/jungle9)
 "BK" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "BL" = (
 /obj/structure/cable,
@@ -5531,7 +5546,7 @@
 /area/lv624/lazarus/medbay)
 "BN" = (
 /obj/effect/landmark/xeno_silo_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "BO" = (
 /obj/effect/landmark/weed_node,
@@ -5546,9 +5561,7 @@
 	},
 /area/lv624/lazarus/security)
 "BQ" = (
-/turf/open/ground/coast{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "BU" = (
 /obj/structure/table,
@@ -5565,7 +5578,7 @@
 /area/lv624/lazarus/spaceport)
 "BW" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "BX" = (
 /obj/structure/cable,
@@ -5577,7 +5590,7 @@
 /obj/structure/table/reinforced/flipped{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Ca" = (
 /obj/effect/decal/cleanable/dirt,
@@ -5589,7 +5602,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "Cd" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
@@ -5610,18 +5623,18 @@
 /turf/open/floor/plating/mainship,
 /area/lv624/lazarus/crashed_ship/desparity)
 "Cg" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 4;
 	pixel_y = -23
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Ch" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Ci" = (
 /obj/structure/cable,
@@ -5632,7 +5645,7 @@
 /area/lv624/lazarus/fitness)
 "Cn" = (
 /obj/machinery/floodlight,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Co" = (
 /turf/closed/wall,
@@ -5657,7 +5670,7 @@
 /turf/open/floor/tile/blue/whitebluefull,
 /area/lv624/lazarus/medbay)
 "Ct" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/river3)
 "Cx" = (
 /obj/machinery/vending/coffee,
@@ -5666,11 +5679,11 @@
 	},
 /area/lv624/lazarus/research/caves)
 "Cy" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 9;
 	pixel_y = -9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "CA" = (
 /obj/machinery/door/airlock/prison/open{
@@ -5708,11 +5721,11 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "CG" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 9;
 	pixel_y = -1
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "CH" = (
 /obj/structure/cable,
@@ -5720,7 +5733,7 @@
 /area/lv624/lazarus/medbay)
 "CJ" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "CK" = (
 /obj/item/trash/cigbutt,
@@ -5755,14 +5768,14 @@
 "CU" = (
 /obj/effect/spawner/random/weaponry/melee,
 /obj/structure/table,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "CV" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "CW" = (
 /obj/effect/turf_decal/warning_stripes/thick,
@@ -5772,7 +5785,7 @@
 /obj/effect/ai_node,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Dc" = (
 /obj/structure/sign/safety/storage{
@@ -5789,7 +5802,7 @@
 	},
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "De" = (
 /obj/machinery/iv_drip,
@@ -5808,12 +5821,12 @@
 /area/lv624/lazarus/research/caves)
 "Dk" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Dm" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "Dn" = (
 /obj/structure/rack,
@@ -5821,17 +5834,17 @@
 /turf/open/floor/tile/dark/red2/corner,
 /area/lv624/lazarus/research/caves)
 "Do" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_y = -8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Dq" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963"
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Dr" = (
 /obj/machinery/light{
@@ -5844,11 +5857,11 @@
 /area/lv624/lazarus/research/caves)
 "Du" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Dv" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Dy" = (
 /obj/effect/ai_node,
@@ -5858,8 +5871,8 @@
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "DB" = (
 /obj/structure/cable,
@@ -5868,34 +5881,34 @@
 /area/lv624/lazarus/medbay)
 "DD" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "DE" = (
 /obj/structure/table/reinforced/flipped{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "DF" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "DG" = (
 /obj/structure/table/reinforced/flipped{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "DH" = (
 /obj/effect/spawner/random/engineering/tool,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "DK" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -15;
 	pixel_y = -6
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "DL" = (
 /obj/structure/largecrate/random/barrel/yellow,
@@ -5925,17 +5938,21 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/fitness)
 "DP" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/gm/dense,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "DQ" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "DR" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "DS" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -5950,7 +5967,7 @@
 /area/lv624/lazarus/medbay)
 "DU" = (
 /obj/effect/landmark/corpsespawner/colonist/regular,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "DV" = (
 /obj/structure/cable,
@@ -6002,14 +6019,14 @@
 "Ee" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Ef" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7;
 	pixel_y = -5
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Eg" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -6018,8 +6035,8 @@
 /turf/open/floor/tile/dark/red2/corner,
 /area/lv624/lazarus/research/caves)
 "Ej" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "En" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -6046,14 +6063,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Eu" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Ev" = (
 /obj/effect/decal/cleanable/blood,
@@ -6063,7 +6080,7 @@
 /area/lv624/lazarus/research/caves)
 "Ew" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "Ex" = (
 /turf/open/floor/carpet/side{
@@ -6076,7 +6093,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "EC" = (
 /obj/structure/cable,
@@ -6086,7 +6103,7 @@
 /obj/structure/sign/securearea{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "ED" = (
 /obj/structure/cable,
@@ -6098,10 +6115,10 @@
 	},
 /area/lv624/lazarus/fitness)
 "EF" = (
-/turf/open/ground/coast/corner,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "EH" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "EJ" = (
 /obj/effect/turf_decal/siding{
@@ -6113,29 +6130,29 @@
 "EL" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "EN" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "EO" = (
-/turf/open/ground/coast/corner2,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "EP" = (
 /turf/closed/wall/wood,
 /area/lv624/lazarus/bar)
 "EQ" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "ER" = (
 /obj/effect/landmark/start/job/survivor,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "ET" = (
 /obj/structure/barricade/folding{
@@ -6146,7 +6163,7 @@
 "EW" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "EY" = (
 /obj/effect/ai_node,
@@ -6177,11 +6194,11 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "Ff" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 9;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Fh" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -6193,20 +6210,19 @@
 /area/lv624/lazarus/research/caves)
 "Fi" = (
 /obj/effect/landmark/weed_node,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "Fj" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Fk" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7;
 	pixel_y = 9
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Fm" = (
 /obj/structure/cable,
@@ -6214,7 +6230,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Fn" = (
 /obj/structure/closet/bodybag,
@@ -6246,31 +6262,33 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "Fu" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Fv" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 8;
 	pixel_y = -9
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Fx" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "FA" = (
-/obj/structure/flora/ausbushes/reedbush,
+/obj/structure/flora/grass/brown,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "FC" = (
-/turf/closed/mineral/smooth,
+/turf/closed/mineral/smooth/snowrock,
 /area/lv624/ground/caves/rock)
 "FD" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6298,9 +6316,11 @@
 	},
 /area/lv624/lazarus/chapel)
 "FM" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "FO" = (
 /obj/effect/ai_node,
@@ -6324,9 +6344,7 @@
 /area/lv624/lazarus/hydroponics)
 "FS" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast/corner{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "FT" = (
 /obj/structure/table,
@@ -6338,11 +6356,11 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/security)
 "FX" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 13;
 	pixel_y = -4
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "FY" = (
 /obj/structure/bed/chair/comfy{
@@ -6351,15 +6369,15 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/fitness)
 "FZ" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Gb" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Gc" = (
 /obj/structure/cable,
@@ -6381,28 +6399,28 @@
 "Gh" = (
 /obj/structure/table,
 /obj/effect/spawner/random/weaponry/gun,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Gi" = (
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Gl" = (
 /obj/structure/barricade/wood{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Gn" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 8;
 	pixel_y = 5
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Go" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Gp" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -6442,20 +6460,20 @@
 /area/lv624/lazarus/chapel)
 "Gx" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "Gy" = (
 /obj/effect/spawner/random/weaponry/melee,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Gz" = (
 /obj/structure/table,
 /obj/item/stack/sheet/metal/small_stack,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "GC" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "GD" = (
 /obj/structure/cable,
@@ -6477,7 +6495,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "GH" = (
 /obj/structure/closet,
@@ -6497,7 +6515,7 @@
 /obj/machinery/power/apc/drained{
 	crash_break_probability = 100
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "GK" = (
 /obj/machinery/button/door/open_only/landing_zone,
@@ -6522,14 +6540,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "GQ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "GR" = (
 /obj/structure/window/framed/wood,
@@ -6537,19 +6555,19 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/chapel)
 "GS" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 10;
 	pixel_y = -14
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "GT" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -8;
 	pixel_y = 8
 	},
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "GU" = (
 /obj/structure/closet/secure_closet/marshal,
@@ -6576,7 +6594,7 @@
 /obj/structure/table/reinforced/flipped{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Ha" = (
 /obj/item/trash/popcorn,
@@ -6591,15 +6609,17 @@
 "Hb" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Hc" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/lv624/lazarus/captain)
 "Hg" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Hh" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -6619,10 +6639,10 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "Ho" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = -3
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Hq" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6630,36 +6650,36 @@
 /area/lv624/lazarus/research/caves)
 "Hr" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Hs" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Ht" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Hu" = (
 /obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating/icefloor,
 /area/shuttle/drop2/lz2)
 "Hw" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "HA" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "HB" = (
 /obj/machinery/computer/secure_data,
@@ -6676,9 +6696,9 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/canteen)
 "HE" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/light/small,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "HH" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -6688,12 +6708,12 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "HJ" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "HK" = (
 /obj/structure/bed/chair/sofa/left{
@@ -6709,38 +6729,38 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/medbay)
 "HM" = (
-/obj/structure/flora/ausbushes{
+/obj/structure/flora/bush{
 	pixel_x = 7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "HP" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -6
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "HU" = (
 /obj/structure/cable,
 /obj/effect/landmark/xeno_resin_door,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "HV" = (
 /turf/closed/wall,
 /area/lv624/lazarus/sleep_male)
 "HX" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 5;
 	pixel_y = 10
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "HZ" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 10
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Ia" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6750,7 +6770,7 @@
 "Ib" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "Ic" = (
 /turf/open/floor/wood,
@@ -6774,7 +6794,7 @@
 /area/lv624/lazarus/spaceport)
 "Ih" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "Ii" = (
 /obj/structure/reagent_dispensers/fueltank,
@@ -6782,18 +6802,22 @@
 /area/lv624/lazarus/engineering)
 "Ij" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Im" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/closed/wall/wood,
 /area/lv624/lazarus/spaceport)
 "In" = (
 /obj/structure/girder,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/lv624/lazarus/overgrown)
 "Ip" = (
@@ -6821,16 +6845,18 @@
 	},
 /area/lv624/lazarus/fitness)
 "Iu" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 14;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Iv" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Iw" = (
 /obj/structure/cable,
@@ -6842,29 +6868,31 @@
 /area/lv624/lazarus/engineering)
 "Ix" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Iy" = (
 /obj/structure/table,
 /obj/effect/spawner/random/engineering/radio,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Iz" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "IA" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -11;
 	pixel_y = 9
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "IB" = (
 /obj/structure/cable,
@@ -6872,21 +6900,21 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "IC" = (
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "ID" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "IE" = (
 /obj/structure/closet/crate/science,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "IF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -6897,21 +6925,19 @@
 /area/lv624/lazarus/research/caves)
 "IH" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "IJ" = (
 /obj/structure/table/reinforced/flipped{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "IL" = (
-/turf/open/ground/coast/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "IM" = (
 /obj/effect/ai_node,
@@ -6936,11 +6962,11 @@
 	},
 /area/lv624/lazarus/research/caves)
 "IR" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -12;
 	pixel_y = -11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "IS" = (
 /obj/structure/bed/chair{
@@ -6955,13 +6981,13 @@
 /area/lv624/lazarus/canteen)
 "IT" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "IV" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "IW" = (
 /turf/open/floor/plating/icefloor/warnplate{
@@ -6975,22 +7001,22 @@
 /area/lv624/lazarus/research/caves)
 "IY" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "IZ" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Ja" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Jb" = (
 /obj/structure/cargo_container/wy,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Jc" = (
 /obj/structure/bed/chair/sofa/right{
@@ -7069,12 +7095,12 @@
 /obj/structure/cargo_container/wy{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Jo" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "Jq" = (
 /obj/structure/cable,
@@ -7101,7 +7127,7 @@
 /obj/structure/cargo_container/wy{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Jx" = (
 /obj/effect/ai_node,
@@ -7123,7 +7149,7 @@
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "JE" = (
 /obj/prop/hydroponics/slashable,
@@ -7135,8 +7161,8 @@
 	},
 /area/lv624/lazarus/hydroponics)
 "JF" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "JG" = (
 /obj/structure/table,
@@ -7148,7 +7174,7 @@
 "JH" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "JI" = (
 /obj/item/shard/shrapnel{
@@ -7157,8 +7183,8 @@
 /turf/open/floor/plating/dmg1,
 /area/lv624/ground/jungle9)
 "JJ" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "JK" = (
 /turf/open/floor/marking/loadingarea{
@@ -7168,11 +7194,11 @@
 "JM" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "JO" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "JQ" = (
 /turf/open/floor/marking/loadingarea{
@@ -7180,14 +7206,14 @@
 	},
 /area/lv624/lazarus/spaceport)
 "JS" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "JU" = (
 /obj/structure/barricade/solid{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "JV" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
@@ -7198,14 +7224,14 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/research/caves)
 "JY" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "JZ" = (
-/obj/structure/flora/ausbushes/brflowers{
+/obj/structure/flora/bush{
 	pixel_x = -2;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Kb" = (
 /obj/machinery/landinglight/lz1{
@@ -7214,16 +7240,16 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport)
 "Kc" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Kd" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Kg" = (
-/obj/structure/flora/ausbushes,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Kh" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -7248,8 +7274,8 @@
 	},
 /area/lv624/lazarus/spaceport2)
 "Ko" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Kp" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7262,13 +7288,13 @@
 "Kq" = (
 /obj/item/stack/rods,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Kt" = (
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Kv" = (
 /obj/effect/landmark/weed_node,
@@ -7276,12 +7302,12 @@
 /area/lv624/lazarus/canteen)
 "Kw" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Kx" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "KB" = (
 /obj/machinery/door/airlock/multi_tile/mainship/medidoor/medbay/free_access,
@@ -7298,20 +7324,22 @@
 /turf/open/floor/plating/icefloor/warnplate,
 /area/shuttle/drop1/lz1)
 "KF" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -9;
 	pixel_y = -14
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "KH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "KI" = (
 /obj/structure/window_frame/colony,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "KL" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -7336,10 +7364,10 @@
 /area/lv624/lazarus/research/caves)
 "KP" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "KR" = (
 /obj/structure/rack,
@@ -7348,21 +7376,19 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/engineering)
 "KS" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "KT" = (
 /turf/open/floor/plating/icefloor,
 /area/shuttle/drop2/lz2)
 "KW" = (
-/turf/open/ground/coast/corner2{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "KY" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "KZ" = (
 /obj/machinery/door/window{
@@ -7372,15 +7398,15 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "Lb" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Ld" = (
 /obj/structure/cable,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Le" = (
 /obj/item/trash/cigbutt,
@@ -7395,7 +7421,7 @@
 /area/lv624/lazarus/security)
 "Lf" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "Lg" = (
 /obj/effect/spawner/random/misc/plant,
@@ -7407,11 +7433,11 @@
 /area/lv624/lazarus/spaceport)
 "Lj" = (
 /obj/effect/landmark/excavation_site_spawner,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "Ln" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Lo" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
@@ -7437,18 +7463,18 @@
 /turf/open/floor/tile/barber,
 /area/lv624/lazarus/fitness)
 "Lr" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = 8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Ls" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Lt" = (
 /obj/effect/landmark/xeno_resin_door,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "Lu" = (
 /obj/effect/landmark/weed_node,
@@ -7457,18 +7483,18 @@
 	},
 /area/lv624/lazarus/research/caves)
 "Lv" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 9;
 	pixel_y = 10
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Ly" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -5;
 	pixel_y = 5
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Lz" = (
 /obj/structure/window/reinforced/west,
@@ -7482,24 +7508,24 @@
 /area/lv624/lazarus/sleep_male)
 "LE" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "LH" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = 9;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "LI" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 8;
 	pixel_y = 11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "LJ" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "LK" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7516,10 +7542,10 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "LM" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_y = 8
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "LN" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -7532,14 +7558,10 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "LQ" = (
-/turf/open/ground/coast{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/jungle9)
 "LR" = (
 /turf/open/floor/marking/bot,
@@ -7557,12 +7579,12 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "LW" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "LX" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "LY" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -7588,7 +7610,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Me" = (
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer,
@@ -7597,14 +7619,14 @@
 	},
 /area/lv624/lazarus/medbay)
 "Mf" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_y = -13
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Mg" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Mh" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access{
@@ -7616,13 +7638,11 @@
 /area/lv624/lazarus/canteen)
 "Mi" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Mj" = (
 /obj/structure/lattice,
-/turf/open/ground/coast{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "Mk" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -7637,8 +7657,8 @@
 /turf/open/floor,
 /area/lv624/lazarus/quartstorage/outdoors)
 "Mm" = (
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Mo" = (
 /obj/structure/bed/chair{
@@ -7659,7 +7679,7 @@
 "Mr" = (
 /obj/effect/landmark/xeno_resin_wall,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Ms" = (
 /obj/structure/closet/secure_closet/medical2,
@@ -7688,11 +7708,11 @@
 	},
 /area/lv624/lazarus/security)
 "Mw" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -10;
 	pixel_y = -7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "My" = (
 /obj/structure/largecrate/random,
@@ -7702,11 +7722,11 @@
 /turf/open/floor,
 /area/lv624/lazarus/quartstorage/outdoors)
 "MA" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -9;
 	pixel_y = -10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "MC" = (
 /obj/machinery/door/airlock/mainship/security/free_access,
@@ -7722,14 +7742,14 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "ME" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "MG" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "MI" = (
 /obj/effect/spawner/gibspawner/human,
@@ -7768,8 +7788,8 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "MN" = (
-/obj/structure/flora/ausbushes,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "MO" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7782,8 +7802,8 @@
 /turf/open/floor/tile/green/whitegreenfull,
 /area/lv624/lazarus/medbay)
 "MS" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "MT" = (
 /obj/machinery/door/airlock/mainship/secure/free_access{
@@ -7801,8 +7821,8 @@
 	},
 /area/lv624/lazarus/spaceport2)
 "MV" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "MW" = (
 /obj/structure/cable,
@@ -7819,7 +7839,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "MY" = (
 /obj/structure/cable,
@@ -7827,18 +7847,18 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "MZ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Nb" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Nc" = (
 /obj/effect/decal/cleanable/dirt,
@@ -7857,7 +7877,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "Nf" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -7881,14 +7901,14 @@
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Nj" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Nk" = (
 /obj/machinery/atmospherics/pipe/simple/general/visible{
@@ -7918,14 +7938,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Ns" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "Nt" = (
 /obj/structure/table,
@@ -7934,14 +7954,14 @@
 	},
 /area/lv624/lazarus/hydroponics)
 "Ny" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -12
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Nz" = (
 /obj/effect/spawner/random/engineering/toolbox,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "NA" = (
 /obj/effect/ai_node,
@@ -7951,11 +7971,11 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "NB" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "NE" = (
 /obj/effect/landmark/sensor_tower,
@@ -7965,14 +7985,14 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "NF" = (
-/obj/structure/flora/ausbushes/genericbush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "NH" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "NJ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -7991,19 +8011,19 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "NO" = (
 /obj/structure/cable,
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "NP" = (
-/obj/structure/flora/ausbushes/ywflowers{
+/obj/structure/flora/bush{
 	pixel_x = -18;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "NR" = (
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
@@ -8026,8 +8046,8 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "NU" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "NV" = (
 /obj/machinery/computer3{
@@ -8065,11 +8085,11 @@
 /area/lv624/lazarus/medbay)
 "Oc" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Od" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Of" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
@@ -8092,11 +8112,11 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "Om" = (
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "On" = (
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/central1)
 "Op" = (
 /obj/machinery/door_control{
@@ -8123,12 +8143,16 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "Ot" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Ou" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/wood,
 /area/lv624/lazarus/spaceport)
 "Oy" = (
@@ -8154,12 +8178,12 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "OA" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -8;
 	pixel_y = -9
 	},
 /obj/structure/fence,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "OB" = (
 /obj/structure/cable,
@@ -8169,11 +8193,11 @@
 /turf/open/floor,
 /area/lv624/lazarus/spaceport2)
 "OC" = (
-/obj/structure/flora/ausbushes/genericbush,
+/obj/structure/flora/bush,
 /obj/structure/sign/electricshock{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "OD" = (
 /obj/effect/decal/cleanable/blood/gibs/up,
@@ -8184,21 +8208,21 @@
 /turf/open/floor/prison/marked,
 /area/lv624/lazarus/medbay)
 "OE" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 14;
 	pixel_y = -5
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "OF" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "OG" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = 9
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "OH" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -8210,7 +8234,9 @@
 /area/lv624/lazarus/medbay)
 "OJ" = (
 /obj/structure/window_frame/colony,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/lv624/lazarus/overgrown)
 "OL" = (
@@ -8218,12 +8244,12 @@
 /turf/open/floor/tile/green,
 /area/lv624/lazarus/medbay)
 "OM" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "ON" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/structure/sign/holy,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "OO" = (
 /obj/structure/window/framed/colony/reinforced,
@@ -8233,10 +8259,10 @@
 /turf/open/floor/plating,
 /area/shuttle/drop1/lz1)
 "OQ" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = 11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "OR" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -8248,10 +8274,10 @@
 /area/lv624/lazarus/medbay)
 "OT" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "OU" = (
 /obj/machinery/computer/med_data,
@@ -8261,11 +8287,11 @@
 /turf/open/floor/tile/green/whitegreenfull,
 /area/lv624/lazarus/medbay)
 "OY" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 8;
 	pixel_y = -10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "OZ" = (
 /obj/structure/cable,
@@ -8273,7 +8299,7 @@
 	dir = 9
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Pa" = (
 /obj/structure/closet/secure_closet/cmo,
@@ -8294,16 +8320,16 @@
 /area/lv624/lazarus/hydroponics)
 "Pe" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Pf" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Pg" = (
 /turf/open/floor/wood,
@@ -8317,15 +8343,15 @@
 /area/lv624/lazarus/captain)
 "Pl" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 10
+	dir = 10;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Pn" = (
-/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Pq" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8342,14 +8368,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Pz" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "PA" = (
 /obj/structure/table,
@@ -8367,14 +8393,14 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "PC" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "PD" = (
 /obj/structure/cable,
@@ -8386,8 +8412,10 @@
 /turf/open/floor,
 /area/lv624/lazarus/quartstorage/outdoors)
 "PI" = (
-/obj/structure/flora/jungle/vines,
-/turf/closed/mineral/smooth/indestructible,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/closed/mineral/smooth/snowrock/indestructible,
 /area/lv624/ground/caves/rock)
 "PJ" = (
 /obj/machinery/chem_dispenser,
@@ -8407,14 +8435,14 @@
 	},
 /area/lv624/lazarus/research/caves)
 "PM" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "PN" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_y = 12
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "PO" = (
 /obj/structure/catwalk,
@@ -8424,20 +8452,20 @@
 /obj/structure/cable,
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "PQ" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 10
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "PR" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "PT" = (
 /turf/open/liquid/water/river,
@@ -8451,8 +8479,8 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/fitness)
 "PY" = (
-/obj/structure/flora/ausbushes/genericbush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Qc" = (
 /obj/item/trash/cigbutt,
@@ -8461,18 +8489,18 @@
 /turf/open/floor,
 /area/lv624/lazarus/security)
 "Qg" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -8;
 	pixel_y = -10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Qh" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "Qj" = (
 /obj/machinery/door/airlock/mainship/medical/glass/free_access,
@@ -8508,11 +8536,11 @@
 /turf/open/floor/tile/green,
 /area/lv624/lazarus/medbay)
 "Qx" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -7;
 	pixel_y = -4
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Qy" = (
 /obj/effect/decal/cleanable/blood/xeno,
@@ -8526,7 +8554,7 @@
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "QA" = (
 /obj/structure/cable,
@@ -8539,7 +8567,7 @@
 "QB" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/xeno_resin_wall,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/west1)
 "QC" = (
 /obj/machinery/vending/MarineMed/Blood,
@@ -8576,9 +8604,9 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/overgrown)
 "QL" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "QO" = (
 /obj/item/paper/brassnote,
@@ -8598,10 +8626,10 @@
 /turf/open/floor/tile/blue/whitebluefull,
 /area/lv624/lazarus/medbay)
 "QT" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "QU" = (
 /obj/machinery/landinglight/lz2{
@@ -8616,11 +8644,11 @@
 	},
 /area/lv624/lazarus/research/caves)
 "QW" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 11;
 	pixel_y = -10
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "QZ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8646,7 +8674,7 @@
 /area/lv624/lazarus/engineering)
 "Rc" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport2)
 "Rd" = (
 /obj/structure/cable,
@@ -8654,7 +8682,7 @@
 	dir = 6
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Re" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -8683,7 +8711,7 @@
 /area/lv624/lazarus/quartstorage/outdoors)
 "Rj" = (
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Rk" = (
 /obj/structure/cable,
@@ -8693,9 +8721,9 @@
 /turf/open/floor/tile/white/warningstripe,
 /area/lv624/lazarus/fitness)
 "Rl" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/item/shard,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "Rm" = (
 /obj/effect/turf_decal/riverdecal,
@@ -8704,7 +8732,7 @@
 "Rn" = (
 /obj/effect/landmark/weed_node,
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Ro" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -8714,8 +8742,8 @@
 /turf/closed/wall,
 /area/lv624/lazarus/quartstorage/outdoors)
 "Rq" = (
-/obj/structure/flora/ausbushes/leafybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Rr" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8741,18 +8769,18 @@
 /turf/open/floor/tile/barber,
 /area/lv624/lazarus/canteen)
 "Rv" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Rw" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Ry" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Rz" = (
 /turf/open/floor/tile/green/greentaupe{
@@ -8787,20 +8815,20 @@
 "RH" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "RJ" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "RL" = (
 /obj/effect/ai_node,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "RM" = (
 /obj/machinery/vending/coffee,
@@ -8824,13 +8852,13 @@
 	},
 /area/lv624/lazarus/research/caves)
 "RP" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "RQ" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "RR" = (
 /obj/item/trash/cigbutt{
@@ -8845,9 +8873,9 @@
 /area/lv624/lazarus/security)
 "RS" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "RV" = (
 /turf/open/floor/plating/dmg1,
@@ -8871,8 +8899,8 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "Sa" = (
-/obj/structure/flora/ausbushes/palebush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Sb" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -8887,11 +8915,11 @@
 /turf/open/floor/tile/bar,
 /area/lv624/lazarus/canteen)
 "Sf" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = -5
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Sg" = (
 /obj/structure/cable,
@@ -8938,37 +8966,37 @@
 /area/lv624/lazarus/medbay)
 "Ss" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 6
+	dir = 6;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "St" = (
 /obj/machinery/computer/sleep_console,
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "Su" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Sv" = (
-/obj/structure/flora/ausbushes/brflowers{
+/obj/structure/flora/bush{
 	pixel_x = -3;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Sw" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Sx" = (
 /obj/structure/cable,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Sy" = (
 /obj/structure/cable,
@@ -9002,31 +9030,31 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "SH" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/ai_node,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "SI" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "SK" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "SL" = (
-/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "SM" = (
 /turf/closed/wall/wood/reinforced,
 /area/lv624/lazarus/spaceport)
 "SN" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "SO" = (
 /obj/structure/lattice,
@@ -9055,8 +9083,8 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "SU" = (
-/obj/structure/flora/ausbushes/reedbush,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/river3)
 "SV" = (
 /obj/structure/barricade/solid{
@@ -9074,7 +9102,7 @@
 /area/lv624/lazarus/medbay)
 "Ta" = (
 /obj/effect/landmark/corpsespawner/colonist,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Tb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
@@ -9088,15 +9116,17 @@
 /turf/open/floor,
 /area/lv624/lazarus/quartstorage/outdoors)
 "Te" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Tf" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush,
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "Tg" = (
 /obj/structure/cable,
@@ -9106,7 +9136,9 @@
 /area/lv624/lazarus/captain)
 "Th" = (
 /obj/structure/window/framed/wood,
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /turf/open/floor/plating,
 /area/lv624/lazarus/spaceport)
 "Ti" = (
@@ -9183,7 +9215,7 @@
 /area/lv624/lazarus/medbay)
 "TA" = (
 /obj/structure/cable,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport2)
 "TC" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -9194,7 +9226,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "TF" = (
 /mob/living/simple_animal/cat/kitten,
@@ -9219,11 +9251,11 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/chapel)
 "TN" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 6;
 	pixel_y = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "TO" = (
 /obj/structure/sign/safety/autodoc{
@@ -9232,11 +9264,11 @@
 /turf/open/floor/tile/blue,
 /area/lv624/lazarus/medbay)
 "TP" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -3;
 	pixel_y = 7
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "TR" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -9247,11 +9279,11 @@
 /area/lv624/lazarus/spaceport)
 "TT" = (
 /obj/machinery/light,
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 2;
 	pixel_y = 11
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "TU" = (
 /obj/effect/decal/cleanable/dirt,
@@ -9296,16 +9328,18 @@
 /turf/open/liquid/water/river,
 /area/lv624/ground/river3)
 "Uf" = (
-/obj/structure/flora/jungle/vines,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Ug" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 9
+	dir = 9;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Uh" = (
 /obj/machinery/door/airlock/mainship/command/free_access{
@@ -9316,21 +9350,21 @@
 /turf/open/floor/plating,
 /area/lv624/lazarus/captain)
 "Ui" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Uj" = (
 /obj/effect/spawner/gibspawner/human,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Ul" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Um" = (
 /obj/machinery/landinglight/lz2{
@@ -9344,13 +9378,13 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
 "Up" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_y = -12
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Uq" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "Ut" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic,
@@ -9362,15 +9396,13 @@
 /area/lv624/lazarus/fitness)
 "Uu" = (
 /obj/structure/lattice,
-/turf/open/ground/coast/corner{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "Uw" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "Ux" = (
 /turf/open/floor/plating,
@@ -9390,15 +9422,15 @@
 /turf/open/floor/tile/green/greentaupe,
 /area/lv624/lazarus/hydroponics)
 "UD" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -8;
 	pixel_y = 6
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "UE" = (
 /obj/effect/landmark/miner_phoron,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "UF" = (
 /obj/machinery/computer/intel_computer,
@@ -9408,25 +9440,25 @@
 /area/lv624/lazarus/captain)
 "UH" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "UI" = (
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "UJ" = (
 /obj/item/stack/sheet/metal,
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "UL" = (
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 1
+	dir = 1;
+	color = "#c0ccda"
 	},
-/obj/structure/flora/ausbushes/fernybush,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/bush,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "UN" = (
 /obj/structure/sign/nosmoking_1{
@@ -9455,10 +9487,10 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
 "UQ" = (
-/obj/structure/flora/ausbushes/brflowers{
+/obj/structure/flora/bush{
 	pixel_x = -11
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "US" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9468,7 +9500,7 @@
 /area/lv624/lazarus/medbay)
 "UU" = (
 /obj/structure/cargo_container,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "UV" = (
 /obj/structure/bed,
@@ -9478,33 +9510,33 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "UW" = (
-/obj/structure/flora/ausbushes/genericbush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Va" = (
-/obj/structure/flora/ausbushes/palebush{
+/obj/structure/flora/bush{
 	pixel_x = -8
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Vb" = (
-/obj/structure/flora/ausbushes/fernybush,
+/obj/structure/flora/bush,
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Vc" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Vd" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 5;
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Ve" = (
 /obj/structure/cable,
@@ -9524,21 +9556,19 @@
 /area/lv624/lazarus/quartstorage/outdoors)
 "Vg" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "Vi" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Vj" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_y = -10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Vl" = (
 /obj/machinery/computer/med_data/laptop,
@@ -9547,22 +9577,22 @@
 /turf/open/floor/grimy,
 /area/lv624/lazarus/captain)
 "Vm" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Vn" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "Vo" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = 2;
 	pixel_y = 19
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Vs" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -9584,8 +9614,8 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
 "Vw" = (
-/obj/structure/flora/tree/jungle,
-/turf/open/floor/plating/ground/dirt,
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/river3)
 "Vx" = (
 /obj/structure/bed/chair/dropship/passenger{
@@ -9602,11 +9632,11 @@
 /area/lv624/lazarus/medbay)
 "VA" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/overgrown)
 "VC" = (
 /obj/effect/ai_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "VD" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
@@ -9650,11 +9680,11 @@
 /turf/open/floor/tile,
 /area/lv624/lazarus/medbay)
 "VM" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 7;
 	pixel_y = -2
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "VN" = (
 /obj/effect/landmark/weed_node,
@@ -9663,9 +9693,7 @@
 	},
 /area/lv624/lazarus/research/caves)
 "VO" = (
-/turf/open/ground/coast/corner2{
-	dir = 8
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "VP" = (
 /obj/effect/turf_decal/warning_stripes/thin,
@@ -9677,15 +9705,17 @@
 /turf/open/floor/wood,
 /area/lv624/lazarus/captain)
 "VR" = (
-/obj/structure/flora/jungle/vines,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 5
 	},
 /turf/open/floor,
 /area/lv624/lazarus/spaceport)
 "VS" = (
-/obj/structure/flora/ausbushes/grassybush,
-/turf/open/ground/grass/weedable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "VT" = (
 /obj/machinery/door/airlock/mainship/research/free_access,
@@ -9696,11 +9726,13 @@
 /area/lv624/lazarus/medbay)
 "VW" = (
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "VX" = (
-/obj/structure/flora/jungle/vines,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "VY" = (
 /obj/structure/cable,
@@ -9715,12 +9747,12 @@
 /turf/open/floor/tile/blue/taupebluecorner,
 /area/lv624/lazarus/medbay)
 "Wb" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -6;
 	pixel_y = -5
 	},
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Wc" = (
 /obj/machinery/door/airlock/mainship/engineering/free_access{
@@ -9744,14 +9776,14 @@
 /obj/structure/sign/security{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Wh" = (
-/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/grass/brown,
 /obj/structure/sign/electricshock{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Wi" = (
 /obj/effect/ai_node,
@@ -9770,11 +9802,11 @@
 /turf/open/floor/tile/dark/purple2,
 /area/lv624/lazarus/research/caves)
 "Wn" = (
-/obj/structure/flora/ausbushes/grassybush,
+/obj/structure/flora/grass/brown,
 /obj/item/shard/shrapnel{
 	name = "metal fragments"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Wo" = (
 /obj/structure/table/mainship,
@@ -9804,7 +9836,7 @@
 /turf/open/floor/tile/green,
 /area/lv624/lazarus/medbay)
 "Ww" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Wy" = (
 /turf/open/floor,
@@ -9834,7 +9866,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 6
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "WE" = (
 /obj/structure/cable,
@@ -9842,7 +9874,7 @@
 	dir = 4
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "WH" = (
 /obj/machinery/light{
@@ -9886,7 +9918,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 9
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "WR" = (
 /obj/effect/spawner/random/misc/trash,
@@ -9905,11 +9937,11 @@
 /turf/open/floor/tile/barber,
 /area/lv624/lazarus/canteen)
 "WX" = (
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle5)
 "Xa" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Xb" = (
 /obj/item/toy/inflatable_duck,
@@ -9958,9 +9990,7 @@
 /area/lv624/lazarus/spaceport2)
 "Xn" = (
 /obj/structure/lattice,
-/turf/open/ground/coast/corner2{
-	dir = 4
-	},
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "Xo" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -9975,15 +10005,15 @@
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport2)
 "Xq" = (
 /obj/effect/spawner/random/engineering/tool,
 /obj/structure/flora/grass/tallgrass/tallgrasscorner{
-	color = "#798963";
-	dir = 5
+	dir = 5;
+	color = "#c0ccda"
 	},
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Xs" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -10013,10 +10043,10 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/research/caves)
 "XA" = (
-/obj/structure/flora/ausbushes/leafybush{
+/obj/structure/flora/bush{
 	pixel_x = -13
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "XC" = (
 /obj/effect/landmark/start/job/xenomorph,
@@ -10035,18 +10065,18 @@
 /turf/closed/wall,
 /area/lv624/lazarus/overgrown)
 "XF" = (
-/obj/structure/flora/ausbushes/fernybush{
+/obj/structure/flora/bush{
 	pixel_x = -6
 	},
 /obj/effect/landmark/fog_blocker/xeno_spawn,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "XG" = (
 /obj/structure/flora/grass/tallgrass{
-	color = "#798963"
+	color = "#c0ccda"
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "XI" = (
 /obj/machinery/door/airlock/mainship/generic,
@@ -10063,7 +10093,7 @@
 "XK" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "XM" = (
 /obj/machinery/floodlight/colony,
@@ -10076,14 +10106,14 @@
 /area/lv624/lazarus/research/caves)
 "XP" = (
 /obj/structure/girder,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "XQ" = (
-/obj/structure/flora/ausbushes/genericbush{
+/obj/structure/flora/bush{
 	pixel_x = 11;
 	pixel_y = 10
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "XR" = (
 /obj/machinery/vending/snack,
@@ -10120,7 +10150,7 @@
 /area/lv624/lazarus/medbay)
 "XV" = (
 /obj/structure/sign/safety/hazard,
-/turf/closed/gm/dense,
+/turf/closed/mineral/smooth/darkfrostwall,
 /area/lv624/ground/caves/rock)
 "XW" = (
 /obj/structure/bed,
@@ -10129,16 +10159,16 @@
 	},
 /area/lv624/lazarus/sleep_male)
 "XX" = (
-/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/grass/brown,
 /obj/effect/landmark/weed_node,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "XZ" = (
 /obj/structure/window_frame/colony,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "Ya" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Yb" = (
 /obj/effect/landmark/weed_node,
@@ -10146,9 +10176,11 @@
 /turf/open/floor/marking/bot,
 /area/lv624/lazarus/quartstorage/outdoors)
 "Yc" = (
-/obj/structure/flora/jungle/vines,
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/jungle/vines{
+	color = "#c1d0df"
+	},
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle5)
 "Yd" = (
 /obj/effect/turf_decal/warning_stripes/thin{
@@ -10194,7 +10226,7 @@
 /area/lv624/lazarus/spaceport2)
 "Yp" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle7)
 "Yq" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -10221,14 +10253,14 @@
 /area/lv624/lazarus/canteen)
 "Yx" = (
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2,
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Yy" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/manifold/green/hidden{
 	dir = 1
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 "Yz" = (
 /obj/structure/window/framed/colony,
@@ -10257,7 +10289,7 @@
 /area/lv624/lazarus/spaceport2)
 "YF" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "YG" = (
 /obj/structure/cable,
@@ -10291,7 +10323,7 @@
 /area/lv624/lazarus/medbay)
 "YM" = (
 /obj/effect/ai_node,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/caves/east1)
 "YN" = (
 /obj/structure/bed/chair/office/dark{
@@ -10321,7 +10353,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 4
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "YS" = (
 /obj/machinery/iv_drip,
@@ -10357,7 +10389,7 @@
 /area/lv624/lazarus/research/caves)
 "Zc" = (
 /obj/structure/catwalk,
-/turf/open/ground/coast,
+/turf/open/floor/plating/ground/ice/riverbank,
 /area/lv624/ground/river3)
 "Zd" = (
 /obj/structure/window/framed/colony,
@@ -10382,7 +10414,7 @@
 /turf/open/floor/tile/green/whitegreenfull,
 /area/lv624/lazarus/medbay)
 "Zj" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle10)
 "Zl" = (
 /obj/structure/cable,
@@ -10391,11 +10423,11 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/engineering)
 "Zm" = (
-/obj/structure/flora/ausbushes/ppflowers{
+/obj/structure/flora/bush{
 	pixel_x = -9;
 	pixel_y = 9
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "Zn" = (
 /obj/structure/cable,
@@ -10405,13 +10437,13 @@
 /turf/open/floor/tile/blue/whitebluefull,
 /area/lv624/lazarus/medbay)
 "Zp" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "Zr" = (
-/obj/structure/flora/ausbushes/lavendergrass{
+/obj/structure/flora/grass/brown{
 	pixel_y = -14
 	},
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle7)
 "Zs" = (
 /obj/structure/table,
@@ -10429,7 +10461,7 @@
 /obj/machinery/door/poddoor/timed_late/containment/landing_zone/lz2{
 	dir = 2
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle10)
 "Zz" = (
 /obj/effect/landmark/corpsespawner/doctor/burst,
@@ -10443,7 +10475,7 @@
 /obj/machinery/atmospherics/pipe/simple/green/hidden{
 	dir = 8
 	},
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/lazarus/spaceport2)
 "ZJ" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -10464,12 +10496,12 @@
 /turf/open/floor/tile/dark,
 /area/lv624/lazarus/medbay)
 "ZN" = (
-/obj/structure/flora/ausbushes/grassybush{
+/obj/structure/flora/grass/brown{
 	pixel_x = -7;
 	pixel_y = 12
 	},
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/overgrown)
 "ZO" = (
 /obj/structure/bed/chair/office/dark,
@@ -10488,8 +10520,8 @@
 /turf/open/floor/tile/blue/taupeblue,
 /area/lv624/lazarus/medbay)
 "ZT" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/plating/ground/dirtgrassborder/autosmooth/buildable,
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/ground/jungle9)
 "ZU" = (
 /obj/effect/turf_decal/warning_stripes/thick{
@@ -10498,13 +10530,13 @@
 /turf/open/floor,
 /area/lv624/lazarus/spaceport)
 "ZV" = (
-/turf/open/ground/grass/weedable,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/lv624/lazarus/spaceport)
 "ZW" = (
 /obj/effect/ai_node,
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
 /obj/structure/cable,
-/turf/open/floor/plating/ground/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/lv624/ground/jungle9)
 
 (1,1,1) = {"

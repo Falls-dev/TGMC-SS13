@@ -4,6 +4,8 @@
 	name = "Station Areas"
 	icon = 'icons/turf/areas_station.dmi'
 	icon_state = "station"
+	// Hull areas can remain eligible for drop pods without receiving snowfall.
+	weather_outside = FALSE
 
 //Maintenance
 
@@ -1364,6 +1366,7 @@
 	name = "\improper Delta Station landing zone"
 	icon_state = "ship"
 	minimap_color = MINIMAP_AREA_LZ
+	weather_outside = TRUE
 
 /area/deltastation/asteroidcaves
 	name = "Unknown Area"
@@ -1425,3 +1428,4 @@
 	ceiling = CEILING_NONE
 	requires_power = FALSE
 	outside = TRUE
+	weather_outside = TRUE

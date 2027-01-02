@@ -325,6 +325,9 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 		to_chat(world, "<br><br><h1>[span_danger("End of Round Deathmatch initialization failed, please do not grief.")]</h1><br><br>")
 		return
 
+	var/turf/arena_spawn = get_turf(spawns[1])
+	SSweather.run_weather(/datum/weather/snow_storm/arena, arena_spawn.z)
+
 	for(var/i in GLOB.player_list)
 		var/mob/M = i
 		add_verb(M, /mob/proc/eord_respawn)

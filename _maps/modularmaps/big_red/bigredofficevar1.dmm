@@ -54,9 +54,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "cD" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 1
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "dr" = (
 /obj/effect/decal/cleanable/dirt,
@@ -254,7 +252,7 @@
 /area/bigredv2/outside/office_complex)
 "lK" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "lZ" = (
 /obj/effect/landmark/excavation_site_spawner,
@@ -348,7 +346,7 @@
 /area/bigredv2/outside/office_complex)
 "pp" = (
 /obj/effect/ai_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "ps" = (
 /obj/machinery/atmospherics/pipe/simple/green/hidden,
@@ -413,7 +411,7 @@
 /turf/open/floor/tile/whiteyellow/full,
 /area/bigredv2/outside/office_complex)
 "ra" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "rb" = (
 /obj/structure/janitorialcart,
@@ -518,7 +516,7 @@
 /area/bigredv2/outside/office_complex)
 "wr" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "wy" = (
 /obj/effect/decal/cleanable/dirt,
@@ -785,7 +783,7 @@
 /turf/open/floor,
 /area/bigredv2/outside/office_complex)
 "Ig" = (
-/turf/open/floor/asteroidfloor,
+/turf/open/floor/plating/icefloor,
 /area/bigredv2/outside/e)
 "Ip" = (
 /obj/effect/landmark/weed_node,
@@ -959,11 +957,11 @@
 /turf/open/floor/marking/asteroidwarning,
 /area/bigredv2/outside/c)
 "Pq" = (
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "PH" = (
 /obj/effect/landmark/weed_node,
-/turf/open/floor/plating/ground/mars/random/sand,
+/turf/open/floor/plating/ground/snow/layer2,
 /area/bigredv2/outside/c)
 "PW" = (
 /turf/open/floor/marking/asteroidwarning,
@@ -1037,7 +1035,7 @@
 /turf/open/floor/tile/white,
 /area/bigredv2/outside/office_complex)
 "SY" = (
-/turf/open/floor/plating/ground/mars/random/dirt,
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/e)
 "SZ" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1052,9 +1050,7 @@
 /turf/open/floor/plating,
 /area/bigredv2/outside/office_complex)
 "Tz" = (
-/turf/open/floor/plating/ground/mars/dirttosand/autosmooth{
-	dir = 6
-	},
+/turf/open/floor/plating/ground/snow/layer1,
 /area/bigredv2/outside/c)
 "TG" = (
 /obj/machinery/door/airlock/multi_tile/mainship/generic{
