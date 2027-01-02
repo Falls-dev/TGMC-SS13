@@ -27,7 +27,7 @@ export const SupplyDropConsole = (_props) => {
   const secondsLeft = Math.ceil(timeLeft / 10);
 
   return (
-    <Window title="Консоль Сброса Снабжения" width={420} height={405}>
+    <Window title="Консоль Сброса Снабжения" width={440} height={445}>
       <Window.Content className="theme-cargo">
         <Stack vertical fill spacing={1.5}>
           <Stack.Item>
@@ -88,7 +88,7 @@ export const SupplyDropConsole = (_props) => {
                   <NumberInput
                     expensive
                     minValue={1}
-                    maxValue={255}
+                    maxValue={data.max_x}
                     value={data.target_x || 1}
                     unit="X"
                     onChange={(value) => act('set_x', { set_x: `${value}` })}
@@ -99,20 +99,31 @@ export const SupplyDropConsole = (_props) => {
                   <NumberInput
                     expensive
                     minValue={1}
-                    maxValue={255}
+                    maxValue={data.max_y}
                     value={data.target_y || 1}
                     unit="Y"
                     onChange={(value) => act('set_y', { set_y: `${value}` })}
                   />
                 </LabeledList.Item>
 
+                <LabeledList.Item label="Уровень карты">
+                  {data.levels.map((level) => (
+                    <Button
+                      key={level}
+                      selected={data.target_z === level}
+                      onClick={() => act('set_z', { set_z: `${level}` })}
+                    >
+                      Z {level}
+                    </Button>
+                  ))}
+                </LabeledList.Item>
                 <LabeledList.Item label="Ручная наводка">
                   <Stack>
                     <Stack.Item grow={1}>
                       <Button
                         fluid
                         icon="crosshairs"
-                        tooltip="Установить наведение по введенным X/Y координатам"
+                        tooltip="Установить наведение по координатам X/Y/Z"
                         onClick={() => act('target_coordinates')}
                       >
                         По координатам
@@ -165,9 +176,9 @@ export const SupplyDropConsole = (_props) => {
                   <Box color="label" fontSize="0.9em" ellipsis>
                     <Icon name="map-marker-alt" mr={1} />
                     {data.map_target_selected
-                      ? `Цель на карте: (${data.map_target_x}, ${data.map_target_y})`
+                      ? `Цель на карте: (${data.map_target_x}, ${data.map_target_y}, Z ${data.map_target_z})`
                       : beacon.name
-                        ? `Координаты маяка: (${beacon.x_coords}, ${beacon.y_coords})`
+                        ? `Координаты маяка: (${beacon.x_coords}, ${beacon.y_coords}, Z ${beacon.z_coords})`
                         : 'Точка сброса не задана'}
                   </Box>
                 </Stack.Item>

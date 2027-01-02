@@ -68,6 +68,9 @@
 ///Actually begins the fire support attack
 /datum/fire_support/proc/start_fire_support(turf/target_turf)
 	cooldown_timer = addtimer(VARSET_CALLBACK(src, cooldown_timer, null), cooldown_duration, TIMER_STOPPABLE)
+	target_turf = exposed_target(target_turf)
+	if(!target_turf)
+		return
 	select_target(target_turf)
 
 	if(start_visual)
@@ -82,7 +85,21 @@
 		turf_list += spread_turf
 	for(var/i = 1 to impact_quantity)
 		var/turf/impact_turf = pick(turf_list)
-		addtimer(CALLBACK(src, PROC_REF(do_impact), impact_turf), 0.15 SECONDS * i)
+		addtimer(CALLBACK(src, PROC_REF(impact_from_above), impact_turf), 0.15 SECONDS * i)
+
+/datum/fire_support/proc/impact_from_above(turf/column)
+	var/turf/impact = exposed_target(column)
+	if(impact)
+		do_impact(impact)
+
+/// Recheck each column as a barrage or strafing run crosses a roof edge.
+/datum/fire_support/proc/exposed_target(turf/column)
+	var/turf/impact = overhead_impact_turf(column)
+	if(!impact)
+		return
+	var/area/landing_area = get_area(impact)
+	if(landing_area.ceiling < CEILING_UNDERGROUND)
+		return impact
 
 ///The actual impact of the fire support
 /datum/fire_support/proc/do_impact(turf/target_turf)
@@ -117,11 +134,15 @@
 
 ///Takes the top 3 turfs and miniguns them, then repeats until none left
 /datum/fire_support/gau/proc/strafe_turfs(list/strafelist)
-	var/turf/strafed
-	playsound(strafelist[1], 'sound/weapons/gauimpact.ogg', 40, TRUE, LOUD_SOUND_RANGE, 3)
-	for(var/i=1 to 3)
-		strafed = strafelist[1]
-		strafelist -= strafed
+	var/played_sound = FALSE
+	for(var/i in 1 to min(3, length(strafelist)))
+		var/turf/strafed = exposed_target(strafelist[1])
+		strafelist.Cut(1, 2)
+		if(!strafed)
+			continue
+		if(!played_sound)
+			playsound(strafed, 'sound/weapons/gauimpact.ogg', 40, TRUE, LOUD_SOUND_RANGE, 3)
+			played_sound = TRUE
 		strafed.ex_act(EXPLODE_HEAVY)
 		new /obj/effect/temp_visual/heavyimpact(strafed)
 
@@ -150,7 +171,12 @@
 
 ///lases each turf in the line one by one
 /datum/fire_support/laser/proc/strafe_turfs(list/strafelist)
-	var/turf/strafed = strafelist[1]
+	var/turf/strafed = exposed_target(strafelist[1])
+	strafelist.Cut(1, 2)
+	if(length(strafelist))
+		INVOKE_NEXT_TICK(src, PROC_REF(strafe_turfs), strafelist)
+	if(!strafed)
+		return
 	playsound(strafed, 'sound/effects/pred_vision.ogg', 30, 1)
 	for(var/target in strafed)
 		if(isliving(target))
@@ -165,10 +191,6 @@
 			var/obj/obj_target = target
 			obj_target.take_damage(120, BURN, LASER, TRUE, null, 50)
 	strafed.ignite(5, 30)
-
-	strafelist -= strafed
-	if(length(strafelist))
-		INVOKE_NEXT_TICK(src, PROC_REF(strafe_turfs), strafelist)
 
 /datum/fire_support/rockets
 	name = "Rocket barrage"
@@ -246,6 +268,7 @@
 			continue
 		if(!droppod.stored_object)
 			continue
+		droppod.target_z = target_turf.z
 		if(!droppod.set_target(target_turf.x, target_turf.y))
 			return
 		droppod.start_launch_pod()
@@ -292,12 +315,12 @@
 
 ///Takes the top 3 turfs and miniguns them, then repeats until none left
 /datum/fire_support/volkite/proc/strafe_turfs(list/strafelist)
-	var/turf/strafed
-	playsound(strafelist[1], 'sound/weapons/guns/fire/volkite_4.ogg', 60, FALSE, 25, falloff = 3)
-	strafed = strafelist[1]
-	strafelist -= strafed
-	cell_explosion(strafed, 30, 15)
-	flame_radius(2, strafed)
+	var/turf/strafed = exposed_target(strafelist[1])
+	strafelist.Cut(1, 2)
+	if(strafed)
+		playsound(strafed, 'sound/weapons/guns/fire/volkite_4.ogg', 60, FALSE, 25, falloff = 3)
+		cell_explosion(strafed, 30, 15)
+		flame_radius(2, strafed)
 	if(length(strafelist))
 		addtimer(CALLBACK(src, PROC_REF(strafe_turfs), strafelist), 0.2 SECONDS)
 

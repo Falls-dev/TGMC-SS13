@@ -17,7 +17,13 @@
 	cell_explosion(target_turf, 90, 30)
 
 /datum/ammo/mortar/do_at_max_range(turf/target_turf, atom/movable/projectile/proj)
-	drop_nade(target_turf)
+	// An earlier round in the salvo may have opened a hole in the roof.
+	var/turf/impact = overhead_impact_turf(target_turf)
+	if(!impact)
+		return
+	var/area/landing_area = get_area(impact)
+	if(landing_area.ceiling < CEILING_UNDERGROUND)
+		drop_nade(impact)
 
 /datum/ammo/mortar/incend/drop_nade(turf/target_turf)
 	if(try_erp_ads_intercept(target_turf, src, GLOB.ads_intercept_range))

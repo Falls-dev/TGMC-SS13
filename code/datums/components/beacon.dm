@@ -111,6 +111,10 @@
 			active = FALSE
 			return
 
+	if(!valid_supply_landing(get_turf(source)))
+		to_chat(user, span_warning("Supply drops need solid ground and clear sky overhead."))
+		active = FALSE
+		return FALSE
 	activator = user
 
 	if(anchor) //Only anchored beacons have cameras and lights
@@ -129,7 +133,7 @@
 	message_admins("[ADMIN_TPMONTY(user)] set up a supply beacon.") //do something with this
 	playsound(source, 'sound/machines/twobeep.ogg', 15, 1, SHORT_SOUND_RANGE)
 	user.visible_message("[user] activates [source]'s signal.")
-	user.show_message(span_notice("[source] beeps and states, \"Your current coordinates were registered by the supply console. LONGITUDE [location.x]. LATITUDE [location.y]. Area ID: [get_area(source)]\""), EMOTE_AUDIBLE, span_notice("The [source] vibrates but you can not hear it!"))
+	user.show_message(span_notice("[source] beeps and states, \"Your current coordinates were registered by the supply console. LONGITUDE [location.x]. LATITUDE [location.y]. Z: [location.z]. Area ID: [get_area(source)]\""), EMOTE_AUDIBLE, span_notice("The [source] vibrates but you can not hear it!"))
 	beacon_datum = new /datum/supply_beacon("[user.name] + [A]", get_turf(source), user.faction)
 	RegisterSignal(beacon_datum, COMSIG_QDELETING, PROC_REF(clean_beacon_datum))
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_SUPPLY_BEACON_CREATED, src)
@@ -194,7 +198,7 @@
 ///What happens when we change Z level
 /datum/component/beacon/proc/on_z_change(atom/source, old_z, new_z)
 	SIGNAL_HANDLER
-	if(active)
+	if(active && beacon_datum)
 		beacon_datum.drop_location = get_turf(source)
 		return
 

@@ -96,6 +96,11 @@
 
 /obj/item/binoculars/tactical/InterceptClickOn(mob/user, params, atom/object)
 	var/list/pa = params2list(params)
+	if(!pa.Find("ctrl") && !pa.Find("shift"))
+		return FALSE
+	object = get_turf_on_clickcatcher(object, user, params, TRUE)
+	if(!object)
+		return FALSE
 	if(!pa.Find("ctrl") && pa.Find("shift"))
 		acquire_coordinates(object, user)
 		return TRUE
@@ -170,9 +175,11 @@
 	update_icon()
 	playsound(user, 'sound/items/binoculars.ogg', 15, 1, SUPPRESSED_SOUND_RANGE)
 
-/obj/item/binoculars/tactical/proc/acquire_coordinates(atom/target, mob/living/carbon/human/user)
+/obj/item/binoculars/proc/acquire_coordinates(atom/target, mob/living/carbon/human/user)
 	var/turf/target_turf = get_turf(target)
-	to_chat(user, span_notice("COORDINATES: LONGITUDE [target_turf.x]. LATITUDE [target_turf.y]."))
+	if(!target_turf || (target_turf.z != user.z && !can_see_target(target, user)))
+		return
+	to_chat(user, span_notice("COORDINATES: LONGITUDE [target_turf.x]. LATITUDE [target_turf.y]. Z: [target_turf.z]."))
 	playsound(src, 'sound/effects/binoctarget.ogg', 35, FALSE, SHORT_SOUND_RANGE)
 
 /obj/item/binoculars/tactical/proc/acquire_target(atom/target, mob/living/carbon/human/user)
@@ -189,9 +196,8 @@
 		return
 
 	var/turf/TU = get_turf(target)
-	var/distance = get_dist(TU, get_turf(user))
 	var/zoom_screen_size = zoom_tile_offset + zoom_viewsize + 1
-	if(TU.z != user.z || distance == -1 || (distance > zoom_screen_size))
+	if(!TU || max(abs(TU.x - user.x), abs(TU.y - user.y)) > zoom_screen_size)
 		to_chat(user, span_warning("You can't focus properly through \the [src] while looking through something else."))
 		return
 
@@ -235,14 +241,16 @@
 				to_chat(user, span_notice("No linked artillery found."))
 				return
 			target_atom = TU
-			to_chat(user, span_notice("COORDINATES SENT TO ALL [length(linked_mortars)] LINKED ARTILLERY: LONGITUDE [target_atom.x]. LATITUDE [target_atom.y]."))
-			log_game("[key_name(user)] has lased a mortar mission at [AREACOORD(TU)] to [length(linked_mortars)] artillery piece(s).")
+			var/linked_count = 0
 			playsound(src, 'sound/effects/binoctarget.ogg', 35, FALSE, SHORT_SOUND_RANGE)
 			for(var/obj/machinery/deployable/mortar/mortar AS in linked_mortars.Copy())
 				if(QDELETED(mortar))
 					linked_mortars -= mortar
 					continue
-				mortar.recieve_target(TU, user)
+				if(mortar.recieve_target(TU, user))
+					linked_count++
+			to_chat(user, span_notice("COORDINATES SENT TO [linked_count] LINKED ARTILLERY: LONGITUDE [TU.x]. LATITUDE [TU.y]. Z: [TU.z]."))
+			log_game("[key_name(user)] has lased a mortar mission at [AREACOORD(TU)] to [linked_count] artillery piece(s).")
 			return
 		if(MODE_RAILGUN)
 			if(SSticker?.mode?.round_type_flags & MODE_DISALLOW_RAILGUN)
@@ -290,11 +298,11 @@
 				current_turf = null
 
 ///Checks if we can draw LOS to the target
-/obj/item/binoculars/tactical/proc/can_see_target(atom/target, mob/living/user)
+/obj/item/binoculars/proc/can_see_target(atom/target, mob/living/user)
 	if(QDELETED(target))
 		return FALSE
 	if(target.z != user.z)
-		return FALSE
+		return multiz_ability_sight(get_turf(user), get_turf(target), zoom_tile_offset + zoom_viewsize + 1)
 	if(!(user in viewers(zoom_tile_offset + zoom_viewsize + 1, target)))
 		return FALSE
 	return TRUE
@@ -302,7 +310,7 @@
 /obj/item/binoculars/tactical/proc/try_fire_ob(atom/target, mob/living/carbon/human/user)
 	if(mode != MODE_ORBITAL)
 		return
-	if(target != laser || !current_turf)
+	if(!laser || !current_turf || (target != laser && get_turf(target) != current_turf))
 		return // Gotta click on a laser target
 	ob_fired = TRUE
 	var/x_offset = rand(-2,2) //Little bit of randomness.

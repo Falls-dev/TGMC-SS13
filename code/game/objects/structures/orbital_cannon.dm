@@ -176,6 +176,9 @@ GLOBAL_LIST_EMPTY(ob_type_fuel_requirements)
 
 /// Handles the playing of the Orbital Bombardment incoming sound and other visual and auditory effects of the cannon, usually a spiraling whistle noise but can be overridden.
 /obj/structure/orbital_cannon/proc/handle_ob_firing_effects(turf/target, ob_sound = 'sound/effects/OB_incoming.ogg')
+	target = overhead_impact_turf(target)
+	if(!target)
+		return
 	flick("OBC_firing",src)
 	for(var/mob/living/current_mob AS in GLOB.mob_living_list)
 		if(current_mob.z == z)
@@ -201,7 +204,8 @@ GLOBAL_LIST_EMPTY(ob_type_fuel_requirements)
 	if(!chambered_tray || !loaded_tray || !tray || !tray.warhead)
 		return
 
-	ob_cannon_busy = TRUE
+	if(!T)
+		return
 
 	var/inaccurate_fuel = 0
 
@@ -215,7 +219,15 @@ GLOBAL_LIST_EMPTY(ob_type_fuel_requirements)
 		if("plasma")
 			inaccurate_fuel = abs(GLOB.ob_type_fuel_requirements[4] - tray.fuel_amt)
 
-	var/turf/target = locate(T.x + inaccurate_fuel * pick(-2, 2),T.y + inaccurate_fuel * pick(-2, 2),T.z)
+	var/turf/target = overhead_impact_turf(locate(T.x + inaccurate_fuel * pick(-2, 2), T.y + inaccurate_fuel * pick(-2, 2), T.z))
+	if(!target)
+		to_chat(user, span_warning("No surface detected at the impact coordinates."))
+		return
+	var/area/impact_area = get_area(target)
+	if(impact_area.ceiling >= CEILING_UNDERGROUND || (impact_area.area_flags & OB_CAS_IMMUNE))
+		to_chat(user, span_warning("Orbital fire cannot reach this area."))
+		return
+	ob_cannon_busy = TRUE
 
 	// Give marines a warning if misfuelled.
 	var/fuel_warning = "Уровень топлива боеголовки: корректный."
@@ -250,7 +262,10 @@ GLOBAL_LIST_EMPTY(ob_type_fuel_requirements)
 	tray.warhead.impact_message(target, impact_time)
 
 /obj/structure/orbital_cannon/proc/impact_callback(target,inaccurate_fuel)
-	tray.warhead.warhead_impact(target, inaccurate_fuel)
+	var/turf/impact = overhead_impact_turf(target)
+	var/area/impact_area = get_area(impact)
+	if(impact_area && impact_area.ceiling < CEILING_UNDERGROUND && !(impact_area.area_flags & OB_CAS_IMMUNE))
+		tray.warhead.warhead_impact(impact, inaccurate_fuel)
 
 	ob_cannon_busy = FALSE
 	chambered_tray = FALSE

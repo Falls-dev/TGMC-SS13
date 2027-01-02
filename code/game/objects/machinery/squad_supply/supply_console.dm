@@ -19,6 +19,7 @@
 	///Координаты для сброса по ним
 	var/target_x = 1
 	var/target_y = 1
+	var/target_z
 	///Координаты для сброса по карте
 	var/map_target_x
 	var/map_target_y
@@ -69,15 +70,22 @@
 	.["current_beacon"] = list(
 		"name" = supply_beacon?.name,
 		"x_coords" = supply_beacon?.drop_location.x,
-		"y_coords" = supply_beacon?.drop_location.y
+		"y_coords" = supply_beacon?.drop_location?.y,
+		"z_coords" = supply_beacon?.drop_location?.z
 	)
 	.["supplies_count"] = length(supplies)
 	.["next_fire"] = COOLDOWN_TIMELEFT(src, next_fire)
 	.["target_x"] = target_x
 	.["target_y"] = target_y
+	var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
+	.["levels"] = ground_levels
+	.["target_z"] = target_z || LAZYACCESS(ground_levels, 1)
+	.["max_x"] = world.maxx
+	.["max_y"] = world.maxy
 	.["map_target_selected"] = map_target_selected
 	.["map_target_x"] = map_target_x
 	.["map_target_y"] = map_target_y
+	.["map_target_z"] = map_target_z
 
 
 /obj/machinery/computer/supplydrop_console/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -90,13 +98,14 @@
 			var/list/beacon_list = GLOB.supply_beacon.Copy()
 			for(var/beacon_name in beacon_list)
 				var/datum/supply_beacon/beacon = beacon_list[beacon_name]
-				if(!is_ground_level(beacon.drop_location.z))
+				if(!valid_supply_landing(beacon.drop_location))
 					beacon_list -= beacon_name
 					continue
 			var/datum/supply_beacon/supply_beacon_choice = beacon_list[tgui_input_list(ui.user, "Select the beacon to send supplies", "Beacon choice", beacon_list)]
 			if(!istype(supply_beacon_choice))
 				return
 			supply_beacon = supply_beacon_choice
+			target_z = supply_beacon.drop_location.z
 			map_target_selected = FALSE
 			RegisterSignal(supply_beacon, COMSIG_QDELETING, PROC_REF(clean_supply_beacon), override = TRUE)
 			refresh_pad()
@@ -112,16 +121,21 @@
 				return
 			target_y = new_y
 
+		if("set_z")
+			var/new_z = text2num(params["set_z"])
+			if(new_z in SSmapping.levels_by_trait(ZTRAIT_GROUND))
+				target_z = new_z
+
 		if("target_coordinates")
 			if(!isnum(target_x) || !isnum(target_y))
 				to_chat(ui.user, "[icon2html(src, ui.user)] [span_warning("Enter valid X and Y coordinates first.")]")
 				return
-			var/map_z = supply_beacon?.drop_location?.z
+			var/map_z = target_z
 			if(!map_z)
 				var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
 				map_z = ground_levels[1]
 			var/turf/target = locate(target_x, target_y, map_z)
-			if(!istype(target) || !is_ground_level(target.z) || isspaceturf(target) || target.density)
+			if(!valid_supply_landing(target))
 				to_chat(ui.user, "[icon2html(src, ui.user)] [span_warning("The entered coordinates are not a valid ground target.")]")
 				return
 			map_target_x = target_x
@@ -158,7 +172,7 @@
 			if(!istype(target) || !is_ground_level(target.z))
 				to_chat(usr, "[icon2html(src, usr)] [span_warning("The selected target was not detected on the ground.")]")
 				return
-			if(isspaceturf(target) || target.density)
+			if(!valid_supply_landing(target))
 				to_chat(usr, "[icon2html(src, usr)] [span_warning("The selected target appears to be obstructed or out of bounds.")]")
 				return
 
@@ -171,7 +185,7 @@
 	if(world.time < SSticker.round_start_time + SSticker.mode.deploy_time_lock)
 		to_chat(user, span_notice("Unable to select a target before the combat area is available."))
 		return
-	var/map_z = supply_beacon?.drop_location?.z
+	var/map_z = target_z
 	if(!map_z)
 		var/list/ground_levels = SSmapping.levels_by_trait(ZTRAIT_GROUND)
 		map_z = ground_levels[1]
@@ -188,6 +202,9 @@
 	choosing_target = FALSE
 
 	if(!polled_coords)
+		return
+	if(!valid_supply_landing(locate(polled_coords[1], polled_coords[2], map_z)))
+		to_chat(user, span_warning("Supply drops need solid ground and clear sky overhead."))
 		return
 	map_target_x = polled_coords[1]
 	map_target_y = polled_coords[2]
@@ -220,7 +237,7 @@
 		stack_trace("Trying to send a supply drop without a supply beacon")
 		return
 
-	if(!istype(target) || !is_ground_level(target.z) || isspaceturf(target) || target.density)
+	if(!valid_supply_landing(target))
 		stack_trace("Trying to send a supply drop to an invalid turf")
 		return
 
@@ -233,10 +250,10 @@
 		visible_message("[icon2html(supply_pad, viewers(supply_pad))] [span_boldnotice("The [supply_pad.name] begins to beep toward the selected map target!")]")
 	else
 		visible_message("[icon2html(supply_beacon, viewers(supply_beacon))] [span_boldnotice("The [supply_pad.name] begins to beep!")]")
-	addtimer(CALLBACK(src, PROC_REF(fire_supplydrop), supplies, target, map_targeted), 10 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(fire_supplydrop), supplies, target, map_targeted, supply_beacon), 10 SECONDS)
 
 ///Make the supplies teleport
-/obj/machinery/computer/supplydrop_console/proc/fire_supplydrop(list/supplies, turf/target, map_targeted = FALSE)
+/obj/machinery/computer/supplydrop_console/proc/fire_supplydrop(list/supplies, turf/target, map_targeted = FALSE, datum/supply_beacon/launch_beacon)
 	for(var/obj/C in supplies)
 		if(QDELETED(C))
 			supplies.Remove(C)
@@ -245,11 +262,11 @@
 			supplies.Remove(C)
 		C.anchored = FALSE //We need to un-anchor the crate after we're finished, even if it fails to send
 
-	if(!map_targeted && QDELETED(supply_beacon))
+	if(!map_targeted && (QDELETED(launch_beacon) || launch_beacon.drop_location != target))
 		visible_message("[icon2html(supply_pad, usr)] [span_warning("Launch aborted! Supply beacon signal lost.")]")
 		return
 
-	if(!istype(target) || !is_ground_level(target.z) || isspaceturf(target) || target.density)
+	if(!valid_supply_landing(target))
 		visible_message("[icon2html(supply_pad, usr)] [span_warning("Launch aborted! The target is no longer valid.")]")
 		return
 
@@ -278,7 +295,8 @@
 	animate(holder_obj, 3 SECONDS, pixel_z = 0)
 
 /obj/machinery/computer/supplydrop_console/proc/cleanup_delivery(atom/movable/C, turf/TC)
-	C.forceMove(TC)
+	// A roof can be rebuilt or collapse during the balloon animation.
+	C.forceMove(valid_supply_landing(TC) ? TC : get_turf(supply_pad))
 	holder_obj.moveToNullspace()
 	holder_obj.pixel_z = initial(C.pixel_z)
 	holder_obj.vis_contents -= balloon

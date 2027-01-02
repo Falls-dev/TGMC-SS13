@@ -53,10 +53,13 @@
 	span_notice("You start setting up [src] on the ground and inputting all the data it needs."))
 	if(!do_after(H, delay, NONE, src, BUSY_ICON_GENERIC))
 		return FALSE
+	if(overhead_impact_turf(get_turf(H)) != get_turf(H))
+		to_chat(H, span_warning("The orbital beacon needs an unobstructed view of the sky."))
+		return FALSE
 	beacon_cam = new(src, "[H.get_paygrade()] [H.name] [src]")
 	H.transferItemToLoc(src, H.loc)
 	message_admins("[ADMIN_TPMONTY(usr)] set up a supply beacon.")
-	name = "transmitting orbital beacon - [get_area(src)] - [H]"
+	name = "transmitting orbital beacon - [get_area(src)] (Z: [z]) - [H]"
 	activated = TRUE
 	anchored = TRUE
 	w_class = WEIGHT_CLASS_GIGANTIC

@@ -47,6 +47,11 @@
 
 /obj/item/binoculars/fire_support/InterceptClickOn(mob/user, params, atom/object)
 	var/list/pa = params2list(params)
+	if(!pa.Find("ctrl") && !pa.Find("shift"))
+		return FALSE
+	object = get_turf_on_clickcatcher(object, user, params, TRUE)
+	if(!object)
+		return FALSE
 	if(!pa.Find("ctrl") && pa.Find("shift"))
 		acquire_coordinates(object, user)
 		return TRUE
@@ -140,6 +145,7 @@
 		unset_target()
 		return
 	if(!bino_checks(target, user))
+		unset_target()
 		return
 
 	playsound(src, 'sound/effects/binoctarget.ogg', 35, FALSE, SHORT_SOUND_RANGE)
@@ -169,16 +175,6 @@
 		return FALSE
 	return TRUE
 
-///Checks if we can draw LOS to the target
-/obj/item/binoculars/fire_support/proc/can_see_target(atom/target, mob/living/user)
-	if(QDELETED(target))
-		return FALSE
-	if(target.z != user.z)
-		return FALSE
-	if(!(user in viewers(zoom_tile_offset + zoom_viewsize + 1, target)))
-		return FALSE
-	return TRUE
-
 ///Unsets the target and cleans up
 /obj/item/binoculars/fire_support/proc/unset_target()
 	if(target_atom)
@@ -186,12 +182,6 @@
 		target_atom = null
 	if(laser_overlay)
 		QDEL_NULL(laser_overlay)
-
-///Acquires coords of a target turf
-/obj/item/binoculars/fire_support/proc/acquire_coordinates(atom/A, mob/living/carbon/human/user)
-	var/turf/target_turf = get_turf(A)
-	to_chat(user, span_notice("COORDINATES: LONGITUDE [target_turf.x]. LATITUDE [target_turf.y]."))
-	playsound(src, 'sound/effects/binoctarget.ogg', 35, FALSE, SHORT_SOUND_RANGE)
 
 /obj/item/binoculars/fire_support/campaign
 	faction = FACTION_TERRAGOV

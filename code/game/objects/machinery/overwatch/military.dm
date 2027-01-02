@@ -476,7 +476,7 @@
 	overwatch_flags &= ~OVERWATCH_BUSY
 	var/x_offset = rand(-2,2) //Little bit of randomness.
 	var/y_offset = rand(-2,2)
-	var/turf/target = locate(T.x + x_offset,T.y + y_offset,T.z)
+	var/turf/target = overhead_impact_turf(locate(T.x + x_offset, T.y + y_offset, T.z))
 	if(target && istype(target))
 		target.ceiling_debris_check(5)
 		GLOB.orbital_cannon?.fire_ob_cannon(target,user)

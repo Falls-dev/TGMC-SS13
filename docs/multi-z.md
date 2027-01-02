@@ -49,6 +49,12 @@ Looking changes the camera. Your body, weapon and exposure stay on your actual f
 - **Chimera:** Blink can target a visible upper landing with clear air above you or a lower landing through an opening. Abduction can return you and your victim to the roof after a successful tackle. Closing the route or destroying the launch tile prevents the return.
 - **Warlock:** aim Psychic Crush at a visible roof or through an opening. The warning and damage spread on the selected floor. Keep the vertical route open while channeling.
 
+#### Artillery and supply drops
+
+Shift-click through targeting binoculars to read X, Y and Z. Ctrl-click in rangefinder mode to send all three coordinates to linked artillery. Standard, knee and double mortars, howitzers and MLRS also accept a floor from the targeting panel or minimap. Range and scatter use horizontal distance.
+
+Fire from open sky. Incoming shells and orbital strikes hit the highest intact surface in the impact column. An open shaft lets a round reach the floor below. Deploy orbital and supply beacons or activate a supply antenna on an exposed tile. The supply console can also select a ground-map floor manually. A covered landing or a beacon moving off the selected tile during loading cancels delivery.
+
 ### Map setup
 
 #### First building: two storeys and a playable roof
@@ -294,6 +300,12 @@ Before deploying, test with two live clients on different floors. Check cursor a
 
 - **Chimera:** Blink позволяет переместиться на видимую площадку сверху, если над вами свободно, или вниз через проём. После успешного захвата Abduction возвращает вас и жертву на крышу. Если проход перекрыт или место старта разрушено, вернуться не получится.
 - **Warlock:** цельтесь Psychic Crush в видимую крышу или вниз через проём. Предупреждение и урон распространяются на выбранном этаже. Во время подготовки способности проход между этажами должен оставаться открытым.
+
+#### Артиллерия и сброс снабжения
+
+Shift + клик через прицельный бинокль показывает X, Y и Z. Ctrl + клик в режиме дальномера передаёт все три координаты связанным орудиям. Для обычного, коленного и двуствольного миномётов, гаубицы и РСЗО этаж также можно выбрать на панели наведения или миникарте. Дальность и разброс рассчитываются по горизонтали.
+
+Над орудием должно быть открытое небо. Снаряды и орбитальные удары попадают в верхнюю целую поверхность в точке падения. Через проём снаряд может попасть на этаж ниже. Ставьте маяки орбитального удара и снабжения и включайте антенну снабжения под открытым небом. На консоли снабжения этаж наземной карты можно выбрать вручную. Если при погрузке площадку перекроют или маяк сдвинется с выбранной клетки, доставка отменится.
 
 ### Настройка карты
 

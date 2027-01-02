@@ -53,6 +53,20 @@
 		next = GET_TURF_ABOVE(us)
 	return us
 
+/// Trace incoming ordnance from the sky, including scatter over a roof edge.
+/// Only follow mapped vertical links. An intact deck (including glass) stops it.
+/proc/overhead_impact_turf(turf/column)
+	if(!column)
+		return
+	var/turf/surface = get_highest_turf(column)
+	while(surface && (isopenspaceturf(surface) || isspaceturf(surface)))
+		surface = GET_TURF_BELOW(surface)
+	return surface
+
+/// Cargo needs a solid, exposed landing on a ground-map floor.
+/proc/valid_supply_landing(turf/target)
+	return target && is_ground_level(target.z) && !target.density && !isgroundlessturf(target) && overhead_impact_turf(target) == target
+
 ///Returns the turf above or below from_turf if a projectile can pass between them
 /proc/get_multiz_shot_step(turf/from_turf, direction)
 	var/turf/next_turf = get_step_multiz(from_turf, direction)

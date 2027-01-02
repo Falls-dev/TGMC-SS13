@@ -175,6 +175,68 @@
 		TEST_ASSERT(!user.looking_holder && !user.looking_vertically, "Second Look Up press did not restore normal view")
 		return
 
+/// Record the real projectile endpoint without blowing up the test fixture.
+/datum/ammo/mortar/exterior_probe
+	var/turf/impact
+
+/datum/ammo/mortar/exterior_probe/drop_nade(turf/target_turf)
+	impact = target_turf
+
+/datum/unit_test/exterior_artillery/Run()
+	if(SSmapping.configs[GROUND_MAP].map_name != "Exterior Test Yard")
+		return
+	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
+		if(!building.is_test_yard_building())
+			continue
+		var/turf/street = locate(building.x + 5, building.y - 4, building.z)
+		var/turf/base = locate(street.x, building.y, building.z)
+		var/turf/roof = get_highest_turf(base)
+		var/turf/air = get_highest_turf(street)
+		var/turf/inside = get_step(base, NORTH)
+		TEST_ASSERT_EQUAL(overhead_impact_turf(base), roof, "OB passed through a roof")
+		TEST_ASSERT_EQUAL(overhead_impact_turf(air), street, "Incoming shell stopped in open air")
+		TEST_ASSERT(valid_supply_landing(roof) && valid_supply_landing(street), "Exposed landing rejected")
+		TEST_ASSERT(!valid_supply_landing(inside) && !valid_supply_landing(air), "Cargo accepted under cover or in open air")
+		var/datum/fire_support/mortar/barrage = allocate(/datum/fire_support/mortar)
+		TEST_ASSERT_EQUAL(barrage.exposed_target(base), roof, "Fire support bypassed a roof")
+		TEST_ASSERT_EQUAL(barrage.exposed_target(air), street, "Fire support missed exposed ground")
+		for(var/warhead_type in subtypesof(/obj/structure/ob_ammo/warhead))
+			var/obj/structure/ob_ammo/warhead/spawned = new warhead_type()
+			allocated += spawned
+			spawned.forceMove(street)
+			var/obj/structure/ob_ammo/warhead/reference = allocate(warhead_type, street)
+			TEST_ASSERT_EQUAL(spawned.plane, reference.plane, "[warhead_type] spawned on the wrong plane")
+			TEST_ASSERT_EQUAL(spawned.icon_state, reference.icon_state, "[warhead_type] lost its sprite")
+		var/mob/living/carbon/human/spotter = allocate(/mob/living/carbon/human, street)
+		for(var/bino_type in list(/obj/item/binoculars/tactical, /obj/item/binoculars/tactical/scout, /obj/item/binoculars/tactical/range, /obj/item/binoculars/fire_support/campaign, /obj/item/binoculars/fire_support/campaign/som))
+			var/obj/item/binoculars/binos = allocate(bino_type, street)
+			TEST_ASSERT(binos.can_see_target(roof, spotter), "[bino_type] rejected an exposed roof")
+			spotter.forceMove(roof)
+			TEST_ASSERT(binos.can_see_target(street, spotter), "[bino_type] could not look down")
+			TEST_ASSERT(!binos.can_see_target(inside, spotter), "[bino_type] saw through a roof")
+			spotter.forceMove(street)
+		var/obj/item/mortar_kit/kit = allocate(/obj/item/mortar_kit, street)
+		for(var/gun_type in list(/obj/machinery/deployable/mortar, /obj/machinery/deployable/mortar/knee, /obj/machinery/deployable/mortar/double, /obj/machinery/deployable/mortar/howitzer, /obj/machinery/deployable/mortar/howitzer/mlrs))
+			var/obj/machinery/deployable/mortar/gun = allocate(gun_type, street, kit)
+			TEST_ASSERT(gun.recieve_target(roof, spotter), "[gun_type] rejected connected floor")
+			var/list/saved = gun.get_new_list("coords")
+			TEST_ASSERT_EQUAL(saved["targ_z"], roof.z, "[gun_type] lost saved target floor")
+			TEST_ASSERT(!gun.recieve_target(run_loc_floor_bottom_left, spotter), "Accepted unrelated unit test level")
+			qdel(gun)
+		var/obj/machinery/deployable/mortar/launcher = allocate(/obj/machinery/deployable/mortar, street, kit)
+		var/datum/ammo/mortar/exterior_probe/probe = new
+		launcher.begin_fire(roof, probe)
+		sleep(2 SECONDS)
+		TEST_ASSERT_EQUAL(probe.impact, roof, "Upward shell missed the selected roof")
+		launcher.forceMove(roof)
+		probe.impact = null
+		launcher.begin_fire(street, probe)
+		sleep(2 SECONDS)
+		TEST_ASSERT_EQUAL(probe.impact, street, "Downward shell missed the exposed street")
+		qdel(probe)
+		return
+	TEST_FAIL("No test yard building available")
+
 /datum/unit_test/exterior_abilities/Run()
 	for(var/obj/effect/landmark/building_exterior/building AS in GLOB.building_exteriors)
 		if(!building.is_test_yard_building())

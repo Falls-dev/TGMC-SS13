@@ -5,7 +5,7 @@
 	layer = ABOVE_MOB_LAYER //So you can't hide it under corpses
 	resistance_flags = XENO_DAMAGEABLE
 	use_power = NO_POWER_USE
-	/// list of the target x and y, and the dialing we can do to them
+	/// Target XYZ and horizontal corrections. An unset Z uses the gun's floor.
 	var/list/coords = list("name"= "", "targ_x" = 0, "targ_y" = 0, "dial_x" = 0, "dial_y" = 0)
 	///list of old x and y coords, so we don't play a message each ui act
 	var/list/old_coords = list("target_x" = 0, "target_y" = 0)
@@ -115,6 +115,10 @@
 	. = list()
 	.["X"] = coords["targ_x"]
 	.["Y"] = coords["targ_y"]
+	.["Z"] = coords["targ_z"] || z
+	.["levels"] = sort_list(SSmapping.get_connected_levels(z), /proc/cmp_numeric_asc)
+	.["max_x"] = world.maxx
+	.["max_y"] = world.maxy
 	.["DX"] = coords["dial_x"]
 	.["DY"] = coords["dial_y"]
 	.["last_three_inputs"] = last_three_inputs
@@ -130,6 +134,10 @@
 			coords["targ_x"] = clamp(text2num(params["target_x"]), 0, world.maxx)
 		if("change_target_y")
 			coords["targ_y"] = clamp(text2num(params["target_y"]), 0, world.maxy)
+		if("change_target_z")
+			var/new_z = text2num(params["target_z"])
+			if((new_z in SSmapping.get_connected_levels(z)) && is_ground_level(new_z))
+				coords["targ_z"] = new_z
 		if("change_dial_x")
 			coords["dial_x"] = clamp(text2num(params["dial_one"]), -10, 10)
 		if("change_dial_y")
@@ -252,10 +260,10 @@
 	balloon_alert(user, "unlinked")
 
 ///Start firing the gun on target and increase tally
-/obj/machinery/deployable/mortar/proc/begin_fire(atom/target, obj/item/mortal_shell/arty_shell)
+/obj/machinery/deployable/mortar/proc/begin_fire(turf/target, datum/ammo/ammo)
 	firing = TRUE
 	for(var/mob/M in GLOB.player_list)
-		if(get_dist(M, src) > 7)
+		if(M.z != z || get_dist(M, src) > 7)
 			continue
 		shake_camera(M, 1, 1)
 
@@ -263,11 +271,13 @@
 
 	playsound(loc, fire_sound, GUN_FIRE_SOUND_VOLUME, 0)
 	flick(icon_state + "_fire", src)
-	var/atom/movable/projectile/shell = new /atom/movable/projectile(loc)
-	var/datum/ammo/ammo = GLOB.ammo_list[arty_shell.ammo_type]
+	// Indirect fire travels horizontally over the impact floor. Direct-fire
+	// descent would otherwise drop the shell at the first gap near the gun.
+	var/turf/launch = locate(x, y, target.z)
+	var/atom/movable/projectile/shell = new /atom/movable/projectile(launch)
 	shell.generate_bullet(ammo)
-	var/shell_range = min(get_dist_euclidean(src, target), ammo.max_range)
-	shell.fire_at(target, null, src, shell_range, ammo.shell_speed)
+	var/shell_range = min(get_dist_euclidean(launch, target), ammo.max_range)
+	shell.fire_at(target, null, src, shell_range, ammo.shell_speed, loc_override = launch)
 
 	perform_firing_visuals()
 
@@ -288,10 +298,14 @@
 
 ///Proc called by tactical binoculars to send targeting information.
 /obj/machinery/deployable/mortar/proc/recieve_target(turf/T, mob/user)
+	if(!T || !is_ground_level(T.z) || !is_on_connected_level(src, T))
+		return FALSE
 	coords["targ_x"] = T.x
 	coords["targ_y"] = T.y
-	say("Remote targeting set by [user]. COORDINATES: X:[coords["targ_x"]] Y:[coords["targ_y"]] OFFSET: X:[coords["dial_x"]] Y:[coords["dial_y"]]")
+	coords["targ_z"] = T.z
+	say("Remote targeting set by [user]. COORDINATES: X:[T.x] Y:[T.y] Z:[T.z] OFFSET: X:[coords["dial_x"]] Y:[coords["dial_y"]]")
 	playsound(loc, 'sound/items/ratchet.ogg', 25, 1, MEDIUM_SOUND_RANGE)
+	return TRUE
 
 ///perform any individual sprite-specific visuals here
 /obj/machinery/deployable/mortar/proc/perform_firing_visuals()
@@ -306,8 +320,11 @@
 
 ///Begins fall animation for projectile and plays fall sound
 /obj/machinery/deployable/mortar/proc/falling(turf/T, atom/movable/projectile/shell)
-	flick(shell.icon_state + "_falling", shell)
-	playsound(T, fall_sound, 75, 1)
+	if(!QDELETED(shell))
+		flick(shell.icon_state + "_falling", shell)
+	var/turf/impact = overhead_impact_turf(T)
+	if(impact)
+		playsound(impact, fall_sound, 75, 1)
 
 ///Prompt for the AI to unlink itself.
 /obj/machinery/deployable/mortar/attack_ai(mob/living/silicon/ai/user)
@@ -354,31 +371,31 @@
 		user.balloon_alert(user, "The gun needs to be aimed first.")
 		return
 
-	var/turf/target = locate(coords["targ_x"] + coords["dial_x"], coords["targ_y"]  + coords["dial_y"], z)
-	if(get_dist(loc, target) < minimum_range)
-		user.balloon_alert(user, "The target is too close to the gun.")
+	var/turf/location = get_turf(src)
+	if(overhead_impact_turf(location) != location)
+		user.balloon_alert(user, "The barrel needs clear sky.")
 		return
-	if(!isturf(target))
+	var/turf/target = locate(coords["targ_x"] + coords["dial_x"], coords["targ_y"] + coords["dial_y"], coords["targ_z"] || z)
+	if(!target || !is_ground_level(target.z) || !is_on_connected_level(src, target))
 		user.balloon_alert(user, "You cannot fire the gun to this target.")
 		return
-	setDir(get_cardinal_dir(src, target))
+	var/turf/horizontal = locate(target.x, target.y, z)
+	if(get_dist(location, horizontal) < minimum_range)
+		user.balloon_alert(user, "The target is too close to the gun.")
+		return
+	setDir(get_cardinal_dir(src, horizontal))
 
 	var/area/A = get_area(target)
 	if(istype(A) && A.ceiling >= CEILING_UNDERGROUND)
 		user.balloon_alert(user, "The target is underground.")
 		return
 
-	visible_message("[icon2html(src, viewers(src))] [span_danger("The [name] fires!")]")
-	var/turf/location = get_turf(src)
-	location.ceiling_debris_check(2)
-	log_game("[key_name(user)] has fired the [src] at [AREACOORD(target)]")
-
-	var/max_offset = round(abs((get_dist_euclidean(src,target)))/offset_per_turfs)
+	var/max_offset = round(get_dist_euclidean(location, horizontal)/offset_per_turfs)
 	var/firing_spread = max_offset + spread
 	if(firing_spread > max_spread)
 		firing_spread = max_spread
 	var/list/turf_list = list()
-	var/obj/in_chamber
+	var/obj/item/mortal_shell/in_chamber
 	var/next_chamber_position = length(chamber_items)
 	var/amount_to_fire = fire_amount
 	if(!amount_to_fire)
@@ -389,14 +406,25 @@
 		var/area/B = get_area(spread_turf)
 		if(istype(B) && B.ceiling >= CEILING_UNDERGROUND)
 			continue
-		turf_list += spread_turf
+		var/turf/impact = overhead_impact_turf(spread_turf)
+		if(!impact || !is_ground_level(impact.z))
+			continue
+		var/area/impact_area = get_area(impact)
+		if(impact_area.ceiling < CEILING_UNDERGROUND)
+			turf_list += impact
+	if(!length(turf_list))
+		user.balloon_alert(user, "No reachable impact area.")
+		return
+	visible_message("[icon2html(src, viewers(src))] [span_danger("The [name] fires!")]")
+	location.ceiling_debris_check(2)
+	log_game("[key_name(user)] has fired the [src] at [AREACOORD(target)]")
 	//Probably easier to declare and update a counter than it is to keep accessing a client and datum multiple times
 	var/shells_fired = 0
 	var/war_crimes_counter = 0
 	for(var/i = 1 to amount_to_fire)
 		var/turf/impact_turf = pick(turf_list)
 		in_chamber = chamber_items[next_chamber_position]
-		addtimer(CALLBACK(src, PROC_REF(begin_fire), impact_turf, in_chamber), fire_delay * i)
+		addtimer(CALLBACK(src, PROC_REF(begin_fire), impact_turf, GLOB.ammo_list[in_chamber.ammo_type]), fire_delay * i)
 		next_chamber_position--
 		chamber_items -= in_chamber
 		if(istype(in_chamber, /obj/item/mortal_shell/howitzer/white_phos || /obj/item/mortal_shell/rocket/mlrs/gas))
@@ -434,7 +462,7 @@
 		return
 
 	minimap?.toggle_minimap(TRUE)
-	var/list/polled_coords = minimap.map.get_coords_from_click(user)
+	var/list/polled_coords = minimap.map.get_coords_from_click(user, minimap)
 	minimap?.toggle_minimap(FALSE)
 
 	if(!user.Adjacent(src))
@@ -442,8 +470,7 @@
 
 	if(!polled_coords)
 		return
-	coords["targ_x"] = polled_coords[1]
-	coords["targ_y"] = polled_coords[2]
+	recieve_target(locate(polled_coords[1], polled_coords[2], polled_coords[3]), user)
 
 // Artillery cameras. Together with the artillery impact hud tablet, shows a live feed of imapcts.
 /obj/machinery/camera/artillery

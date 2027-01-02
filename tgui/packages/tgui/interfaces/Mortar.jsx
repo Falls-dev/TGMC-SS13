@@ -7,7 +7,7 @@ export const Mortar = (props) => {
   const { act, data } = useBackend();
   const { X, Y, DX, DY, last_three_inputs } = data;
   return (
-    <Window width={450} height={180}>
+    <Window width={480} height={218}>
       <Window.Content>
         <Flex direction="column" justify="space-between">
           <Flex.Item>
@@ -25,7 +25,7 @@ export const Mortar = (props) => {
                   expensive
                   value={X}
                   minValue={0}
-                  maxValue={255}
+                  maxValue={data.max_x}
                   width="43px"
                   onChange={(value) =>
                     act('change_target_x', {
@@ -39,7 +39,7 @@ export const Mortar = (props) => {
                   expensive
                   value={Y}
                   minValue={0}
-                  maxValue={255}
+                  maxValue={data.max_y}
                   width="43px"
                   onChange={(value) =>
                     act('change_target_y', {
@@ -77,6 +77,18 @@ export const Mortar = (props) => {
                 />
               </Flex.Item>
             </Flex>
+          </Flex.Item>
+          <Flex.Item>
+            Target floor:{' '}
+            {data.levels.map((level) => (
+              <Button
+                key={level}
+                selected={data.Z === level}
+                onClick={() => act('change_target_z', { target_z: `${level}` })}
+              >
+                Z {level}
+              </Button>
+            ))}
           </Flex.Item>
           <Flex.Item>
             <Flex direction="row">
